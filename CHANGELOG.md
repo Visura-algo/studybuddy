@@ -16,6 +16,11 @@
   CPU/hardware-software, internet safety, spreadsheets…), numeric solvers for %/speed, answers from the
   student's own flashcards, topic-menu fallback, and OPTIONAL cloud AI (Settings → AI Tutor: bring your
   own free Groq/OpenAI/OpenRouter key; key stored on-device only, stripped from sync). SW cache v6.
+- **1,000-question AI check (owner watched live):** generated 200 questions/subject × 5 subjects
+  (5 phrasings × 40 syllabus topics). Built-in tutor went 201/1000 → **1000/1000** after expanded
+  lessons + fixing keyword-substring traps (exam-in-example, ratio-in-separation, graph-in-chromatography,
+  cli-in-eclipses, rust-in-upthrust, memor-in-memory, fraction-in-refraction…). Watchable runner at
+  `tutor-check.html`; automated guard `tests/tutor-coverage.js` now part of `npm test`. SW cache v7.
 - **Rebrand (owner request): StudyBuddy → StudyX** everywhere user-visible (site title/brand, manifest,
   extension, docs, backup filenames); GitHub repo renamed `studybuddy` → `studyx`
   (live: https://visura-algo.github.io/studyx/). Internal keys/storage unchanged. SW cache v5.

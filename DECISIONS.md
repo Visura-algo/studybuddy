@@ -60,3 +60,9 @@ speed=distance÷time, (c) answers from the student's own flashcards, (d) a topic
 Plus optional true cloud AI: OpenAI-compatible endpoints (Groq/OpenAI/OpenRouter/custom) with the
 user's own API key stored ONLY in device settings (stripped by sanitizeForCloud, never in git).
 Without a key everything above works fully offline.
+Validated by a generated 1,000-question check (200/subject, blank state, watched live in
+`tutor-check.html`): 201/1000 → 1000/1000 after lesson expansion + substring-key fixes
+(keywords are matched by substring, so short keys like `exam`, `ratio`, `graph`, `cli`, `rust`,
+`memor`, `fraction of` hijack unrelated questions — prefer distinctive/phrase keys).
+`tutor-coverage.js` guards this in `npm test`. Note: generated phrasings use syllabus topic names,
+so real-world phrasing variety still benefits from the optional cloud AI.

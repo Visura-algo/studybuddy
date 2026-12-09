@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyX — AI Tutor 1,000-Question Live Check</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#070812;color:#f2f3ff;padding:22px}
+  h1{font-size:1.4rem;margin:0 0 4px} .sub{color:#9aa0c3;margin:0 0 18px}
+  .barwrap{height:18px;background:#141838;border:1px solid rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+  #bar{height:100%;width:0%;background:linear-gradient(92deg,#7c6cff,#f472b6,#22d3ee);transition:width .15s}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+  .chip{background:#10132a;border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.9rem}
+  .chip.pass{border-color:#34d399;color:#34d399} .chip.fail{border-color:#fb7185;color:#fb7185}
+  button{background:linear-gradient(92deg,#7c6cff,#f472b6,#22d3ee);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer;font-size:1rem}
+  button:disabled{opacity:.5;cursor:default}
+  label{color:#9aa0c3;font-size:.9rem;margin-left:14px}
+  #log{margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#0b0d1d;height:46vh;overflow-y:auto;padding:12px 14px;font-size:.88rem}
+  .row{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .ok{color:#34d399;font-weight:800} .bad{color:#fb7185;font-weight:800}
+  .subj{color:#22d3ee;font-weight:700} .ans{color:#9aa0c3}
+  #summary{white-space:pre-wrap;margin-top:16px;background:#10132a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+  .hidden{display:none}
+</style></head><body>
+  <h1>🤖 StudyX AI Tutor — 1,000-Question Live Check</h1>
+  <p class="sub">200 questions per subject (Mathematics · Biology · Physics · Chemistry · ICT) × 5 ways of asking.
+  The tutor under test is the website's built-in engine (<code>js/store.js</code>) with a blank student state — no notes, no flashcards, no cloud key.
+  Pass = on-topic answer (not the fallback menu).</p>
+  <button id="runBtn">▶ Run all 1,000 questions</button>
+  <label><input type="checkbox" id="failsOnly" /> show fails only</label>
+  <label><input type="checkbox" id="autoscroll" checked /> auto-scroll</label>
+  <div class="barwrap"><div id="bar"></div></div>
+  <div class="stats" id="stats">
+    <span class="chip" id="cTotal">0 / 1000</span><span class="chip pass" id="cPass">✓ pass 0</span><span class="chip fail" id="cFail">✗ fail 0</span>
+    <span class="chip" data-subj="Mathematics">🧮 Maths 0/200</span><span class="chip" data-subj="Biology">🧬 Bio 0/200</span><span class="chip" data-subj="Physics">⚛️ Physics 0/200</span><span class="chip" data-subj="Chemistry">🧪 Chemistry 0/200</span><span class="chip" data-subj="ICT">💻 ICT 0/200</span>
+  </div>
+  <div id="log"></div>
+  <div id="summary" class="hidden"></div>
+<script src="js/store.js"></script>
+<script src="tests/tutor-topics.js"></script>
+<script>
+  const C = window.StudyCore, { TOPICS, TEMPLATES } = window.SB_Topics;
+  const state = C.blankState({ name: 'Coverage Test', email: 'cov@test.local' });
+  const questions = [];
+  for (const [subject, topics] of Object.entries(TOPICS))
+    topics.forEach(([topic, keys]) => TEMPLATES.forEach(makeQ => questions.push({ subject, topic, keys, q: makeQ(topic) })));
+  const log = document.getElementById('log'), bar = document.getElementById('bar');
+  const cTotal = document.getElementById('cTotal'), cPass = document.getElementById('cPass'), cFail = document.getElementById('cFail');
+  const subjChips = {}; document.querySelectorAll('[data-subj]').forEach(el => subjChips[el.dataset.subj] = { el, pass: 0, total: 0, base: el.textContent });
+  let i = 0, pass = 0, fail = 0; const fails = [];
+  function step() {
+    const end = Math.min(i + 25, questions.length);
+    for (; i < end; i++) {
+      const { subject, topic, keys, q } = questions[i];
+      const a = C.tutorAnswer(q, state);
+      const ok = !a.startsWith('Here are topics') && keys.some(k => a.toLowerCase().includes(k.toLowerCase()));
+      const sc = subjChips[subject]; sc.total++; if (ok) { pass++; sc.pass++; } else { fail++; fails.push(subject + ': ' + topic); }
+      if (!ok || !document.getElementById('failsOnly').checked) {
+        const div = document.createElement('div'); div.className = 'row';
+        div.innerHTML = '<span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ PASS' : '✗ FAIL') + '</span> <span class="subj">[' + subject + ']</span> ' +
+          q.replace(/</g, '&lt;') + ' <span class="ans">→ ' + a.slice(0, 140).replace(/</g, '&lt;').replace(/\n/g, ' ') + '…</span>';
+        log.appendChild(div);
+      }
+    }
+    bar.style.width = (i / questions.length * 100) + '%';
+    cTotal.textContent = i + ' / ' + questions.length;
+    cPass.textContent = '✓ pass ' + pass; cFail.textContent = '✗ fail ' + fail;
+    Object.values(subjChips).forEach(sc => { sc.el.textContent = sc.base.split(' 0/200')[0] + ' ' + sc.pass + '/' + sc.total; });
+    if (document.getElementById('autoscroll').checked) log.scrollTop = log.scrollHeight;
+    if (i < questions.length) { setTimeout(step, 60); return; }
+    const s = document.getElementById('summary'); s.classList.remove('hidden');
+    s.textContent = 'FINAL RESULT: ' + pass + '/' + questions.length + ' passed (' + Math.round(pass / questions.length * 100) + '%)\n' +
+      Object.entries(subjChips).map(([k, v]) => k + ': ' + v.pass + '/200').join(' · ') + '\n' +
+      (fails.length ? '\nFailing topics:\n' + [...new Set(fails)].join('\n') : '\n🎉 Every question answered on-topic by the built-in tutor.');
+    document.getElementById('runBtn').disabled = false;
+    document.getElementById('runBtn').textContent = '↻ Run again';
+    log.scrollTop = log.scrollHeight;
+  }
+  document.getElementById('runBtn').addEventListener('click', () => {
+    i = 0; pass = 0; fail = 0; fails.length = 0; log.innerHTML = '';
+    Object.values(subjChips).forEach(sc => { sc.pass = 0; sc.total = 0; });
+    document.getElementById('summary').classList.add('hidden');
+    const b = document.getElementById('runBtn'); b.disabled = true; b.textContent = 'Running…';
+    step();
+  });
+</script></body></html>
