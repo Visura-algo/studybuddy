@@ -486,4 +486,21 @@ check('catalogue audit: 53 O/L + 64 A/L, stream split, textbook library verified
   });
 });
 
+check('generated syllabus docs: hosted files exist, external links are official NIE', () => {
+  const GEN = require('../js/syllabus-docs-generated.js');
+  assert.ok(GEN.documents.length >= 50, 'generated docs: ' + GEN.documents.length);
+  const ids = new Set();
+  GEN.documents.forEach(d => {
+    assert.ok(!ids.has(d.id), 'dup generated doc ' + d.id); ids.add(d.id);
+    assert.ok(/^https:\/\/nie\.lk\//.test(d.sourceUrl), d.id + ' source must be nie.lk');
+    if (d.file) {
+      const f = path.join(__dirname, '..', d.file);
+      assert.ok(fs.existsSync(f), d.id + ' hosted file missing: ' + d.file);
+      assert.strictEqual(fs.readFileSync(f).subarray(0, 4).toString('latin1'), '%PDF', d.id);
+    }
+  });
+  const cov = fs.readFileSync(path.join(__dirname, '..', 'SYLLABUS_COVERAGE.md'), 'utf8');
+  assert.ok(cov.includes('117 catalogue entries'), 'coverage report must list all 117');
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);

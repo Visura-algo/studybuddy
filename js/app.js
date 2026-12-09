@@ -1041,12 +1041,18 @@
     </div>`;
   }
   /* ---------- Syllabus Library (official NIE PDFs, js/syllabus-data.js) ---------- */
-  const syllabusDocs = () => (window.SB_SyllabusLibrary && Array.isArray(SB_SyllabusLibrary.documents)) ? SB_SyllabusLibrary.documents : [];
+  const syllabusDocs = () => {
+    const base = (window.SB_SyllabusLibrary && Array.isArray(SB_SyllabusLibrary.documents)) ? SB_SyllabusLibrary.documents : [];
+    const extra = (window.SB_SyllabusDocsExtra && Array.isArray(SB_SyllabusDocsExtra.documents)) ? SB_SyllabusDocsExtra.documents : [];
+    const merged = [...base];
+    extra.forEach(d => { if (!merged.some(x => x.id === d.id)) merged.push(d); });
+    return merged;
+  };
   function verifySyllabusFiles() {
     const root = $('#viewRoot');
     if (!root || root.dataset.sylChecked) return;
     root.dataset.sylChecked = '1';
-    syllabusDocs().filter(d => d.status === 'available').forEach(async d => {
+    syllabusDocs().filter(d => d.status === 'available' && d.file).forEach(async d => {
       try {
         const r = await fetch(d.file, { method: 'HEAD' });
         if (!r.ok) markDocUnavailable(d.id);
@@ -1063,7 +1069,8 @@
   }
   function syllabusDocViewer(doc) {
     const avail = doc.status === 'available';
-    if (avail) setTimeout(() => initPdfViewer(doc), 0);
+    const hosted = avail && !!doc.file;
+    if (hosted) setTimeout(() => initPdfViewer(doc), 0);
     return `
     <div class="panel doc-viewer">
       <div class="doc-toolbar">
@@ -1073,12 +1080,16 @@
           <p class="sub" style="margin:4px 0 0">${esc(doc.level)} · ${esc(doc.version)} · ${esc(doc.language)}${doc.pages ? ' · ' + doc.pages + ' pages' : ''}</p>
         </div>
         <div class="syl-actions">
-          ${avail ? `<a class="btn btn-primary btn-sm" href="${esc(doc.file)}" download>⬇ Download PDF</a>
-          <a class="btn btn-ghost btn-sm" href="${esc(doc.file)}" target="_blank" rel="noopener">Open in new tab ↗</a>` : '<span class="chip high">Unavailable</span>'}
+          ${hosted ? `<a class="btn btn-primary btn-sm" href="${esc(doc.file)}" download>⬇ Download PDF</a>
+          <a class="btn btn-ghost btn-sm" href="${esc(doc.file)}" target="_blank" rel="noopener">Open in new tab ↗</a>`
+          : avail ? `<a class="btn btn-primary btn-sm" href="${esc(doc.sourceUrl)}" target="_blank" rel="noopener">Open official PDF ↗</a>`
+          : '<span class="chip high">Unavailable</span>'}
           <a class="btn btn-ghost btn-sm" href="${esc(doc.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>
         </div>
       </div>
-      ${avail ? `<div class="doc-controls" style="margin-bottom:12px">
+      ${avail && !doc.file ? `<div class="daily-explain"><b>Official PDF hosted by NIE (${esc(doc.language)} medium)</b>
+        <p style="margin:6px 0 0">This syllabus is published by the National Institute of Education in ${esc(doc.language)}. Open the official PDF below — it is identical to the hosted English editions' source.</p></div>`
+      : avail ? `<div class="doc-controls" style="margin-bottom:12px">
         <button type="button" class="btn btn-ghost btn-sm" data-action="doc-prev" aria-label="Previous page">‹ Prev</button>
         <label style="margin:0">Page <input class="doc-page-input" id="docPageInput" type="number" min="1" value="1" aria-label="Page number" /></label>
         <button type="button" class="btn btn-primary btn-sm" data-action="doc-page-go">Go</button>
