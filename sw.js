@@ -1,7 +1,7 @@
 /* StudyBuddy service worker — offline-first app shell cache (bump CACHE on releases).
    Page navigations are network-first (so a new deploy shows up immediately),
    falling back to the cache when offline. Static assets are cache-first. */
-const CACHE = 'studybuddy-v3';
+const CACHE = 'studybuddy-v4';
 const ASSETS = ['./', './index.html', './styles.css', './manifest.webmanifest', './icon.svg',
   './js/config.js', './js/store.js', './js/i18n.js', './js/app.js'];
 self.addEventListener('install', e => {

@@ -30,6 +30,19 @@
     ];
   }
 
+  /* Migration for EXISTING accounts created before default subjects existed:
+     add any missing defaults (matched by name) without touching existing ones. */
+  function ensureDefaultSubjects(state) {
+    if (!state) return 0;
+    if (!Array.isArray(state.subjects)) state.subjects = [];
+    const have = new Set(state.subjects.map(s => String(s.name || '').trim().toLowerCase()));
+    let added = 0;
+    defaultSubjects().forEach(d => {
+      if (!have.has(d.name.toLowerCase())) { state.subjects.push(d); added++; }
+    });
+    return added;
+  }
+
   function blankState(user) {
     return {
       version: 1,
@@ -249,7 +262,7 @@
     return Object.assign(blankState(parsed.user), parsed, { version: 1 });
   }
 
-  return { uid, isoDay, hashPassword, validEmail, blankState, defaultSubjects, seedDemo, srsGrade, isDue,
+  return { uid, isoDay, hashPassword, validEmail, blankState, defaultSubjects, ensureDefaultSubjects, seedDemo, srsGrade, isDue,
            syllabusProgress, computeAnalytics, generateQuiz, sentences, summarizeText,
            makeFlashcardsFromText, tutorAnswer, sanitizeForCloud, exportJSON, importJSON };
 });

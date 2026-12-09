@@ -97,6 +97,7 @@
   /* ---------- auth ---------- */
   function enterApp(email, freshState) {
     state = freshState || loadState(email) || C.blankState(accounts()[email] ? { name: accounts()[email].name, email } : { name: 'Student', email });
+    C.ensureDefaultSubjects(state); // older accounts get any missing default subjects (Maths/Bio/Physics/Chemistry/ICT)
     if (!chat.length) chat = [{ role: 'bot', text: C.tutorAnswer('hello', state) }];
     localStorage.setItem(SES_KEY, email);
     $('#authScreen').classList.add('hidden');

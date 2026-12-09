@@ -100,6 +100,19 @@ check('export/import round-trip + invalid import rejected', () => {
   assert.throws(() => C.importJSON('not json'));
 });
 
+check('ensureDefaultSubjects migrates older accounts without duplicating', () => {
+  const old = C.blankState({ name: 'Old', email: 'o@x.y' }); old.subjects = [];
+  assert.strictEqual(C.ensureDefaultSubjects(old), 5);
+  assert.strictEqual(old.subjects.length, 5);
+  assert.strictEqual(C.ensureDefaultSubjects(old), 0); // idempotent
+  const custom = C.blankState({ name: 'C', email: 'c@x.y' });
+  custom.subjects = [{ id: 'keep-me', name: 'Mathematics', color: '#123456' }, { id: 'p1', name: 'physics', color: '#abcdef' }];
+  assert.strictEqual(C.ensureDefaultSubjects(custom), 3); // adds Biology, Chemistry, ICT only
+  assert.strictEqual(custom.subjects[0].id, 'keep-me');
+  assert.strictEqual(custom.subjects[0].color, '#123456'); // existing untouched
+  assert.strictEqual(custom.subjects[1].color, '#abcdef');
+});
+
 check('cloud sanitiser strips manual Supabase URL/key from synced state', () => {
   const s = C.seedDemo(new Date());
   s.settings.supabaseUrl = 'https://xyz.supabase.co';

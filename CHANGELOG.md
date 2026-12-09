@@ -9,6 +9,8 @@
   Verified: REST backend test (signup/upsert/read/anon-sees-0) + UI test (signup→logout→login). Local/demo offline fallback retained.
 - Default subjects for every new account (owner request): **Mathematics, Biology, Physics, Chemistry, ICT**
   (`defaultSubjects()` in store.js; demo seed remapped to the same five). SW cache bumped to v3.
+- Fix: accounts created BEFORE default subjects existed showed none — `ensureDefaultSubjects()`
+  now runs on every login (app.js enterApp) adding only missing subjects by name; existing untouched. SW cache v4.
 
 ## 1.0.0 — 2026-12-09 (Session 1: autonomous build)
 ### Added
