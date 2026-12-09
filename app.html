@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>StudyBuddy — Learn smarter, remember longer</title>
+  <meta name="description" content="StudyBuddy: tasks & calendar, syllabus tracker, AI Study Lab & Tutor, exams, mistake bank, spaced revision and analytics — in English, Sinhala and Tamil. Works offline." />
+  <meta name="keywords" content="StudyBuddy, study planner, flashcards, study tracker, mathematics, biology, physics, chemistry, ICT, exam revision, students, Sri Lanka" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StudyBuddy — Learn smarter, remember longer" />
+  <meta property="og:description" content="Free study website: tasks, syllabus tracker, AI Tutor, flashcards with spaced repetition, exam quizzes and analytics. Maths · Biology · Physics · Chemistry · ICT." />
+  <meta property="og:url" content="https://visura-algo.github.io/studybuddy/app.html" />
+  <meta name="theme-color" content="#070812" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ AUTH (shown when logged out) ============ -->
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-showcase">
+      <div class="brand"><img class="brand-logo" src="logo.svg" alt="" width="40" height="40" /><span>StudyBuddy</span></div>
+      <h2>Learn. Plan. Achieve.</h2>
+      <p>Your all-in-one study platform for O/L and A/L students — plan your days, track your syllabus, revise with smart flashcards and get unstuck with an AI tutor.</p>
+      <ul class="auth-points">
+        <li><span class="tick">✓</span><span>AI Tutor with built-in lessons + cloud answers, in English, සිංහල and தமிழ்</span></li>
+        <li><span class="tick">✓</span><span>Smart planner, syllabus tracker and spaced-repetition revision</span></li>
+        <li><span class="tick">✓</span><span>Works offline, syncs securely across your devices</span></li>
+      </ul>
+      <div class="auth-mini">
+        <div><strong>5</strong><span>core subjects</span></div>
+        <div><strong>3</strong><span>languages</span></div>
+        <div><strong>Free</strong><span>forever plan</span></div>
+      </div>
+    </div>
+    <div class="auth-card glass">
+      <div class="brand"><img class="brand-logo" src="logo.svg" alt="StudyBuddy logo" width="36" height="36" /><span>StudyBuddy</span></div>
+      <p class="auth-tag">Learn smarter, remember longer — in English, සිංහල & தமிழ்.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-auth-tab="login" type="button">Log in</button>
+        <button class="auth-tab" data-auth-tab="signup" type="button">Sign up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Email<input type="email" name="email" placeholder="you@example.com" required autocomplete="email" /></label>
+        <label>Password<input type="password" name="password" placeholder="••••••••" required autocomplete="current-password" /></label>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <label>Your name<input type="text" name="name" placeholder="e.g. Nimal Perera" required autocomplete="name" /></label>
+        <label>Email<input type="email" name="email" placeholder="you@example.com" required autocomplete="email" /></label>
+        <label>Password<input type="password" name="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" /></label>
+        <p class="form-error" id="signupError" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+
+      <button class="btn btn-ghost btn-block" id="demoBtn" type="button">🚀 Explore demo account</button>
+      <p class="micro center" data-i18n-auth>Your account lives only on this device until cloud sync is connected. No data leaves your browser.</p>
+    </div>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><img class="brand-logo" src="logo.svg" alt="StudyBuddy logo" width="36" height="36" /><span>StudyBuddy</span></div>
+      <nav id="sideNav" aria-label="Main"></nav>
+      <div class="ai-card">
+        <b>🤖 AI Tutor</b>
+        <p>Stuck on a topic? Ask anything — built-in lessons work offline, cloud answers work anywhere.</p>
+        <button class="btn btn-primary btn-sm btn-block" id="aiCardBtn" type="button" data-nav="tutor">Ask AI Tutor</button>
+      </div>
+      <div class="sidebar-foot">
+        <div class="user-chip"><span class="avatar" id="userAvatar">S</span><span id="userNameSide">Student</span></div>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button"></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Dashboard</h1>
+          <p class="topbar-sub" id="viewSub"></p>
+        </div>
+        <div class="topbar-actions">
+          <input class="global-search" id="globalSearch" type="search" placeholder="🔍 Search notes…" aria-label="Search notes" />
+          <select id="langSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="si">සිංහල</option>
+            <option value="ta">தமிழ்</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button>
+        </div>
+      </header>
+      <div id="viewRoot"></div>
+      <footer class="main-foot">StudyBuddy · works offline · <span id="syncStatus">saved on this device</span></footer>
+    </main>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"></nav>
+  </div>
+
+  <div id="onboardingRoot" class="hidden"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

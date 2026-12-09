@@ -2,7 +2,7 @@
   "name": "StudyBuddy",
   "short_name": "StudyBuddy",
   "description": "Learn smarter, remember longer — tasks, syllabus, AI Study Lab, exams, mistake bank & spaced revision. Works offline.",
-  "start_url": ".",
+  "start_url": "./app.html",
   "scope": ".",
   "display": "standalone",
   "background_color": "#070812",

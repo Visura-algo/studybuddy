@@ -80,6 +80,9 @@ public homepage. Liquid-glass tokens applied via `.panel/.glass/.glass-strong` w
 layouts. Timer text must fit inside the ring (measured). Implemented + tested LOCALLY only —
 no push/deploy until owner approves publishing (spec Part 18). Deployed 2026-12-10 on owner
 approval ("deploy"); GitHub repo renamed `studyx` → `studybuddy` for the clean Pages address.
+Root swap (owner approved): `/` serves the public homepage, the app lives at `/app.html`
+(same origin → localStorage/Supabase sessions preserved), manifest start_url points to the app,
+SW navigation cache is path-aware so homepage/app don't overwrite each other.
 
 ## D13 · Cloud AI via server proxy — users never enter a key (owner request, Session 2)
 Embedding a Groq key in frontend code would leak it to anyone viewing page source (quota abuse,
