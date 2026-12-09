@@ -1,6 +1,9 @@
 # StudyX — Changelog
 
 ## Unreleased — 2026-12-09 (scope + cloud accounts)
+- Bugfix found by browser QA: task/note forms silently did nothing in real browsers because a hidden
+  field named `id` shadows `form.id` (handler compares `f.id === 'taskForm'`). Renamed hidden fields
+  to `editId` in both forms; verified in browser (create task with/without deadline, edit, overdue→complete, note create).
 - Owner clarified scope: **website only for now**; cloud sync + native apps deferred to later
   (scaffolds parked, see DECISIONS D10). Re-verified website: core tests + UI smoke test pass.
 - Owner then requested real accounts (Session 2, DECISIONS D11): **Supabase cloud accounts live** —

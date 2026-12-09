@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>StudyBuddy Admin</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div id="adminLogin" class="auth-wrap" style="grid-template-columns:minmax(340px,440px)">
+    <div class="auth-card glass">
+      <div class="brand"><img class="brand-logo" src="logo.svg" alt="" width="36" height="36" /><span>StudyBuddy Admin</span></div>
+      <p class="auth-tag">Restricted area — sign in with an authorised administrator account.</p>
+      <form id="adminLoginForm" class="auth-form">
+        <label>Email<input type="email" name="email" placeholder="admin@example.com" required autocomplete="email" /></label>
+        <label>Password<input type="password" name="password" placeholder="••••••••" required autocomplete="current-password" /></label>
+        <p class="form-error" id="adminLoginError" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Sign in to Admin</button>
+      </form>
+      <a class="btn btn-ghost btn-block" href="app.html">← Back to StudyBuddy app</a>
+    </div>
+  </div>
+
+  <div id="adminDenied" class="auth-wrap hidden" style="grid-template-columns:minmax(340px,460px)">
+    <div class="auth-card glass center">
+      <div style="font-size:2.6rem;margin-bottom:10px">🔒</div>
+      <h2>Access restricted</h2>
+      <p class="auth-tag" id="deniedText">This account does not have administrator access.</p>
+      <button class="btn btn-ghost btn-block" id="deniedLogout" type="button">Log out</button>
+      <a class="btn btn-primary btn-block" href="app.html" style="margin-top:10px">Go to student app</a>
+    </div>
+  </div>
+
+  <div id="adminShell" class="admin-shell hidden">
+    <aside class="admin-side glass">
+      <div class="brand"><img class="brand-logo" src="logo.svg" alt="" width="36" height="36" /><span>StudyBuddy <small style="color:var(--muted)">Admin</small></span></div>
+      <nav class="admin-nav" id="adminNav">
+        <button type="button" class="nav-link active" data-admin-tab="overview"><span class="nav-ico"><i data-lucide="layout-dashboard">🏠</i></span><span class="nav-label">Overview</span></button>
+        <button type="button" class="nav-link" data-admin-tab="users"><span class="nav-ico"><i data-lucide="users">👥</i></span><span class="nav-label">Users</span></button>
+        <button type="button" class="nav-link" data-admin-tab="ai"><span class="nav-ico"><i data-lucide="bot">🤖</i></span><span class="nav-label">AI Monitor</span></button>
+        <button type="button" class="nav-link" data-admin-tab="health"><span class="nav-ico"><i data-lucide="activity">💓</i></span><span class="nav-label">Health &amp; Reports</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="user-chip"><span class="avatar" id="adminAvatar">A</span><span class="uname"><span id="adminEmail">admin</span><br /><span class="chip" id="adminRoleChip">role</span></span></div>
+        <a class="btn btn-ghost btn-sm btn-block" href="app.html">← Student app</a>
+        <button class="btn btn-ghost btn-sm btn-block" id="adminLogout" type="button">Log out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar">
+        <div><h1 id="adminTitle">Overview</h1><p class="topbar-sub" id="adminSub">Real data from Supabase · updated on load</p></div>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">↻ Refresh</button>
+      </header>
+      <p class="form-error" id="adminError" role="alert"></p>
+      <p id="adminLoading" class="micro">Loading admin data…</p>
+
+      <section id="tab-overview" class="admin-tab-panel">
+        <div class="cards-row" id="statGrid"></div>
+        <div class="grid-2">
+          <div class="panel"><h3>📈 Registrations — last 14 days</h3><div id="regChart"></div></div>
+          <div class="panel"><h3>🤖 AI requests — last 14 days</h3><div id="aiChart"></div></div>
+        </div>
+        <div class="panel"><h3>Definitions</h3><p class="sub">Total users = profiles (sign-ups). Verified = email confirmed. DAU/WAU/MAU = distinct users with recorded activity today / 7d / 30d. Returning = active on 2+ distinct days. Study sessions/minutes aggregate students' synced session logs. AI counts come from server-side ai_logs (no prompt content stored).</p></div>
+      </section>
+
+      <section id="tab-users" class="admin-tab-panel hidden">
+        <div class="panel">
+          <h3>👥 Users</h3><p class="sub" id="usersCount"></p>
+          <div class="inline-form">
+            <label>Search<input type="search" id="userSearch" placeholder="Name or email…" /></label>
+            <label style="max-width:190px">Status<select id="userStatusFilter"><option value="">All statuses</option><option value="active">Active</option><option value="suspended">Suspended</option></select></label>
+            <label style="max-width:170px">Level<select id="userLevelFilter"><option value="">All levels</option><option value="O/L">O/L</option><option value="A/L">A/L</option></select></label>
+            <button type="button" class="btn btn-ghost" id="exportUsersBtn">⬇ Export CSV</button>
+          </div>
+          <div class="table-wrap"><table class="admin-table" id="usersTable">
+            <thead><tr><th>User</th><th>Registered</th><th>Verified</th><th>Last login</th><th>Level</th><th>Lang</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <p class="empty hidden" id="usersEmpty">No users match your filters.</p>
+        </div>
+      </section>
+
+      <section id="tab-ai" class="admin-tab-panel hidden">
+        <div class="cards-row" id="aiStatGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+        <div class="grid-2">
+          <div class="panel"><h3>By feature</h3><div id="aiByFeature"></div></div>
+          <div class="panel"><h3>By model</h3><div id="aiByModel"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel"><h3>Failures by category</h3><div id="aiByError"></div></div>
+          <div class="panel"><h3>Groq availability</h3><p class="sub">Live probe through the tutor-ai Edge Function (logs one health-check request).</p>
+            <button type="button" class="btn btn-primary btn-sm" id="testGroqBtn">Test Groq now</button>
+            <p class="micro" id="groqTestResult">Not tested this session.</p></div>
+        </div>
+        <div class="panel"><h3>Recent AI requests</h3><p class="sub">No prompt content, documents or secrets are stored — metadata only.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="exportAiBtn" style="margin-bottom:14px">⬇ Export AI CSV (500)</button>
+          <div class="table-wrap"><table class="admin-table" id="aiLogsTable">
+            <thead><tr><th>Time</th><th>User</th><th>Feature</th><th>Model</th><th>ms</th><th>Tokens</th><th>Result</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="tab-health" class="admin-tab-panel hidden">
+        <div class="panel"><h3>💓 System health</h3><div id="healthList"></div></div>
+        <div class="panel"><h3>📄 Reports</h3><p class="sub">Exports are generated from real database rows for authorised admins only.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost btn-sm" id="exportUsersBtn2">⬇ Users CSV</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportActivityBtn">⬇ Activity CSV (30d)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportAuditBtn">⬇ Audit log CSV</button>
+          </div></div>
+        <div class="panel"><h3>🧾 Recent admin actions (audit log)</h3><div class="table-wrap"><table class="admin-table" id="auditTable">
+          <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody></tbody>
+        </table></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

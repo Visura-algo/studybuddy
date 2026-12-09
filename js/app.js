@@ -15,11 +15,12 @@
   let state = null;
   let view = 'dashboard';
   let calOffset = 0, selectedDay = null, taskSubjectFilter = '';
-  let flipped = false, editingNoteId = null, noteQuery = '';
+  let flipped = false, editingNoteId = null, noteQuery = '', editingTaskId = null;
   let quiz = null, labResult = '';
   let navFocus = '';
   let focusState = { total: 25 * 60, left: 25 * 60, running: false, timer: null, subjectId: '' };
   let chat = [];
+  let tutorBusy = false, lastFailedQ = '';
 
   /* ---------- cloud (Supabase) — optional; local-only mode if not configured ---------- */
   const SB_CFG = window.SB_CONFIG || {};
@@ -53,7 +54,29 @@
     } catch (e) { /* fall back to local cache */ }
     return null;
   }
+  async function fetchProfileStatus(userId) {
+    try { const { data } = await cloud.from('profiles').select('status').eq('id', userId).maybeSingle(); return data && data.status; } catch (e) { return null; }
+  }
+  async function syncProfile(user) {
+    try {
+      await cloud.from('profiles').upsert({
+        id: user.id, display_name: state.user.name,
+        language: state.settings.lang, level: (state.profile && state.profile.level) || null,
+        last_login_at: new Date().toISOString(), updated_at: new Date().toISOString()
+      }, { onConflict: 'id' });
+    } catch (e) { /* profiles are best-effort; app data sync is unaffected */ }
+  }
+  function trackActivity(type, feature) {
+    if (cloud && cloudUser) { cloud.from('user_activity').insert({ user_id: cloudUser.id, event_type: type, feature: feature || null }).then(() => {}, () => {}); }
+  }
   async function enterCloudApp(user, fallbackName) {
+    if ((await fetchProfileStatus(user.id)) === 'suspended') {
+      cloudUser = null;
+      try { await cloud.auth.signOut(); } catch (e) {}
+      logout();
+      setTimeout(() => toast('🚫 This account is suspended. Please contact support.'), 300);
+      return false;
+    }
     cloudUser = user;
     const email = user.email;
     const name = (user.user_metadata && user.user_metadata.full_name) || fallbackName || email.split('@')[0];
@@ -61,6 +84,9 @@
     const initial = remote || loadState(email) || C.blankState({ name, email });
     initial.user = { name: (initial.user && initial.user.name && initial.user.name !== 'Student') ? initial.user.name : name, email };
     enterApp(email, initial);
+    syncProfile(user);
+    trackActivity('sign_in');
+    return true;
   }
 
     const NAV_GROUPS = [
@@ -121,6 +147,8 @@
     $('#authScreen').classList.add('hidden');
     $('#app').classList.remove('hidden');
     applySettings(); renderNav(); showView('dashboard'); save();
+    checkReminders();
+    if (!window.__sbRemindTimer) window.__sbRemindTimer = setInterval(checkReminders, 60000);
     maybeShowOnboarding();
   }
   function logout() {
@@ -175,8 +203,8 @@
         const { data, error } = await cloud.auth.signInWithPassword({ email, password: pass });
         if (error) { loginErr.textContent = /invalid/i.test(error.message) ? 'Email or password is incorrect. New here? Create an account above.' : error.message; return; }
         loginErr.textContent = '';
-        await enterCloudApp(data.user);
-        toast('☁️ Welcome back — your data is synced across devices!');
+        const okLogin = await enterCloudApp(data.user);
+        if (okLogin) toast('☁️ Welcome back — your data is synced across devices!');
         return;
       }
       const acc = accounts()[email];
@@ -283,14 +311,24 @@
     root.innerHTML = (renders[view] || vDashboard)();
   }
   const barsHtml = data => `<div class="bars">${data.map(d => `<div class="col"><small>${d.minutes ? d.minutes + 'm' : ''}</small><div class="bar" style="height:${Math.max(3, data._max ? d.minutes / data._max * 100 : 0)}%"></div><small>${esc(d.label || d.date.slice(5))}</small></div>`).join('')}</div>`;
-  const taskItem = tk => `
+  const taskItem = tk => {
+    const st = C.taskDeadlineStatus(tk, todayISO());
+    const dl = C.normalizeDeadline(tk.due, tk.dueTime);
+    const statusChip = st === 'overdue' ? `<span class="chip high">${esc(t('overdue'))}</span>`
+      : st === 'due-today' ? `<span class="chip warn">${esc(t('todayTasks'))}</span>`
+      : st === 'upcoming' ? `<span class="chip low">${esc(t('upcoming'))}</span>`
+      : st === 'completed' && dl.date ? `<span class="chip">${esc(t('completedStatus'))}</span>` : '';
+    return `
     <div class="item ${tk.done ? 'done' : ''}">
       <input type="checkbox" class="check" data-change-task="${tk.id}" ${tk.done ? 'checked' : ''} aria-label="Mark done" />
       <div class="grow"><span class="title">${esc(tk.title)}</span>
-      <small><span class="pill-dot" style="background:${subjColor(tk.subjectId)}"></span>${esc(subj(tk.subjectId))} · ${esc(tk.due || '')}</small></div>
+      <small><span class="pill-dot" style="background:${subjColor(tk.subjectId)}"></span>${esc(subj(tk.subjectId))}${dl.date ? ` · 📅 ${esc(dl.date)}${dl.time ? ' ' + esc(dl.time) : ''}` : ''}</small></div>
       <span class="chip ${esc(tk.priority)}">${esc(t(tk.priority) !== tk.priority ? t(tk.priority) : tk.priority)}</span>
+      ${statusChip}
+      <button type="button" class="icon-btn" data-action="task-edit" data-id="${tk.id}" title="Edit">✏️</button>
       <button type="button" class="icon-btn" data-action="task-del" data-id="${tk.id}">🗑</button>
     </div>`;
+  };
 
   /* ---------- views ---------- */
     function vDashboard() {
@@ -300,6 +338,7 @@
     const dueTodayDone = dueTodayAll.filter(x => x.done).length;
     const goalPct = dueTodayAll.length ? Math.round(dueTodayDone / dueTodayAll.length * 100) : 100;
     const upcomingTasks = state.tasks.filter(x => !x.done && x.due && x.due > today).sort((x, y) => x.due.localeCompare(y.due)).slice(0, 4);
+    const upcomingDeadlines = state.tasks.filter(x => !x.done && x.due).sort((x, y) => String(x.due + (x.dueTime || '')).localeCompare(String(y.due + (y.dueTime || '')))).slice(0, 5);
     const exams = [...state.exams].filter(e => e.date >= today).sort((x, y) => x.date.localeCompare(y.date)).slice(0, 3);
     const max7 = Math.max(...a.last7.map(d => d.minutes), 1); a.last7._max = max7;
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -367,10 +406,9 @@
           <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabus" data-focus="subjects">${esc(t('mySubjects'))} →</button>
         </div>
         <div class="panel">
-          <h3>🗓️ ${esc(t('upcoming'))}</h3><p class="sub">${esc(t('exams'))} · ${esc(t('tasks'))}</p>
+          <h3>🗓️ ${esc(t('upcomingDeadlines'))}</h3><p class="sub">${esc(t('upcomingDeadlines'))} · ${esc(t('exams'))}</p>
+          ${upcomingDeadlines.length ? upcomingDeadlines.map(taskItem).join('') : `<p class="empty">🎉 No upcoming deadlines.</p>`}
           ${exams.map(e => `<div class="item"><div class="grow"><b>${esc(e.title)}</b><small>${esc(e.date)} · ${esc(subj(e.subjectId))}</small></div><span class="chip">${Math.max(0, Math.ceil((new Date(e.date) - new Date(today)) / 864e5))} ${esc(t('daysLeft'))}</span></div>`).join('')}
-          ${upcomingTasks.map(ut => `<div class="item"><div class="grow"><b>${esc(ut.title)}</b><small>${esc(ut.due)} · ${esc(subj(ut.subjectId))}</small></div><span class="chip ${esc(ut.priority)}">${esc(ut.priority)}</span></div>`).join('')}
-          ${!exams.length && !upcomingTasks.length ? '<p class="empty">Nothing upcoming — add a task or exam.</p>' : ''}
         </div>
         <div class="ai-card" style="margin-top:0">
           <b>🤖 ${esc(t('askAi'))}</b>
@@ -392,6 +430,7 @@
     </div>`;
   }
   function vTasks() {
+    const editing = state.tasks.find(x => x.id === editingTaskId);
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + calOffset);
     const y = base.getFullYear(), m = base.getMonth();
     const monthName = base.toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { month: 'long', year: 'numeric' });
@@ -409,13 +448,17 @@
     if (selectedDay) list = list.filter(x => x.due === selectedDay);
     list.sort((a, b) => (a.done - b.done) || String(a.due || '9999').localeCompare(String(b.due || '9999')));
     return `
-    <div class="panel"><h3>📅 ${esc(t('tasks'))}</h3><p class="sub">${esc(t('addTask'))} · ${esc(t('subject'))}:</p>
+    <div class="panel" id="taskFormPanel"><h3>📅 ${esc(t('tasks'))}</h3><p class="sub">${editing ? '✏️ ' + esc(t('edit')) : esc(t('addTask'))} · ${esc(t('subject'))}:</p>
       <form id="taskForm" class="inline-form">
-        <label>${esc(t('taskTitle'))}<input type="text" name="title" required placeholder="Finish worksheet…" /></label>
-        <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions('')}</select></label>
-        <label>${esc(t('dueDate'))}<input type="date" name="due" value="${todayISO()}" /></label>
-        <label>${esc(t('priority'))}<select name="priority"><option value="high">${esc(t('high'))}</option><option value="medium" selected>${esc(t('medium'))}</option><option value="low">${esc(t('low'))}</option></select></label>
-        <button class="btn btn-primary" type="submit">+ ${esc(t('addTask'))}</button>
+        <input type="hidden" name="editId" value="${editing ? editing.id : ''}" />
+        <label>${esc(t('taskTitle'))}<input type="text" name="title" required placeholder="Finish worksheet…" value="${editing ? esc(editing.title) : ''}" /></label>
+        <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions(editing ? editing.subjectId : '')}</select></label>
+        <label>${esc(t('dueDate'))}<input type="date" name="due" value="${editing ? esc(editing.due || '') : ''}" /></label>
+        <label>${esc(t('dueTime'))}<input type="time" name="dueTime" value="${editing ? esc(editing.dueTime || '') : ''}" /></label>
+        <label>${esc(t('priority'))}<select name="priority"><option value="high" ${editing && editing.priority === 'high' ? 'selected' : ''}>${esc(t('high'))}</option><option value="medium" ${!editing || editing.priority === 'medium' ? 'selected' : ''}>${esc(t('medium'))}</option><option value="low" ${editing && editing.priority === 'low' ? 'selected' : ''}>${esc(t('low'))}</option></select></label>
+        <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="noDeadline" ${!editing || !editing.due ? 'checked' : ''} /> ${esc(t('deadlineNone'))}</label>
+        <button class="btn btn-primary" type="submit">${editing ? esc(t('save')) : '+ ' + esc(t('addTask'))}</button>
+        ${editing ? '<button type="button" class="btn btn-ghost" data-action="task-edit-cancel">✕</button>' : ''}
       </form>
       <label style="max-width:260px">${esc(t('all'))}<select id="taskSubjectFilter"><option value="">${esc(t('all'))}</option>${state.subjects.map(s => `<option value="${s.id}" ${s.id === taskSubjectFilter ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
     </div>
@@ -492,7 +535,7 @@
     </div>
     <div class="panel"><h3>${editing ? '✏️ ' + esc(t('edit')) : '📝 ' + esc(t('newNote'))}</h3>
       <form id="noteForm" class="inline-form">
-        <input type="hidden" name="id" value="${editing ? editing.id : ''}" />
+        <input type="hidden" name="editId" value="${editing ? editing.id : ''}" />
         <label>${esc(t('noteTitle'))}<input type="text" name="title" required value="${editing ? esc(editing.title) : ''}" placeholder="Photosynthesis" /></label>
         <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions(editing ? editing.subjectId : '')}</select></label>
         <label>${esc(t('tags'))}<input type="text" name="tags" value="${editing ? esc(editing.tags || '') : ''}" placeholder="biology, exam" /></label>
@@ -512,6 +555,7 @@
         ${['Explain photosynthesis', 'Summarise my quadratic note', 'How do I remember things better?', 'Explain Newton’s laws', 'Help me calm my exam nerves'].map(q => `<button type="button" class="btn btn-ghost btn-sm" data-action="tutor-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
       </div>
       <div class="chat" id="chatBox">${chat.map(m => `<div class="msg ${m.role}">${esc(m.text)}</div>`).join('')}</div>
+      ${lastFailedQ ? `<button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:12px" data-action="tutor-retry">↻ Retry last question</button>` : ''}
       <form id="tutorForm" class="inline-form" style="margin:0">
         <label style="flex:1"><input type="text" name="q" required placeholder="Ask your tutor…" autocomplete="off" /></label>
         <button class="btn btn-primary" type="submit">${esc(t('ask'))} →</button>
@@ -640,7 +684,7 @@
       const mins = Math.max(1, Math.round(focusState.total / 60));
       state.sessions.push({ id: C.uid(), subjectId: focusState.subjectId || '', minutes: mins, date: todayISO(), topic: 'Focus session' });
       focusState.left = focusState.total;
-      save(); toast('🎉 ' + t('focusDone') + ' ' + mins + ' ' + t('minutes')); renderView(); return;
+      save(); trackActivity('session_completed', 'focus'); toast('🎉 ' + t('focusDone') + ' ' + mins + ' ' + t('minutes')); renderView(); return;
     }
     const el = $('#focusTime'); if (el) el.textContent = fmtFocusTime(focusState.left);
     const ring = $('#focusRingVal');
@@ -683,6 +727,7 @@
   function vSettings() {
     const s = state.settings;
     const prof = state.profile || { level: '', subjects: [], complete: false };
+    const rem = s.reminders || { enabled: false, lead: '1day', time: '08:00' };
     return `
     <div class="panel"><h3>👤 ${esc(t('profile'))}</h3>
       <form id="settingsForm">
@@ -701,6 +746,13 @@
           <label>API key<input type="password" name="aiApiKey" value="${esc(s.aiApiKey || '')}" placeholder="gsk_… / sk-…" autocomplete="off" /></label>
           <label>Base URL (custom only)<input type="url" name="aiBaseUrl" value="${esc(s.aiBaseUrl || '')}" placeholder="https://api.groq.com/openai/v1" /></label>
         </div>
+        <h3 style="margin-top:8px">🔔 ${esc(t('reminders'))}</h3>
+        <p class="sub" style="margin-top:6px">${esc(t('reminders'))} · ${esc(t('deadlineNone'))} ✓ · 🕘 ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone || '')}</p>
+        <div class="inline-form">
+          <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="remindEnabled" ${rem.enabled ? 'checked' : ''} /> ${esc(t('enableReminders'))}</label>
+          <label>${esc(t('remindLead'))}<select name="remindLead"><option value="1day" ${rem.lead === '1day' ? 'selected' : ''}>${esc(t('dayBefore'))}</option><option value="onday" ${rem.lead === 'onday' ? 'selected' : ''}>${esc(t('onDay'))}</option><option value="custom" ${rem.lead === 'custom' ? 'selected' : ''}>${esc(t('customTime'))}</option></select></label>
+          <label>${esc(t('remindTime'))}<input type="time" name="remindTime" value="${esc(rem.time || '08:00')}" /></label>
+        </div>
         <h3 style="margin-top:8px">☁️ ${esc(t('backup'))}</h3>
         <p class="sub" style="margin-top:6px">${esc(t('supabaseNote'))}</p>
         <div class="inline-form">
@@ -714,6 +766,7 @@
         <button type="button" class="btn btn-ghost" data-action="export">⬇ ${esc(t('exportData'))}</button>
         <label class="btn btn-ghost" style="cursor:pointer">⬆ ${esc(t('importData'))}<input type="file" id="importFile" accept=".json,application/json" class="hidden" /></label>
         <button type="button" class="btn btn-ghost" data-action="load-demo">🚀 Load demo data</button>
+        <a class="btn btn-ghost" href="admin.html">🛡️ Admin dashboard</a>
       </div>
     </div>
     <div class="panel" style="border-color:rgba(251,113,133,.45)"><h3>⚠️ ${esc(t('dangerZone'))}</h3>
@@ -748,6 +801,9 @@
     else if (act === 'note-pin') { const n = state.notes.find(x => x.id === id); if (n) n.pinned = !n.pinned; }
     else if (act === 'recent-note') { editingNoteId = id; showView('notes', 'lab'); return; }
     else if (act === 'onboarding-skip') { state.profile = Object.assign({}, state.profile || {}, { complete: true }); hideOnboarding(); save(); return; }
+    else if (act === 'tutor-retry') { if (lastFailedQ) askTutor(lastFailedQ); return; }
+    else if (act === 'task-edit') { editingTaskId = id; showView('tasks', 'tasks'); setTimeout(() => { const el = $('#taskFormPanel'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
+    else if (act === 'task-edit-cancel') { editingTaskId = null; renderView(); return; }
     else if (act === 'focus-preset') { focusStop(); focusState.total = (+el.dataset.mins || 25) * 60; focusState.left = focusState.total; renderView(); return; }
     else if (act === 'focus-toggle') {
       if (focusState.running) focusStop();
@@ -798,7 +854,7 @@
   document.addEventListener('change', e => {
     if (!state) return;
     const taskId = e.target.dataset.changeTask;
-    if (taskId) { const x = state.tasks.find(v => v.id === taskId); if (x) x.done = e.target.checked; save(); renderNav(); renderView(); return; }
+    if (taskId) { const x = state.tasks.find(v => v.id === taskId); if (x) x.done = e.target.checked; if (x && e.target.checked) trackActivity('task_completed', 'tasks'); save(); renderNav(); renderView(); return; }
     const topicId = e.target.dataset.changeTopic;
     if (topicId) { const u = state.syllabus.find(v => v.id === e.target.dataset.unit); const tp = u && u.topics.find(v => v.id === topicId); if (tp) tp.done = e.target.checked; save(); renderView(); return; }
     if (e.target.id === 'focusSubject') { focusState.subjectId = e.target.value; return; }
@@ -866,7 +922,7 @@
   async function askProxyTutor(q) {
     const s = state.settings || {};
     const model = String(s.aiModel || '').trim() || undefined;
-    const { data, error } = await cloud.functions.invoke('tutor-ai', { body: { messages: buildTutorMessages(q), model } });
+    const { data, error } = await cloud.functions.invoke('tutor-ai', { body: { messages: buildTutorMessages(q), model, feature: 'tutor' } });
     if (error) {
       let msg = error.message || 'proxy unavailable';
       try { const body = await error.context.json(); if (body && body.error && body.error.message) msg = body.error.message; } catch (e) { /* keep generic */ }
@@ -905,6 +961,8 @@
   }
   async function askTutor(q) {
     q = (q || '').trim(); if (!q) return;
+    if (tutorBusy) { toast('⏳ AI is thinking — please wait for its reply.'); return; }
+    tutorBusy = true;
     const prevUserQ = (chat.filter(m => m.role === 'user').pop() || {}).text || '';
     chat.push({ role: 'user', text: q });
     renderView();
@@ -920,12 +978,43 @@
     }
     if (!answer) {
       answer = C.tutorAnswer(q, state, prevUserQ || undefined);
+      lastFailedQ = cloudErr ? q : '';
       if (cloudErr) answer += `\n\n(Cloud AI couldn't connect: ${cloudErr}. I answered from my built-in lessons instead.)`;
-    }
+    } else lastFailedQ = '';
+    tutorBusy = false;
     chat.push({ role: 'bot', text: answer });
     renderView();
     box = $('#chatBox'); if (box) box.scrollTop = box.scrollHeight;
     const input = $('input[name="q"]'); if (input) input.focus();
+  }
+
+  function checkReminders() {
+    if (!state || !state.settings || !state.settings.reminders || !state.settings.reminders.enabled) return;
+    const r = state.settings.reminders;
+    let sent = {};
+    try { sent = JSON.parse(localStorage.getItem('sb_reminder_sent') || '{}'); } catch (e) {}
+    const today = todayISO(), now = new Date();
+    let hits = [];
+    state.tasks.filter(x => !x.done && x.due).forEach(tk => {
+      const dl = C.normalizeDeadline(tk.due, tk.dueTime);
+      if (!dl.date) return;
+      let fire = false;
+      if (r.lead === '1day') { const d = new Date(today + 'T00:00:00'); d.setDate(d.getDate() + 1); fire = dl.date === C.isoDay(d); }
+      else if (r.lead === 'custom') {
+        const timeStr = dl.time || r.time || '08:00';
+        const parts = timeStr.split(':').map(Number);
+        fire = dl.date === today && now.getHours() === parts[0] && now.getMinutes() === parts[1];
+      } else fire = dl.date === today;
+      const key = tk.id + '|' + dl.date + '|' + r.lead + '|' + (r.lead === 'custom' ? (dl.time || r.time) : '');
+      if (fire && !sent[key]) { sent[key] = Date.now(); hits.push(tk); }
+    });
+    try { localStorage.setItem('sb_reminder_sent', JSON.stringify(sent)); } catch (e) {}
+    if (hits.length) {
+      const msg = '⏰ ' + t('reminders') + ': ' + hits.slice(0, 2).map(x => x.title).join(', ') + (hits.length > 2 ? ' (+' + (hits.length - 2) + ')' : '');
+      let notified = false;
+      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('StudyBuddy — ' + t('upcomingDeadlines'), { body: msg }); notified = true; } catch (e) {} }
+      if (!notified) toast(msg);
+    }
   }
 
   function downloadBackup() {
@@ -942,11 +1031,23 @@
       e.preventDefault();
       const mins = Math.max(1, +val(f, 'minutes') || 0);
       state.sessions.push({ id: C.uid(), subjectId: val(f, 'subjectId'), minutes: mins, date: todayISO(), topic: val(f, 'topic') });
+      trackActivity('session_completed', 'dashboard');
       toast(`⏱️ Logged ${mins} min — keep the streak alive! 🔥`);
     } else if (f.id === 'taskForm') {
       e.preventDefault();
-      state.tasks.push({ id: C.uid(), title: val(f, 'title'), subjectId: val(f, 'subjectId'), due: val(f, 'due') || todayISO(), priority: val(f, 'priority') || 'medium', done: false, createdAt: new Date().toISOString() });
-      toast('✅ Task added');
+      const noDlEl = f.elements.namedItem('noDeadline');
+      const dl = C.normalizeDeadline(noDlEl && noDlEl.checked ? '' : val(f, 'due'), noDlEl && noDlEl.checked ? '' : val(f, 'dueTime'));
+      const data = { title: val(f, 'title'), subjectId: val(f, 'subjectId'), due: dl.date, dueTime: dl.time, priority: val(f, 'priority') || 'medium' };
+      const editId = val(f, 'editId');
+      if (editId) {
+        const tk = state.tasks.find(x => x.id === editId);
+        if (tk) Object.assign(tk, data);
+        toast('✏️ Task updated');
+      } else {
+        state.tasks.push(Object.assign({ id: C.uid(), done: false, createdAt: new Date().toISOString() }, data));
+        toast('✅ Task added');
+      }
+      editingTaskId = null;
     } else if (f.id === 'subjectForm') {
       e.preventDefault();
       state.subjects.push({ id: C.uid(), name: val(f, 'name'), color: val(f, 'color') || '#7c6cff' });
@@ -963,7 +1064,7 @@
     } else if (f.id === 'noteForm') {
       e.preventDefault();
       const data = { title: val(f, 'title'), subjectId: val(f, 'subjectId'), tags: val(f, 'tags'), body: val(f, 'body'), updatedAt: new Date().toISOString() };
-      const id = val(f, 'id');
+      const id = val(f, 'editId');
       if (id) { const n = state.notes.find(x => x.id === id); if (n) Object.assign(n, data); toast('✏️ Note updated'); }
       else { state.notes.unshift(Object.assign({ id: C.uid(), pinned: false }, data)); toast('📝 Note saved to Study Lab'); }
       editingNoteId = null;
@@ -1030,6 +1131,9 @@
       state.settings.aiModel = val(f, 'aiModel');
       state.settings.aiBaseUrl = val(f, 'aiBaseUrl');
       state.settings.aiApiKey = val(f, 'aiApiKey');
+      const remEl = f.elements.namedItem('remindEnabled');
+      state.settings.reminders = { enabled: !!(remEl && remEl.checked), lead: val(f, 'remindLead') || '1day', time: val(f, 'remindTime') || '08:00' };
+      if (state.settings.reminders.enabled && 'Notification' in window) { try { Notification.requestPermission(); } catch (e) {} }
       applySettings(); save(); renderNav(); renderView();
       toast('✅ Settings saved'); return;
     } else return;

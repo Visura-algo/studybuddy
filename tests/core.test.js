@@ -137,6 +137,21 @@ check('ensureDefaultSubjects migrates older accounts without duplicating', () =>
   assert.strictEqual(custom.subjects[1].color, '#abcdef');
 });
 
+check('task deadlines: optional, statuses, invalid dates never block creation', () => {
+  assert.deepStrictEqual(C.normalizeDeadline('', ''), { date: '', time: '' });
+  assert.deepStrictEqual(C.normalizeDeadline('2026-12-20', '14:30'), { date: '2026-12-20', time: '14:30' });
+  assert.deepStrictEqual(C.normalizeDeadline('2026-13-40', '99:99'), { date: '', time: '' });
+  assert.deepStrictEqual(C.normalizeDeadline('not-a-date', '08:00'), { date: '', time: '' });
+  const today = '2026-12-10';
+  assert.strictEqual(C.taskDeadlineStatus({ due: '', done: false }, today), 'none');
+  assert.strictEqual(C.taskDeadlineStatus({ due: '2026-12-09', done: false }, today), 'overdue');
+  assert.strictEqual(C.taskDeadlineStatus({ due: '2026-12-10', done: false }, today), 'due-today');
+  assert.strictEqual(C.taskDeadlineStatus({ due: '2026-12-11', done: false }, today), 'upcoming');
+  assert.strictEqual(C.taskDeadlineStatus({ due: '2026-12-01', done: true }, today), 'completed');
+  // legacy tasks without dueTime field remain valid
+  assert.strictEqual(C.taskDeadlineStatus({ due: '2026-12-10' }, today), 'due-today');
+});
+
 check('cloud sanitiser strips manual Supabase URL/key from synced state', () => {
   const s = C.seedDemo(new Date());
   s.settings.supabaseUrl = 'https://xyz.supabase.co';

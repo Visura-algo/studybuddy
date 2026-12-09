@@ -1,0 +1,282 @@
+/* StudyBuddy Admin — role verified server-side via admin_roles + RPCs.
+   Students and non-admins only ever see the login / access-denied screens;
+   every data query below is additionally gated by Supabase RLS + RPC checks. */
+(function () {
+  'use strict';
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => [...(c || document).querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const cfg = window.SB_CONFIG || {};
+  const cloud = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase)
+    ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
+
+  let sessionUser = null, myRole = null, profilesCache = [], rolesMap = {}, aiLogsCache = [], auditCache = [], statsCache = null;
+  let health = { supabaseMs: null, groq: null }, bound = false;
+
+  function toast(msg) {
+    const el = $('#toast'); if (!el) return alert(msg);
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 4200);
+  }
+  function setError(msg) { const el = $('#adminError'); if (el) el.textContent = msg || ''; }
+  function fmtDate(iso) { return iso ? new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'; }
+  function fmtTime(iso) { return iso ? new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'; }
+  function shortId(id) { return id ? String(id).slice(0, 8) + '…' : '—'; }
+  function icons() { if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} } }
+  function downloadCsv(filename, rows) {
+    const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function show(id) {
+    ['adminLogin', 'adminDenied', 'adminShell'].forEach(x => $('#' + x).classList.toggle('hidden', x !== id));
+  }
+  function barsHtml(data, key, labelFn) {
+    const max = Math.max(...data.map(d => d[key] || 0), 1);
+    return '<div class="bars">' + data.map(d => `<div class="col"><small>${d[key] || ''}</small><div class="bar" style="height:${Math.max(3, (d[key] || 0) / max * 100)}%"></div><small>${esc(labelFn(d))}</small></div>`).join('') + '</div>';
+  }
+
+  async function loadRoleAndShell() {
+    const { data: roleRow } = await cloud.from('admin_roles').select('role').eq('user_id', sessionUser.id).maybeSingle();
+    if (!roleRow) {
+      $('#deniedText').textContent = 'Signed in as ' + sessionUser.email + ' — this account has no administrator role.';
+      show('adminDenied');
+      return;
+    }
+    myRole = roleRow.role;
+    $('#adminEmail').textContent = sessionUser.email;
+    $('#adminAvatar').textContent = (sessionUser.email[0] || 'A').toUpperCase();
+    $('#adminRoleChip').textContent = myRole;
+    show('adminShell');
+    icons();
+    if (!bound) { bindShell(); bound = true; }
+    await loadAll();
+  }
+
+  async function loadAll() {
+    const loading = $('#adminLoading'); loading.classList.remove('hidden'); setError('');
+    const t0 = Date.now();
+    try {
+      const [statsRes, usersRes, rolesRes, aiRes, auditRes] = await Promise.all([
+        cloud.rpc('admin_stats'),
+        cloud.from('profiles').select('id,email,display_name,email_verified,status,level,language,created_at,last_login_at').order('created_at', { ascending: false }).limit(200),
+        cloud.from('admin_roles').select('user_id,role'),
+        cloud.from('ai_logs').select('*').order('created_at', { ascending: false }).limit(50),
+        cloud.from('admin_audit_log').select('*').order('created_at', { ascending: false }).limit(20)
+      ]);
+      health.supabaseMs = Date.now() - t0;
+      if (statsRes.error) throw statsRes.error;
+      statsCache = statsRes.data || {};
+      profilesCache = usersRes.data || [];
+      rolesMap = {};
+      (rolesRes.data || []).forEach(r => { rolesMap[r.user_id] = r.role; });
+      aiLogsCache = aiRes.data || [];
+      auditCache = auditRes.data || [];
+      renderOverview(); renderUsers(); renderAi(); renderAudit(); renderHealth();
+    } catch (e) {
+      setError('Could not load admin data: ' + (e.message || e) + ' — if you just lost access, your role may have been revoked.');
+      if (/forbidden/i.test(e.message || '')) { show('adminDenied'); }
+    } finally { loading.classList.add('hidden'); }
+  }
+
+  function statCard(icon, label, value, note) {
+    return `<div class="stat-card"><small><span class="stat-ico" style="background:rgba(124,58,237,.16)">${icon}</span>${esc(label)}</small><span class="big">${value}</span><span class="sub-note">${esc(note || '')}</span></div>`;
+  }
+  function renderOverview() {
+    const s = statsCache || {};
+    const cards = [
+      ['👥', 'Total users', s.total_users ?? '—', 'profiles (sign-ups)'],
+      ['✓', 'Verified accounts', s.verified_users ?? '—', 'email confirmed'],
+      ['🆕', 'New today', s.new_today ?? '—', 'registrations today'],
+      ['📅', 'New this week', s.new_week ?? '—', 'last 7 days'],
+      ['⚡', 'Daily active', s.dau ?? '—', 'distinct users today'],
+      ['📆', 'Weekly active', s.wau ?? '—', 'distinct users / 7d'],
+      ['🗓️', 'Monthly active', s.mau ?? '—', 'distinct users / 30d'],
+      ['↩️', 'Returning users', s.returning_users ?? '—', 'active on 2+ days'],
+      ['⏱️', 'Study sessions', s.total_sessions ?? '—', 'across all accounts'],
+      ['📚', 'Study time', Math.round(((s.total_study_minutes || 0) / 60) * 10) / 10 + 'h', (s.total_study_minutes || 0) + ' minutes recorded'],
+      ['🤖', 'AI requests today', s.ai_requests_today ?? '—', (s.ai_requests_total ?? 0) + ' total'],
+      ['⚠️', 'AI failures today', s.ai_failures_today ?? '—', (s.ai_failures_total ?? 0) + ' total failures']
+    ];
+    $('#statGrid').innerHTML = cards.map(c => statCard(...c)).join('');
+    $('#regChart').innerHTML = barsHtml(s.registrations_daily || [], 'count', d => String(d.day).slice(5));
+    $('#aiChart').innerHTML = barsHtml(s.ai_daily || [], 'total', d => String(d.day).slice(5));
+  }
+
+  function renderUsers() {
+    const q = ($('#userSearch').value || '').toLowerCase();
+    const stF = $('#userStatusFilter').value, lvF = $('#userLevelFilter').value;
+    const rows = profilesCache.filter(p =>
+      (!q || (p.display_name || '').toLowerCase().includes(q) || (p.email || '').toLowerCase().includes(q)) &&
+      (!stF || p.status === stF) && (!lvF || p.level === lvF));
+    $('#usersCount').textContent = rows.length + ' of ' + profilesCache.length + ' users (latest 200 loaded)';
+    $('#usersEmpty').classList.toggle('hidden', rows.length > 0);
+    const isAnalyst = myRole === 'analyst', isOwner = myRole === 'owner';
+    $('#usersTable tbody').innerHTML = rows.map(p => {
+      const role = rolesMap[p.id] || '';
+      const actions = isAnalyst ? '<span style="color:var(--muted)">read-only</span>' : `
+        <button type="button" class="icon-btn" data-action="user-status" data-id="${p.id}" data-suspend="${p.status === 'suspended' ? '0' : '1'}">${p.status === 'suspended' ? 'Restore' : 'Suspend'}</button>
+        ${isOwner ? `<select data-role-for="${p.id}" aria-label="Role"><option value="">No role</option>${['owner', 'admin', 'analyst'].map(r => `<option value="${r}" ${role === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
+        <button type="button" class="icon-btn" data-action="user-role" data-id="${p.id}">Set role</button>
+        <button type="button" class="icon-btn" data-action="user-delete" data-id="${p.id}" title="Delete account permanently">🗑</button>` : ''}`;
+      return `<tr>
+        <td><span class="u-name">${esc(p.display_name || '—')}</span><span class="u-sub">${esc(p.email || p.id)}</span></td>
+        <td>${fmtDate(p.created_at)}</td><td>${p.email_verified ? '✓' : '—'}</td><td>${fmtDate(p.last_login_at)}</td>
+        <td>${esc(p.level || '—')}</td><td>${esc(p.language || '—')}</td>
+        <td><span class="chip ${p.status === 'suspended' ? 'high' : 'low'}">${esc(p.status || 'active')}</span></td>
+        <td>${role ? '<span class="chip warn">' + esc(role) + '</span>' : '—'}</td>
+        <td><div class="row-actions">${actions}</div></td></tr>`;
+    }).join('');
+  }
+
+  function aggRows(list, nameKey) {
+    if (!list || !list.length) return '<p class="empty">No AI requests logged yet.</p>';
+    return list.map(r => `<div class="item"><span class="grow"><b>${esc(r[nameKey])}</b></span><span class="chip">${r.total}</span><small>${r.ok ?? ''} ok</small></div>`).join('');
+  }
+  function renderAi() {
+    const s = statsCache || {};
+    const failRate = s.ai_requests_total ? Math.round((s.ai_failures_total || 0) / s.ai_requests_total * 100) : 0;
+    $('#aiStatGrid').innerHTML = [
+      statCard('🤖', 'AI requests today', s.ai_requests_today ?? '—', (s.ai_requests_total ?? 0) + ' total'),
+      statCard('⚠️', 'AI failures today', s.ai_failures_today ?? '—', failRate + '% failure rate'),
+      statCard('📊', 'Total AI requests', s.ai_requests_total ?? '—', 'all time (logged)'),
+      statCard('⏱️', 'Avg response', s.ai_avg_ms ? s.ai_avg_ms + 'ms' : '—', 'successful requests')
+    ].join('');
+    $('#aiByFeature').innerHTML = aggRows(s.ai_by_feature, 'feature');
+    $('#aiByModel').innerHTML = aggRows(s.ai_by_model, 'model');
+    $('#aiByError').innerHTML = aggRows(s.ai_by_error, 'category');
+    $('#aiLogsTable tbody').innerHTML = aiLogsCache.map(l => `<tr>
+      <td>${fmtTime(l.created_at)}</td><td title="${esc(l.user_id || '')}">${shortId(l.user_id)}</td>
+      <td>${esc(l.feature || 'tutor')}</td><td>${esc(l.model || '—')}</td><td>${l.duration_ms ?? '—'}</td>
+      <td>${l.total_tokens ?? '—'}</td>
+      <td>${l.success ? '<span class="chip low">ok</span>' : '<span class="chip high">' + esc(l.error_category || 'failed') + '</span>'}</td></tr>`).join('')
+      || '<tr><td colspan="7" class="empty">No AI requests logged yet.</td></tr>';
+  }
+
+  function renderAudit() {
+    $('#auditTable tbody').innerHTML = auditCache.map(a => `<tr>
+      <td>${fmtTime(a.created_at)}</td><td title="${esc(a.actor_id || '')}">${shortId(a.actor_id)}</td>
+      <td>${esc(a.action)}</td><td title="${esc(a.target_user_id || '')}">${shortId(a.target_user_id)}</td>
+      <td>${esc(JSON.stringify(a.details || {}).slice(0, 80))}</td></tr>`).join('')
+      || '<tr><td colspan="5" class="empty">No admin actions logged yet.</td></tr>';
+  }
+
+  function renderHealth() {
+    const supaOk = !!statsCache && health.supabaseMs !== null;
+    const groq = health.groq;
+    const row = (ok, title, detail) => `<div class="health-row"><span class="health-dot ${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}"></span><div class="grow" style="flex:1"><b>${title}</b><div style="color:var(--muted);font-size:.88rem">${detail}</div></div></div>`;
+    $('#healthList').innerHTML =
+      row(supaOk, 'Supabase database', supaOk ? 'Connected — stats loaded in ' + health.supabaseMs + 'ms' : 'Not responding') +
+      row(true, 'Authentication', 'Signed in as ' + esc(sessionUser.email) + ' · role: ' + esc(myRole)) +
+      row(groq ? groq.ok : null, 'Groq AI (via tutor-ai)', groq ? (groq.ok ? 'Available — ' + groq.ms + 'ms · model ' + (groq.model || 'gpt-oss') : 'Failing — ' + groq.msg) : 'Not tested this session — use “Test Groq now” in AI Monitor') +
+      row(true, 'AI request logging', 'ai_logs active · this session loaded ' + aiLogsCache.length + ' recent rows');
+  }
+
+  async function testGroq() {
+    const btn = $('#testGroqBtn'), out = $('#groqTestResult');
+    btn.disabled = true; out.textContent = 'Testing Groq via tutor-ai…';
+    const t0 = Date.now();
+    try {
+      const { data, error } = await cloud.functions.invoke('tutor-ai', { body: { feature: 'health', messages: [{ role: 'user', content: 'Reply with exactly: OK' }] } });
+      const ms = Date.now() - t0;
+      const text = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content).trim() : '';
+      if (error || !text) throw new Error(error ? error.message : 'empty reply');
+      health.groq = { ok: true, ms, model: data.model };
+      out.textContent = '✓ Groq OK — ' + ms + 'ms · model ' + (data.model || 'gpt-oss') + ' · "' + text.slice(0, 60) + '"';
+      toast('✓ Groq healthy (' + ms + 'ms)');
+    } catch (e) {
+      health.groq = { ok: false, ms: Date.now() - t0, msg: e.message || String(e) };
+      out.textContent = '✗ Groq failing — ' + health.groq.msg;
+      toast('✗ Groq check failed: ' + health.groq.msg);
+    }
+    btn.disabled = false;
+    renderHealth();
+    loadAll();
+  }
+
+  function usersCsvRows() {
+    return [['id', 'display_name', 'email', 'registered', 'email_verified', 'last_login', 'level', 'language', 'status', 'role'],
+      ...profilesCache.map(p => [p.id, p.display_name || '', p.email || '', p.created_at || '', p.email_verified ? 'yes' : 'no', p.last_login_at || '', p.level || '', p.language || '', p.status || 'active', rolesMap[p.id] || ''])];
+  }
+
+  function bindShell() {
+    $$('#adminNav .nav-link').forEach(b => b.addEventListener('click', () => {
+      $$('#adminNav .nav-link').forEach(x => x.classList.toggle('active', x === b));
+      const tab = b.dataset.adminTab;
+      $$('.admin-tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
+      $('#adminTitle').textContent = { overview: 'Overview', users: 'Users', ai: 'AI Monitor', health: 'Health & Reports' }[tab];
+    }));
+    const doLogout = async () => { try { await cloud.auth.signOut(); } catch (e) {} location.href = 'app.html'; };
+    $('#adminLogout').addEventListener('click', doLogout);
+    $('#deniedLogout').addEventListener('click', doLogout);
+    $('#refreshBtn').addEventListener('click', loadAll);
+    ['userSearch', 'userStatusFilter', 'userLevelFilter'].forEach(id => $('#' + id).addEventListener('input', renderUsers));
+    $('#exportUsersBtn').addEventListener('click', () => downloadCsv('studybuddy-users.csv', usersCsvRows()));
+    $('#exportUsersBtn2').addEventListener('click', () => downloadCsv('studybuddy-users.csv', usersCsvRows()));
+    $('#exportAiBtn').addEventListener('click', async () => {
+      const { data } = await cloud.from('ai_logs').select('*').order('created_at', { ascending: false }).limit(500);
+      downloadCsv('studybuddy-ai-logs.csv', [['created_at', 'user_id', 'feature', 'model', 'duration_ms', 'success', 'error_category', 'prompt_tokens', 'completion_tokens', 'total_tokens'],
+        ...(data || []).map(l => [l.created_at, l.user_id || '', l.feature, l.model || '', l.duration_ms ?? '', l.success, l.error_category || '', l.prompt_tokens ?? '', l.completion_tokens ?? '', l.total_tokens ?? ''])]);
+    });
+    $('#exportActivityBtn').addEventListener('click', async () => {
+      const since = new Date(Date.now() - 30 * 864e5).toISOString();
+      const { data } = await cloud.from('user_activity').select('*').gte('created_at', since).order('created_at', { ascending: false }).limit(1000);
+      downloadCsv('studybuddy-activity-30d.csv', [['created_at', 'user_id', 'event_type', 'feature'],
+        ...(data || []).map(a => [a.created_at, a.user_id, a.event_type, a.feature || ''])]);
+    });
+    $('#exportAuditBtn').addEventListener('click', async () => {
+      const { data } = await cloud.from('admin_audit_log').select('*').order('created_at', { ascending: false }).limit(500);
+      downloadCsv('studybuddy-audit-log.csv', [['created_at', 'actor_id', 'action', 'target_user_id', 'details'],
+        ...(data || []).map(a => [a.created_at, a.actor_id || '', a.action, a.target_user_id || '', JSON.stringify(a.details || {})])]);
+    });
+    $('#testGroqBtn').addEventListener('click', testGroq);
+
+    $('#usersTable tbody').addEventListener('click', async e => {
+      const btn = e.target.closest('[data-action]'); if (!btn) return;
+      const act = btn.dataset.action, target = btn.dataset.id;
+      try {
+        if (act === 'user-status') {
+          await cloud.rpc('admin_set_status', { target, suspended: btn.dataset.suspend === '1' });
+          toast(btn.dataset.suspend === '1' ? '🚫 User suspended' : '✅ User restored');
+        } else if (act === 'user-role') {
+          const sel = btn.closest('tr').querySelector('select[data-role-for]');
+          const role = sel && sel.value ? sel.value : null;
+          await cloud.rpc('admin_set_role', { target, new_role: role });
+          toast(role ? '👑 Role granted: ' + role : 'Role revoked');
+        } else if (act === 'user-delete') {
+          if (!confirm('Permanently DELETE this user account and all their StudyBuddy data? This cannot be undone.')) return;
+          await cloud.rpc('admin_delete_user', { target });
+          toast('🗑 User deleted');
+        } else return;
+        loadAll();
+      } catch (err) { toast('⚠️ ' + (err.message || err)); }
+    });
+  }
+
+  async function init() {
+    icons();
+    if (!cloud) {
+      $('#adminLoginError').textContent = 'Cloud library unavailable (offline?). Reconnect and reload.';
+      return;
+    }
+    $('#adminLoginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = e.target.elements.namedItem('email').value.trim().toLowerCase();
+      const password = e.target.elements.namedItem('password').value;
+      const { data, error } = await cloud.auth.signInWithPassword({ email, password });
+      if (error) { $('#adminLoginError').textContent = /invalid/i.test(error.message) ? 'Email or password is incorrect.' : error.message; return; }
+      sessionUser = data.user;
+      await loadRoleAndShell();
+    });
+    const { data } = await cloud.auth.getSession();
+    if (data && data.session && data.session.user) {
+      sessionUser = data.session.user;
+      await loadRoleAndShell();
+    } else {
+      show('adminLogin');
+    }
+  }
+  init();
+})();

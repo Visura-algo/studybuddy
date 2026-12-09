@@ -47,7 +47,7 @@
     return {
       version: 1,
       user: user || null,
-      settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '' },
+      settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' } },
       profile: { level: '', subjects: [], complete: false },
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
@@ -444,6 +444,27 @@
     return 'Here are topics I can teach right now — ask me about any of these:\n\n🧮 Maths: percentages (try “what is 25% of 200?”), fractions, algebra & quadratics, trigonometry, area & volume, probability\n🧬 Biology: photosynthesis, cells, respiration, digestion, ecosystems, the heart\n⚛️ Physics: Newton’s laws & forces, speed (try giving me distance + time), electricity, light\n🧪 Chemistry: acids & bases, pH and indicators, atoms & elements, metals & rust\n💻 ICT: CPU & computer parts, hardware vs software, input/output devices, internet safety, spreadsheets\n\nI can also summarise your notes (“summarise my … note”) and answer from your flashcards. For questions beyond these, add an optional Cloud AI key in Settings → AI Tutor.';
   }
 
+  /* ---------------- Task deadlines (Part C) ----------------
+     Tasks may have NO deadline (due === ''). Date-only deadlines compare as
+     YYYY-MM-DD strings in the student's local timezone (via isoDay). */
+  function normalizeDeadline(dateStr, timeStr) {
+    const d = String(dateStr || '').trim(), t = String(timeStr || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return { date: '', time: '' };
+    const parts = d.split('-').map(Number);
+    const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (isNaN(dt) || dt.getFullYear() !== parts[0] || dt.getMonth() !== parts[1] - 1 || dt.getDate() !== parts[2])
+      return { date: '', time: '' }; // invalid calendar date -> no deadline (never block creation)
+    return { date: d, time: /^\d{2}:\d{2}$/.test(t) ? t : '' };
+  }
+  function taskDeadlineStatus(task, today) {
+    if (!task) return 'none';
+    if (task.done) return 'completed';
+    const dl = normalizeDeadline(task.due, task.dueTime);
+    if (!dl.date) return 'none';
+    const td = today || isoDay(new Date());
+    return dl.date < td ? 'overdue' : dl.date === td ? 'due-today' : 'upcoming';
+  }
+
   /* Cloud copy of state: strip anything that must never leave the device
      (manual Supabase URL/key fields from Settings) before syncing. */
   function sanitizeForCloud(state) {
@@ -462,5 +483,5 @@
 
   return { uid, isoDay, hashPassword, validEmail, blankState, defaultSubjects, ensureDefaultSubjects, seedDemo, srsGrade, isDue,
            syllabusProgress, computeAnalytics, generateQuiz, sentences, summarizeText,
-           makeFlashcardsFromText, tutorAnswer, sanitizeForCloud, exportJSON, importJSON };
+           makeFlashcardsFromText, tutorAnswer, normalizeDeadline, taskDeadlineStatus, sanitizeForCloud, exportJSON, importJSON };
 });
