@@ -53,3 +53,14 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
   icon-rail only ≤900px (labels visible above, incl. small laptops), bottom nav ≤820px.
 - Verified in browser: preset/start/pause/resume/reset/subject-change + accelerated finish logs a
   real session; console clean. Timer remains fully functional — no decorative controls.
+
+## Homepage icon & branding refinement (owner spec)
+- Hero heading is now the exact Sinhala tagline **"අසාවෙන් ඉගෙනගන්න,දිනලම ඉවර කරන්න..!"**
+  (not localised away by the language switch), set in Noto Sans Sinhala (Google Fonts, system fallback).
+- Homepage emoji icons replaced with Lucide (bot/calendar/book-open/refresh-ccw/flask-conical/
+  trending-up/target/flame/home/list-checks/plus/menu) in rounded glass-violet containers;
+  emoji remain only as offline fallbacks inside the icon elements.
+- Default blue/underlined links removed homepage-wide: muted text, violet hover with animated
+  gradient underline, focus-visible states retained; destinations unchanged.
+- Liquid glass extended to homepage nav, dashboard-preview browser frame (sheen + blur),
+  feature/step/pricing/FAQ cards. Layout, routes and all functionality preserved.
