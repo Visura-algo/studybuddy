@@ -53,6 +53,13 @@
   profile. Onboarding upgraded (grade/year/medium/stream + catalogue subjects). Admin Curriculum tab
   (document review workflow, publish/archive, change log) over new syllabus_* tables — **no official
   syllabus content seeded or fabricated**. SW cache v17 pending deploy.
+- **Dashboard v2 (local, undeployed):** ocean-blue/cyan design tokens + Inter, reference-matching
+  desktop dashboard (welcome band, overall-progress ring stat, topics/hours/streak cards, SVG study
+  overview with period selector, Today's Focus, Upcoming Deadlines timeline, subject rings, quick
+  tools, motivation card) and dedicated mobile layout (mobile header, 2 progress cards shown,
+  quick-action cards, 4-item bottom nav Home/Syllabus/Revision/Settings). Real notifications panel
+  (overdue/due-today/exams/cards/weak topics), profile menu, Ctrl+K search, 3-way Light/Dark/System
+  themes with flash-free init. Existing views/data preserved. SW cache v17 pending deploy.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

@@ -90,7 +90,17 @@ marked pending-verification against the current DoE year — never presented as 
 content. Official chapters/topics will live in `syllabus_*` tables, added only from verified
 NIE/DoE documents via the admin review flow (pending → owner-published verified). Student progress
 stays on existing synced topics (status/confidence/difficult/note/lastStudied, `done` mirrored),
-so no data migration and no split-brain progress tables. Hub is a new SPA view in the existing app.
+so no data migration and no split-brain progress tables.
+
+## D17 · Dashboard v2 reference match (owner spec, Session 3)
+Desktop + mobile dashboards rebuilt in place (same DOM/data, responsive re-layout):
+ocean-blue/cyan tokens (#081521/#102334/#163047, brand #1769D2→#00B8D9), Inter, reference-matched
+welcome band, 4 overview stat cards (real overall %, topics, hours, streak), SVG study-overview
+(this/last week), Today's Focus from real syllabus, Upcoming Deadlines timeline, subject rings,
+quick tools, motivation card. Sidebar primary group follows the reference order with a "More"
+group preserving every existing destination; mobile gets header + 4-item bottom nav
+(Home/Syllabus/Revision/Settings). Themes: Light/Dark/System persisted + flash-free init.
+Notifications are computed from real tasks/exams/cards/weak topics (no fake data, no premium upsell). Hub is a new SPA view in the existing app.
 
 ## D15 · Launch readiness: password reset + privacy page (Session 3)
 Owner approved publishing after a readiness check. Added Supabase password-reset flow

@@ -2,6 +2,13 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    try {
+      var pref = localStorage.getItem('sb_theme_pref');
+      if (pref === 'light' || pref === 'dark') document.documentElement.dataset.theme = pref;
+      else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+    } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>StudyBuddy — Learn smarter, remember longer</title>
   <meta name="description" content="StudyBuddy: tasks & calendar, syllabus tracker, AI Study Lab & Tutor, exams, mistake bank, spaced revision and analytics — in English, Sinhala and Tamil. Works offline." />
@@ -13,6 +20,9 @@
   <meta name="theme-color" content="#070812" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -89,30 +99,56 @@
         <button class="btn btn-primary btn-sm btn-block" id="aiCardBtn" type="button" data-nav="tutor">Ask AI Tutor</button>
       </div>
       <div class="sidebar-foot">
-        <div class="user-chip"><span class="avatar" id="userAvatar">S</span><span id="userNameSide">Student</span></div>
+        <div class="theme-seg" role="group" aria-label="Theme">
+          <button type="button" data-action="theme-set" data-val="light" title="Light"><i data-lucide="sun">☀️</i></button>
+          <button type="button" data-action="theme-set" data-val="dark" title="Dark"><i data-lucide="moon">🌙</i></button>
+          <button type="button" data-action="theme-set" data-val="system" title="System"><i data-lucide="monitor">💻</i></button>
+        </div>
+        <div class="user-chip"><span class="avatar" id="userAvatar">S</span><span class="uname" id="userNameSide">Student</span></div>
         <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button"></button>
       </div>
     </aside>
 
     <main class="main">
+      <div class="mobile-head">
+        <div class="brand"><img class="brand-logo" src="logo.svg" alt="" width="34" height="34" /><span>StudyBuddy<small class="mh-tag">Learn Better. Go Further.</small></span></div>
+        <button type="button" class="btn btn-ghost btn-sm notif-btn" data-action="notif-toggle" aria-label="Notifications"><i data-lucide="bell">🔔</i><span class="notif-badge mobile-notif-badge hidden">0</span></button>
+        <button type="button" class="avatar mh-avatar profile-btn" data-action="profile-toggle" id="mobAvatar" aria-label="Profile">S</button>
+      </div>
       <header class="topbar">
         <div>
           <h1 id="viewTitle">Dashboard</h1>
           <p class="topbar-sub" id="viewSub"></p>
         </div>
         <div class="topbar-actions">
-          <input class="global-search" id="globalSearch" type="search" placeholder="🔍 Search notes…" aria-label="Search notes" />
+          <input class="global-search" id="globalSearch" type="search" placeholder="Search everything… (Ctrl + K)" aria-label="Search everything" />
           <select id="langSelect" aria-label="Language">
             <option value="en">English</option>
             <option value="si">සිංහල</option>
             <option value="ta">தமிழ்</option>
           </select>
-          <button class="btn btn-ghost btn-sm" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button>
+          <span class="notif-wrap">
+            <button class="btn btn-ghost btn-sm notif-btn" type="button" data-action="notif-toggle" aria-label="Notifications"><i data-lucide="bell">🔔</i><span class="notif-badge hidden" id="notifBadge">0</span></button>
+          </span>
+          <span class="profile-wrap">
+            <button class="profile-btn" type="button" data-action="profile-toggle" aria-label="Profile menu">
+              <span class="avatar" id="topAvatar">S</span>
+              <span class="pmeta"><b id="topName">Student</b><small id="topSub">Student</small></span>
+              <i data-lucide="chevron-down">▾</i>
+            </button>
+          </span>
         </div>
       </header>
       <div id="viewRoot"></div>
       <footer class="main-foot">StudyBuddy · works offline · <span id="syncStatus">saved on this device</span></footer>
     </main>
+
+    <div id="notifPanel" class="pop-panel hidden" role="menu" aria-label="Notifications"></div>
+    <div id="profilePanel" class="pop-panel hidden" role="menu">
+      <button type="button" class="notif-row" data-nav="settings"><span>👤</span><span class="grow"><b>Profile &amp; settings</b></span></button>
+      <a class="notif-row" href="admin.html"><span>🛡️</span><span class="grow"><b>Admin dashboard</b></span></a>
+      <button type="button" class="notif-row" data-action="profile-logout"><span>🚪</span><span class="grow"><b id="profileLogoutLabel">Log out</b></span></button>
+    </div>
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"></nav>
   </div>
