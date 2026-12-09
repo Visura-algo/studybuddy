@@ -1,9 +1,9 @@
-# 🎓 StudyBuddy — Learn smarter, remember longer
+# 🎓 StudyBuddy — Learn Better. Go Further.
 
 Offline-first study platform for students — **English · සිංහල · தமிழ்** — dark & light themes.
 No paid services. Cloud accounts (Supabase) are connected — sign up once, use it on any device.
 
-🌐 **Live website: https://visura-algo.github.io/studybuddy/**
+🌐 **Live website: https://studybuddy-lk.netlify.app/** (mirror: https://visura-algo.github.io/studybuddy/)
 
 ## Run it (30 seconds)
 

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>StudyBuddy — Learn. Plan. Achieve.</title>
+  <title>StudyBuddy — Learn Better. Go Further.</title>
   <meta name="description" content="StudyBuddy: your all-in-one study platform with AI assistance, smart planning and powerful learning tools — in English, Sinhala and Tamil. Free." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="StudyBuddy — Learn. Plan. Achieve." />
+  <meta property="og:title" content="StudyBuddy — Learn Better. Go Further." />
   <meta property="og:description" content="Study Smarter. Achieve More. AI assistance, smart planning and powerful learning tools for O/L and A/L students." />
-  <meta property="og:url" content="https://visura-algo.github.io/studybuddy/" />
+  <meta property="og:url" content="https://studybuddy-lk.netlify.app/" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,7 @@
     .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
     .hero{padding:84px 0 40px;text-align:center}
     .hero h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.03em;line-height:1.08;margin-bottom:18px}
-    .hero h1.sinhala-tagline{font-family:"Noto Sans Sinhala","Noto Sans","Segoe UI",system-ui,sans-serif;font-size:clamp(2.5rem,6.5vw,4.3rem);font-weight:800;line-height:1.32;letter-spacing:0;text-wrap:balance}
+    .hero h1.hero-tagline{text-wrap:balance}
     .hero .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
     .hero p.lead{color:var(--muted);font-size:1.18rem;max-width:640px;margin:0 auto 30px}
     .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -87,7 +87,7 @@
     .foot-bottom{border-top:1px solid var(--border);padding-top:20px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     @media(max-width:1024px){
       .home-toggle{display:inline-flex}
-      .home-links{display:none;position:absolute;top:64px;left:16px;right:16px;flex-direction:column;align-items:flex-start;background:var(--card);border:1px solid var(--glass-border);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+      .home-links{display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;flex-direction:column;align-items:flex-start;background:var(--card);border:1px solid var(--glass-border);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
       .home-links.open{display:flex}
     }
     @media(max-width:900px){
@@ -97,15 +97,15 @@
       .mock-side{display:none}
       .foot-grid{grid-template-columns:1fr 1fr}
       .home-toggle{display:inline-flex}
-      .home-links{display:none;position:absolute;top:64px;left:16px;right:16px;flex-direction:column;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+      .home-links{display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;flex-direction:column;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
       .home-links.open{display:flex}
     }
-    @media(max-width:560px){ .feat-grid,.steps,.mock-cards{grid-template-columns:1fr} }
+    @media(max-width:560px){ .feat-grid,.steps,.mock-cards{grid-template-columns:1fr} .home-nav .brand-tag{font-size:.58rem} }
   </style>
 </head>
 <body>
   <header class="home-nav">
-    <a class="brand" href="home.html"><img class="brand-logo" src="logo.svg" alt="" width="36" height="36" /><span>StudyBuddy</span></a>
+    <a class="brand" href="home.html"><img class="brand-logo" src="logo.svg" alt="" width="36" height="36" /><span>StudyBuddy<small class="brand-tag">Learn Better. Go Further.</small></span></a>
     <button class="btn btn-ghost btn-sm home-toggle" id="navToggle" type="button" aria-label="Menu"><i data-lucide="menu">☰</i></button>
     <nav class="home-links" id="homeLinks">
       <a href="#home" data-i18n="home">Home</a>
@@ -124,14 +124,14 @@
 
   <main class="wrap">
     <section class="hero" id="home">
-      <h1 class="sinhala-tagline">අසාවෙන් ඉගෙනගන්න,දිනලම ඉවර කරන්න..!</h1>
+      <h1 class="hero-tagline">Learn Better. Go Further.</h1>
       <p class="lead" data-i18n="heroSub">Your all-in-one study platform with AI assistance, smart planning and powerful learning tools.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="app.html#signup" data-i18n="startFree">Start Free Now</a>
         <a class="btn btn-ghost" href="app.html#demo" data-i18n="watchDemo">Watch Demo</a>
       </div>
       <div class="mock" aria-label="StudyBuddy dashboard preview">
-        <div class="mock-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><em>visura-algo.github.io/studybuddy — your dashboard</em></div>
+        <div class="mock-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><em>studybuddy-lk.netlify.app — your dashboard</em></div>
         <div class="mock-body">
           <div class="mock-side"><b>StudyBuddy</b><span class="on"><i data-lucide="home">🏠</i>Dashboard</span><span><i data-lucide="calendar">📅</i>Calendar</span><span><i data-lucide="list-checks">✅</i>My Tasks</span><span><i data-lucide="book-open">📚</i>Syllabus</span><span><i data-lucide="bot">🤖</i>AI Tutor</span><span><i data-lucide="refresh-ccw">🔁</i>Revision</span></div>
           <div class="mock-main">
@@ -250,8 +250,8 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <div class="brand" style="margin-bottom:12px"><img class="brand-logo" src="logo.svg" alt="" width="34" height="34" /><span>StudyBuddy</span></div>
-          <p style="color:var(--muted);max-width:320px">Learn. Plan. Achieve. The all-in-one study platform for O/L and A/L students.</p>
+          <div class="brand" style="margin-bottom:12px"><img class="brand-logo" src="logo.svg" alt="" width="34" height="34" /><span>StudyBuddy<small class="brand-tag">Learn Better. Go Further.</small></span></div>
+          <p style="color:var(--muted);max-width:320px">The all-in-one study platform for O/L and A/L students.</p>
         </div>
         <nav><h4>Product</h4><a href="#features" data-i18n="features">Features</a><a href="#pricing" data-i18n="pricing">Pricing</a><a href="#faq" data-i18n="faq">FAQ</a></nav>
         <nav><h4>Company</h4><a href="#about" data-i18n="about">About</a><a href="#privacy">Privacy</a><a href="#contact" data-i18n="contact">Contact</a></nav>

@@ -42,7 +42,7 @@ for later. Local/demo mode is still the offline fallback.
 ## Next unfinished task
 1. **UI redesign DEPLOYED 2026-12-10** (StudyBuddy branding, liquid-glass Focus Centre, grouped nav,
    dashboard, onboarding, public homepage) — repo renamed to `studybuddy`, live at
-   https://visura-algo.github.io/studybuddy/ (homepage at `/`, student app at `/app.html`).
+   https://studybuddy-lk.netlify.app/ (homepage at `/`, student app at `/app.html`; GitHub Pages mirror).
    See `EXISTING_PROJECT_AUDIT.md` + `DESIGN.md`.
 2. Website polish from owner feedback on the redesign screenshots (run it: `npm start` → http://localhost:8000)
 3. _Deferred until owner re-opens:_ extension sync, Capacitor native builds

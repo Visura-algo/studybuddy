@@ -55,8 +55,8 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
   real session; console clean. Timer remains fully functional — no decorative controls.
 
 ## Homepage icon & branding refinement (owner spec)
-- Hero heading is now the exact Sinhala tagline **"අසාවෙන් ඉගෙනගන්න,දිනලම ඉවර කරන්න..!"**
-  (not localised away by the language switch), set in Noto Sans Sinhala (Google Fonts, system fallback).
+- Hero heading is now the owner-supplied tagline **"Learn Better. Go Further."**, which also
+  appears under the StudyBuddy logo (homepage header/footer, app auth + sidebar; mobile header).
 - Homepage emoji icons replaced with Lucide (bot/calendar/book-open/refresh-ccw/flask-conical/
   trending-up/target/flame/home/list-checks/plus/menu) in rounded glass-violet containers;
   emoji remain only as offline fallbacks inside the icon elements.

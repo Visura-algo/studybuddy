@@ -40,6 +40,7 @@ button{cursor:pointer}
 .form-error{color:var(--bad);min-height:1.1em;font-size:.9rem;font-weight:600}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
 .brand-logo{width:36px;height:36px;flex:none}
+.brand-tag{display:block;font-size:.68rem;line-height:1.25;font-weight:600;color:var(--muted);letter-spacing:.01em;margin-top:2px;white-space:nowrap}
 .brand-mark{font-size:1.5rem}
 
 /* Buttons */
