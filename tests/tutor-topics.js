@@ -52,7 +52,7 @@
     ['tissues organs and systems', ['tissue', 'organ']],
     ['photosynthesis', ['photosynthesis', 'glucose', 'chlorophyll']],
     ['respiration in organisms', ['respiration', 'energy', 'glucose']],
-    ['digestion and the digestive system', ['digestin', 'intestine', 'enzyme']],
+    ['digestion and the digestive system', ['digestion', 'intestine', 'enzyme']],
     ['the heart and circulation', ['heart', 'blood', 'arter']],
     ['blood and blood vessels', ['blood', 'arter', 'vein', 'capillar']],
     ['breathing and the lungs', ['lung', 'breath', 'oxygen', 'carbon dioxide']],

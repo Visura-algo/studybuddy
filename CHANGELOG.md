@@ -21,6 +21,12 @@
   lessons + fixing keyword-substring traps (exam-in-example, ratio-in-separation, graph-in-chromatography,
   cli-in-eclipses, rust-in-upthrust, memor-in-memory, fraction-in-refraction…). Watchable runner at
   `tutor-check.html`; automated guard `tests/tutor-coverage.js` now part of `npm test`. SW cache v7.
+- **Conversational AI (100-conversation check, watched live):** tutor now remembers the previous
+  question for follow-ups (“give an example of that” / “explain more simply”) with best-sentence
+  selection; greeting+question in one message answers the question instead of only greeting.
+  100 conversations × 3 turns (greeting cycled Hi/Hello/Hey/Ayubowan/Vanakkam → topic → follow-up,
+  20 topics/subject): 87/100 → **100/100 conversations, 300/300 turns**. Watchable at
+  `tutor-conversations.html`. SW cache v8.
 - **Rebrand (owner request): StudyBuddy → StudyX** everywhere user-visible (site title/brand, manifest,
   extension, docs, backup filenames); GitHub repo renamed `studybuddy` → `studyx`
   (live: https://visura-algo.github.io/studyx/). Internal keys/storage unchanged. SW cache v5.

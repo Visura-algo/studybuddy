@@ -66,3 +66,9 @@ Validated by a generated 1,000-question check (200/subject, blank state, watched
 `memor`, `fraction of` hijack unrelated questions — prefer distinctive/phrase keys).
 `tutor-coverage.js` guards this in `npm test`. Note: generated phrasings use syllabus topic names,
 so real-world phrasing variety still benefits from the optional cloud AI.
+Followed by a 100-conversation check (greeting → topic → follow-up, 5 greeting variants):
+87/100 initially — all failures were "example" follow-ups returning only a lesson's first sentence.
+Fix: `tutorAnswer(question, state, context)` resolves follow-ups against the previous question and
+picks the most relevant lesson sentence (length-weighted, stem-aware scoring); greeting+question
+combined now answers the question. Result 100/100 conversations (300/300 turns), watched live in
+`tutor-conversations.html`.

@@ -232,7 +232,7 @@
     { keys: ['heart', 'circulat', 'blood vessel', 'artery', 'vein'], a: 'The heart pumps blood around the body: right side collects used blood from the body and sends it to the lungs; left side receives oxygenated blood from the lungs and pumps it to the body. Arteries carry blood away from the heart, veins return it, capillaries exchange substances. Valves stop backflow.' },
     // --- Physics ---
     { keys: ['speed', 'velocity'], a: 'Speed = distance ÷ time (speed = distance/time). Example: 100 km in 2 hours → 100 ÷ 2 = 50 km/h. Watch units: km/h vs m/s — to convert km/h to m/s, divide by 3.6. Distance–time graphs: steep line = fast, flat line = stationary, curve = accelerating.' },
-    { keys: ['electric', 'voltage', 'current', 'circuit', 'ohm'], a: 'Electricity basics: current (I, in amperes) is the flow of charge; voltage (V, in volts) is the “pushing” energy per charge; resistance (R, in ohms) opposes flow. Ohm’s law: V = I × R. A complete circuit needs a power source, wires and a load in a closed loop. Fuses/safety: higher voltage with low resistance = dangerous current. Electricity and magnetism are linked: currents create magnetic fields (electromagnets), and changing fields induce currents — this is how electric motors, generators (electromagnetic induction) and transformers (primary/secondary coils changing AC voltage; batteries give DC direct current, mains is AC) work. Light itself is part of the electromagnetic spectrum, measured by wavelength.' },
+    { keys: ['electric', 'voltage', 'current', 'circuit', 'ohm'], a: 'Electricity basics: current (I, in amperes) is the flow of charge; voltage (V, in volts) is the “pushing” energy per charge; resistance (R, in ohms) opposes flow. Ohm’s law: V = I × R. A complete circuit needs a power source, wires and a load in a closed loop. Fuses/safety: higher voltage with low resistance = dangerous current. Electricity and magnetism are linked: currents create magnetic fields (electromagnets), and changing fields induce currents — this is how electric motors, generators (electromagnetic induction) and transformers (primary/secondary coils changing AC voltage; batteries give DC direct current, mains is AC) work. Light itself is part of the electromagnetic spectrum, measured by wavelength. Series circuits share one path (same current everywhere, voltages add up); parallel circuits branch into multiple paths (same voltage across each branch, current splits).' },
     { keys: ['light ray', 'reflection', 'refraction', 'lens', 'mirror'], a: 'Light: reflection bounces off surfaces (angle in = angle out); mirrors form images. Refraction bends light when it changes speed between materials (e.g. air → water), which is why a straw looks broken in a glass. Convex lenses converge light (magnifiers, cameras); concave lenses diverge it.' },
     // --- Chemistry ---
     { keys: ['acid', 'alkali', 'indicator', 'neutralis', 'neutraliz'], a: 'Acids and bases: pH scale runs 0–14. Acids are below 7 (e.g. lemon juice ~2–3), neutral is 7 (pure water), alkalis are above 7 (e.g. soap ~9–10). Indicators change colour: litmus is red in acid, blue in alkali; universal indicator gives a rainbow by pH. Acid + alkali → neutralisation (salt + water). Acids also react with metals releasing hydrogen gas (bubbles/effervescence) and with carbonates releasing carbon dioxide.' },
@@ -359,12 +359,44 @@
     { keys: ['transformer'], a: 'Transformers: devices that change AC voltage using primary and secondary coils around a soft iron core. Step-up transformers increase voltage (power stations transmit at high voltage to cut current energy losses); step-down transformers reduce it (household supply, phone chargers). Ideal turns ratio: Vp/Vs = Np/Ns. They only work on alternating current, because a changing field induces the secondary voltage.' },
     { keys: ['electromagnetic spectrum', 'spectrum'], a: 'Electromagnetic spectrum: waves ordered by wavelength from long to short — radio, microwave, infrared, visible light, ultraviolet, X-rays, gamma rays. All travel at 3×10⁸ m/s in vacuum. As frequency rises, wavelength falls and energy rises. Uses: radio (communications), microwave (cooking/communications), infrared (remotes/night vision), visible (sight), ultraviolet (sterilising — but sunburn risk), X-rays (medical imaging), gamma rays (cancer treatment).' }
   ];
-  function tutorAnswer(question, state) {
+  function tutorAnswer(question, state, context) {
     const q = ' ' + String(question || '').toLowerCase() + ' ';
     if (!q.trim()) return 'Ask me anything — for example: “Explain photosynthesis” or “How do I remember things better?”';
     if (/\b(hi|hello|hey|namaste|vanakkam|ayubowan)\b/.test(q)) {
-      const name = state && state.user && state.user.name ? ` ${state.user.name}` : '';
-      return `Hello${name}! 👋 I’m your StudyX tutor. Ask me to explain a topic, summarise one of your notes (try: “summarise my photosynthesis note”), or ask for study tips.`;
+      const rest = q.replace(/\b(hi|hello|hey|namaste|vanakkam|ayubowan)\b/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+      if (rest.length <= 2) {
+        const name = state && state.user && state.user.name ? ` ${state.user.name}` : '';
+        return `Hello${name}! 👋 I’m your StudyX tutor. Ask me to explain a topic, summarise one of your notes (try: “summarise my photosynthesis note”), or ask for study tips.`;
+      }
+      // greeting + a real question: fall through and answer the question
+    }
+    // Conversational follow-ups ("give an example of that", "explain it more simply"):
+    // resolve against the previous question in this conversation.
+    const isFollowUp = /(example|simpler|more simply|in simple|simple words|real-life|real life)/.test(q)
+      || (/\b(that|it)\b/.test(q) && q.trim().split(/\s+/).length <= 8);
+    if (isFollowUp && context && String(context).trim() && String(context).trim() !== String(question || '').trim()) {
+      const resolved = tutorAnswer(context, state);
+      if (resolved && !resolved.startsWith('Here are topics')) {
+        const sents = sentences(resolved);
+        // Pick the lesson sentence most relevant to the previous question (group lessons cover many sub-topics)
+        const stopF = new Set(['what', 'does', 'did', 'tell', 'about', 'please', 'explain', 'give', 'example', 'related', 'simple', 'that', 'this', 'with', 'from', 'your', 'work', 'works', 'and', 'the', 'for', 'how', 'are', 'topic']);
+        const ctxWords = String(context).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !stopF.has(w));
+        let best = sents[0] || resolved, bestScore = -1;
+        sents.forEach(s => {
+          const sl = s.toLowerCase();
+          // length-weighted + 4-letter stem match (rusting~rust, prevention~prevent, theorem~theorems)
+          const sc = ctxWords.reduce((a, w) => a + (sl.includes(w) || (w.length >= 5 && sl.includes(w.slice(0, 4))) ? w.length : 0), 0);
+          if (sc > bestScore) { bestScore = sc; best = s; }
+        });
+        if (/(simpler|more simply|in simple|simple words)/.test(q))
+          return `In simple words: ${best}\n\nMore detail: ${resolved}`;
+        if (/example/.test(q)) {
+          const ex = sents.find(s => /example/i.test(s)) || sents.find(s => /e\.g\./i.test(s));
+          const exampleText = ex || best;
+          return `Sure — here’s an example:\n\n${exampleText}${best !== exampleText ? '\n\nFull idea: ' + best : ''}`;
+        }
+        return resolved;
+      }
     }
     // Search the student's own notes first when they ask about their material
     if (state && /(summar|note|my .* on|explain my)/.test(q) && state.notes && state.notes.length) {

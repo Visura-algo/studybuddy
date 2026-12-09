@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyX — 100 Conversations Live Check</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#070812;color:#f2f3ff;padding:22px}
+  h1{font-size:1.4rem;margin:0 0 4px} .sub{color:#9aa0c3;margin:0 0 18px;max-width:900px}
+  .barwrap{height:18px;background:#141838;border:1px solid rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+  #bar{height:100%;width:0%;background:linear-gradient(92deg,#7c6cff,#f472b6,#22d3ee);transition:width .15s}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+  .chip{background:#10132a;border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.9rem}
+  .chip.pass{border-color:#34d399;color:#34d399} .chip.fail{border-color:#fb7185;color:#fb7185}
+  button{background:linear-gradient(92deg,#7c6cff,#f472b6,#22d3ee);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer;font-size:1rem}
+  button:disabled{opacity:.5;cursor:default}
+  label{color:#9aa0c3;font-size:.9rem;margin-left:14px}
+  #log{margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#0b0d1d;height:48vh;overflow-y:auto;padding:12px 14px;font-size:.88rem}
+  .conv{border-bottom:1px solid rgba(255,255,255,.09);padding:10px 2px}
+  .conv-head{font-weight:800;margin-bottom:6px}
+  .turn{margin:3px 0 3px 14px;color:#c9cdf5}
+  .bot{color:#9aa0c3;margin:1px 0 6px 14px}
+  .ok{color:#34d399;font-weight:800} .bad{color:#fb7185;font-weight:800}
+  .subj{color:#22d3ee}
+  #summary{white-space:pre-wrap;margin-top:16px;background:#10132a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+  .hidden{display:none}
+</style></head><body>
+  <h1>💬 StudyX AI Tutor — 100 Conversations Live Check</h1>
+  <p class="sub">100 conversations about 100 syllabus topics (20 per subject: Mathematics · Biology · Physics · Chemistry · ICT).
+  Every conversation has 3 turns: <b>① greeting</b> (5 greetings cycled: Hi · Hello · Hey · Ayubowan · Vanakkam) →
+  <b>② topic question</b> → <b>③ follow-up</b> (“give an example of that” / “explain more simply” / “real-life example”),
+  which needs the tutor to remember the previous question. Built-in engine only (blank state, no cloud key).
+  A conversation passes only if all 3 turns pass.</p>
+  <button id="runBtn">▶ Run 100 conversations</button>
+  <label><input type="checkbox" id="failsOnly" /> show failed conversations only</label>
+  <label><input type="checkbox" id="autoscroll" checked /> auto-scroll</label>
+  <div class="barwrap"><div id="bar"></div></div>
+  <div class="stats">
+    <span class="chip" id="cConv">0 / 100 conversations</span>
+    <span class="chip pass" id="cPass">✓ conversations passed 0</span>
+    <span class="chip fail" id="cFail">✗ failed 0</span>
+    <span class="chip" id="cTurns">turns 0/300</span>
+  </div>
+  <div id="log"></div>
+  <div id="summary" class="hidden"></div>
+<script src="js/store.js"></script>
+<script src="tests/tutor-topics.js"></script>
+<script>
+  const C = window.StudyCore, TOPICS = window.SB_Topics.TOPICS;
+  const GREETINGS = ['Hi', 'Hello', 'Hey', 'Ayubowan', 'Vanakkam'];
+  const FOLLOWUPS = ['Give a simple example of that', 'Explain that more simply, please', 'Can you give a real-life example?'];
+  const state = C.blankState({ name: 'Conversation Test', email: 'conv@test.local' });
+  const esc = s => String(s).replace(/</g, '&lt;');
+  const conversations = [];
+  let n = 0;
+  for (const [subject, topics] of Object.entries(TOPICS)) {
+    topics.slice(0, 20).forEach(([topic, keys]) => {
+      conversations.push({ id: ++n, subject, topic, keys, greeting: GREETINGS[(n - 1) % 5], followup: FOLLOWUPS[(n - 1) % 3] });
+    });
+  }
+  const log = document.getElementById('log'), bar = document.getElementById('bar');
+  let idx = 0, convPass = 0, convFail = 0, turnPass = 0, turnTotal = 0;
+  const fails = [];
+  function step() {
+    const end = Math.min(idx + 2, conversations.length); // 2 conversations per tick — watchable pace
+    for (; idx < end; idx++) {
+      const c = conversations[idx];
+      const turns = [
+        { label: '① greeting', q: c.greeting, ctx: undefined, test: a => /hello|studyx tutor/i.test(a) },
+        { label: '② topic', q: 'What is ' + c.topic + '?', ctx: c.greeting, test: a => !a.startsWith('Here are topics') && c.keys.some(k => a.toLowerCase().includes(k.toLowerCase())) },
+        { label: '③ follow-up', q: c.followup, ctx: 'What is ' + c.topic + '?', test: a => !a.startsWith('Here are topics') && c.keys.some(k => a.toLowerCase().includes(k.toLowerCase())) }
+      ];
+      let allOk = true;
+      const div = document.createElement('div'); div.className = 'conv';
+      let html = '<div class="conv-head">#' + c.id + ' <span class="subj">[' + c.subject + ']</span> ' + esc(c.topic) + ' <span style="color:#9aa0c3;font-weight:400">(greeting: ' + esc(c.greeting) + ')</span></div>';
+      turns.forEach(t => {
+        const a = C.tutorAnswer(t.q, state, t.ctx);
+        const ok = t.test(a); turnTotal++; if (ok) turnPass++; else allOk = false;
+        html += '<div class="turn"><span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✗') + '</span> ' + t.label + ' · 🧑 ' + esc(t.q) + '</div>';
+        html += '<div class="bot">🤖 ' + esc(a.slice(0, 220).replace(/\n/g, ' ')) + (a.length > 220 ? '…' : '') + '</div>';
+      });
+      div.innerHTML = html;
+      div.dataset.ok = allOk ? '1' : '0';
+      log.appendChild(div);
+      if (allOk) convPass++; else { convFail++; fails.push('#' + c.id + ' ' + c.subject + ': ' + c.topic); }
+    }
+    bar.style.width = (idx / conversations.length * 100) + '%';
+    document.getElementById('cConv').textContent = idx + ' / 100 conversations';
+    document.getElementById('cPass').textContent = '✓ conversations passed ' + convPass;
+    document.getElementById('cFail').textContent = '✗ failed ' + convFail;
+    document.getElementById('cTurns').textContent = 'turns ' + turnPass + '/' + turnTotal;
+    applyFilter();
+    if (document.getElementById('autoscroll').checked) log.scrollTop = log.scrollHeight;
+    if (idx < conversations.length) { setTimeout(step, 350); return; }
+    const s = document.getElementById('summary'); s.classList.remove('hidden');
+    s.textContent = 'FINAL RESULT: ' + convPass + '/100 conversations passed (' + Math.round(convPass) + '%), ' + turnPass + '/' + turnTotal + ' turns passed\n' +
+      'Greetings cycled: ' + GREETINGS.join(' · ') + '\n' +
+      (fails.length ? '\nFailed conversations:\n' + fails.join('\n') : '\n🎉 Every conversation — greeting, topic and follow-up — handled correctly.');
+    const b = document.getElementById('runBtn'); b.disabled = false; b.textContent = '↻ Run again';
+    log.scrollTop = log.scrollHeight;
+  }
+  function applyFilter() {
+    const failsOnly = document.getElementById('failsOnly').checked;
+    document.querySelectorAll('.conv').forEach(d => { d.style.display = (failsOnly && d.dataset.ok === '1') ? 'none' : ''; });
+  }
+  document.getElementById('failsOnly').addEventListener('change', applyFilter);
+  document.getElementById('runBtn').addEventListener('click', () => {
+    idx = 0; convPass = 0; convFail = 0; turnPass = 0; turnTotal = 0; fails.length = 0;
+    log.innerHTML = ''; document.getElementById('summary').classList.add('hidden');
+    const b = document.getElementById('runBtn'); b.disabled = true; b.textContent = 'Running…';
+    step();
+  });
+</script></body></html>

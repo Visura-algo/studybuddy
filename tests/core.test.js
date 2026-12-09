@@ -103,6 +103,14 @@ check('AI tutor: topics, notes search, greeting, fallback', () => {
   assert.ok(C.tutorAnswer('A car travels 100 km in 2 hours, what is its speed?', s).includes('= 50'));
   // Fallback now lists real topics instead of a dead end
   assert.ok(C.tutorAnswer('quantum zebra flux', s).includes('Chemistry'));
+  // Conversations: greeting-only, greeting+question, and follow-ups with context
+  assert.ok(/StudyX tutor/.test(C.tutorAnswer('Ayubowan', s)));
+  assert.ok(/StudyX tutor/.test(C.tutorAnswer('Vanakkam', s)));
+  assert.ok(C.tutorAnswer('Hi, what is photosynthesis?', s).includes('glucose'));
+  const fu1 = C.tutorAnswer('Give a simple example of that', s, 'What is photosynthesis?');
+  assert.ok(/glucose|oxygen|sunlight/i.test(fu1) && !fu1.startsWith('Here are topics'), fu1.slice(0, 120));
+  const fu2 = C.tutorAnswer('Explain that more simply', s, 'What is the quadratic formula?');
+  assert.ok(fu2.includes('In simple words'), fu2.slice(0, 120));
 });
 
 check('export/import round-trip + invalid import rejected', () => {

@@ -691,6 +691,7 @@
   }
   async function askTutor(q) {
     q = (q || '').trim(); if (!q) return;
+    const prevUserQ = (chat.filter(m => m.role === 'user').pop() || {}).text || '';
     chat.push({ role: 'user', text: q });
     renderView();
     let box = $('#chatBox'); if (box) box.scrollTop = box.scrollHeight;
@@ -699,7 +700,7 @@
       try { answer = await askCloudTutor(q); } catch (e) { cloudErr = e && e.message ? e.message : 'connection failed'; }
     }
     if (!answer) {
-      answer = C.tutorAnswer(q, state);
+      answer = C.tutorAnswer(q, state, prevUserQ || undefined);
       if (cloudErr) answer += `\n\n(Cloud AI couldn't connect: ${cloudErr}. I answered from my built-in lessons instead — check the key/provider in Settings.)`;
     }
     chat.push({ role: 'bot', text: answer });
