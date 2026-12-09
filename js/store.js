@@ -591,6 +591,7 @@
     if (typeof state.xp.total !== 'number' || isNaN(state.xp.total)) state.xp.total = state.xp.transactions.reduce((s, t) => s + (+t.amount || 0), 0);
     if (!state.achievements || typeof state.achievements !== 'object') state.achievements = {};
     if (!('pet' in state)) state.pet = null;
+    if (!state.officialProgress || typeof state.officialProgress !== 'object') state.officialProgress = {};
     return state;
   }
   function xpForLevel(level) {
@@ -628,7 +629,7 @@
     if (required === 'ICT') return n.includes('ict') || n.includes('information and communication');
     return n === String(required).toLowerCase();
   }
-  function completedTopicsFor(state, required) {
+  function completedTopicsFor(state, required, structure) {
     const out = [];
     (state.subjects || []).filter(s => subjectMatchesRequired(s.name, required)).forEach(s => {
       (state.syllabus || []).filter(u => u.subjectId === s.id).forEach(u => {
@@ -641,6 +642,27 @@
         });
       });
     });
+    // Verified official syllabus topics (Hub checklists) are revision-eligible too:
+    // explicit Completed, or every subtopic Completed (derived). History is preserved
+    // in revisionHistory even if a topic later leaves Completed.
+    const struct = structure || (typeof globalThis !== 'undefined' ? globalThis.SB_OfficialSyllabus : null);
+    if (struct && struct.subjects) {
+      Object.keys(struct.subjects).forEach(subjectKey => {
+        const ss = struct.subjects[subjectKey];
+        if (!subjectMatchesRequired(ss.name, required)) return;
+        (ss.units || []).forEach(u => {
+          (u.topics || []).forEach(t => {
+            const explicit = officialItemStatus(state, subjectKey, u.id + '/' + t.id) === 'completed';
+            const derived = !!(t.subtopics && t.subtopics.length && t.subtopics.every(s2 => officialItemStatus(state, subjectKey, u.id + '/' + t.id + '/' + s2.id) === 'completed'));
+            if (explicit || derived) out.push({
+              subjectId: 'official:' + subjectKey, subjectName: ss.name, unitId: u.id, unitTitle: u.title,
+              topicId: t.id, topicTitle: t.title,
+              key: 'official|' + subjectKey + '|' + u.id + '|' + t.id
+            });
+          });
+        });
+      });
+    }
     return out;
   }
   function questionMatchesTopic(question, topic) {
@@ -823,6 +845,55 @@
     return newly;
   }
 
+  /* Official syllabus progress (Hub checklists for verified NIE structures).
+     Stored per subjectKey -> itemKey(unit/topic[/subtopic]) -> record, inside the
+     same synced state (persists across logout/device via cloud sync). */
+  function setOfficialProgress(state, subjectKey, itemKey, status, meta) {
+    ensureLearningState(state);
+    if (!state || !subjectKey || !itemKey || !TOPIC_STATUSES.includes(status)) return null;
+    if (!state.officialProgress[subjectKey]) state.officialProgress[subjectKey] = {};
+    const prev = state.officialProgress[subjectKey][itemKey] || {};
+    const today = localDateKey(new Date());
+    const rec = {
+      status,
+      topicTitle: (meta && meta.topicTitle) || prev.topicTitle || '',
+      unitTitle: (meta && meta.unitTitle) || prev.unitTitle || '',
+      updatedAt: today
+    };
+    if (status === 'completed') rec.completedAt = prev.completedAt || today;
+    state.officialProgress[subjectKey][itemKey] = rec;
+    return rec;
+  }
+  function officialItemStatus(state, subjectKey, itemKey) {
+    const sp = state && state.officialProgress && state.officialProgress[subjectKey];
+    return (sp && sp[itemKey] && sp[itemKey].status) || 'not-started';
+  }
+  function officialLeafItems(structSubject) {
+    const leaves = [];
+    ((structSubject && structSubject.units) || []).forEach(u => {
+      (u.topics || []).forEach(t => {
+        if (t.subtopics && t.subtopics.length) t.subtopics.forEach(s => leaves.push({ unit: u, topic: t, sub: s, key: u.id + '/' + t.id + '/' + s.id }));
+        else leaves.push({ unit: u, topic: t, sub: null, key: u.id + '/' + t.id });
+      });
+    });
+    return leaves;
+  }
+  function officialProgressSummary(state, subjectKey, structSubject) {
+    const leaves = officialLeafItems(structSubject);
+    let completed = 0, inProgress = 0;
+    const byUnit = {}, byTopic = {};
+    leaves.forEach(lf => {
+      const st = officialItemStatus(state, subjectKey, lf.key);
+      if (st === 'completed') completed++; else if (st === 'learning' || st === 'needs-revision') inProgress++;
+      const uk = lf.unit.id, tk = lf.topic.id;
+      if (!byUnit[uk]) byUnit[uk] = { completed: 0, total: 0 };
+      if (!byTopic[tk]) byTopic[tk] = { completed: 0, total: 0 };
+      byUnit[uk].total++; byTopic[tk].total++;
+      if (st === 'completed') { byUnit[uk].completed++; byTopic[tk].completed++; }
+    });
+    const total = leaves.length;
+    return { completed, inProgress, remaining: total - completed - inProgress, total, pct: total ? Math.round(completed / total * 100) : 0, byUnit, byTopic };
+  }
   function mondayOfWeekKey(key) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
     if (!m) return localDateKey(new Date());
@@ -873,5 +944,6 @@
            REQUIRED_DAILY_SUBJECTS, SRS_INTERVALS, ensureLearningState, xpForLevel, levelForXp, petStageForLevel,
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
-           mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES };
+           mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
+           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary };
 });

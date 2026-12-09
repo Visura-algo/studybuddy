@@ -423,4 +423,58 @@ check('weekly + milestone bonuses: eligibility, idempotency, week boundaries', (
   assert.strictEqual(C.claimMilestoneBonus(st, 'bogus').awarded, false);
 });
 
+check('official syllabus structures + progress: leaves counted once, derived completion eligible', () => {
+  const OFF = require('../js/official-syllabus-data.js');
+  const keys = Object.keys(OFF.subjects);
+  assert.deepStrictEqual(keys.sort(), ['combined-mathematics', 'ict-al', 'physics']);
+  let leaves = 0;
+  keys.forEach(k => {
+    const ids = new Set();
+    OFF.subjects[k].units.forEach(u => u.topics.forEach(t => { assert.ok(!ids.has(t.id), k + ' dup ' + t.id); ids.add(t.id); }));
+    leaves += C.officialLeafItems(OFF.subjects[k]).length;
+  });
+  assert.ok(leaves >= 50, 'leaf items ' + leaves);
+  const s = C.blankState({ name: 'O', email: 'o@x.y' });
+  const maths = OFF.subjects['combined-mathematics'];
+  const topic = maths.units[0].topics.find(t => t.id === 'cm-circular');
+  assert.ok(topic && topic.subtopics.length >= 4);
+  // Complete every subtopic -> topic derived Completed and Daily-eligible, pct counts leaves only
+  topic.subtopics.forEach(sub => C.setOfficialProgress(s, 'combined-mathematics', topic.id && ('cm1/' + topic.id + '/' + sub.id), 'completed', { topicTitle: topic.title, unitTitle: maths.units[0].title }));
+  const sum = C.officialProgressSummary(s, 'combined-mathematics', maths);
+  assert.strictEqual(sum.completed, topic.subtopics.length);
+  assert.strictEqual(sum.total, C.officialLeafItems(maths).length);
+  const elig = C.completedTopicsFor(s, 'Combined Mathematics', OFF);
+  assert.ok(elig.some(t => t.topicTitle === topic.title && t.key.startsWith('official|')), 'derived official topic eligible: ' + JSON.stringify(elig.map(t => t.topicTitle)));
+  // Explicit topic completion also eligible; reverting removes eligibility but keeps record
+  C.setOfficialProgress(s, 'combined-mathematics', 'cm1/cm-real-numbers', 'completed', { topicTitle: 'Real numbers', unitTitle: 'Combined Mathematics I' });
+  assert.ok(C.completedTopicsFor(s, 'Combined Mathematics', OFF).some(t => t.topicTitle === 'Real numbers'));
+  C.setOfficialProgress(s, 'combined-mathematics', 'cm1/cm-real-numbers', 'not-started');
+  assert.ok(!C.completedTopicsFor(s, 'Combined Mathematics', OFF).some(t => t.topicTitle === 'Real numbers'));
+  assert.ok(s.officialProgress['combined-mathematics']['cm1/cm-real-numbers']); // record preserved
+});
+
+check('catalogue audit: 53 O/L + 64 A/L, stream split, textbook library verified files', () => {
+  const CAT = require('../js/curriculum-data.js');
+  assert.strictEqual(CAT.ALL.length, 117);
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL').length, 53);
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'AL').length, 64);
+  ['mathematics-al', 'korean-al', 'civil-technology', 'mechanical-technology', 'electrical-electronic-it', 'food-technology', 'agro-technology', 'bio-resource-technology'].forEach(id =>
+    assert.ok(CAT.byId[id], 'missing ' + id));
+  const phys = CAT.byId['combined-mathematics'];
+  assert.ok(phys.streams.includes('physical') && !phys.streams.includes('biological'));
+  assert.ok(CAT.byId['biology'].streams.includes('biological'));
+  const TB = require('../js/textbook-data.js');
+  assert.ok(TB.books.length >= 4);
+  const ids = new Set();
+  TB.books.forEach(b => {
+    assert.ok(!ids.has(b.id), b.id); ids.add(b.id);
+    assert.strictEqual(b.status, 'available', b.id);
+    assert.ok(/^https:\/\/(www\.)?nie\.lk\//.test(b.sourceUrl), b.id + ' must be NIE source');
+    const f = path.join(__dirname, '..', b.file);
+    assert.ok(fs.existsSync(f), b.id + ' file missing');
+    assert.strictEqual(fs.readFileSync(f).subarray(0, 4).toString('latin1'), '%PDF', b.id);
+    assert.ok(b.title && b.subject && b.publisher && b.language, b.id + ' metadata');
+  });
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);

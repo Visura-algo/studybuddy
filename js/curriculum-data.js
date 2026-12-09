@@ -77,12 +77,12 @@
 
   const AL = [
     // Science stream (general components listed separately below)
-    { id: 'combined-mathematics', name: 'Combined Mathematics', streams: ['science'], icon: 'calculator', fb: '🧮', color: '#7c6cff', si: 'සංයුක්ත ගණිතය', ta: 'ஒருங்கிணைந்த கணிதம்' },
-    { id: 'physics', name: 'Physics', streams: ['science'], icon: 'atom', fb: '⚛️', color: '#f472b6', si: 'භෞතික විද්‍යාව', ta: 'இயற்பியல்' },
-    { id: 'chemistry', name: 'Chemistry', streams: ['science'], icon: 'flask-conical', fb: '🧪', color: '#fb923c', si: 'රසායන විද්‍යාව', ta: 'வேதியியல்' },
-    { id: 'biology', name: 'Biology', streams: ['science'], icon: 'leaf', fb: '🧬', color: '#34d399', si: 'ජීව විද්‍යාව', ta: 'உயிரியல்' },
-    { id: 'agricultural-science', name: 'Agricultural Science', streams: ['science'], icon: 'sprout', fb: '🌱', color: '#4ade80' },
-    { id: 'higher-mathematics', name: 'Higher Mathematics', streams: ['science'], icon: 'sigma', fb: '∑', color: '#818cf8' },
+    { id: 'combined-mathematics', name: 'Combined Mathematics', streams: ['physical'], icon: 'calculator', fb: '🧮', color: '#6366f1', si: 'සංයුක්ත ගණිතය', ta: 'ஒருங்கிணைந்த கணிதம்' },
+    { id: 'physics', name: 'Physics', streams: ['physical', 'biological'], icon: 'atom', fb: '⚛️', color: '#0891b2', si: 'භෞතික විද්‍යාව', ta: 'இயற்பியல்' },
+    { id: 'chemistry', name: 'Chemistry', streams: ['physical', 'biological'], icon: 'flask-conical', fb: '🧪', color: '#fb923c', si: 'රසායන විද්‍යාව', ta: 'வேதியியல்' },
+    { id: 'biology', name: 'Biology', streams: ['biological'], icon: 'leaf', fb: '🧬', color: '#34d399', si: 'ජීව විද්‍යාව', ta: 'உயிரியல்' },
+    { id: 'agricultural-science', name: 'Agricultural Science', streams: ['biological'], icon: 'sprout', fb: '🌱', color: '#4ade80' },
+    { id: 'higher-mathematics', name: 'Higher Mathematics', streams: ['physical'], icon: 'sigma', fb: '∑', color: '#818cf8' },
     { id: 'mathematics-al', name: 'Mathematics', streams: ['commerce', 'arts'], icon: 'calculator', fb: '🧮', color: '#6366f1' },
     // Commerce stream
     { id: 'accounting', name: 'Accounting', streams: ['commerce'], icon: 'book-open', fb: '📒', color: '#34d399' },
@@ -141,7 +141,7 @@
     { id: 'engineering-technology', name: 'Engineering Technology', streams: ['technology'], icon: 'cog', fb: '⚙️', color: '#94a3b8' },
     { id: 'bio-systems-technology', name: 'Bio Systems Technology', streams: ['technology'], icon: 'leaf', fb: '🧬', color: '#34d399' },
     { id: 'science-for-technology', name: 'Science for Technology', streams: ['technology'], icon: 'atom', fb: '⚛️', color: '#38bdf8' },
-    { id: 'ict-al', name: 'Information and Communication Technology', streams: ['technology'], icon: 'monitor', fb: '💻', color: '#22d3ee' },
+    { id: 'ict-al', name: 'Information and Communication Technology', streams: ['technology', 'physical'], icon: 'monitor', fb: '💻', color: '#22d3ee' },
     // General examination components (not main-stream subjects)
     { id: 'general-english', name: 'General English', cat: 'general', streams: ['science', 'commerce', 'arts', 'technology'], icon: 'languages', fb: '🌐', color: '#60a5fa' },
     { id: 'common-general-test', name: 'Common General Test', cat: 'general', streams: ['science', 'commerce', 'arts', 'technology'], icon: 'clipboard-list', fb: '📋', color: '#94a3b8' },

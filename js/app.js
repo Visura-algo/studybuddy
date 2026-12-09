@@ -101,23 +101,24 @@
     { label: 'navMain', items: [
       { view: 'dashboard', focus: '', icon: 'home', fb: '🏠', key: 'dashboard' },
       { view: 'curriculum', focus: '', icon: 'map', fb: '🧭', key: 'curriculumHub' },
+      { view: 'syllabus', focus: '', icon: 'graduation-cap', fb: '📚', key: 'mySyllabus' },
+      { view: 'syllabusLibrary', focus: '', icon: 'landmark', fb: '🏛️', key: 'syllabusLibrary' },
+      { view: 'textbooks', focus: '', icon: 'book-open', fb: '📖', key: 'textbookLibrary' },
+      { view: 'daily', focus: '', icon: 'zap', fb: '⚡', key: 'dailyRevision' } ] },
+    { label: 'navMore', items: [
       { view: 'tasks', focus: 'tasks', icon: 'list-checks', fb: '✅', key: 'myTasks' },
       { view: 'tasks', focus: 'calendar', icon: 'calendar', fb: '📅', key: 'calendar' },
       { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'tutor' },
       { view: 'notes', focus: 'lab', icon: 'flask-conical', fb: '🧪', key: 'studyLab' },
       { view: 'revision', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'revision' },
-      { view: 'daily', focus: '', icon: 'zap', fb: '⚡', key: 'dailyRevision' },
-      { view: 'analytics', focus: '', icon: 'trending-up', fb: '📊', key: 'analytics' },
-      { view: 'settings', focus: '', icon: 'settings', fb: '⚙️', key: 'settings' } ] },
-    { label: 'navMore', items: [
-      { view: 'syllabus', focus: 'subjects', icon: 'graduation-cap', fb: '📚', key: 'mySubjects' },
-      { view: 'syllabus', focus: '', icon: 'book-open', fb: '📖', key: 'syllabus' },
-      { view: 'syllabusLibrary', focus: '', icon: 'landmark', fb: '🏛️', key: 'syllabusLibrary' },
+      { view: 'pet', focus: '', icon: 'paw-print', fb: '🐾', key: 'petCompanion' },
+      { view: 'achievements', focus: '', icon: 'trophy', fb: '🏆', key: 'achievements' },
       { view: 'exams', focus: '', icon: 'clipboard-list', fb: '📝', key: 'exams' },
       { view: 'mistakes', focus: '', icon: 'flag', fb: '⚠️', key: 'mistakes' },
       { view: 'notes', focus: 'list', icon: 'library', fb: '🗂️', key: 'resourceLibrary' },
       { view: 'focus', focus: '', icon: 'target', fb: '🎯', key: 'focusCentre' },
-      { view: 'pet', focus: '', icon: 'paw-print', fb: '🐾', key: 'petCompanion' } ] }
+      { view: 'analytics', focus: '', icon: 'trending-up', fb: '📊', key: 'analytics' },
+      { view: 'settings', focus: '', icon: 'settings', fb: '⚙️', key: 'settings' } ] }
   ];
   const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
   const t = k => window.sbT(k, state ? state.settings.lang : 'en');
@@ -505,9 +506,11 @@
     $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.map(itemHtml).join('')).join('');
     const mobileItems = [
       { view: 'dashboard', focus: '', icon: 'home', fb: '🏠', key: 'home' },
-      { view: 'syllabus', focus: '', icon: 'book-open', fb: '📖', key: 'syllabus' },
-      { view: 'revision', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'revision' },
-      { view: 'settings', focus: '', icon: 'settings', fb: '⚙️', key: 'settings' }
+      { view: 'curriculum', focus: '', icon: 'map', fb: '🧭', key: 'curriculumHub' },
+      { view: 'syllabus', focus: '', icon: 'graduation-cap', fb: '📚', key: 'mySyllabus' },
+      { view: 'syllabusLibrary', focus: '', icon: 'landmark', fb: '🏛️', key: 'syllabusLibrary' },
+      { view: 'daily', focus: '', icon: 'zap', fb: '⚡', key: 'dailyRevision' },
+      { view: 'pet', focus: '', icon: 'paw-print', fb: '🐾', key: 'petCompanion' }
     ];
     $('#mobileNav').innerHTML = mobileItems.map(itemHtml).join('');
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* emoji fallbacks inside <i> remain */ } }
@@ -526,12 +529,14 @@
     let titleKey = view;
     if (view === 'tasks') titleKey = navFocus === 'calendar' ? 'calendar' : 'myTasks';
     if (view === 'notes') titleKey = navFocus === 'list' ? 'resourceLibrary' : 'studyLab';
-    if (view === 'syllabus') titleKey = navFocus === 'subjects' ? 'mySubjects' : 'syllabus';
+    if (view === 'syllabus') titleKey = 'mySyllabus';
     if (view === 'focus') titleKey = 'focusTitle';
     if (view === 'curriculum') titleKey = 'curriculumHub';
     if (view === 'syllabusLibrary') titleKey = 'syllabusLibrary';
     if (view === 'daily') titleKey = 'dailyRevision';
     if (view === 'pet') titleKey = 'petCompanion';
+    if (view === 'textbooks') titleKey = 'textbookLibrary';
+    if (view === 'achievements') titleKey = 'achievements';
     $('#viewTitle').textContent = view === 'dashboard'
       ? t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋'
       : t(titleKey);
@@ -554,6 +559,7 @@
   function showView(v, focus) {
     view = v; flipped = false;
     if (v !== 'syllabusLibrary') openDocId = null;
+    if (v !== 'textbooks') openBookId = null;
     navFocus = focus || (v === 'tasks' ? 'tasks' : v === 'notes' ? 'lab' : '');
     closePops();
     renderNav(); renderView();
@@ -564,7 +570,7 @@
   }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements };
     root.innerHTML = (renders[view] || vDashboard)();
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     if (view === 'curriculum') loadHubDocs();
@@ -592,6 +598,9 @@
   /* ---------- views ---------- */
     /* ---------- Curriculum Hub ---------- */
   let hubLevel = '', hubStream = '', hubCategory = '', hubSearchQ = '', selectedHubSlug = '';
+  let libLevelF = 'ALL', libStreamF = 'ALL', libSubjectF = 'ALL', libVersionF = 'ALL';
+  let tbLevelF = 'ALL', tbSubjectF = 'ALL', tbLangF = 'ALL', tbGradeF = 'ALL', openBookId = null;
+  let myFilter = 'all', mySearchQ = '';
   function personalSubjectFor(cat) {
     if (!cat) return null;
     return state.subjects.find(s => s.slug === cat.id) || state.subjects.find(s => s.name === cat.name) || null;
@@ -634,6 +643,52 @@
       </article>`;
     }).join('') || '<p class="empty">No subjects match your search/filter.</p>';
   }
+  function officialDisplayStatus(subjectKey, itemKey, structSubject) {
+    const explicit = C.officialItemStatus(state, subjectKey, itemKey);
+    if (explicit !== 'not-started') return explicit;
+    const parts = itemKey.split('/');
+    if (parts.length === 2 && structSubject) {
+      const unit = (structSubject.units || []).find(u => u.id === parts[0]);
+      const topic = unit && (unit.topics || []).find(t => t.id === parts[1]);
+      if (topic && topic.subtopics && topic.subtopics.length) {
+        const sts = topic.subtopics.map(s => C.officialItemStatus(state, subjectKey, itemKey + '/' + s.id));
+        if (sts.every(s => s === 'completed')) return 'completed';
+        if (sts.some(s => s !== 'not-started')) return 'learning';
+      }
+    }
+    return 'not-started';
+  }
+  function triBtnHtml(subjectKey, itemKey, current) {
+    const icon = current === 'completed' ? '☑' : (current === 'learning' || current === 'needs-revision') ? '◐' : '☐';
+    const label = current === 'completed' ? 'Completed' : (current === 'learning' || current === 'needs-revision') ? 'In Progress' : 'Not Started';
+    return `<button type="button" class="tri-btn st-${esc(current)}" data-action="official-cycle" data-subject="${esc(subjectKey)}" data-item="${esc(itemKey)}" aria-label="${esc(label)}. Activate to change status."><span aria-hidden="true">${icon}</span> ${label}</button>`;
+  }
+  function officialHtmlFor(catId) {
+    const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[catId] : null;
+    if (!struct) return '';
+    const summary = C.officialProgressSummary(state, catId, struct);
+    const unitHtml = (struct.units || []).map((u, ui) => {
+      const us = summary.byUnit[u.id] || { completed: 0, total: 0 };
+      const upct = us.total ? Math.round(us.completed / us.total * 100) : 0;
+      const topicHtml = (u.topics || []).map(tp => {
+        const tKey = u.id + '/' + tp.id;
+        const tStatus = officialDisplayStatus(catId, tKey, struct);
+        const subHtml = (tp.subtopics || []).map(s2 => {
+          const sKey = tKey + '/' + s2.id;
+          return `<div class="item topic-row sub-row"><div class="grow"><b>${esc(s2.title)}</b></div>${triBtnHtml(catId, sKey, C.officialItemStatus(state, catId, sKey))}</div>`;
+        }).join('');
+        return `<details class="chap sub-chap"><summary><span class="grow"><b>${esc(tp.title)}</b></span>${triBtnHtml(catId, tKey, tStatus)}</summary>${subHtml || '<p class="sub" style="padding:8px 12px">This topic is tracked as a whole above.</p>'}</details>`;
+      }).join('');
+      return `<details class="chap" ${ui === 0 ? 'open' : ''}><summary><b>${esc(u.title)}</b> <span class="chip">${us.completed}/${us.total} · ${upct}%</span></summary>${topicHtml}</details>`;
+    }).join('');
+    return `<div class="official-box">
+      <h3 style="margin-top:6px">📘 Official syllabus — ${esc(struct.name)} <span class="chip low">${summary.pct}%</span></h3>
+      <p class="sub">${esc(SB_OfficialSyllabus.source)} · ${esc(SB_OfficialSyllabus.version)}. Tap ☐ → ◐ → ☑ (or click again to cycle). Topics you mark Completed become eligible for Daily Revision.</p>
+      <div class="progress" style="margin:8px 0"><span style="width:${summary.pct}%"></span></div>
+      <p class="micro" style="margin:0 0 10px">✓ ${summary.completed} completed · ◐ ${summary.inProgress} in progress · ${summary.remaining} remaining of ${summary.total} items</p>
+      ${unitHtml}
+    </div>`;
+  }
   function hubDetailHtml() {
     if (!selectedHubSlug) return '';
     const cat = SB_Curriculum.byId[selectedHubSlug];
@@ -648,6 +703,7 @@
     return `<div class="panel" id="hubDetail">
       <h3>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h3>
       <p class="sub"><span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span> · ${done}/${topics.length} topics</p>
+      ${officialHtmlFor(cat.id)}
       ${units.length ? units.map((u, ui) => {
         const ud = (u.topics || []).filter(x => C.topicStatus(x) === 'completed').length;
         return `<details class="chap" ${ui === 0 ? 'open' : ''}><summary><b>${esc(u.title)}</b> <span class="chip">${ud}/${(u.topics || []).length}</span></summary>
@@ -696,17 +752,25 @@
     const lang = state.settings.lang;
     const catChips = hubLevel === 'OL'
       ? [['', 'All'], ['compulsory', t('compulsory')], ['cat1', t('catI')], ['cat2', t('catII')], ['cat3', t('catIII')]]
-      : [['', 'All'], ['science', 'Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['general', lang === 'si' ? 'සාමාන්‍ය' : lang === 'ta' ? 'பொது' : 'General']];
+      : [['', 'All'], ['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['general', lang === 'si' ? 'සාමාන්‍ය' : lang === 'ta' ? 'பொது' : 'General']];
     return `
     <div class="panel glass-strong photo-band photo-books">
       <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <h3>🧭 ${esc(t('curriculumHub'))}</h3>
+          <p class="sub" style="margin:2px 0 10px">Explore your syllabus, organize your learning and track your progress.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px" role="group" aria-label="Examination level">
+            <button type="button" class="preset ${hubLevel === 'OL' ? 'active' : ''}" data-action="hub-level" data-level="OL">GCE Ordinary Level (O/L)</button>
+            <button type="button" class="preset ${hubLevel === 'AL' ? 'active' : ''}" data-action="hub-level" data-level="AL">GCE Advanced Level (A/L)</button>
+          </div>
+          ${hubLevel === 'AL' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" role="group" aria-label="Stream">${[['', 'All streams'], ['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology']].map(([v, l]) => `<button type="button" class="chip ${hubStream === v ? 'warn' : ''}" data-action="hub-streamval" data-val="${v}" style="cursor:pointer;border:1px solid var(--border)">${l}</button>`).join('')}</div>` : ''}
+          <label style="display:block;max-width:360px;margin-bottom:10px">🔍 <input type="search" id="hubSearch" value="${esc(hubSearchQ)}" placeholder="Search subjects…" aria-label="Search subjects" /></label>
           <p class="sub" style="margin-bottom:10px">
             ${prof.level ? `<span class="chip">${esc(prof.level)}</span> ` : ''}${prof.grade ? `<span class="chip">${esc(prof.grade)}</span> ` : ''}${prof.examYear ? `<span class="chip">${esc(prof.examYear)}</span> ` : ''}${prof.medium ? `<span class="chip">${esc(prof.medium.toUpperCase())}</span> ` : ''}${prof.stream ? `<span class="chip">${esc(prof.stream)}</span> ` : ''}
           </p>
           <div style="display:flex;gap:9px;flex-wrap:wrap">
             <span class="chip">✓ ${stats.completed}/${stats.total} topics</span>
+            <span class="chip warn">${Math.max(0, stats.total - stats.completed)} remaining</span>
             <span class="chip low">${esc(t('statusLearning'))}: ${stats.learning}</span>
             <span class="chip high">${esc(t('statusNeedsRevision'))}: ${stats.needsRevision}</span>
             <span class="chip warn">🔁 ${a.dueCards} flashcards due</span>
@@ -728,14 +792,7 @@
     </div>
     ${hubDetailHtml()}
     <div class="panel">
-      <div class="inline-form" style="margin-bottom:14px">
-        <div class="focus-presets" style="margin:0" role="group" aria-label="Level">
-          <button type="button" class="preset ${hubLevel === 'OL' ? 'active' : ''}" data-action="hub-level" data-level="OL">O/L</button>
-          <button type="button" class="preset ${hubLevel === 'AL' ? 'active' : ''}" data-action="hub-level" data-level="AL">A/L</button>
-        </div>
-        ${hubLevel === 'AL' ? `<label style="flex:0 1 200px">Stream<select id="hubStream"><option value="all">All streams</option>${['science', 'commerce', 'arts', 'technology'].map(x => `<option value="${x}" ${hubStream === x ? 'selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select></label>` : ''}
-        <label style="flex:1 1 220px">🔍 <input type="search" id="hubSearch" value="${esc(hubSearchQ)}" placeholder="${esc(t('searchNotesPh'))}" aria-label="Search subjects" /></label>
-      </div>
+      <div class="inline-form" style="margin-bottom:14px"><span class="micro" style="margin:0">Choose a subject below to open its syllabus. ${hubLevel === 'AL' ? 'Use the stream chips at the top to filter.' : ''}</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
         ${catChips.map(([v, l]) => `<button type="button" class="chip ${hubCategory === v ? 'warn' : ''}" data-action="hub-cat" data-cat="${v}" style="cursor:pointer;border:1px solid var(--border)">${esc(l)}</button>`).join('')}
       </div>
@@ -811,6 +868,30 @@
       else if (slot) status = 'Ready';
       return `<div class="dl-row"><span class="tl-dot" style="background:${slot && slot.answer ? (slot.answer.correct ? 'var(--good)' : 'var(--bad)') : 'var(--brand2)'}"></span><div class="grow"><b>${esc(subjName)}</b><small>${esc(slot ? slot.topicTitle || '' : '')}</small></div><span class="chip ${cls}">${esc(status)}</span></div>`;
     }).join('');
+    const learnTopicsAll = state.syllabus.flatMap(u => u.topics || []);
+    const learnComp = learnTopicsAll.filter(x => C.topicStatus(x) === 'completed').length;
+    const learnInp = learnTopicsAll.filter(x => C.topicStatus(x) === 'learning').length;
+    const learnRem = Math.max(0, learnTopicsAll.length - learnComp - learnInp);
+    const learnPct = learnTopicsAll.length ? Math.round(learnComp / learnTopicsAll.length * 100) : 0;
+    const learnSubjRows = state.subjects.filter(s => !s.deselected).slice(0, 6).map(s => {
+      const p = C.syllabusProgress(state, s.id);
+      return `<div class="dl-row"><span class="pill-dot" style="background:${esc(s.color)}"></span><div class="grow"><b>${esc(s.name)}</b><small>${p.done}/${p.total} topics</small></div><span class="chip low">${p.pct}%</span></div>`;
+    }).join('');
+    const learningHtml = `<section class="panel panel-learning">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <h3 style="margin:0">📈 My Learning Progress</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${esc((state.profile && state.profile.level) || 'Level not set')}</span><span class="chip low">✓ ${learnComp} completed</span><span class="chip warn">◐ ${learnInp} in progress</span><span class="chip">${learnRem} remaining</span></div>
+      </div>
+      <div class="progress" style="margin:12px 0 6px"><span style="width:${learnPct}%"></span></div>
+      <p class="micro" style="margin-top:0">Overall syllabus completion: <b>${learnPct}%</b> (${learnComp}/${learnTopicsAll.length} topics)</p>
+      ${learnSubjRows}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button type="button" class="btn btn-primary btn-sm" data-nav="syllabus">Continue My Syllabus →</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabusLibrary">🏛️ Syllabus Library</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="textbooks">📖 Textbook Library</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="daily">⚡ Daily Revision</button>
+      </div>
+    </section>`;
     return `
     <section class="hero-panel glass welcome-band">
       <div>
@@ -837,6 +918,7 @@
         <span class="ov-main"><b class="ov-num">${a.streak} ${a.streak === 1 ? 'Day' : 'Days'}</b><small>${esc(t('streakLabel'))}</small><small class="up">${a.streak ? esc(t('keepGoing')) : esc(t('startFocus'))}</small></span><span class="ov-chev">›</span>
       </button>
     </div>
+    ${learningHtml}
     <div class="dash-main">
       <div class="panel panel-overview">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
@@ -1143,19 +1225,33 @@
     }
     setTimeout(verifySyllabusFiles, 0);
     const verifiedOn = docs.length ? docs.map(d => d.lastVerified).sort().slice(-1)[0] : '';
+    const filteredDocs = docs.filter(d =>
+      (libLevelF === 'ALL' || d.levelKey === libLevelF) &&
+      (libStreamF === 'ALL' || String(d.stream || '').toLowerCase().includes(libStreamF.toLowerCase())) &&
+      (libSubjectF === 'ALL' || d.subject === libSubjectF) &&
+      (libVersionF === 'ALL' || d.version === libVersionF));
+    const libSubjects = [...new Set(docs.map(d => d.subject))];
+    const libVersions = [...new Set(docs.map(d => d.version).filter(Boolean))];
+    const libSel = (id, val, opts, label) => `<label style="flex:1 1 160px;margin:0">${label}<select id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${val === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
     return `
     <section class="panel photo-band photo-lib">
       <span class="eyebrow" style="color:var(--brand2);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800">Official documents</span>
       <h3 style="margin:8px 0 6px">🏛️ ${esc(t('syllabusLibrary'))}</h3>
-      <p class="sub" style="max-width:620px;margin-bottom:12px">Original G.C.E. Advanced Level syllabus PDFs from the National Institute of Education (NIE), preserved unmodified. No notes, summaries or past papers — only verified official documents.</p>
+      <p class="sub" style="max-width:620px;margin-bottom:12px">Access official examination syllabuses and learning documents. Original PDFs from the National Institute of Education (NIE), preserved unmodified — no notes, summaries or past papers.</p>
       <div style="display:flex;gap:9px;flex-wrap:wrap">
         <span class="chip">✓ ${docs.filter(d => d.status === 'available').length} official PDFs</span>
         <span class="chip low">English medium</span>
         ${verifiedOn ? `<span class="chip warn">Last verified ${esc(verifiedOn)}</span>` : ''}
       </div>
     </section>
+    <div class="panel"><div style="display:flex;gap:12px;flex-wrap:wrap">
+      ${libSel('libLevelSel', libLevelF, [['ALL', 'All levels'], ['OL', 'O/L'], ['AL', 'A/L']], 'Level')}
+      ${libSel('libStreamSel', libStreamF, [['ALL', 'All streams'], ['Physical', 'Physical Science'], ['Biological', 'Biological Science'], ['Commerce', 'Commerce'], ['Arts', 'Arts'], ['Technology', 'Technology']], 'Stream')}
+      ${libSel('libSubjectSel', libSubjectF, [['ALL', 'All subjects'], ...libSubjects.map(s => [s, s])], 'Subject')}
+      ${libSel('libVersionSel', libVersionF, [['ALL', 'All versions'], ...libVersions.map(v => [v, v])], 'Version')}
+    </div></div>
     <div class="syl-grid">
-      ${docs.map(doc => {
+      ${filteredDocs.map(doc => {
         const avail = doc.status === 'available';
         return `<article class="panel syl-card">
           <div class="syl-card-img" style="background:var(--photo-scrim),url('${esc(doc.image || 'assets/images/library-hall.jpg')}') center/cover no-repeat,var(--card2)">
@@ -1164,10 +1260,10 @@
           </div>
           <div class="syl-card-body">
             <h3 style="margin-bottom:4px">${esc(doc.subject)}</h3>
-            <p class="sub" style="margin-bottom:0">${esc(doc.level)}</p>
+            <p class="sub" style="margin-bottom:0">${esc(doc.level)}${doc.standard ? ' · ' + esc(doc.standard) : ''}</p>
             <dl class="syl-meta">
               <div><dt>Version</dt><dd>${esc(doc.version)}</dd></div>
-              <div><dt>Language</dt><dd>${esc(doc.language)}</dd></div>
+              <div><dt>Language · File</dt><dd>${esc(doc.language)} · PDF</dd></div>
               <div><dt>Pages</dt><dd>${doc.pages || '—'}</dd></div>
               <div><dt>Last verified</dt><dd>${esc(doc.lastVerified || '—')}</dd></div>
               <div style="grid-column:1/-1"><dt>Source</dt><dd><a href="${esc(doc.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand2);text-decoration:underline">${esc(doc.sourceName)} ↗</a></dd></div>
@@ -1178,7 +1274,7 @@
             </div>
           </div>
         </article>`;
-      }).join('') || '<div class="panel"><p class="empty">No syllabus documents have been verified yet.</p></div>'}
+      }).join('') || '<div class="panel"><p class="empty">No documents match these filters.</p><p class="sub">Verified official syllabuses are added only after their NIE/Department of Examinations source is recorded.</p></div>'}
     </div>
     <p class="micro" style="margin-top:14px">More subjects will be added to this library only after their official NIE/Department of Examinations documents are verified and downloaded.</p>`;
   }
@@ -1513,13 +1609,114 @@
           <button type="button" class="btn ${cur ? 'btn-ghost' : 'btn-primary'} btn-sm" data-action="pet-outfit" data-id="${o.id}" ${un && !cur ? '' : 'disabled'}>${cur ? 'Equipped ✓' : un ? 'Equip' : '🔒 Lv ' + o.unlockLevel}</button></div>`;
       }).join('')}</div>
     </div>
-    <div class="panel"><h3>🏆 Achievements</h3>
+    ${achievementsPanelHtml()}`;
+  }
+
+  /* ---------- Textbook Library (authorized NIE publications) ---------- */
+  function textbookViewer(book) {
+    if (book.status === 'available') setTimeout(() => initPdfViewer(book), 0);
+    return `
+    <div class="panel doc-viewer">
+      <div class="doc-toolbar">
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="tb-back">← ${esc(t('textbookLibrary'))}</button>
+          <h3 style="margin-top:12px">📖 ${esc(book.title)}</h3>
+          <p class="sub" style="margin:4px 0 0">${esc(book.subject)} · ${esc(book.levelLabel)} · ${esc(book.grade)} · ${esc(book.language)}${book.pages ? ' · ' + book.pages + ' pages' : ''}</p>
+        </div>
+        <div class="syl-actions">
+          ${book.status === 'available' ? `<a class="btn btn-primary btn-sm" href="${esc(book.file)}" download>⬇ Download</a>
+          <a class="btn btn-ghost btn-sm" href="${esc(book.file)}" target="_blank" rel="noopener">Open in new tab ↗</a>` : ''}
+          <a class="btn btn-ghost btn-sm" href="${esc(book.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>
+        </div>
+      </div>
+      ${book.status === 'available' ? `<div class="doc-controls" style="margin-bottom:12px">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-prev" aria-label="Previous page">‹ Prev</button>
+        <label style="margin:0">Page <input class="doc-page-input" id="docPageInput" type="number" min="1" value="1" aria-label="Page number" /></label>
+        <button type="button" class="btn btn-primary btn-sm" data-action="doc-page-go">Go</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-next" aria-label="Next page">Next ›</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-zoom-out" aria-label="Zoom out">−</button>
+        <span id="docZoomLabel" class="micro" style="margin:0;min-width:44px;text-align:center">100%</span>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-zoom-in" aria-label="Zoom in">+</button>
+        <span id="docPageInfo" class="micro" style="margin:0"></span>
+      </div>
+      <div class="doc-pages" id="docPages" tabindex="0" aria-label="${esc(book.title)} pages"><p class="micro">Loading document…</p></div>
+      <p class="micro">Scroll through all pages, zoom with − / +, or jump to a page number.</p>`
+      : '<p class="empty">Textbook not yet available.</p>'}
+    </div>`;
+  }
+  function vTextbooks() {
+    const books = (window.SB_Textbooks && Array.isArray(SB_Textbooks.books)) ? SB_Textbooks.books : [];
+    if (openBookId) {
+      const book = books.find(b => b.id === openBookId);
+      if (book) return textbookViewer(book);
+      openBookId = null;
+    }
+    const filtered = books.filter(b =>
+      (tbLevelF === 'ALL' || b.level === tbLevelF) &&
+      (tbSubjectF === 'ALL' || b.subject === tbSubjectF) &&
+      (tbLangF === 'ALL' || b.language === tbLangF) &&
+      (tbGradeF === 'ALL' || b.grade === tbGradeF));
+    const subjects = [...new Set(books.map(b => b.subject))];
+    const grades = [...new Set(books.map(b => b.grade))];
+    const sel = (id, val, opts, label) => `<label style="flex:1 1 160px;margin:0">${label}<select id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${val === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+    return `
+    <section class="panel photo-band photo-reading">
+      <span class="eyebrow" style="color:var(--brand2);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800">Learning materials</span>
+      <h3 style="margin:8px 0 6px">📖 ${esc(t('textbookLibrary'))}</h3>
+      <p class="sub" style="max-width:620px;margin-bottom:0">Find educational books and learning materials for your subjects.</p>
+    </section>
+    <div class="panel">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        ${sel('tbfLevel', tbLevelF, [['ALL', 'All levels'], ['OL', 'O/L'], ['AL', 'A/L']], 'Level')}
+        ${sel('tbfSubject', tbSubjectF, [['ALL', 'All subjects'], ...subjects.map(s => [s, s])], 'Subject')}
+        ${sel('tbfGrade', tbGradeF, [['ALL', 'All grades'], ...grades.map(g => [g, g])], 'Grade')}
+        ${sel('tbfLang', tbLangF, [['ALL', 'All languages'], ['English', 'English'], ['සිංහල', 'සිංහල'], ['தமிழ்', 'தமிழ்']], 'Language')}
+      </div>
+    </div>
+    ${filtered.length ? `<div class="syl-grid">${filtered.map(book => `
+      <article class="panel syl-card">
+        <div class="tb-cover" style="background:linear-gradient(150deg, ${esc(book.color || '#1769D2')}, var(--bg2))">
+          <span class="tb-cover-fb">${esc(book.fb || '📖')}</span><span class="chip ${book.status === 'available' ? 'low' : 'high'}">${book.status === 'available' ? 'Available' : 'Not yet available'}</span>
+        </div>
+        <div class="syl-card-body">
+          <h3 style="margin-bottom:4px">${esc(book.title)}</h3>
+          <p class="sub" style="margin-bottom:0">${esc(book.kind)} · ${esc(book.pages || '')}${book.pages ? ' pages' : ''}</p>
+          <dl class="syl-meta">
+            <div><dt>Subject</dt><dd>${esc(book.subject)}</dd></div>
+            <div><dt>Level · Grade</dt><dd>${esc(book.levelLabel)} · ${esc(book.grade)}</dd></div>
+            <div><dt>Publisher</dt><dd>${esc(book.publisher)}</dd></div>
+            <div><dt>Language · Year</dt><dd>${esc(book.language)} · ${book.year || '—'}</dd></div>
+          </dl>
+          <div class="syl-actions">
+            ${book.status === 'available'
+              ? `<button type="button" class="btn btn-primary btn-sm" data-action="tb-open" data-id="${esc(book.id)}">Read Online</button>
+                 <a class="btn btn-ghost btn-sm" href="${esc(book.file)}" download>⬇ Download</a>`
+              : '<span class="micro" style="margin:0">Textbook not yet available.</span>'}
+            <a class="btn btn-ghost btn-sm" href="${esc(book.sourceUrl)}" target="_blank" rel="noopener">Details / source ↗</a>
+          </div>
+        </div>
+      </article>`).join('')}</div>`
+      : '<div class="panel"><p class="empty">Textbook not yet available.</p><p class="sub">No authorized textbook matches these filters yet. New NIE publications are added here only after verification.</p></div>'}
+    <p class="micro" style="margin-top:10px">All books here are official National Institute of Education publications, preserved unmodified. Textbooks are learning material — syllabuses (in the Syllabus Library) describe what to learn.</p>`;
+  }
+  function achievementsPanelHtml() {
+    return `<div class="panel"><h3>🏆 ${esc(t('achievements'))}</h3>
       <div class="pet-grid">${C.ACHIEVEMENT_DEFS.map(a => {
         const got = state.achievements[a.id];
         return `<div class="panel pet-outfit" style="margin:0"><b>${got ? '🏅' : '🔒'} ${esc(a.name)}</b>
           <p class="sub" style="margin:4px 0 0">${esc(a.desc)}${got ? '<br>Earned ' + esc(got.date || '') : ''}</p></div>`;
       }).join('')}</div>
     </div>`;
+  }
+  function vAchievements() {
+    C.ensureLearningState(state);
+    const lvl = C.levelForXp(state.xp.total);
+    return `<div class="panel photo-band photo-night"><h3 style="margin-top:0">🏆 ${esc(t('achievements'))}</h3>
+      <p class="sub" style="margin-bottom:8px">Badges you earn from real study activity — daily revision, streaks and growing with your pet. Missing a day never takes anything away.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip low">Level ${lvl}</span><span class="chip warn">${state.xp.total} XP</span><span class="chip">${Object.keys(state.achievements).length}/${C.ACHIEVEMENT_DEFS.length} earned</span></div></div>
+    ${achievementsPanelHtml()}
+    <div class="panel"><button type="button" class="btn btn-primary btn-sm" data-nav="daily">⚡ Continue daily revision →</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-nav="pet" style="margin-left:8px">🐾 Visit your pet</button></div>`;
   }
 
   function vTasks() {
@@ -1565,10 +1762,51 @@
     </div>`;
   }
 
+  function mySubjectsHtml() {
+    const q = mySearchQ.trim().toLowerCase();
+    const topicVisible = tp => {
+      const st = C.topicStatus(tp);
+      if (myFilter === 'completed' && st !== 'completed') return false;
+      if (myFilter === 'inprogress' && st !== 'learning') return false;
+      if (myFilter === 'remaining' && !(st === 'not-started' || st === 'needs-revision')) return false;
+      if (q && !String(tp.title || '').toLowerCase().includes(q)) return false;
+      return true;
+    };
+    const active = state.subjects.filter(s => !s.deselected);
+    const html = active.map(s => {
+      const p = C.syllabusProgress(state, s.id);
+      const units = state.syllabus.filter(u => u.subjectId === s.id);
+      const allTopics = units.flatMap(u => u.topics || []);
+      const comp = allTopics.filter(x => C.topicStatus(x) === 'completed').length;
+      const inp = allTopics.filter(x => C.topicStatus(x) === 'learning').length;
+      const rem = Math.max(0, allTopics.length - comp - inp);
+      return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h3><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</h3>
+        <span><span class="chip">${p.pct}% ${esc(t('progress'))}</span> <span class="chip low">✓ ${comp}</span> <span class="chip warn">◐ ${inp}</span> <span class="chip">${rem} left</span> <button type="button" class="icon-btn" data-action="subject-deselect" data-id="${s.id}" title="Remove from My Syllabus (progress is kept)">− Remove</button> <button type="button" class="icon-btn" data-action="subject-del" data-id="${s.id}">🗑 ${esc(t('delete'))}</button></span></div>
+        <div class="progress" style="margin:12px 0 18px"><span style="width:${p.pct}%"></span></div>
+        ${units.length ? units.map(u => {
+          const vis = (u.topics || []).filter(topicVisible);
+          if ((myFilter !== 'all' || q) && !vis.length) return '';
+          return `<b>${esc(u.title)}</b> <button type="button" class="icon-btn" data-action="unit-del" data-id="${u.id}">🗑</button>
+          ${(vis.length ? vis : (u.topics || [])).map(tp => `<div class="item ${tp.done ? 'done' : ''}" style="margin-top:8px"><input type="checkbox" class="check" data-change-topic="${tp.id}" data-unit="${u.id}" ${tp.done ? 'checked' : ''} /><span class="grow title">${esc(tp.title)}</span><span class="chip">${C.topicStatus(tp) === 'completed' ? '☑ Completed' : C.topicStatus(tp) === 'learning' ? '◐ In Progress' : '☐ Not Started'}</span><button type="button" class="icon-btn" data-action="topic-del" data-unit="${u.id}" data-id="${tp.id}">🗑</button></div>`).join('') || '<p class="sub">No topics match.</p>'}`;
+        }).join('') : '<p class="sub">Add a unit above to start tracking this subject.</p>'}
+      </div>`;
+    }).join('') || '<div class="panel"><p class="empty">No subjects in My Syllabus yet — add one above, or pick subjects in the Curriculum Hub.</p></div>';
+    const deselected = state.subjects.filter(s => s.deselected);
+    const deHtml = deselected.length ? `<div class="panel"><h3>Removed from My Syllabus</h3><p class="sub">Your progress on these is preserved — add a subject back anytime.</p>${deselected.map(s => `<div class="item"><span class="pill-dot" style="background:${esc(s.color)}"></span><span class="grow">${esc(s.name)}</span><button type="button" class="btn btn-ghost btn-sm" data-action="subject-reactivate" data-id="${s.id}">Add back</button></div>`).join('')}</div>` : '';
+    return html + deHtml;
+  }
   function vSyllabus() {
     const unitOpts = state.syllabus.map(u => `<option value="${u.id}">${esc(subj(u.subjectId))} — ${esc(u.title)}</option>`).join('');
+    let lastStudiedTopic = null;
+    state.syllabus.forEach(u => (u.topics || []).forEach(tp => { if (tp.lastStudied && (!lastStudiedTopic || tp.lastStudied > lastStudiedTopic.tp.lastStudied)) lastStudiedTopic = { tp, u }; }));
     return `
-    <div class="panel" id="subjectsPanel"><h3>🎨 ${esc(t('addSubject'))}</h3><p class="sub">${esc(t('subjectName'))}</p>
+    <div class="panel" id="subjectsPanel"><h3>📚 ${esc(t('mySyllabus'))}</h3><p class="sub">Only your selected subjects live here. Removing a subject keeps all its progress safe.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <label style="flex:1 1 220px;margin:0">🔍 <input type="search" id="mySearch" value="${esc(mySearchQ)}" placeholder="Search topics…" aria-label="Search topics" /></label>
+        ${[['all', 'All'], ['completed', '☑ Completed'], ['inprogress', '◐ In Progress'], ['remaining', '☐ Remaining']].map(([v, l]) => `<button type="button" class="chip ${myFilter === v ? 'warn' : ''}" data-action="my-filter" data-val="${v}" style="cursor:pointer;border:1px solid var(--border)">${l}</button>`).join('')}
+      </div>
+      ${lastStudiedTopic ? `<p class="micro" style="margin-top:0">▶ Continue from: <b>${esc(lastStudiedTopic.u.title)} — ${esc(lastStudiedTopic.tp.title)}</b> <span>(${esc(lastStudiedTopic.tp.lastStudied)})</span></p>` : ''}
+      <h3 style="font-size:1rem;margin-top:0">🎨 ${esc(t('addSubject'))}</h3>
       <form id="subjectForm" class="inline-form">
         <label>${esc(t('subjectName'))}<input type="text" name="name" required placeholder="History" /></label>
         <label style="max-width:110px">Color<input type="color" name="color" value="#22d3ee" /></label>
@@ -1581,16 +1819,7 @@
       </form>
       ${state.syllabus.length ? `<form id="topicForm" class="inline-form"><label>${esc(t('addUnit'))}<select name="unitId">${unitOpts}</select></label><label>${esc(t('topicTitle'))}<input type="text" name="title" required placeholder="Mitochondria" /></label><button class="btn btn-ghost" type="submit">+ ${esc(t('addTopic'))}</button></form>` : ''}
     </div>
-    ${state.subjects.map(s => {
-      const p = C.syllabusProgress(state, s.id);
-      const units = state.syllabus.filter(u => u.subjectId === s.id);
-      return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h3><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</h3>
-        <span><span class="chip">${p.pct}% ${esc(t('progress'))}</span> <button type="button" class="icon-btn" data-action="subject-del" data-id="${s.id}">🗑 ${esc(t('delete'))}</button></span></div>
-        <div class="progress" style="margin:12px 0 18px"><span style="width:${p.pct}%"></span></div>
-        ${units.length ? units.map(u => `<b>${esc(u.title)}</b> <button type="button" class="icon-btn" data-action="unit-del" data-id="${u.id}">🗑</button>
-          ${(u.topics || []).map(tp => `<div class="item ${tp.done ? 'done' : ''}" style="margin-top:8px"><input type="checkbox" class="check" data-change-topic="${tp.id}" data-unit="${u.id}" ${tp.done ? 'checked' : ''} /><span class="grow title">${esc(tp.title)}</span><button type="button" class="icon-btn" data-action="topic-del" data-unit="${u.id}" data-id="${tp.id}">🗑</button></div>`).join('') || '<p class="sub">No topics yet.</p>'}`).join('') : '<p class="sub">Add a unit above to start tracking this subject.</p>'}
-      </div>`;
-    }).join('') || '<div class="panel"><p class="empty">Add your first subject above ^</p></div>'}`;
+    <div id="mySubjectsList">${mySubjectsHtml()}</div>`;
   }
 
   const notesListHtml = () => {
@@ -1895,6 +2124,9 @@
     else if (act === 'cal-today') { calOffset = 0; selectedDay = todayISO(); renderView(); return; }
     else if (act === 'cal-clear') { selectedDay = null; renderView(); return; }
     else if (act === 'cal-day') { selectedDay = el.dataset.day; renderView(); return; }
+    else if (act === 'my-filter') { myFilter = el.dataset.val || 'all'; renderView(); return; }
+    else if (act === 'subject-deselect') { const s = state.subjects.find(x => x.id === id); if (s) { s.deselected = true; save(); renderView(); toast('Removed from My Syllabus — progress kept safe.'); } return; }
+    else if (act === 'subject-reactivate') { const s = state.subjects.find(x => x.id === id); if (s) { delete s.deselected; save(); renderView(); } return; }
     else if (act === 'subject-del') {
       if (!confirm('Delete this subject and its syllabus units? Tasks/notes keep their text but lose the subject link.')) return;
       state.subjects = state.subjects.filter(s => s.id !== id);
@@ -1907,7 +2139,8 @@
     else if (act === 'note-pin') { const n = state.notes.find(x => x.id === id); if (n) n.pinned = !n.pinned; }
     else if (act === 'recent-note') { editingNoteId = id; showView('notes', 'lab'); return; }
     else if (act === 'onboarding-skip') { state.profile = Object.assign({}, state.profile || {}, { complete: true }); hideOnboarding(); save(); return; }
-    else if (act === 'hub-level') { hubLevel = el.dataset.level; hubCategory = ''; renderView(); return; }
+    else if (act === 'hub-level') { hubLevel = el.dataset.level; hubCategory = ''; hubStream = ''; renderView(); return; }
+    else if (act === 'hub-streamval') { hubStream = el.dataset.val || ''; renderView(); return; }
     else if (act === 'hub-cat') { hubCategory = el.dataset.cat || ''; renderView(); return; }
     else if (act === 'hub-add') {
       const cat = window.SB_Curriculum && SB_Curriculum.byId[el.dataset.slug];
@@ -1967,6 +2200,32 @@
     else if (act === 'profile-logout') { closePops(); logout(); return; }
     else if (act === 'lib-open') { openDocId = id; renderView(); window.scrollTo({ top: 0 }); return; }
     else if (act === 'lib-back') { openDocId = null; pdfToken++; renderView(); return; }
+    else if (act === 'tb-open') { openBookId = id; renderView(); window.scrollTo({ top: 0 }); return; }
+    else if (act === 'tb-back') { openBookId = null; pdfToken++; renderView(); return; }
+    else if (act === 'official-cycle') {
+      const subjectKey = el.dataset.subject;
+      const itemKey = el.dataset.item || '';
+      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[subjectKey] : null;
+      const parts = itemKey.split('/');
+      const unit = struct && (struct.units || []).find(u => u.id === parts[0]);
+      const topic = unit && (unit.topics || []).find(t => t.id === parts[1]);
+      if (!unit || !topic) return;
+      const order = ['not-started', 'learning', 'completed'];
+      const cur = officialDisplayStatus(subjectKey, itemKey, struct);
+      const curIdx = order.indexOf(cur === 'needs-revision' ? 'learning' : cur);
+      const next = order[(curIdx + 1) % order.length];
+      const meta = { topicTitle: topic.title, unitTitle: unit.title };
+      C.setOfficialProgress(state, subjectKey, itemKey, next, meta);
+      if (parts.length === 2 && topic.subtopics && topic.subtopics.length) {
+        topic.subtopics.forEach(s2 => C.setOfficialProgress(state, subjectKey, itemKey + '/' + s2.id, next, meta));
+      } else if (parts.length === 3) {
+        const sts = topic.subtopics.map(s2 => C.officialItemStatus(state, subjectKey, parts[0] + '/' + parts[1] + '/' + s2.id));
+        const derived = sts.every(s => s === 'completed') ? 'completed' : sts.every(s => s === 'not-started') ? 'not-started' : 'learning';
+        C.setOfficialProgress(state, subjectKey, parts[0] + '/' + parts[1], derived, meta);
+      }
+      save(); renderView();
+      return;
+    }
     else if (act === 'daily-hint') {
       const chH = C.peekDailyChallenge(state);
       const slotH = chH && chH.slots.find(s => s.subject === el.dataset.subject);
@@ -2152,6 +2411,14 @@
     if (topicId) { const u = state.syllabus.find(v => v.id === e.target.dataset.unit); const tp = u && u.topics.find(v => v.id === topicId); if (tp) tp.done = e.target.checked; save(); renderView(); return; }
     if (e.target.id === 'ovPeriod') { ovPeriod = e.target.value === 'last' ? 'last' : 'this'; renderView(); return; }
     if (e.target.id === 'hubStream') { hubStream = e.target.value; renderView(); return; }
+    if (e.target.id === 'libLevelSel') { libLevelF = e.target.value; renderView(); return; }
+    if (e.target.id === 'libStreamSel') { libStreamF = e.target.value; renderView(); return; }
+    if (e.target.id === 'libSubjectSel') { libSubjectF = e.target.value; renderView(); return; }
+    if (e.target.id === 'libVersionSel') { libVersionF = e.target.value; renderView(); return; }
+    if (e.target.id === 'tbfLevel') { tbLevelF = e.target.value; renderView(); return; }
+    if (e.target.id === 'tbfSubject') { tbSubjectF = e.target.value; renderView(); return; }
+    if (e.target.id === 'tbfGrade') { tbGradeF = e.target.value; renderView(); return; }
+    if (e.target.id === 'tbfLang') { tbLangF = e.target.value; renderView(); return; }
     const hubStatusEl = e.target.closest ? e.target.closest('[data-change-topic-status]') : null;
     if (hubStatusEl) {
       const u = state.syllabus.find(x => x.id === hubStatusEl.dataset.unit);
@@ -2184,6 +2451,12 @@
     if (e.target.id === 'hubSearch') {
       hubSearchQ = e.target.value;
       const grid = $('#hubGrid'); if (grid) grid.innerHTML = hubCardsHtml();
+      if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (err) {} }
+      return;
+    }
+    if (e.target.id === 'mySearch') {
+      mySearchQ = e.target.value;
+      const list = $('#mySubjectsList'); if (list) list.innerHTML = mySubjectsHtml();
       if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (err) {} }
       return;
     }

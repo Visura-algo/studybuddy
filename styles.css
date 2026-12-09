@@ -373,6 +373,19 @@ details.chap summary::-webkit-details-marker{display:none}
 .pet-pick-emoji{font-size:2.8rem;line-height:1.2}
 .pet-outfit{text-align:center}
 .pet-outfit .btn{margin-top:2px}
+#sideNav{overflow-y:auto;min-height:0;flex:1}
+.tri-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-weight:700;font-size:.82rem;min-height:36px;flex:none}
+.tri-btn span{font-size:1rem;line-height:1}
+.tri-btn.st-completed{border-color:var(--good);color:var(--good)}
+.tri-btn.st-learning,.tri-btn.st-needs-revision{border-color:var(--warn);color:var(--warn)}
+.official-box{border:1px solid var(--glass-border);border-radius:14px;padding:16px;margin:14px 0;background:var(--bg2)}
+.official-box .sub-chap{margin:6px 0 6px 14px;border:1px solid var(--border);border-radius:12px;padding:8px 12px}
+.official-box .sub-chap>summary{display:flex;align-items:center;gap:10px;cursor:pointer}
+.sub-row{margin-left:26px;border-left:3px solid var(--border);padding-left:10px}
+.photo-reading{background:var(--photo-scrim),url('assets/images/reading-room.jpg') center/cover no-repeat,var(--card)}
+.tb-cover{height:150px;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff}
+.tb-cover-fb{font-size:2.6rem;line-height:1;align-self:flex-start}
+.panel-learning{margin-bottom:18px}
 .motivation{grid-column:span 3;display:flex;flex-direction:column;gap:10px;background:var(--photo-scrim-strong),url('assets/images/quote-landscape.jpg') center/cover no-repeat,var(--card);border-color:var(--border)}
 .motivation p{color:var(--muted)}
 .quote-panel{gap:8px}
@@ -440,6 +453,9 @@ details.chap summary::-webkit-details-marker{display:none}
   .quote-panel{flex-direction:column;align-items:stretch}
   .panel-pet{order:6}
   .panel-ach{order:7}
+  .panel-learning{order:2;margin-bottom:0}
+  #viewRoot>.ov-row{order:3}
+  #viewRoot>.dash-main{order:4}
   .pet3d{height:240px}
   .pet-widget{align-items:flex-start}
   .motivation .btn{margin-left:auto;flex:none}
