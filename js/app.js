@@ -1544,7 +1544,7 @@
       petThree = { mode: evolved ? 'evolve' : 'idle', until: Date.now() + (evolved ? 3000 : 0), raf: 0, renderer, parts: built.parts, group: built.group };
       const clock = new THREEglobal.Clock();
       const tick = () => {
-        if (!el.isConnected) { cancelAnimationFrame(petThree.raf); try { renderer.dispose(); } catch (e) {} return; }
+        if (!el.isConnected || !state || !state.xp) { cancelAnimationFrame(petThree.raf); try { renderer.dispose(); } catch (e) {} return; }
         petThree.raf = requestAnimationFrame(tick);
         const t = clock.getElapsedTime();
         const g = built.group, P = built.parts;
