@@ -3,7 +3,7 @@
 Offline-first study platform for students — **English · සිංහල · தமிழ்** — dark & light themes.
 No paid services. Cloud accounts (Supabase) are connected — sign up once, use it on any device.
 
-🌐 **Live website: https://visura-algo.github.io/studyx/**
+🌐 **Live website: https://visura-algo.github.io/studybuddy/**
 
 ## Run it (30 seconds)
 

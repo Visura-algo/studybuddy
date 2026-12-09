@@ -78,8 +78,8 @@ Evolve the existing vanilla app (no framework rewrite yet): StudyBuddy branding/
 grouped Lucide nav, redesigned dashboard, onboarding, real Focus timer, separate `home.html`
 public homepage. Liquid-glass tokens applied via `.panel/.glass/.glass-strong` without forcing
 layouts. Timer text must fit inside the ring (measured). Implemented + tested LOCALLY only —
-no push/deploy until owner approves publishing (spec Part 18). GitHub repo still named `studyx`
-until that approved deployment renames it to `studybuddy`.
+no push/deploy until owner approves publishing (spec Part 18). Deployed 2026-12-10 on owner
+approval ("deploy"); GitHub repo renamed `studyx` → `studybuddy` for the clean Pages address.
 
 ## D13 · Cloud AI via server proxy — users never enter a key (owner request, Session 2)
 Embedding a Groq key in frontend code would leak it to anyone viewing page source (quota abuse,

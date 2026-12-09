@@ -27,7 +27,7 @@
   100 conversations × 3 turns (greeting cycled Hi/Hello/Hey/Ayubowan/Vanakkam → topic → follow-up,
   20 topics/subject): 87/100 → **100/100 conversations, 300/300 turns**. Watchable at
   `tutor-conversations.html`. SW cache v8.
-- **UI/UX redesign + Focus Centre liquid-glass repair (local, NOT yet deployed):** StudyBuddy rebrand
+- **UI/UX redesign + Focus Centre liquid-glass repair (DEPLOYED 2026-12-10, repo renamed to `studybuddy`):** StudyBuddy rebrand
   (SVG graduation-cap logo, spec colour tokens), grouped sidebar with Lucide icons + AI card,
   redesigned dashboard (hero goal ring, goals, weekly activity + log-session, subject progress,
   upcoming, recent materials, quick actions), onboarding (level/language/subjects), Focus Centre

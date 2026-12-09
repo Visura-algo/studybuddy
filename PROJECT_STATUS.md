@@ -40,9 +40,9 @@ for later. Local/demo mode is still the offline fallback.
 - Extension→app sync: captures stored locally in extension; needs cloud sync release for 1-click push
 
 ## Next unfinished task
-1. **Owner approval to deploy the local UI redesign** (StudyBuddy branding, liquid-glass Focus Centre,
-   grouped nav, dashboard, onboarding, public homepage) — implemented + tested locally, commit on
-   `main` ahead of origin, NOT pushed (spec Part 18 gate). See `EXISTING_PROJECT_AUDIT.md` + `DESIGN.md`.
+1. **UI redesign DEPLOYED 2026-12-10** (StudyBuddy branding, liquid-glass Focus Centre, grouped nav,
+   dashboard, onboarding, public homepage) — repo renamed to `studybuddy`, live at
+   https://visura-algo.github.io/studybuddy/ . See `EXISTING_PROJECT_AUDIT.md` + `DESIGN.md`.
 2. Website polish from owner feedback on the redesign screenshots (run it: `npm start` → http://localhost:8000)
 3. _Deferred until owner re-opens:_ extension sync, Capacitor native builds
 
