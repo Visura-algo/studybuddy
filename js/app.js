@@ -139,6 +139,51 @@
     clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 3800);
   }
 
+  /* ---------- daily quote (device preference, like theme; synced across tabs via storage events) ---------- */
+  const QUOTE_KEY = 'sb_quote_pref_v1';
+  let quoteMem = null, quoteState = null;
+  function writeQuoteState(st) {
+    quoteState = st; quoteMem = st;
+    try { localStorage.setItem(QUOTE_KEY, JSON.stringify(st)); } catch (e) { /* in-memory fallback keeps this session working */ }
+    return st;
+  }
+  function loadQuoteState() {
+    let stored = null;
+    try { const raw = localStorage.getItem(QUOTE_KEY); stored = raw ? JSON.parse(raw) : quoteMem; } catch (e) { stored = quoteMem; }
+    const resolved = C.resolveQuoteState(stored, C.localDateKey(new Date()));
+    const changed = !stored || stored.quoteId !== resolved.quoteId || stored.rotationDate !== resolved.rotationDate || !!stored.manual !== resolved.manual;
+    quoteState = (!changed && stored && stored.updatedAt) ? Object.assign({}, resolved, { updatedAt: stored.updatedAt }) : resolved;
+    if (changed) writeQuoteState(quoteState);
+    return quoteState;
+  }
+  function quoteCardHTML(q) {
+    return `<div class="quote-head"><span class="eyebrow">Daily quote</span>`
+      + `<button type="button" class="quote-refresh" data-action="quote-refresh" aria-label="Show another quote" title="Show another quote"><i data-lucide="refresh-cw">↻</i></button></div>`
+      + `<blockquote class="quote-text">&ldquo;${esc(q.text)}&rdquo;</blockquote>`
+      + (q.author ? `<p class="quote-author">— ${esc(q.author)}</p>` : '');
+  }
+  function updateQuoteCardDom(animate) {
+    const card = $('.quote-panel');
+    if (!card || !quoteState) return;
+    if (animate) card.classList.add('quote-updating');
+    card.innerHTML = quoteCardHTML(quoteState);
+    if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
+    if (animate) setTimeout(() => card.classList.remove('quote-updating'), 550);
+  }
+  function refreshQuote() {
+    const cur = loadQuoteState();
+    writeQuoteState(C.manualQuoteState(cur, C.localDateKey(new Date()), Math.random));
+    updateQuoteCardDom(true);
+  }
+  function checkQuoteDay() {
+    if (!quoteState || quoteState.rotationDate !== C.localDateKey(new Date())) { loadQuoteState(); updateQuoteCardDom(false); }
+  }
+  window.addEventListener('storage', e => {
+    if (e.key !== QUOTE_KEY && e.key !== null) return;
+    loadQuoteState();
+    updateQuoteCardDom(false);
+  });
+
   /* ---------- auth ---------- */
   function enterApp(email, freshState) {
     state = freshState || loadState(email) || C.blankState(accounts()[email] ? { name: accounts()[email].name, email } : { name: 'Student', email });
@@ -150,6 +195,7 @@
     applySettings(); renderNav(); showView('dashboard'); save();
     checkReminders();
     if (!window.__sbRemindTimer) window.__sbRemindTimer = setInterval(checkReminders, 60000);
+    if (!window.__sbQuoteTimer) window.__sbQuoteTimer = setInterval(checkQuoteDay, 60000);
     maybeShowOnboarding();
   }
   function logout() {
@@ -631,6 +677,7 @@
       const when = dl.date === today ? t('todayTasks') : dl.date;
       return `<div class="dl-row"><span class="tl-dot" style="background:${dotColor}"></span><div class="grow"><b>${esc(tk.title)}</b><small>${esc(subj(tk.subjectId))} · ${esc(when)}${dl.time ? ' · ' + esc(dl.time) : ''}</small></div>${st === 'overdue' ? `<span class="chip high">${esc(t('overdue'))}</span>` : st === 'due-today' ? `<span class="chip warn">${esc(t('todayTasks'))}</span>` : ''}</div>`;
     };
+    const dailyQuote = loadQuoteState();
     return `
     <section class="hero-panel glass welcome-band">
       <div>
@@ -731,11 +778,7 @@
           <button type="button" class="qt-btn qt-mobile" data-nav="analytics"><i data-lucide="trending-up">📊</i>${esc(t('analytics'))}</button>
         </div>
       </div>
-      <div class="panel motivation">
-        <span class="mot-trophy"><i data-lucide="trophy">🏆</i></span>
-        <div class="mot-copy"><h3>${esc(t('motivationTitle'))}</h3><p>${esc(t('motivationText'))}</p></div>
-        <button type="button" class="btn btn-primary btn-sm" data-nav="focus">${esc(t('keepStudying'))} →</button>
-      </div>
+      <div class="panel motivation quote-panel" aria-label="Daily motivational quote">${quoteCardHTML(dailyQuote)}</div>
     </div>`;
   }
   function vTasks() {
@@ -1180,6 +1223,7 @@
       return;
     }
     else if (act === 'profile-logout') { closePops(); logout(); return; }
+    else if (act === 'quote-refresh') { refreshQuote(); return; }
     else if (act === 'dash-continue') {
       selectedHubSlug = el.dataset.slug || '';
       if (selectedHubSlug) showView('curriculum', '');

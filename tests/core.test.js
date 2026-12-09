@@ -186,4 +186,57 @@ check('cloud sanitiser strips manual Supabase URL/key from synced state', () => 
   assert.strictEqual(clean.notes.length, s.notes.length);
 });
 
+check('daily quote: local-day key is stable all day and never repeats back-to-back', () => {
+  assert.strictEqual(C.localDateKey(new Date(2026, 11, 10, 0, 1)), '2026-12-10');
+  assert.strictEqual(C.localDateKey(new Date(2026, 11, 10, 23, 59)), '2026-12-10'); // local time, not UTC
+  assert.strictEqual(C.localDateKey(new Date(2026, 0, 5, 9, 0)), '2026-01-05');
+  const q1 = C.quoteForDateKey('2026-12-10');
+  assert.deepStrictEqual(C.quoteForDateKey('2026-12-10'), q1); // same throughout the day
+  let prev = null;
+  for (let i = 0; i < 90; i++) {
+    const d = new Date(Date.UTC(2026, 0, 1 + i));
+    const key = d.toISOString().slice(0, 10);
+    const q = C.quoteForDateKey(key);
+    assert.ok(C.QUOTES.some(x => x.id === q.id), key);
+    if (prev) assert.notStrictEqual(q.id, prev, 'consecutive-day repeat at ' + key);
+    prev = q.id;
+  }
+  const seen = new Set();
+  for (let i = 0; i < C.QUOTES.length; i++) seen.add(C.quoteForDateKey(new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)).id);
+  assert.strictEqual(seen.size, C.QUOTES.length); // a full cycle visits every quote
+});
+
+check('quote persistence: manual pick survives the day, resets next day, invalid data falls back', () => {
+  const today = '2026-12-10';
+  const scheduled = C.resolveQuoteState(null, today);
+  assert.strictEqual(scheduled.quoteId, C.quoteForDateKey(today).id);
+  assert.strictEqual(scheduled.manual, false);
+  assert.strictEqual(scheduled.rotationDate, today);
+  // manual refresh: always different, keeps the day's rotation date, marks manual
+  [0, 0.25, 0.5, 0.999].forEach(r => {
+    const m = C.manualQuoteState(scheduled, today, () => r);
+    assert.notStrictEqual(m.quoteId, scheduled.quoteId);
+    assert.strictEqual(m.rotationDate, today);
+    assert.strictEqual(m.manual, true);
+    const kept = C.resolveQuoteState(m, today); // survives reloads within the day
+    assert.strictEqual(kept.quoteId, m.quoteId);
+    assert.strictEqual(kept.manual, true);
+    assert.strictEqual(kept.text, (C.QUOTES.find(q => q.id === m.quoteId) || {}).text);
+  });
+  // next day: manual status resets to that day's scheduled quote
+  const nextDay = C.resolveQuoteState(C.manualQuoteState(scheduled, today, () => 0), '2026-12-11');
+  assert.strictEqual(nextDay.quoteId, C.quoteForDateKey('2026-12-11').id);
+  assert.strictEqual(nextDay.manual, false);
+  assert.strictEqual(nextDay.rotationDate, '2026-12-11');
+  // invalid stored data never breaks resolution
+  ['garbage', 42, {}, { quoteId: 'nope', rotationDate: today }, { quoteId: scheduled.quoteId }].forEach(bad => {
+    const r = C.resolveQuoteState(bad, today);
+    assert.strictEqual(r.quoteId, C.quoteForDateKey(today).id);
+    assert.strictEqual(r.manual, false);
+  });
+  // nextQuote excludes the current quote for any random value
+  assert.notStrictEqual(C.nextQuote(scheduled.quoteId, () => 0).id, scheduled.quoteId);
+  assert.notStrictEqual(C.nextQuote(scheduled.quoteId, () => 0.99999).id, scheduled.quoteId);
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);

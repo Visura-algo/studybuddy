@@ -64,3 +64,14 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
   gradient underline, focus-visible states retained; destinations unchanged.
 - Liquid glass extended to homepage nav, dashboard-preview browser frame (sheen + blur),
   feature/step/pricing/FAQ cards. Layout, routes and all functionality preserved.
+
+## Background images & daily quote (owner spec)
+- Real photos (Unsplash, resized/compressed locally under `assets/images/`) are used selectively:
+  homepage hero (library), dashboard welcome band (study desk), quote card (landscape) — always
+  under a theme-aware ocean scrim (`--photo-scrim`), with the existing card colour as fallback.
+  Functional areas (planner, analytics, forms) stay clean; images are SW-precached for offline use.
+- The dashboard motivation card is now the Daily Quote card: one quote per local calendar day
+  (deterministic cycle in `store.js`, never the same two days running), authors only where well
+  documented. The ↻ button picks a different quote, saves it for the day (`sb_quote_pref_v1`,
+  in-memory fallback if storage is unavailable) without changing the day's rotation date, and
+  the `storage` event syncs the choice to other open tabs. Rotation resets at local midnight.

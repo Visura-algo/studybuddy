@@ -60,6 +60,12 @@
   quick-action cards, 4-item bottom nav Home/Syllabus/Revision/Settings). Real notifications panel
   (overdue/due-today/exams/cards/weak topics), profile menu, Ctrl+K search, 3-way Light/Dark/System
   themes with flash-free init. Existing views/data preserved. SW cache v17 pending deploy.
+- **Background images + daily quote (owner request):** real photos on the homepage hero, dashboard
+  welcome band and quote card under theme-aware ocean scrims (local files, SW-precached, card-colour
+  fallback); motivation card becomes a Daily Quote card — one quote per local day (no back-to-back
+  repeats, authors only where verified), ↻ refresh saved for the day without changing the rotation
+  date, cross-tab sync via `storage` events, invalid-storage fallback. Light theme aligned to the
+  ocean palette (#1769D2/#00B8D9). Core tests 15/15. SW cache v20.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

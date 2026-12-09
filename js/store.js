@@ -494,6 +494,69 @@
     return dl.date < td ? 'overdue' : dl.date === td ? 'due-today' : 'upcoming';
   }
 
+  /* ---------------- Daily motivational quotes ----------------
+     Pure logic only (no DOM/localStorage here): the app shell persists the
+     resolved state. Authors are shown only where attribution is well
+     documented; everything else is intentionally authorless. */
+  const QUOTES = [
+    { id: 'small-things', text: 'Great things are done by a series of small things brought together.', author: 'Vincent van Gogh' },
+    { id: 'getting-ahead', text: 'The secret of getting ahead is getting started.', author: '' },
+    { id: 'future-today', text: 'Your future is created by what you do today.', author: '' },
+    { id: 'discipline', text: 'Discipline is choosing what you want most over what you want now.', author: '' },
+    { id: 'small-progress', text: 'Small progress is still progress.', author: '' },
+    { id: 'process', text: 'Focus on the process, not just the result.', author: '' },
+    { id: 'dream-big', text: 'Dream big. Start small. Act now.', author: '' },
+    { id: 'shoulders', text: 'If I have seen further it is by standing on the shoulders of Giants.', author: 'Isaac Newton' },
+    { id: 'fear-understand', text: 'Nothing in life is to be feared; it is only to be understood.', author: 'Marie Curie' },
+    { id: 'cant-take-away', text: 'The beautiful thing about learning is that nobody can take it away from you.', author: 'B.B. King' },
+    { id: 'education-weapon', text: 'Education is the most powerful weapon which you can use to change the world.', author: 'Nelson Mandela' },
+    { id: 'accept-failure', text: "I can accept failure — everyone fails at something. But I can't accept not trying.", author: 'Michael Jordan' },
+    { id: 'imagination', text: 'We suffer more often in imagination than in reality.', author: 'Seneca' },
+    { id: 'never-exhausts', text: 'Learning never exhausts the mind.', author: '' }
+  ];
+  function localDateKey(d) { // local calendar day (user timezone), not UTC
+    const x = d instanceof Date ? d : new Date(d);
+    if (isNaN(x.getTime())) return '';
+    const p = n => String(n).padStart(2, '0');
+    return x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate());
+  }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function quoteForDateKey(key) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!m || !QUOTES.length) return QUOTES[0];
+    const dayNumber = Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5);
+    let step = 5; // coprime with the list length: every quote appears, never twice in a row
+    while (gcd(step, QUOTES.length) !== 1) step++;
+    const n = QUOTES.length;
+    return QUOTES[(((dayNumber * step + 7) % n) + n) % n];
+  }
+  function quoteStateFor(quote, rotationDate, manual) {
+    return { quoteId: quote.id, text: quote.text, author: quote.author || '', rotationDate, manual: !!manual, updatedAt: new Date().toISOString() };
+  }
+  function resolveQuoteState(stored, todayKey) {
+    const today = todayKey || localDateKey(new Date());
+    const valid = stored && typeof stored === 'object'
+      && QUOTES.some(q => q.id === stored.quoteId)
+      && stored.rotationDate === today;
+    if (valid) {
+      const q = QUOTES.find(x => x.id === stored.quoteId);
+      return quoteStateFor(q, today, !!stored.manual); // canonical text/author (self-healing)
+    }
+    return quoteStateFor(quoteForDateKey(today), today, false); // new day or invalid data -> scheduled quote
+  }
+  function nextQuote(currentId, rand) {
+    const pool = QUOTES.filter(q => q.id !== currentId);
+    if (!pool.length) return QUOTES[0];
+    const r = typeof rand === 'function' ? rand() : Math.random();
+    const i = Math.min(pool.length - 1, Math.max(0, Math.floor((isNaN(r) ? 0 : r) * pool.length)));
+    return pool[i];
+  }
+  function manualQuoteState(current, todayKey, rand) {
+    const today = todayKey || localDateKey(new Date());
+    const rotationDate = current && current.rotationDate === today ? current.rotationDate : today;
+    return quoteStateFor(nextQuote(current && current.quoteId, rand), rotationDate, true);
+  }
+
   /* Cloud copy of state: strip anything that must never leave the device
      (manual Supabase URL/key fields from Settings) before syncing. */
   function sanitizeForCloud(state) {
@@ -512,5 +575,6 @@
 
   return { uid, isoDay, hashPassword, validEmail, blankState, defaultSubjects, ensureDefaultSubjects, seedDemo, srsGrade, isDue,
            syllabusProgress, computeAnalytics, generateQuiz, sentences, summarizeText,
-           makeFlashcardsFromText, tutorAnswer, normalizeDeadline, taskDeadlineStatus, topicStatus, setTopicStatus, computeTopicStats, sanitizeForCloud, exportJSON, importJSON };
+           makeFlashcardsFromText, tutorAnswer, normalizeDeadline, taskDeadlineStatus, topicStatus, setTopicStatus, computeTopicStats, sanitizeForCloud, exportJSON, importJSON,
+           QUOTES, localDateKey, quoteForDateKey, resolveQuoteState, nextQuote, manualQuoteState };
 });
