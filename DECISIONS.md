@@ -84,6 +84,13 @@ Root swap (owner approved): `/` serves the public homepage, the app lives at `/a
 (same origin → localStorage/Supabase sessions preserved), manifest start_url points to the app,
 SW navigation cache is path-aware so homepage/app don't overwrite each other.
 
+## D15 · Launch readiness: password reset + privacy page (Session 3)
+Owner approved publishing after a readiness check. Added Supabase password-reset flow
+(forgot form → email link → recovery landing shows set-password form instead of auto-entering
+the app; recovery captured before supabase-js clears the URL) and a homepage Privacy section
+(honest data/AI/no-ads/export summary, contact via GitHub issues). Supabase Auth redirect
+allowlist must include the deployed /app.html URL (dashboard config, verified in QA).
+
 ## D13 · Cloud AI via server proxy — users never enter a key (owner request, Session 2)
 Embedding a Groq key in frontend code would leak it to anyone viewing page source (quota abuse,
 revocation). Instead: Supabase Edge Function `tutor-ai` (`supabase/functions/tutor-ai/index.ts`)

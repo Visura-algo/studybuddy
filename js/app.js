@@ -24,6 +24,7 @@
 
   /* ---------- cloud (Supabase) — optional; local-only mode if not configured ---------- */
   const SB_CFG = window.SB_CONFIG || {};
+  const SB_RECOVERY = location.hash.includes('type=recovery'); // capture before supabase-js parses/clears the URL
   let cloud = null, cloudUser = null, cloudTimer = null, suppressCloud = false;
   try {
     if (SB_CFG.supabaseUrl && SB_CFG.supabaseAnonKey && window.supabase) {
@@ -188,12 +189,55 @@
   }
 
   function initAuth() {
+    const setAuthMode = mode => {
+      $('#loginForm').classList.toggle('hidden', mode !== 'login');
+      $('#signupForm').classList.toggle('hidden', mode !== 'signup');
+      const ff = $('#forgotForm'); if (ff) ff.classList.toggle('hidden', mode !== 'forgot');
+      const nf = $('#newPassForm'); if (nf) nf.classList.toggle('hidden', mode !== 'newpass');
+      const tabsEl = $('.auth-tabs'); if (tabsEl) tabsEl.style.display = (mode === 'login' || mode === 'signup') ? '' : 'none';
+    };
     $$('.auth-tab').forEach(b => b.addEventListener('click', () => {
       $$('.auth-tab').forEach(x => x.classList.toggle('active', x === b));
-      const login = b.dataset.authTab === 'login';
-      $('#loginForm').classList.toggle('hidden', !login);
-      $('#signupForm').classList.toggle('hidden', login);
+      setAuthMode(b.dataset.authTab === 'login' ? 'login' : 'signup');
     }));
+    const forgotBtn = $('#forgotBtn');
+    if (forgotBtn) forgotBtn.addEventListener('click', () => setAuthMode('forgot'));
+    const forgotBack = $('#forgotBack');
+    if (forgotBack) forgotBack.addEventListener('click', () => {
+      $$('.auth-tab').forEach(x => x.classList.toggle('active', x.dataset.authTab === 'login'));
+      setAuthMode('login');
+    });
+    const forgotForm = $('#forgotForm');
+    if (forgotForm) forgotForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = val(e.target, 'email').toLowerCase();
+      const errEl = $('#forgotError'), msgEl = $('#forgotMsg');
+      if (errEl) errEl.textContent = ''; if (msgEl) msgEl.textContent = '';
+      if (!C.validEmail(email)) { if (errEl) errEl.textContent = 'Please enter a valid email address.'; return; }
+      if (!cloud) { if (errEl) errEl.textContent = 'Password reset works for cloud accounts (sign up above).'; return; }
+      const redirectTo = location.origin + location.pathname;
+      const { error } = await cloud.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) { if (errEl) errEl.textContent = error.message; return; }
+      if (msgEl) msgEl.textContent = '✓ If an account exists for ' + email + ', a reset link is on its way. Check your spam folder too.';
+    });
+    const newPassForm = $('#newPassForm');
+    if (newPassForm) newPassForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const pw = val(e.target, 'password');
+      const errEl = $('#newPassError');
+      if (pw.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; return; }
+      if (!cloud) { errEl.textContent = 'Password reset needs a cloud account.'; return; }
+      const { error } = await cloud.auth.updateUser({ password: pw });
+      if (error) { errEl.textContent = error.message; return; }
+      errEl.textContent = '';
+      history.replaceState(null, '', location.pathname);
+      const { data } = await cloud.auth.getSession();
+      setAuthMode('login');
+      if (data && data.session && data.session.user) {
+        const ok = await enterCloudApp(data.session.user);
+        if (ok) toast('🔐 Password updated — welcome back!');
+      }
+    });
     $('#loginForm').addEventListener('submit', async e => {
       e.preventDefault();
       const email = val(e.target, 'email').toLowerCase(), pass = val(e.target, 'password');
@@ -246,6 +290,7 @@
     if (location.hash.includes('signup')) { const b = document.querySelector('[data-auth-tab="signup"]'); if (b) b.click(); }
     if (location.hash.includes('demo')) { setTimeout(() => { const b = $('#demoBtn'); if (b) b.click(); }, 500); }
     const restoreLocal = () => {
+      if (SB_RECOVERY) return; // password-reset landing: show set-new-password form instead of entering
       const session = localStorage.getItem(SES_KEY);
       if (session && accounts()[session]) enterApp(session);
     };
@@ -253,6 +298,7 @@
       const note = document.querySelector('[data-i18n-auth]');
       if (note) note.textContent = 'Your account syncs securely — log in on any device with the same email and password.';
       cloud.auth.getSession().then(async ({ data }) => {
+        if (SB_RECOVERY) { setAuthMode('newpass'); return; }
         if (data && data.session && data.session.user) await enterCloudApp(data.session.user);
         else restoreLocal();
       }).catch(restoreLocal);

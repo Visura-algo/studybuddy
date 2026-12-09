@@ -42,6 +42,10 @@
 - **Homepage refinement (local, undeployed):** exact Sinhala hero tagline in Noto Sans Sinhala,
   Lucide icon system in glass containers (mock preview + features), blue/underlined links replaced
   with violet hover underlines, liquid-glass applied to homepage nav/cards/preview. SW cache v13 (pending deploy).
+- **Launch-readiness (owner approved):** password-reset flow in the app (Supabase email link →
+  set-new-password screen, recovery-landing guarded so it never auto-enters the app), homepage
+  Privacy section (data/AI/no-ads/export summaries, still no invented claims), Supabase Auth
+  redirect URLs configured for the deployed app. SW cache v16.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

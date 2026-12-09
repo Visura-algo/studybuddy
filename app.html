@@ -47,6 +47,22 @@
         <label>Password<input type="password" name="password" placeholder="••••••••" required autocomplete="current-password" /></label>
         <p class="form-error" id="loginError" role="alert"></p>
         <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        <button class="btn btn-ghost btn-block" id="forgotBtn" type="button">Forgot password?</button>
+      </form>
+
+      <form id="forgotForm" class="auth-form hidden">
+        <label>Email<input type="email" name="email" placeholder="you@example.com" required autocomplete="email" /></label>
+        <p class="form-error" id="forgotError" role="alert"></p>
+        <p class="micro" id="forgotMsg" style="color:var(--good)"></p>
+        <button class="btn btn-primary btn-block" type="submit">Send reset link</button>
+        <button class="btn btn-ghost btn-block" id="forgotBack" type="button">← Back to log in</button>
+      </form>
+
+      <form id="newPassForm" class="auth-form hidden">
+        <p class="auth-tag" style="margin:0">🔐 Set a new password for your account.</p>
+        <label>New password<input type="password" name="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" /></label>
+        <p class="form-error" id="newPassError" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Set new password</button>
       </form>
 
       <form id="signupForm" class="auth-form hidden">
