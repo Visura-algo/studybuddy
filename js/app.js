@@ -71,11 +71,21 @@
   }
   async function syncProfile(user) {
     try {
-      await cloud.from('profiles').upsert({
-        id: user.id, display_name: state.user.name,
+      const payload = {
+        display_name: state.user.name,
         language: state.settings.lang, level: (state.profile && state.profile.level) || null,
         last_login_at: new Date().toISOString(), updated_at: new Date().toISOString()
-      }, { onConflict: 'id' });
+      };
+      // Profile rows are created by the handle_new_user trigger at sign-up, and the
+      // authenticated role has UPDATE (own-row RLS) but not INSERT on profiles —
+      // an upsert therefore 403s on its insert step. Update first; only insert
+      // when the trigger row is genuinely missing (legacy accounts).
+      const { error } = await cloud.from('profiles').update(payload).eq('id', user.id);
+      if (error) throw error;
+      const { data: existing } = await cloud.from('profiles').select('id').eq('id', user.id).maybeSingle();
+      if (!existing) {
+        await cloud.from('profiles').insert(Object.assign({ id: user.id }, payload));
+      }
     } catch (e) { /* profiles are best-effort; app data sync is unaffected */ }
   }
   function trackActivity(type, feature) {
