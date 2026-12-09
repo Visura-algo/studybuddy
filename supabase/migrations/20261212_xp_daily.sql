@@ -217,7 +217,7 @@ begin
       continue;
     end if;
     with topics as (
-      select s.id as subject_id, u.id as unit_id, t.id as topic_id,
+      select (s ->> 'id') as subject_id, (u ->> 'id') as unit_id, (t ->> 'id') as topic_id,
              coalesce(t ->> 'title', '') as topic_title, coalesce(u ->> 'title', '') as unit_title
       from jsonb_array_elements(case when jsonb_typeof(v_state -> 'subjects') = 'array' then v_state -> 'subjects' else '[]'::jsonb end) s,
            jsonb_array_elements(case when jsonb_typeof(v_state -> 'syllabus') = 'array' then v_state -> 'syllabus' else '[]'::jsonb end) u,
@@ -240,7 +240,7 @@ begin
     end if;
 
     with topics as (
-      select s.id as subject_id, u.id as unit_id, t.id as topic_id,
+      select (s ->> 'id') as subject_id, (u ->> 'id') as unit_id, (t ->> 'id') as topic_id,
              coalesce(t ->> 'title', '') as topic_title, coalesce(u ->> 'title', '') as unit_title
       from jsonb_array_elements(case when jsonb_typeof(v_state -> 'subjects') = 'array' then v_state -> 'subjects' else '[]'::jsonb end) s,
            jsonb_array_elements(case when jsonb_typeof(v_state -> 'syllabus') = 'array' then v_state -> 'syllabus' else '[]'::jsonb end) u,
