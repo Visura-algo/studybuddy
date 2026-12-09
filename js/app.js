@@ -42,6 +42,12 @@
     clearTimeout(cloudTimer);
     cloudTimer = setTimeout(pushCloudState, 800);
   }
+  function flushCloudSave() {
+    if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
+    return pushCloudState();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCloudSave(); });
+  window.addEventListener('pagehide', () => flushCloudSave());
   async function pushCloudState() {
     if (!cloud || !cloudUser || !state) return;
     try {
@@ -308,8 +314,8 @@
     if (!window.__sbQuoteTimer) window.__sbQuoteTimer = setInterval(checkQuoteDay, 60000);
     maybeShowOnboarding();
   }
-  function logout() {
-    if (cloud && cloudUser) { cloud.auth.signOut().catch(() => {}); cloudUser = null; }
+  async function logout() {
+    if (cloud && cloudUser) { try { await flushCloudSave(); } catch (e) {} cloud.auth.signOut().catch(() => {}); cloudUser = null; }
     localStorage.removeItem(SES_KEY);
     state = null; chat = []; quiz = null;
     $('#app').classList.add('hidden'); $('#authScreen').classList.remove('hidden');
@@ -667,6 +673,7 @@
     const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[catId] : null;
     if (!struct) return '';
     const summary = C.officialProgressSummary(state, catId, struct);
+    const topicDoneCount = (struct.units || []).reduce((n, u) => n + (u.topics || []).filter(tp => officialDisplayStatus(catId, u.id + '/' + tp.id, struct) === 'completed').length, 0);
     const unitHtml = (struct.units || []).map((u, ui) => {
       const us = summary.byUnit[u.id] || { completed: 0, total: 0 };
       const upct = us.total ? Math.round(us.completed / us.total * 100) : 0;
@@ -685,7 +692,7 @@
       <h3 style="margin-top:6px">📘 Official syllabus — ${esc(struct.name)} <span class="chip low">${summary.pct}%</span></h3>
       <p class="sub">${esc(SB_OfficialSyllabus.source)} · ${esc(SB_OfficialSyllabus.version)}. Tap ☐ → ◐ → ☑ (or click again to cycle). Topics you mark Completed become eligible for Daily Revision.</p>
       <div class="progress" style="margin:8px 0"><span style="width:${summary.pct}%"></span></div>
-      <p class="micro" style="margin:0 0 10px">✓ ${summary.completed} completed · ◐ ${summary.inProgress} in progress · ${summary.remaining} remaining of ${summary.total} items</p>
+      <p class="micro" style="margin:0 0 10px">✓ ${summary.completed} items completed (${topicDoneCount} topics) · ◐ ${summary.inProgress} in progress · ${summary.remaining} remaining of ${summary.total} items</p>
       ${unitHtml}
     </div>`;
   }
