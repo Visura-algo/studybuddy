@@ -31,19 +31,29 @@ serve(async (req) => {
     const groqKey = Deno.env.get('GROQ_API_KEY') || '';
     if (!groqKey) return json({ error: { message: 'Server AI key not configured yet' } }, 503);
 
-    // 3) Forward sanitized chat request to Groq (OpenAI-compatible)
+    // 3) Forward sanitized chat request to Groq (OpenAI-compatible).
+    // Model fallbacks: Groq retires model names over time (llama-3.3-70b-versatile
+    // and llama-3.1-8b-instant both return model_not_found in Dec 2026);
+    // openai/gpt-oss-120b verified working. Retry next model only on model_not_found.
     const body = await req.json().catch(() => ({}));
     const messages = Array.isArray(body.messages) ? body.messages.slice(-12) : [];
     if (!messages.length) return json({ error: { message: 'messages required' } }, 400);
-    const model = typeof body.model === 'string' && body.model.trim() ? body.model.trim() : 'llama-3.3-70b-versatile';
+    const requested = typeof body.model === 'string' && body.model.trim() ? body.model.trim() : 'openai/gpt-oss-120b';
+    const models = [...new Set([requested, 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'])];
 
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + groqKey },
-      body: JSON.stringify({ model, messages }),
-    });
-    const data = await res.json().catch(() => ({}));
-    return json(data, res.status);
+    let lastData: any = null, lastStatus = 404;
+    for (const model of models) {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + groqKey },
+        body: JSON.stringify({ model, messages }),
+      });
+      const data: any = await res.json().catch(() => ({}));
+      if (res.ok) return json(data, 200);
+      lastData = data; lastStatus = res.status;
+      if (!(data && data.error && data.error.code === 'model_not_found')) break;
+    }
+    return json(lastData || { error: { message: 'AI provider error' } }, lastStatus);
   } catch (e) {
     return json({ error: { message: String(e) } }, 500);
   }

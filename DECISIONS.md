@@ -79,3 +79,7 @@ revocation). Instead: Supabase Edge Function `tutor-ai` (`supabase/functions/tut
 holds `GROQ_API_KEY` as a server secret, requires a valid signed-in StudyX JWT, and forwards to
 Groq. Frontend tries the proxy first for logged-in users; personal-key mode remains as fallback.
 Activation needs the owner's own Groq account key pasted into Supabase secrets (never into git/chat).
+ACTIVATED & verified: owner created a free Groq key and pasted it into Supabase secrets themselves
+(agent never saw it); function deployed as `tutor-ai`. Groq retired `llama-3.3-70b-versatile` and
+`llama-3.1-8b-instant` (model_not_found, Dec 2026) — function now defaults to `openai/gpt-oss-120b`
+with model_not_found fallbacks. Direct tests: logged-in → 200 answer; anonymous → 401.

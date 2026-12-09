@@ -644,7 +644,7 @@
   /* Optional cloud AI (OpenAI-compatible). Key lives ONLY in this device's
      settings (never synced — see sanitizeForCloud) and never in the repo. */
   const AI_PRESETS = {
-    groq: { base: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', label: 'Groq (free tier)' },
+    groq: { base: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', label: 'Groq (free tier)' },
     openai: { base: 'https://api.openai.com/v1', model: 'gpt-4o-mini', label: 'OpenAI' },
     openrouter: { base: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', label: 'OpenRouter' },
     custom: { base: '', model: '', label: 'Custom (enter base URL + model)' }
