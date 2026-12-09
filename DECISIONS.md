@@ -84,6 +84,14 @@ Root swap (owner approved): `/` serves the public homepage, the app lives at `/a
 (same origin → localStorage/Supabase sessions preserved), manifest start_url points to the app,
 SW navigation cache is path-aware so homepage/app don't overwrite each other.
 
+## D16 · Curriculum Hub architecture (Session 3)
+Catalogue (names/categories/streams from the owner-supplied lists) lives in `js/curriculum-data.js`
+marked pending-verification against the current DoE year — never presented as official syllabus
+content. Official chapters/topics will live in `syllabus_*` tables, added only from verified
+NIE/DoE documents via the admin review flow (pending → owner-published verified). Student progress
+stays on existing synced topics (status/confidence/difficult/note/lastStudied, `done` mirrored),
+so no data migration and no split-brain progress tables. Hub is a new SPA view in the existing app.
+
 ## D15 · Launch readiness: password reset + privacy page (Session 3)
 Owner approved publishing after a readiness check. Added Supabase password-reset flow
 (forgot form → email link → recovery landing shows set-password form instead of auto-entering

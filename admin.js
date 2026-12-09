@@ -11,7 +11,7 @@
     ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
 
   let sessionUser = null, myRole = null, profilesCache = [], rolesMap = {}, aiLogsCache = [], auditCache = [], statsCache = null;
-  let health = { supabaseMs: null, groq: null }, bound = false;
+  let health = { supabaseMs: null, groq: null }, bound = false, currDocsCache = [];
 
   function toast(msg) {
     const el = $('#toast'); if (!el) return alert(msg);
@@ -59,12 +59,14 @@
     const loading = $('#adminLoading'); loading.classList.remove('hidden'); setError('');
     const t0 = Date.now();
     try {
-      const [statsRes, usersRes, rolesRes, aiRes, auditRes] = await Promise.all([
+      const [statsRes, usersRes, rolesRes, aiRes, auditRes, docsRes, currLogRes] = await Promise.all([
         cloud.rpc('admin_stats'),
         cloud.from('profiles').select('id,email,display_name,email_verified,status,level,language,created_at,last_login_at').order('created_at', { ascending: false }).limit(200),
         cloud.from('admin_roles').select('user_id,role'),
         cloud.from('ai_logs').select('*').order('created_at', { ascending: false }).limit(50),
-        cloud.from('admin_audit_log').select('*').order('created_at', { ascending: false }).limit(20)
+        cloud.from('admin_audit_log').select('*').order('created_at', { ascending: false }).limit(20),
+        cloud.from('syllabus_documents').select('*').order('created_at', { ascending: false }).limit(100),
+        cloud.from('curriculum_change_logs').select('*').order('created_at', { ascending: false }).limit(20)
       ]);
       health.supabaseMs = Date.now() - t0;
       if (statsRes.error) throw statsRes.error;
@@ -74,7 +76,8 @@
       (rolesRes.data || []).forEach(r => { rolesMap[r.user_id] = r.role; });
       aiLogsCache = aiRes.data || [];
       auditCache = auditRes.data || [];
-      renderOverview(); renderUsers(); renderAi(); renderAudit(); renderHealth();
+      currDocsCache = docsRes.data || [];
+      renderOverview(); renderUsers(); renderAi(); renderAudit(); renderHealth(); renderCurriculum(currDocsCache, currLogRes.data || []);
     } catch (e) {
       setError('Could not load admin data: ' + (e.message || e) + ' — if you just lost access, your role may have been revoked.');
       if (/forbidden/i.test(e.message || '')) { show('adminDenied'); }
@@ -201,12 +204,93 @@
       ...profilesCache.map(p => [p.id, p.display_name || '', p.email || '', p.created_at || '', p.email_verified ? 'yes' : 'no', p.last_login_at || '', p.level || '', p.language || '', p.status || 'active', rolesMap[p.id] || ''])];
   }
 
+  async function loadCurrDocs() {
+    try {
+      const [d, l] = await Promise.all([
+        cloud.from('syllabus_documents').select('*').order('created_at', { ascending: false }).limit(100),
+        cloud.from('curriculum_change_logs').select('*').order('created_at', { ascending: false }).limit(20)
+      ]);
+      currDocsCache = d.data || [];
+      renderCurriculum(currDocsCache, l.data || []);
+    } catch (e) { /* keep current render */ }
+  }
+  async function logCurrChange(slug, action, details) {
+    try { await cloud.from('curriculum_change_logs').insert({ actor_id: sessionUser.id, subject_slug: slug, action, details }); } catch (e) {}
+  }
+  function renderCurriculum(docs, logs) {
+    const CAT = window.SB_Curriculum;
+    const counts = CAT ? [
+      ['📚', 'Catalogue subjects', CAT.ALL.length, 'O/L + A/L'],
+      ['🎓', 'O/L subjects', CAT.OL.length, 'catalogue'],
+      ['🎓', 'A/L subjects', CAT.AL.length, 'catalogue'],
+      ['📄', 'Verified documents', docs.filter(d => d.status === 'verified').length, docs.filter(d => d.status === 'pending').length + ' pending review']
+    ] : [];
+    const cc = $('#currCounts'); if (cc) cc.innerHTML = counts.map(c => statCard(...c)).join('');
+    const isOwner = myRole === 'owner';
+    const empty = $('#currDocsEmpty'); if (empty) empty.classList.toggle('hidden', docs.length > 0);
+    const tbody = $('#currDocsTable tbody'); if (!tbody) return;
+    tbody.innerHTML = docs.map(d => {
+      const cat = CAT && CAT.byId[d.subject_slug];
+      const actions = isOwner ? `${d.status !== 'verified' ? `<button type="button" class="icon-btn" data-action="doc-publish" data-id="${d.id}">Publish</button>` : ''}${d.status !== 'archived' ? `<button type="button" class="icon-btn" data-action="doc-archive" data-id="${d.id}">Archive</button>` : ''}<button type="button" class="icon-btn" data-action="doc-delete" data-id="${d.id}">🗑</button>` : '<span style="color:var(--muted)">owner only</span>';
+      return `<tr><td><span class="u-name">${esc(cat ? CAT.displayName(cat, 'en') : d.subject_slug)}</span><span class="u-sub">${esc(d.subject_slug)}</span></td><td>${esc(d.title)}</td><td>${esc(d.level)}</td><td>${d.version_year || '—'}</td><td>${esc(d.language)}</td><td><span class="chip ${d.status === 'verified' ? 'low' : d.status === 'archived' ? '' : 'warn'}">${esc(d.status)}</span></td><td>${d.source_url ? `<a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--brand2);text-decoration:underline">Source ↗</a>` : '—'}</td><td><div class="row-actions">${actions}</div></td></tr>`;
+    }).join('');
+    $('#currLogTable tbody').innerHTML = (logs || []).map(l => `<tr><td>${fmtTime(l.created_at)}</td><td title="${esc(l.actor_id || '')}">${shortId(l.actor_id)}</td><td>${esc(l.subject_slug || '—')}</td><td>${esc(l.action)}</td><td>${esc(JSON.stringify(l.details || {}).slice(0, 90))}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No curriculum changes logged yet.</td></tr>';
+  }
+
   function bindShell() {
+    const slugSel = $('#currSlug');
+    if (slugSel && window.SB_Curriculum) {
+      slugSel.innerHTML = [['OL', 'O/L subjects'], ['AL', 'A/L subjects']].map(([lv, label]) => `<optgroup label="${label}">` + SB_Curriculum.ALL.filter(s => s.level === lv).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('') + '</optgroup>').join('');
+    }
+    const verOpt = $('#currStatusVerified');
+    if (verOpt && myRole !== 'owner') verOpt.disabled = true;
+    const currForm = $('#currDocForm');
+    if (currForm) currForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target, slug = f.elements.namedItem('slug').value;
+      const cat = window.SB_Curriculum && SB_Curriculum.byId[slug];
+      const row = {
+        subject_slug: slug, level: cat ? cat.level : 'OL',
+        title: f.elements.namedItem('title').value.trim(),
+        source_url: f.elements.namedItem('source_url').value.trim() || null,
+        version_year: f.elements.namedItem('version_year').value ? +f.elements.namedItem('version_year').value : null,
+        language: f.elements.namedItem('language').value,
+        status: f.elements.namedItem('status').value,
+        uploaded_by: sessionUser.id
+      };
+      const { error } = await cloud.from('syllabus_documents').insert(row);
+      if (error) { toast('⚠️ ' + error.message); return; }
+      await logCurrChange(slug, 'document_added', { title: row.title, status: row.status });
+      toast('📄 Document added (' + row.status + ')');
+      f.reset();
+      loadCurrDocs();
+    });
+    const docsTbody = $('#currDocsTable tbody');
+    if (docsTbody) docsTbody.addEventListener('click', async e => {
+      const btn = e.target.closest('[data-action]'); if (!btn) return;
+      const doc = currDocsCache.find(d => d.id === btn.dataset.id); if (!doc) return;
+      try {
+        if (btn.dataset.action === 'doc-delete') {
+          if (!confirm('Delete this syllabus document record permanently?')) return;
+          const { error } = await cloud.from('syllabus_documents').delete().eq('id', doc.id);
+          if (error) throw error;
+          await logCurrChange(doc.subject_slug, 'document_deleted', { title: doc.title });
+          toast('🗑 Document deleted');
+        } else {
+          const status = btn.dataset.action === 'doc-publish' ? 'verified' : 'archived';
+          const { error } = await cloud.from('syllabus_documents').update({ status }).eq('id', doc.id);
+          if (error) throw error;
+          await logCurrChange(doc.subject_slug, 'document_' + status, { title: doc.title });
+          toast('✅ Document ' + status);
+        }
+        loadCurrDocs();
+      } catch (err) { toast('⚠️ ' + (err.message || err)); }
+    });
     $$('#adminNav .nav-link').forEach(b => b.addEventListener('click', () => {
       $$('#adminNav .nav-link').forEach(x => x.classList.toggle('active', x === b));
       const tab = b.dataset.adminTab;
       $$('.admin-tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
-      $('#adminTitle').textContent = { overview: 'Overview', users: 'Users', ai: 'AI Monitor', health: 'Health & Reports' }[tab];
+      $('#adminTitle').textContent = { overview: 'Overview', users: 'Users', ai: 'AI Monitor', health: 'Health & Reports', curriculum: 'Curriculum' }[tab];
     }));
     const doLogout = async () => { try { await cloud.auth.signOut(); } catch (e) {} location.href = 'app.html'; };
     $('#adminLogout').addEventListener('click', doLogout);

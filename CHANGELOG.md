@@ -46,6 +46,13 @@
   set-new-password screen, recovery-landing guarded so it never auto-enters the app), homepage
   Privacy section (data/AI/no-ads/export summaries, still no invented claims), Supabase Auth
   redirect URLs configured for the deployed app. SW cache v16.
+- **Curriculum Hub (local, undeployed):** O/L + A/L subject catalogue (js/curriculum-data.js, pending
+  official verification), hub view with level/stream/category/search, subject cards, expandable
+  chapters, topic status/confidence/difficult/notes/last-studied (synced in study_state, `done` kept
+  compatible), add-subject + task/note creation from topics, dashboard weak topics, AI context from
+  profile. Onboarding upgraded (grade/year/medium/stream + catalogue subjects). Admin Curriculum tab
+  (document review workflow, publish/archive, change log) over new syllabus_* tables — **no official
+  syllabus content seeded or fabricated**. SW cache v17 pending deploy.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

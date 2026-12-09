@@ -42,6 +42,7 @@
         <button type="button" class="nav-link" data-admin-tab="users"><span class="nav-ico"><i data-lucide="users">👥</i></span><span class="nav-label">Users</span></button>
         <button type="button" class="nav-link" data-admin-tab="ai"><span class="nav-ico"><i data-lucide="bot">🤖</i></span><span class="nav-label">AI Monitor</span></button>
         <button type="button" class="nav-link" data-admin-tab="health"><span class="nav-ico"><i data-lucide="activity">💓</i></span><span class="nav-label">Health &amp; Reports</span></button>
+        <button type="button" class="nav-link" data-admin-tab="curriculum"><span class="nav-ico"><i data-lucide="map">🧭</i></span><span class="nav-label">Curriculum</span></button>
       </nav>
       <div class="sidebar-foot">
         <div class="user-chip"><span class="avatar" id="adminAvatar">A</span><span class="uname"><span id="adminEmail">admin</span><br /><span class="chip" id="adminRoleChip">role</span></span></div>
@@ -117,6 +118,27 @@
           <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody></tbody>
         </table></div></div>
       </section>
+      <section id="tab-curriculum" class="admin-tab-panel hidden">
+        <div class="cards-row" id="currCounts" style="grid-template-columns:repeat(4,1fr)"></div>
+        <div class="panel"><h3>📄 Official syllabus documents</h3><p class="sub">Pending = awaiting review. Only the Owner can publish (verified) or archive. Never upload AI-generated content as official — attach the real NIE/DoE source document URL.</p>
+          <form id="currDocForm" class="inline-form">
+            <label>Subject<select name="slug" id="currSlug" required></select></label>
+            <label>Title<input type="text" name="title" required placeholder="G.C.E. O/L ICT Syllabus" /></label>
+            <label>Source URL<input type="url" name="source_url" placeholder="https://nie.lk/… or doenets.lk/…" /></label>
+            <label style="max-width:120px">Year<input type="number" name="version_year" min="2000" max="2100" placeholder="2026" /></label>
+            <label style="max-width:140px">Language<select name="language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+            <label style="max-width:180px">Status<select name="status"><option value="pending">Pending review</option><option value="verified" id="currStatusVerified">Verified (owner)</option></select></label>
+            <button class="btn btn-primary" type="submit">Add document</button>
+          </form>
+          <div class="table-wrap"><table class="admin-table" id="currDocsTable">
+            <thead><tr><th>Subject</th><th>Title</th><th>Level</th><th>Year</th><th>Lang</th><th>Status</th><th>Source</th><th>Actions</th></tr></thead><tbody></tbody>
+          </table></div>
+          <p class="empty hidden" id="currDocsEmpty">No syllabus documents recorded yet.</p>
+        </div>
+        <div class="panel"><h3>🧾 Curriculum change log</h3><div class="table-wrap"><table class="admin-table" id="currLogTable">
+          <thead><tr><th>Time</th><th>Actor</th><th>Subject</th><th>Action</th><th>Details</th></tr></thead><tbody></tbody>
+        </table></div></div>
+      </section>
     </main>
   </div>
 
@@ -124,6 +146,7 @@
   <script src="js/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/curriculum-data.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

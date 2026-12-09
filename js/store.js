@@ -456,6 +456,35 @@
       return { date: '', time: '' }; // invalid calendar date -> no deadline (never block creation)
     return { date: d, time: /^\d{2}:\d{2}$/.test(t) ? t : '' };
   }
+  /* Topic progress (Curriculum Hub): status stored per topic, `done` kept in
+     sync for backward compatibility with syllabusProgress/analytics. */
+  const TOPIC_STATUSES = ['not-started', 'learning', 'completed', 'needs-revision'];
+  function topicStatus(topic) {
+    if (!topic) return 'not-started';
+    if (TOPIC_STATUSES.includes(topic.status)) return topic.status;
+    return topic.done ? 'completed' : 'not-started';
+  }
+  function setTopicStatus(topic, status) {
+    if (!topic || !TOPIC_STATUSES.includes(status)) return topic;
+    topic.status = status;
+    topic.done = status === 'completed';
+    topic.lastStudied = isoDay(new Date());
+    return topic;
+  }
+  function computeTopicStats(state) {
+    let total = 0, completed = 0, learning = 0, notStarted = 0, needsRevision = 0, difficult = 0;
+    (state.syllabus || []).forEach(u => (u.topics || []).forEach(t => {
+      total++;
+      const s = topicStatus(t);
+      if (s === 'completed') completed++;
+      else if (s === 'learning') learning++;
+      else if (s === 'needs-revision') needsRevision++;
+      else notStarted++;
+      if (t.difficult) difficult++;
+    }));
+    return { total, completed, learning, notStarted, needsRevision, difficult, pct: total ? Math.round(completed / total * 100) : 0 };
+  }
+
   function taskDeadlineStatus(task, today) {
     if (!task) return 'none';
     if (task.done) return 'completed';
@@ -483,5 +512,5 @@
 
   return { uid, isoDay, hashPassword, validEmail, blankState, defaultSubjects, ensureDefaultSubjects, seedDemo, srsGrade, isDue,
            syllabusProgress, computeAnalytics, generateQuiz, sentences, summarizeText,
-           makeFlashcardsFromText, tutorAnswer, normalizeDeadline, taskDeadlineStatus, sanitizeForCloud, exportJSON, importJSON };
+           makeFlashcardsFromText, tutorAnswer, normalizeDeadline, taskDeadlineStatus, topicStatus, setTopicStatus, computeTopicStats, sanitizeForCloud, exportJSON, importJSON };
 });

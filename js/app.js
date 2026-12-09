@@ -15,7 +15,7 @@
   let state = null;
   let view = 'dashboard';
   let calOffset = 0, selectedDay = null, taskSubjectFilter = '';
-  let flipped = false, editingNoteId = null, noteQuery = '', editingTaskId = null;
+  let flipped = false, editingNoteId = null, noteQuery = '', editingTaskId = null, pendingNoteSubject = '';
   let quiz = null, labResult = '';
   let navFocus = '';
   let focusState = { total: 25 * 60, left: 25 * 60, running: false, timer: null, subjectId: '' };
@@ -98,6 +98,7 @@
     { label: 'navStudy', items: [
       { view: 'syllabus', focus: 'subjects', icon: 'graduation-cap', fb: '📚', key: 'mySubjects' },
       { view: 'syllabus', focus: '', icon: 'book-open', fb: '📖', key: 'syllabus' },
+      { view: 'curriculum', focus: '', icon: 'map', fb: '🧭', key: 'curriculumHub' },
       { view: 'notes', focus: 'lab', icon: 'flask-conical', fb: '🧪', key: 'studyLab' },
       { view: 'notes', focus: 'list', icon: 'library', fb: '🗂️', key: 'resourceLibrary' },
       { view: 'focus', focus: '', icon: 'target', fb: '🎯', key: 'focusCentre' } ] },
@@ -159,6 +160,21 @@
     $('#app').classList.add('hidden'); $('#authScreen').classList.remove('hidden');
   }
   function hideOnboarding() { const root = $('#onboardingRoot'); if (root) { root.innerHTML = ''; root.classList.add('hidden'); } }
+    function obChipsHtml() {
+    const f = $('#onboardingForm');
+    const level = (f && (f.querySelector('input[name="level"]:checked') || {}).value) || state.profile.level || '';
+    const stream = (f && (f.querySelector('select[name="tStream"]') || {}).value) || state.profile.stream || '';
+    const levelKey = level === 'A/L' ? 'AL' : 'OL';
+    const list = window.SB_Curriculum ? SB_Curriculum.subjectsFor(levelKey, levelKey === 'AL' && stream ? stream : '') : [];
+    const selIds = new Set(state.profile.subjectIds || []);
+    const selNames = new Set(state.profile.subjects || []);
+    const personalNames = new Set(state.subjects.map(s => s.name));
+    const fresh = !selIds.size && !selNames.size;
+    return list.map(cat => {
+      const checked = selIds.has(cat.id) || selNames.has(cat.name) || (fresh && personalNames.has(cat.name));
+      return `<label class="chip-choice"><input type="checkbox" name="subject" value="${esc(cat.id)}" ${checked ? 'checked' : ''} /><span><span class="pill-dot" style="background:${esc(cat.color || '#7c6cff')}"></span>${esc(SB_Curriculum.displayName(cat, state.settings.lang))}</span></label>`;
+    }).join('') || '<p class="micro">No subjects available for this selection.</p>';
+  }
   function maybeShowOnboarding() {
     if (!state || !state.profile || state.profile.complete) return;
     const root = $('#onboardingRoot'); if (!root) return;
@@ -174,10 +190,16 @@
           <label class="choice"><input type="radio" name="level" value="A/L" ${prof.level === 'A/L' ? 'checked' : ''} /><span>${esc(t('al'))}<small>G.C.E. A/L</small></span></label>
           <label class="choice"><input type="radio" name="level" value="" ${!prof.level ? 'checked' : ''} /><span>${esc(t('skipForNow'))}</span></label>
         </div></div>
-        <div class="ob-section"><label>${esc(t('language'))}<select name="lang"><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label></div>
-        <div class="ob-section"><b>${esc(t('chooseSubjects'))}</b><div class="subject-chips">
-          ${state.subjects.map(s => `<label class="chip-choice"><input type="checkbox" name="subject" value="${esc(s.name)}" checked /><span><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</span></label>`).join('')}
-        </div></div>
+        <div class="ob-section" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <label>Grade<select name="tGrade"><option value="">—</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
+          <label>Exam year<select name="tYear"><option value="">—</option>${[2026, 2027, 2028, 2029, 2030, 2031].map(y => `<option value="${y}" ${String(prof.examYear || '') === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
+          <label>Medium<select name="tMedium"><option value="si" ${(prof.medium || lang) === 'si' ? 'selected' : ''}>සිංහල</option><option value="ta" ${(prof.medium || lang) === 'ta' ? 'selected' : ''}>தமிழ்</option><option value="en" ${(prof.medium || lang) === 'en' ? 'selected' : ''}>English</option></select></label>
+          <label>${esc(t('language'))}<select name="lang"><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
+        </div>
+        <div class="ob-section" id="obStreamWrap" style="display:${prof.level === 'A/L' ? '' : 'none'}"><label>Stream (A/L)<select name="tStream"><option value="">—</option>${['science', 'commerce', 'arts', 'technology'].map(x => `<option value="${x}" ${prof.stream === x ? 'selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select></label>
+          <p class="micro" style="margin-top:8px">Subject combinations must follow official examination rules for your stream.</p></div>
+        <div class="ob-section"><b>${esc(t('chooseSubjects'))}</b><div class="subject-chips" id="obSubjects">${obChipsHtml()}</div>
+          <p class="micro">Only pick subjects you actually study — you can change these anytime in the Curriculum Hub.</p></div>
         <p class="form-error" id="obError" role="alert"></p>
         <div class="ob-actions">
           <button type="submit" class="btn btn-primary">${esc(t('startStudying'))} →</button>
@@ -186,8 +208,15 @@
       </form>
     </div></div>`;
     root.classList.remove('hidden');
+    const refresh = () => {
+      const isAL = ($('input[name="level"]:checked', root) || {}).value === 'A/L';
+      const wrap = $('#obStreamWrap'); if (wrap) wrap.style.display = isAL ? '' : 'none';
+      const holder = $('#obSubjects'); if (holder) holder.innerHTML = obChipsHtml();
+    };
+    $$('input[name="level"]', root).forEach(r => r.addEventListener('change', refresh));
+    const streamSel = $('select[name="tStream"]', root);
+    if (streamSel) streamSel.addEventListener('change', refresh);
   }
-
   function initAuth() {
     const setAuthMode = mode => {
       $('#loginForm').classList.toggle('hidden', mode !== 'login');
@@ -331,6 +360,7 @@
     if (view === 'notes') titleKey = navFocus === 'list' ? 'resourceLibrary' : 'studyLab';
     if (view === 'syllabus') titleKey = navFocus === 'subjects' ? 'mySubjects' : 'syllabus';
     if (view === 'focus') titleKey = 'focusTitle';
+    if (view === 'curriculum') titleKey = 'curriculumHub';
     $('#viewTitle').textContent = view === 'dashboard'
       ? t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋'
       : t(titleKey);
@@ -353,8 +383,10 @@
   }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum };
     root.innerHTML = (renders[view] || vDashboard)();
+    if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
+    if (view === 'curriculum') loadHubDocs();
   }
   const barsHtml = data => `<div class="bars">${data.map(d => `<div class="col"><small>${d.minutes ? d.minutes + 'm' : ''}</small><div class="bar" style="height:${Math.max(3, data._max ? d.minutes / data._max * 100 : 0)}%"></div><small>${esc(d.label || d.date.slice(5))}</small></div>`).join('')}</div>`;
   const taskItem = tk => {
@@ -377,7 +409,160 @@
   };
 
   /* ---------- views ---------- */
-    function vDashboard() {
+    /* ---------- Curriculum Hub ---------- */
+  let hubLevel = '', hubStream = '', hubCategory = '', hubSearchQ = '', selectedHubSlug = '';
+  function personalSubjectFor(cat) {
+    if (!cat) return null;
+    return state.subjects.find(s => s.slug === cat.id) || state.subjects.find(s => s.name === cat.name) || null;
+  }
+  function topicWeakList() {
+    const out = [];
+    state.syllabus.forEach(u => (u.topics || []).forEach(tp => {
+      const st = C.topicStatus(tp);
+      if (st === 'needs-revision' || tp.difficult) out.push({ subject: subj(u.subjectId), title: tp.title, status: st, unitId: u.id, topicId: tp.id });
+    }));
+    return out;
+  }
+  function hubFilteredSubjects() {
+    const level = hubLevel === 'AL' ? 'AL' : 'OL';
+    let list = (window.SB_Curriculum ? SB_Curriculum.ALL : []).filter(s => s.level === level);
+    if (level === 'AL' && hubStream && hubStream !== 'all') list = list.filter(s => (s.streams || []).includes(hubStream));
+    if (hubCategory) list = list.filter(s => level === 'OL' ? s.cat === hubCategory : (s.cat === hubCategory || (s.streams || []).includes(hubCategory)));
+    const q = hubSearchQ.trim().toLowerCase();
+    if (q) list = list.filter(s => (s.name + ' ' + (s.si || '') + ' ' + (s.ta || '') + ' ' + s.id).toLowerCase().includes(q));
+    return list;
+  }
+  function hubCardsHtml() {
+    const lang = state.settings.lang;
+    return hubFilteredSubjects().map(cat => {
+      const personal = personalSubjectFor(cat);
+      const topics = personal ? state.syllabus.filter(u => u.subjectId === personal.id).flatMap(u => u.topics || []) : [];
+      const done = topics.filter(t => C.topicStatus(t) === 'completed').length;
+      const pct = topics.length ? Math.round(done / topics.length * 100) : 0;
+      const catLabel = cat.level === 'OL' ? t(cat.cat === 'compulsory' ? 'compulsory' : cat.cat === 'cat1' ? 'catI' : cat.cat === 'cat2' ? 'catII' : 'catIII') : (cat.cat === 'general' ? t('navMain') : (cat.streams || []).join(' · '));
+      return `<article class="panel hub-card" style="margin:0">
+        <div class="hub-ico" style="--sc:${esc(cat.color || '#7c6cff')}"><i data-lucide="${esc(cat.icon || 'book-open')}">${esc(cat.fb || '📚')}</i></div>
+        <h3>${esc(SB_Curriculum.displayName(cat, lang))}</h3>
+        <p class="sub">${esc(catLabel)}${cat.group === 'religion' ? ' · Religion (choose one)' : ''}</p>
+        <span class="chip" data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>
+        ${personal
+          ? `<div style="margin:12px 0 6px"><div class="progress"><span style="width:${pct}%"></span></div><small style="color:var(--muted)">${pct}% · ${done}/${topics.length} topics</small></div>
+             <button type="button" class="btn btn-primary btn-sm" data-action="hub-open" data-slug="${esc(cat.id)}">Open syllabus</button>`
+          : `<p class="sub" style="margin:10px 0">Not in your subjects yet.</p>
+             <button type="button" class="btn btn-ghost btn-sm" data-action="hub-add" data-slug="${esc(cat.id)}">+ ${esc(t('addSubject'))}</button>`}
+      </article>`;
+    }).join('') || '<p class="empty">No subjects match your search/filter.</p>';
+  }
+  function hubDetailHtml() {
+    if (!selectedHubSlug) return '';
+    const cat = SB_Curriculum.byId[selectedHubSlug];
+    const personal = personalSubjectFor(cat);
+    if (!cat || !personal) return '';
+    const units = state.syllabus.filter(u => u.subjectId === personal.id);
+    const topics = units.flatMap(u => u.topics || []);
+    const done = topics.filter(x => C.topicStatus(x) === 'completed').length;
+    const pct = topics.length ? Math.round(done / topics.length * 100) : 0;
+    const statusOpts = ['not-started', 'learning', 'completed', 'needs-revision'];
+    const statusLabel = s => s === 'completed' ? t('completedStatus') : s === 'learning' ? t('statusLearning') : s === 'needs-revision' ? t('statusNeedsRevision') : t('statusNotStarted');
+    return `<div class="panel" id="hubDetail">
+      <h3>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h3>
+      <p class="sub"><span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span> · ${done}/${topics.length} topics</p>
+      ${units.length ? units.map((u, ui) => {
+        const ud = (u.topics || []).filter(x => C.topicStatus(x) === 'completed').length;
+        return `<details class="chap" ${ui === 0 ? 'open' : ''}><summary><b>${esc(u.title)}</b> <span class="chip">${ud}/${(u.topics || []).length}</span></summary>
+        ${(u.topics || []).map(tp => {
+          const st = C.topicStatus(tp);
+          return `<div class="item topic-row">
+            <div class="grow"><b>${esc(tp.title)}</b>
+              <small>${esc(statusLabel(st))}${tp.lastStudied ? ' · studied ' + esc(tp.lastStudied) : ''}</small>
+              <input data-change-topic-note data-unit="${u.id}" data-topic="${tp.id}" value="${esc(tp.note || '')}" placeholder="Personal note…" aria-label="Topic note" />
+            </div>
+            <select data-change-topic-status data-unit="${u.id}" data-topic="${tp.id}" aria-label="Topic status" style="width:auto">
+              ${statusOpts.map(o => `<option value="${o}" ${st === o ? 'selected' : ''}>${esc(statusLabel(o))}</option>`).join('')}
+            </select>
+            <span class="row-actions" title="Confidence">
+              ${[1, 2, 3].map(n => `<button type="button" class="icon-btn conf-btn ${tp.confidence === n ? 'active' : ''}" data-action="topic-conf" data-unit="${u.id}" data-topic="${tp.id}" data-val="${n}" aria-label="Confidence ${n}">${n}</button>`).join('')}
+            </span>
+            <button type="button" class="icon-btn ${tp.difficult ? 'active' : ''}" data-action="topic-difficult" data-unit="${u.id}" data-topic="${tp.id}">⚑</button>
+            <button type="button" class="icon-btn" data-action="topic-task" data-unit="${u.id}" data-topic="${tp.id}" title="Add task">+ Task</button>
+            <button type="button" class="icon-btn" data-action="topic-note" data-subject="${personal.id}" title="Add note in Study Lab">+ Note</button>
+            ${st === 'needs-revision' ? `<button type="button" class="btn btn-primary btn-sm" data-action="topic-revised" data-unit="${u.id}" data-topic="${tp.id}">Mark revised</button>` : ''}
+          </div>`;
+        }).join('') || '<p class="sub">No topics yet.</p>'}
+        </details>`;
+      }).join('') : '<p class="empty">No chapters yet — add units and topics in the Syllabus tab, or import an official syllabus (admin).</p>'}
+      <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabus" data-focus="subjects">Manage in Syllabus →</button>
+    </div>`;
+  }
+  async function loadHubDocs() {
+    if (!cloud || view !== 'curriculum') return;
+    try {
+      const { data } = await cloud.from('syllabus_documents').select('subject_slug,title,source_url,version_year').eq('status', 'verified').limit(200);
+      (data || []).forEach(doc => {
+        $$(`[data-doc-for="${doc.subject_slug}"]`).forEach(el => {
+          el.innerHTML = doc.source_url
+            ? `📄 <a href="${esc(doc.source_url)}" target="_blank" rel="noopener" style="color:var(--brand2);text-decoration:underline">Official syllabus (${esc(doc.version_year || '')})</a>`
+            : `📄 Official syllabus (${esc(doc.version_year || '')}) verified`;
+        });
+      });
+    } catch (e) { /* offline/absent docs: keep pending labels */ }
+  }
+  function vCurriculum() {
+    const prof = state.profile || {};
+    if (!hubLevel) hubLevel = prof.level === 'A/L' ? 'AL' : 'OL';
+    const stats = C.computeTopicStats(state);
+    const a = C.computeAnalytics(state);
+    const lang = state.settings.lang;
+    const catChips = hubLevel === 'OL'
+      ? [['', 'All'], ['compulsory', t('compulsory')], ['cat1', t('catI')], ['cat2', t('catII')], ['cat3', t('catIII')]]
+      : [['', 'All'], ['science', 'Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['general', lang === 'si' ? 'සාමාන්‍ය' : lang === 'ta' ? 'பொது' : 'General']];
+    return `
+    <div class="panel glass-strong">
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <h3>🧭 ${esc(t('curriculumHub'))}</h3>
+          <p class="sub" style="margin-bottom:10px">
+            ${prof.level ? `<span class="chip">${esc(prof.level)}</span> ` : ''}${prof.grade ? `<span class="chip">${esc(prof.grade)}</span> ` : ''}${prof.examYear ? `<span class="chip">${esc(prof.examYear)}</span> ` : ''}${prof.medium ? `<span class="chip">${esc(prof.medium.toUpperCase())}</span> ` : ''}${prof.stream ? `<span class="chip">${esc(prof.stream)}</span> ` : ''}
+          </p>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <span class="chip">✓ ${stats.completed}/${stats.total} topics</span>
+            <span class="chip low">${esc(t('statusLearning'))}: ${stats.learning}</span>
+            <span class="chip high">${esc(t('statusNeedsRevision'))}: ${stats.needsRevision}</span>
+            <span class="chip warn">🔁 ${a.dueCards} flashcards due</span>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div style="position:relative;width:104px;height:104px;margin:0 auto">
+            <svg width="104" height="104" viewBox="0 0 104 104" style="transform:rotate(-90deg)" aria-hidden="true">
+              <circle cx="52" cy="52" r="44" fill="none" stroke="var(--card2)" stroke-width="10"/>
+              <circle cx="52" cy="52" r="44" fill="none" stroke="url(#goalGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="${Math.round(276 * (1 - stats.pct / 100))}"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem">${stats.pct}%</div>
+          </div>
+          <small style="color:var(--muted)">${esc(t('subjectProgress'))}</small>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px" data-action="hub-edit-profile">✏️ ${esc(t('editProfile'))}</button>
+    </div>
+    ${hubDetailHtml()}
+    <div class="panel">
+      <div class="inline-form" style="margin-bottom:14px">
+        <div class="focus-presets" style="margin:0" role="group" aria-label="Level">
+          <button type="button" class="preset ${hubLevel === 'OL' ? 'active' : ''}" data-action="hub-level" data-level="OL">O/L</button>
+          <button type="button" class="preset ${hubLevel === 'AL' ? 'active' : ''}" data-action="hub-level" data-level="AL">A/L</button>
+        </div>
+        ${hubLevel === 'AL' ? `<label style="flex:0 1 200px">Stream<select id="hubStream"><option value="all">All streams</option>${['science', 'commerce', 'arts', 'technology'].map(x => `<option value="${x}" ${hubStream === x ? 'selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select></label>` : ''}
+        <label style="flex:1 1 220px">🔍 <input type="search" id="hubSearch" value="${esc(hubSearchQ)}" placeholder="${esc(t('searchNotesPh'))}" aria-label="Search subjects" /></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+        ${catChips.map(([v, l]) => `<button type="button" class="chip ${hubCategory === v ? 'warn' : ''}" data-action="hub-cat" data-cat="${v}" style="cursor:pointer;border:1px solid var(--border)">${esc(l)}</button>`).join('')}
+      </div>
+      <div class="hub-grid" id="hubGrid">${hubCardsHtml()}</div>
+      <p class="micro">📄 Official syllabus documents are added by admins from verified NIE/Department of Examinations sources. Until then, each subject works with your personal topics — nothing unofficial is presented as official.</p>
+    </div>`;
+  }
+
+  function vDashboard() {
     const a = C.computeAnalytics(state), today = todayISO();
     const todays = state.tasks.filter(x => !x.done && x.due && x.due <= today).sort((x, y) => x.due.localeCompare(y.due));
     const dueTodayAll = state.tasks.filter(x => x.due === today);
@@ -385,6 +570,7 @@
     const goalPct = dueTodayAll.length ? Math.round(dueTodayDone / dueTodayAll.length * 100) : 100;
     const upcomingTasks = state.tasks.filter(x => !x.done && x.due && x.due > today).sort((x, y) => x.due.localeCompare(y.due)).slice(0, 4);
     const upcomingDeadlines = state.tasks.filter(x => !x.done && x.due).sort((x, y) => String(x.due + (x.dueTime || '')).localeCompare(String(y.due + (y.dueTime || '')))).slice(0, 5);
+    const weakTopics = topicWeakList().slice(0, 4);
     const exams = [...state.exams].filter(e => e.date >= today).sort((x, y) => x.date.localeCompare(y.date)).slice(0, 3);
     const max7 = Math.max(...a.last7.map(d => d.minutes), 1); a.last7._max = max7;
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -449,6 +635,7 @@
           <h3>📚 ${esc(t('subjectProgress'))} · ${syl.pct}%</h3>
           <div class="progress" style="margin-bottom:16px"><span style="width:${syl.pct}%"></span></div>
           ${state.subjects.length ? state.subjects.map(s => { const p = C.syllabusProgress(state, s.id); const mins = (a.bySubject[s.id] || {}).minutes || 0; return `<div class="item"><span class="pill-dot" style="background:${esc(s.color)}"></span><span style="min-width:110px;font-weight:700">${esc(s.name)}</span><span class="grow"><span class="progress"><span style="width:${p.pct}%"></span></span></span><span class="chip">${p.pct}%</span><small>${mins}m</small></div>`; }).join('') : '<p class="sub">Add subjects in Syllabus Tracker.</p>'}
+          ${weakTopics.length ? `<p class="sub" style="margin-top:12px">⚠️ ${esc(t('weakTopics'))}: ${weakTopics.map(w => esc(w.subject) + ' — ' + esc(w.title)).join(' · ')}</p>` : ''}
           <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabus" data-focus="subjects">${esc(t('mySubjects'))} →</button>
         </div>
         <div class="panel">
@@ -671,8 +858,12 @@
 
   function vRevision() {
     const due = state.cards.filter(c => C.isDue(c)).sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+    const weakTopics = topicWeakList();
     const card = due[0];
     return `
+    ${weakTopics.length ? `<div class="panel"><h3>⚠️ ${esc(t('weakTopics'))} (${weakTopics.length})</h3><p class="sub">${esc(t('statusNeedsRevision'))} · ${esc(t('difficult'))}</p>
+      ${weakTopics.slice(0, 6).map(w => `<div class="item"><div class="grow"><b>${esc(w.title)}</b><small>${esc(w.subject)} · ${esc(w.status)}</small></div><button type="button" class="btn btn-primary btn-sm" data-action="topic-revised" data-unit="${w.unitId}" data-topic="${w.topicId}">Mark revised</button></div>`).join('')}
+    </div>` : ''}
     <div class="panel"><h3>🔁 ${esc(t('revisionDue'))} (${due.length})</h3>
       ${card ? `<p class="sub"><span class="pill-dot" style="background:${subjColor(card.subjectId)}"></span>${esc(subj(card.subjectId))} · ${flipped ? 'answer shown' : esc(t('flip'))}</p>
         <div class="flashstage"><div class="flashcard ${flipped ? 'back' : ''}" data-action="card-flip" role="button" tabindex="0">${esc(flipped ? card.back : card.front)}</div></div>
@@ -715,6 +906,9 @@
         <h3 style="margin-top:22px">📚 ${esc(t('progress'))}</h3>
         ${state.subjects.map(s => { const p = C.syllabusProgress(state, s.id); return `<div class="hbar-row"><span>${esc(s.name)}</span><div class="progress"><span style="width:${p.pct}%"></span></div><span>${p.pct}%</span></div>`; }).join('') || '<p class="sub">No syllabus yet.</p>'}
       </div>
+    </div>
+    <div class="panel"><h3>⚠️ ${esc(t('weakTopics'))}</h3><p class="sub">${esc(t('statusNeedsRevision'))}: ${C.computeTopicStats(state).needsRevision} · difficult: ${C.computeTopicStats(state).difficult} · ${esc(t('statusLearning'))}: ${C.computeTopicStats(state).learning}</p>
+      ${topicWeakList().length ? topicWeakList().slice(0, 6).map(w => `<div class="item"><div class="grow"><b>${esc(w.title)}</b><small>${esc(w.subject)} · ${esc(w.status)}</small></div></div>`).join('') : '<p class="empty">No weak topics yet 🎉</p>'}
     </div>
     <div class="panel"><h3>📝 Quiz history</h3>
       ${state.quizResults.length ? [...state.quizResults].reverse().slice(0, 8).map(r => `<div class="item"><div class="grow"><b>${r.score}/${r.total}</b> correct<small>${esc(String(r.date).slice(0, 10))} · ${esc(subj(r.subjectId))}</small></div><span class="chip">${r.total ? Math.round(r.score / r.total * 100) : 0}%</span></div>`).join('') : '<p class="empty">No quizzes yet — start one in Exam Centre.</p>'}
@@ -783,6 +977,10 @@
           <label>${esc(t('language'))}<select name="lang"><option value="en" ${s.lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${s.lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${s.lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
           <label>${esc(t('theme'))}<select name="theme"><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>🌙 ${esc(t('dark'))}</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>☀️ ${esc(t('light'))}</option></select></label>
           <label>${esc(t('level'))}<select name="tLevel"><option value="">—</option><option value="O/L" ${prof.level === 'O/L' ? 'selected' : ''}>O/L</option><option value="A/L" ${prof.level === 'A/L' ? 'selected' : ''}>A/L</option></select></label>
+          <label>Grade<select name="tGrade"><option value="">—</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
+          <label>Exam year<select name="tYear"><option value="">—</option>${[2026, 2027, 2028, 2029, 2030, 2031].map(y => `<option value="${y}" ${String(prof.examYear || '') === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
+          <label>Medium<select name="tMedium"><option value="si" ${prof.medium === 'si' ? 'selected' : ''}>සිංහල</option><option value="ta" ${prof.medium === 'ta' ? 'selected' : ''}>தமிழ்</option><option value="en" ${prof.medium === 'en' ? 'selected' : ''}>English</option></select></label>
+          <label>Stream<select name="tStream"><option value="">—</option>${['science', 'commerce', 'arts', 'technology'].map(x => `<option value="${x}" ${prof.stream === x ? 'selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select></label>
         </div>
         <h3 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h3>
         <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. Logged-in students automatically get ChatGPT-style cloud AI when the site owner has connected the server key — no setup needed. The fields below are an optional personal key (e.g. your own free Groq key from console.groq.com): stored <b>only on this device</b>, never synced or published.</p>
@@ -847,6 +1045,50 @@
     else if (act === 'note-pin') { const n = state.notes.find(x => x.id === id); if (n) n.pinned = !n.pinned; }
     else if (act === 'recent-note') { editingNoteId = id; showView('notes', 'lab'); return; }
     else if (act === 'onboarding-skip') { state.profile = Object.assign({}, state.profile || {}, { complete: true }); hideOnboarding(); save(); return; }
+    else if (act === 'hub-level') { hubLevel = el.dataset.level; hubCategory = ''; renderView(); return; }
+    else if (act === 'hub-cat') { hubCategory = el.dataset.cat || ''; renderView(); return; }
+    else if (act === 'hub-add') {
+      const cat = window.SB_Curriculum && SB_Curriculum.byId[el.dataset.slug];
+      if (cat && !personalSubjectFor(cat)) state.subjects.push({ id: C.uid(), name: cat.name, color: cat.color || '#7c6cff', slug: cat.id });
+      if (cat) {
+        if (!state.profile) state.profile = { level: '', subjects: [], subjectIds: [], complete: false };
+        state.profile.subjectIds = [...new Set([...(state.profile.subjectIds || []), cat.id])];
+        if (!(state.profile.subjects || []).includes(cat.name)) state.profile.subjects = [...(state.profile.subjects || []), cat.name];
+      }
+      selectedHubSlug = el.dataset.slug; save(); renderView(); if (cat) toast('✅ ' + cat.name + ' added');
+      return;
+    }
+    else if (act === 'hub-open') { selectedHubSlug = el.dataset.slug; renderView(); setTimeout(() => { const d = $('#hubDetail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
+    else if (act === 'hub-edit-profile') { if (!state.profile) state.profile = { level: '', subjects: [], subjectIds: [], complete: false }; state.profile.complete = false; maybeShowOnboarding(); return; }
+    else if (act === 'topic-conf' || act === 'topic-difficult' || act === 'topic-revised') {
+      const u = state.syllabus.find(x => x.id === el.dataset.unit);
+      const tp = u && (u.topics || []).find(x => x.id === el.dataset.topic);
+      if (tp) {
+        if (act === 'topic-conf') tp.confidence = +el.dataset.val;
+        else if (act === 'topic-difficult') tp.difficult = !tp.difficult;
+        else C.setTopicStatus(tp, 'learning');
+        save(); renderView();
+      }
+      return;
+    }
+    else if (act === 'topic-task') {
+      const u = state.syllabus.find(x => x.id === el.dataset.unit);
+      const tp = u && (u.topics || []).find(x => x.id === el.dataset.topic);
+      const personal = u ? state.subjects.find(s => s.id === u.subjectId) : null;
+      showView('tasks', 'tasks');
+      setTimeout(() => {
+        const f = $('#taskForm');
+        if (f && tp) {
+          f.elements.namedItem('title').value = 'Study: ' + (personal ? personal.name + ' — ' : '') + tp.title;
+          const si = f.elements.namedItem('subjectId'); if (si && u) si.value = u.subjectId;
+          const cb = f.elements.namedItem('noDeadline'); if (cb) cb.checked = false;
+          const ti = f.elements.namedItem('title'); if (ti) ti.focus();
+        }
+        const p = $('#taskFormPanel'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 90);
+      return;
+    }
+    else if (act === 'topic-note') { pendingNoteSubject = el.dataset.subject || ''; showView('notes', 'lab'); setTimeout(() => { const ti = document.querySelector('#noteForm input[name="title"]'); if (ti) ti.focus(); }, 120); return; }
     else if (act === 'tutor-retry') { if (lastFailedQ) askTutor(lastFailedQ); return; }
     else if (act === 'task-edit') { editingTaskId = id; showView('tasks', 'tasks'); setTimeout(() => { const el = $('#taskFormPanel'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
     else if (act === 'task-edit-cancel') { editingTaskId = null; renderView(); return; }
@@ -903,6 +1145,21 @@
     if (taskId) { const x = state.tasks.find(v => v.id === taskId); if (x) x.done = e.target.checked; if (x && e.target.checked) trackActivity('task_completed', 'tasks'); save(); renderNav(); renderView(); return; }
     const topicId = e.target.dataset.changeTopic;
     if (topicId) { const u = state.syllabus.find(v => v.id === e.target.dataset.unit); const tp = u && u.topics.find(v => v.id === topicId); if (tp) tp.done = e.target.checked; save(); renderView(); return; }
+    if (e.target.id === 'hubStream') { hubStream = e.target.value; renderView(); return; }
+    const hubStatusEl = e.target.closest ? e.target.closest('[data-change-topic-status]') : null;
+    if (hubStatusEl) {
+      const u = state.syllabus.find(x => x.id === hubStatusEl.dataset.unit);
+      const tp = u && (u.topics || []).find(x => x.id === hubStatusEl.dataset.topic);
+      if (tp) { C.setTopicStatus(tp, hubStatusEl.value); save(); renderView(); }
+      return;
+    }
+    const hubNoteEl = e.target.closest ? e.target.closest('[data-change-topic-note]') : null;
+    if (hubNoteEl) {
+      const u = state.syllabus.find(x => x.id === hubNoteEl.dataset.unit);
+      const tp = u && (u.topics || []).find(x => x.id === hubNoteEl.dataset.topic);
+      if (tp) { tp.note = hubNoteEl.value; save(); }
+      return;
+    }
     if (e.target.id === 'focusSubject') { focusState.subjectId = e.target.value; return; }
     if (e.target.id === 'taskSubjectFilter') { taskSubjectFilter = e.target.value; renderView(); return; }
     if (e.target.id === 'importFile' && e.target.files[0]) {
@@ -918,6 +1175,12 @@
     }
   });
   document.addEventListener('input', e => {
+    if (e.target.id === 'hubSearch') {
+      hubSearchQ = e.target.value;
+      const grid = $('#hubGrid'); if (grid) grid.innerHTML = hubCardsHtml();
+      if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (err) {} }
+      return;
+    }
     if (e.target.id === 'noteSearch') {
       noteQuery = e.target.value;
       const list = $('#notesList'); if (list) list.innerHTML = notesListHtml();
@@ -959,7 +1222,10 @@
   }
   function buildTutorMessages(q) {
     const context = relevantNoteContext(q);
-    const system = 'You are StudyBuddy Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language. ' + context;
+    const prof = state.profile && state.profile.complete
+      ? ` Student profile: level ${state.profile.level || ''}, grade ${state.profile.grade || ''}, exam year ${state.profile.examYear || ''}, medium ${state.profile.medium || ''}, stream ${state.profile.stream || ''}, subjects ${(state.profile.subjects || []).join(', ')}.`
+      : '';
+    const system = 'You are StudyBuddy Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L and A/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language.' + prof + ' ' + context;
     const history = chat.slice(-6).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }));
     return [{ role: 'system', content: system }, ...history, { role: 'user', content: q }];
   }
@@ -1155,10 +1421,21 @@
       e.preventDefault();
       const nm = val(f, 'name'), errEl = $('#obError');
       if (nm.length < 2) { if (errEl) errEl.textContent = 'Please enter your name.'; return; }
-      const subjects = $$('input[name="subject"]:checked', f).map(el => el.value);
+      const slugs = $$('input[name="subject"]:checked', f).map(el => el.value);
+      const names = slugs.map(id => (window.SB_Curriculum && SB_Curriculum.byId[id] ? SB_Curriculum.byId[id].name : id));
+      slugs.forEach((slug, i) => {
+        if (!state.subjects.some(s => s.slug === slug || s.name === names[i])) {
+          const cat = window.SB_Curriculum && SB_Curriculum.byId[slug];
+          state.subjects.push({ id: C.uid(), name: names[i], color: (cat && cat.color) || '#7c6cff', slug });
+        }
+      });
       state.user.name = nm;
       state.settings.lang = val(f, 'lang') || state.settings.lang || 'en';
-      state.profile = { level: val(f, 'level') || '', subjects, complete: true };
+      state.profile = {
+        level: val(f, 'level') || '', grade: val(f, 'tGrade') || '', examYear: val(f, 'tYear') ? +val(f, 'tYear') : '',
+        medium: val(f, 'tMedium') || '', stream: val(f, 'tStream') || '',
+        subjects: names, subjectIds: slugs, complete: true
+      };
       const accs = accounts(); if (accs[state.user.email]) { accs[state.user.email].name = nm; saveAccounts(accs); }
       hideOnboarding(); applySettings(); save(); renderNav(); renderView();
       toast('🎉 ' + t('welcomeBack') + ', ' + nm.split(' ')[0] + '!');
@@ -1171,6 +1448,10 @@
       state.settings.theme = val(f, 'theme') || 'dark';
       if (!state.profile) state.profile = { level: '', subjects: [], complete: false };
       state.profile.level = val(f, 'tLevel') || '';
+      state.profile.grade = val(f, 'tGrade') || '';
+      state.profile.examYear = val(f, 'tYear') ? +val(f, 'tYear') : '';
+      state.profile.medium = val(f, 'tMedium') || '';
+      state.profile.stream = val(f, 'tStream') || '';
       state.settings.supabaseUrl = val(f, 'supabaseUrl');
       state.settings.supabaseKey = val(f, 'supabaseKey');
       state.settings.aiProvider = val(f, 'aiProvider') || 'groq';

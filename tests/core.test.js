@@ -152,6 +152,27 @@ check('task deadlines: optional, statuses, invalid dates never block creation', 
   assert.strictEqual(C.taskDeadlineStatus({ due: '2026-12-10' }, today), 'due-today');
 });
 
+check('curriculum topic statuses: backward-compatible done sync + stats', () => {
+  const legacy = { title: 'Old topic', done: true };
+  assert.strictEqual(C.topicStatus(legacy), 'completed');
+  assert.strictEqual(C.topicStatus({ title: 'New' }), 'not-started');
+  const t = { title: 'X' };
+  C.setTopicStatus(t, 'learning');
+  assert.strictEqual(t.done, false); assert.ok(t.lastStudied);
+  C.setTopicStatus(t, 'completed');
+  assert.strictEqual(t.done, true);
+  C.setTopicStatus(t, 'bogus');
+  assert.strictEqual(t.status, 'completed'); // invalid ignored
+  const st = C.blankState({ name: 'S', email: 's@x.y' });
+  st.syllabus = [{ id: 'u1', subjectId: 's1', title: 'Unit', topics: [
+    { id: '1', title: 'A', done: true },
+    { id: '2', title: 'B', status: 'learning' },
+    { id: '3', title: 'C', status: 'needs-revision', difficult: true },
+    { id: '4', title: 'D' } ] }];
+  assert.deepStrictEqual(C.computeTopicStats(st),
+    { total: 4, completed: 1, learning: 1, notStarted: 1, needsRevision: 1, difficult: 1, pct: 25 });
+});
+
 check('cloud sanitiser strips manual Supabase URL/key from synced state', () => {
   const s = C.seedDemo(new Date());
   s.settings.supabaseUrl = 'https://xyz.supabase.co';
