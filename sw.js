@@ -1,9 +1,9 @@
 /* StudyBuddy service worker — offline-first app shell cache (bump CACHE on releases).
    Page navigations are network-first (so a new deploy shows up immediately),
    falling back to the cache when offline. Static assets are cache-first. */
-const CACHE = 'studybuddy-v25';
+const CACHE = 'studybuddy-v26';
 const ASSETS = ['./', './index.html', './app.html', './styles.css', './manifest.webmanifest', './icon.svg', './logo.svg',
-  './js/config.js', './js/store.js', './js/i18n.js', './js/app.js',
+  './js/config.js', './js/quotes-data.js', './js/store.js', './js/i18n.js', './js/curriculum-data.js', './js/syllabus-data.js', './js/question-bank.js', './js/official-syllabus-data.js', './js/textbook-data.js', './js/app.js',
   './assets/images/hero-library.jpg', './assets/images/welcome-desk.jpg', './assets/images/quote-landscape.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -20,6 +20,18 @@ self.addEventListener('fetch', e => {
       if (res.ok) caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html', { ignoreSearch: true }))));
+    return;
+  }
+  // Code assets are network-first so a new deploy reaches returning visitors on
+  // their next load (the previous cache-first behaviour could serve stale JS
+  // indefinitely). Offline falls back to the last cached copy.
+  if (/\.(?:js|css|webmanifest)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-store' }).then(res => {
+        if (res.ok && url.origin === location.origin) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+        return res;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    );
     return;
   }
   e.respondWith(

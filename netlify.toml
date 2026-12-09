@@ -1,0 +1,23 @@
+# StudyBuddy Netlify deployment config.
+# The GitHub repo contains a static site with no build step; Netlify publishes
+# the repository root. /app is the canonical app route (rewritten to app.html),
+# and sw.js must never be HTTP-cached so returning visitors always pick up the
+# newest service worker (which itself fetches JS/CSS network-first).
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

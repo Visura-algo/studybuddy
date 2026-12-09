@@ -85,7 +85,7 @@
       </form>
 
       <button class="btn btn-ghost btn-block" id="demoBtn" type="button">🚀 Explore demo account</button>
-      <p class="micro center" data-i18n-auth>Your account lives only on this device until cloud sync is connected. No data leaves your browser.</p>
+      <p class="micro center" data-i18n-auth>Your account syncs securely — log in on any device with the same email and password.</p>
     </div>
   </div>
 
@@ -170,7 +170,7 @@
   <script src="js/app.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
     }
   </script>
 </body>
