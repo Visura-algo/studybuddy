@@ -90,6 +90,8 @@
     const initial = remote || loadState(email) || C.blankState({ name, email });
     initial.user = { name: (initial.user && initial.user.name && initial.user.name !== 'Student') ? initial.user.name : name, email };
     enterApp(email, initial);
+    syncServerXp().then(() => { if (state) { save(); if (['dashboard', 'daily', 'pet'].includes(view)) renderView(); } });
+    loadServerDaily().then(() => syncPendingDaily());
     syncProfile(user);
     trackActivity('sign_in');
     return true;
@@ -191,6 +193,104 @@
     loadQuoteState();
     updateQuoteCardDom(false);
   });
+
+  /* ---------- server-side XP (Supabase RPCs; authoritative when signed in) ---------- */
+  let serverDailyCh = null;
+  async function syncServerXp() {
+    if (!cloud || !cloudUser || !state) return;
+    try {
+      const { data, error } = await cloud.rpc('sb_my_xp');
+      if (error || !data || !state.xp) return;
+      state.xp.total = +data.total || 0;
+      if (Array.isArray(data.transactions)) {
+        state.xp.transactions = data.transactions.map(t => ({ id: t.id, amount: t.amount, type: t.type, ref: t.ref, createdAt: t.createdAt }));
+      }
+    } catch (e) { /* offline: local mirror stays until next sign-in sync */ }
+  }
+  async function loadServerDaily() {
+    if (!cloud || !cloudUser) return null;
+    try {
+      const { data, error } = await cloud.rpc('sb_get_daily_challenge', { p_date: C.localDateKey(new Date()) });
+      if (error) throw error;
+      serverDailyCh = data;
+      return data;
+    } catch (e) { return null; }
+  }
+  function mirrorServerChallenge(srv) {
+    if (!srv || !srv.date) return null;
+    const prevLocal = (state.dailyChallenges && state.dailyChallenges[srv.date]) || null;
+    const local = {
+      date: srv.date,
+      bonusAwarded: !!srv.bonusAwarded,
+      createdAt: new Date().toISOString(),
+      slots: (srv.slots || []).map(s => {
+        const prevSlot = prevLocal && prevLocal.slots ? prevLocal.slots.find(x => x.subject === s.subject) : null;
+        const serverAns = s.answer ? { choice: s.answer.choice, correct: s.answer.correct, hintUsed: s.answer.hintUsed, xp: s.answer.xp } : null;
+        const pendingAns = !serverAns && prevSlot && prevSlot.answer && prevSlot.pendingSync ? prevSlot.answer : null;
+        return {
+          subject: s.subject, status: s.status, questionId: s.questionId || null,
+          topicKey: s.topicKey || null, topicTitle: s.topicTitle || null,
+          hintShown: !!(s.answer && s.answer.hintUsed) || !!(pendingAns && pendingAns.hintUsed),
+          answer: serverAns || pendingAns,
+          pendingSync: !!pendingAns
+        };
+      })
+    };
+    if (!state.dailyChallenges) state.dailyChallenges = {};
+    state.dailyChallenges[srv.date] = local;
+    return local;
+  }
+  async function claimBonus(kind, milestoneId) {
+    const dateKey = C.localDateKey(new Date());
+    if (cloud && cloudUser) {
+      try {
+        const { data, error } = kind === 'weekly'
+          ? await cloud.rpc('sb_claim_weekly_bonus', { p_date: dateKey })
+          : await cloud.rpc('sb_claim_milestone_bonus', { p_milestone: milestoneId });
+        if (error) throw error;
+        if (data && typeof data.total === 'number' && state.xp) state.xp.total = data.total;
+        if (data && data.awarded) {
+          const txId = kind === 'weekly' ? 'weekly:' + data.weekStart : 'milestone:' + milestoneId;
+          if (state.xp && !state.xp.transactions.some(t => t.id === txId)) {
+            state.xp.transactions.push({ id: txId, amount: kind === 'weekly' ? 25 : 30, type: kind === 'weekly' ? 'weekly-complete' : 'syllabus-milestone', ref: kind === 'weekly' ? data.weekStart : milestoneId, createdAt: new Date().toISOString() });
+          }
+          toast('🎉 Bonus claimed! +' + (kind === 'weekly' ? 25 : 30) + ' XP');
+        } else {
+          toast(kind === 'weekly' ? `Weekly bonus: complete the daily challenge on 5 different days this week (${(data && data.count) || 0}/5 so far).` : 'Milestone not reached yet — keep completing topics!');
+        }
+        save(); renderView();
+        return;
+      } catch (e) { /* fall through to local claim below */ }
+    }
+    const r = kind === 'weekly' ? C.claimWeeklyBonus(state, dateKey) : C.claimMilestoneBonus(state, milestoneId);
+    save(); renderView();
+    if (r.awarded) toast('🎉 Bonus claimed! +' + (kind === 'weekly' ? 25 : 30) + ' XP');
+    else toast(kind === 'weekly' ? `Weekly bonus: complete the daily challenge on 5 different days this week (${r.count || 0}/5 so far).` : `Milestone needs ${r.threshold || ''} completed topics (${r.count || 0} so far).`);
+  }
+
+  async function syncPendingDaily() {
+    if (!cloud || !cloudUser || !state) return;
+    const dateKey = C.localDateKey(new Date());
+    const local = C.peekDailyChallenge(state, dateKey);
+    if (!local || !local.slots.some(s => s.pendingSync && s.answer)) return;
+    const srv = await loadServerDaily();
+    if (!srv) return;
+    let changed = false;
+    for (const slot of local.slots) {
+      if (!slot.pendingSync || !slot.answer) continue;
+      const sSlot = (srv.slots || []).find(s => s.subject === slot.subject);
+      if (sSlot && sSlot.questionId === slot.questionId && !sSlot.answer) {
+        try {
+          const { data, error } = await cloud.rpc('sb_submit_daily_answer', { p_date: dateKey, p_subject: slot.subject, p_choice: slot.answer.choice, p_hint: !!slot.answer.hintUsed });
+          if (!error && data && typeof data.total === 'number' && state.xp) state.xp.total = data.total;
+          changed = true;
+        } catch (e) { /* stay pending for next sync */ }
+      } else if (!sSlot || sSlot.questionId !== slot.questionId) {
+        slot.answer = null; slot.pendingSync = false; changed = true; // server challenge differs: re-present it cleanly
+      }
+    }
+    if (changed) { mirrorServerChallenge(serverDailyCh); save(); if (view === 'daily') renderView(); }
+  }
 
   /* ---------- auth ---------- */
   function enterApp(email, freshState) {
@@ -1088,8 +1188,15 @@
   function vDaily() {
     C.ensureLearningState(state);
     const bank = window.SB_QuestionBank || [];
-    const ch = C.getOrCreateDailyChallenge(state, bank);
-    save();
+    const todayKey = C.localDateKey(new Date());
+    let ch;
+    if (cloud && cloudUser && serverDailyCh && serverDailyCh.date === todayKey) {
+      ch = mirrorServerChallenge(serverDailyCh);
+    } else {
+      ch = C.getOrCreateDailyChallenge(state, bank, todayKey);
+      save();
+      if (cloud && cloudUser) loadServerDaily().then(() => syncPendingDaily());
+    }
     const answered = ch.slots.filter(s => s.answer);
     const correctN = answered.filter(s => s.answer.correct).length;
     const xpToday = answered.reduce((sum, s) => sum + (s.answer.xp || 0), 0) + (ch.bonusAwarded ? 15 : 0);
@@ -1127,6 +1234,12 @@
       </div>`;
     };
     const allDone = ch.slots.filter(s => s.questionId).every(s => s.answer) && ch.slots.some(s => s.questionId);
+    const weekStartKey = C.mondayOfWeekKey(todayKey);
+    const weekEndKey = C.addLocalDays(weekStartKey, 6);
+    const weekCompletedDays = new Set(Object.values(state.dailyChallenges || {}).filter(c => c.date >= weekStartKey && c.date <= weekEndKey && c.bonusAwarded).map(c => c.date)).size;
+    const weeklyClaimed = state.xp.transactions.some(t => t.id === 'weekly:' + weekStartKey);
+    const completedTopicCount = C.countCompletedTopics(state);
+    const nextMilestoneId = Object.keys(C.MILESTONES).find(id => !state.xp.transactions.some(t => t.id === 'milestone:' + id));
     return `
     <div class="panel photo-band photo-night">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
@@ -1137,6 +1250,12 @@
       ${dailyReaction ? `<p class="micro" style="margin-top:10px">${esc(dailyReaction)}</p>` : ''}
     </div>
     ${ch.slots.map(slotHtml).join('')}
+    <div class="panel"><h3>🎁 Bonus rewards</h3>
+      <div class="dl-row"><div class="grow"><b>Weekly goal (+25 XP)</b><small>Finish the daily challenge on 5 different days this week (Mon–Sun): ${weekCompletedDays}/5 days</small></div>
+      <button type="button" class="btn ${weeklyClaimed || weekCompletedDays < 5 ? 'btn-ghost' : 'btn-primary'} btn-sm" data-action="claim-weekly" ${weeklyClaimed ? 'disabled' : ''}>${weeklyClaimed ? 'Claimed ✓' : 'Claim +25 XP'}</button></div>
+      <div class="dl-row"><div class="grow"><b>Syllabus milestone (+30 XP)</b><small>${nextMilestoneId ? 'Complete ' + C.MILESTONES[nextMilestoneId] + ' topics in total — you have ' + completedTopicCount + ' so far.' : 'All milestones claimed. Amazing work!'}</small></div>
+      ${nextMilestoneId ? `<button type="button" class="btn ${completedTopicCount >= C.MILESTONES[nextMilestoneId] ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="claim-milestone" data-id="${esc(nextMilestoneId)}">Claim +30 XP</button>` : ''}</div>
+    </div>
     ${allDone ? `<div class="panel"><h3>🎉 Challenge complete!</h3><p class="sub">You answered ${answered.length} question(s) and earned ${xpToday} XP today${ch.bonusAwarded ? ' (including the +15 completion bonus)' : ''}. Missed days never erase progress — tomorrow brings a fresh challenge.</p></div>` : ''}`;
   }
 
@@ -1762,7 +1881,7 @@
   }
 
   /* ---------- global events ---------- */
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
     if (!e.target.closest('.notif-wrap,.profile-wrap,.pop-panel,.notif-btn,.profile-btn')) closePops();
     const navBtn = e.target.closest('[data-nav]');
     if (navBtn) { showView(navBtn.dataset.nav, navBtn.dataset.focus || ''); return; }
@@ -1856,27 +1975,70 @@
     }
     else if (act === 'daily-answer') {
       const subjName = el.dataset.subject;
-      const chA = C.getOrCreateDailyChallenge(state, window.SB_QuestionBank || []);
-      const slotA = chA.slots.find(s => s.subject === subjName);
-      const prevLevel = C.levelForXp(state.xp.total);
-      const res = C.answerDailyQuestion(state, window.SB_QuestionBank || [], chA.date, subjName, +el.dataset.idx, !!(slotA && slotA.hintShown));
-      if (res.error) { toast('Could not save that answer — please try again.'); return; }
+      const choiceIdx = +el.dataset.idx;
+      const dateKey = C.localDateKey(new Date());
+      const bankNow = window.SB_QuestionBank || [];
+      const prevLevel0 = C.levelForXp(state.xp.total);
       const petName = state.pet ? state.pet.name : '';
       const petFace = state.pet ? (PET_FB[state.pet.type] || '🐾') : '';
-      if (res.already) { dailyReaction = ''; }
-      else if (res.correct) dailyReaction = petName ? `${petFace} ${petName} cheers: +${res.xp} XP! 🎉` : `Correct! +${res.xp} XP 🎉`;
+      let res = null;
+      let serverData = null;
+      const peekNow = () => {
+        const p = C.peekDailyChallenge(state, dateKey);
+        return p ? p.slots.find(s => s.subject === subjName) : null;
+      };
+      if (cloud && cloudUser) {
+        const srv0 = await loadServerDaily();
+        if (srv0) mirrorServerChallenge(srv0);
+        // 1) Record locally first (SRS progress/history), without minting XP.
+        res = C.answerDailyQuestion(state, bankNow, dateKey, subjName, choiceIdx, !!(peekNow() && peekNow().hintShown), { skipXp: true });
+        if (!res.error && !res.already) {
+          const slotNow = peekNow();
+          if (slotNow) slotNow.pendingSync = true;
+        }
+        // 2) Server confirms + awards (authoritative XP).
+        try {
+          const { data, error } = await cloud.rpc('sb_submit_daily_answer', { p_date: dateKey, p_subject: subjName, p_choice: choiceIdx, p_hint: !!(peekNow() && peekNow().hintShown) });
+          if (error) throw error;
+          serverData = data;
+          const srv = await loadServerDaily();
+          if (srv) mirrorServerChallenge(srv);
+          const slotAfter = peekNow();
+          if (slotAfter) slotAfter.pendingSync = false;
+          if (data && typeof data.total === 'number' && state.xp) state.xp.total = data.total;
+          if (data && data.xp > 0 && !data.already && state.xp && !state.xp.transactions.some(t => t.id === 'daily:' + dateKey + ':' + subjName)) {
+            state.xp.transactions.push({ id: 'daily:' + dateKey + ':' + subjName, amount: data.xp, type: 'daily-answer', ref: (slotAfter && slotAfter.questionId) || '', createdAt: new Date().toISOString() });
+          }
+          if (data && data.bonus > 0 && state.xp && !state.xp.transactions.some(t => t.id === 'daily:' + dateKey + ':complete')) {
+            state.xp.transactions.push({ id: 'daily:' + dateKey + ':complete', amount: 15, type: 'daily-complete', ref: dateKey, createdAt: new Date().toISOString() });
+          }
+        } catch (e) { serverData = null; /* offline: answer stays pendingSync, XP credited on sync */ }
+      } else {
+        res = C.answerDailyQuestion(state, bankNow, dateKey, subjName, choiceIdx, !!(peekNow() && peekNow().hintShown));
+      }
+      if (res && res.error) { toast('Could not save that answer — please try again.'); return; }
+      const isCorrect = serverData ? serverData.correct : (res && res.correct);
+      const xpGot = serverData ? (serverData.xp || 0) : (res ? res.xp || 0 : 0);
+      const bonusGot = serverData ? (serverData.bonus || 0) : (res ? res.bonus || 0 : 0);
+      const alreadyDone = serverData ? serverData.already : (res && res.already);
+      if (alreadyDone) { dailyReaction = ''; }
+      else if (isCorrect) dailyReaction = petName ? `${petFace} ${petName} cheers: +${xpGot} XP! 🎉` : `Correct! +${xpGot} XP 🎉`;
       else dailyReaction = petName ? `${petFace} ${petName} says: good try — review it once, you have got this. 💪` : 'Not quite — check the explanation and keep going. 💪';
       save();
       renderView();
-      if (!res.already) {
-        let msg = res.correct ? `✓ Correct! +${res.xp} XP` : 'Not quite — no XP lost, review scheduled.';
-        if (res.bonus) msg += ' Daily bonus +15 XP 🎉';
-        if (C.levelForXp(state.xp.total) > prevLevel) msg += ` Level ${C.levelForXp(state.xp.total)} reached!`;
-        if (res.newlyAchievements && res.newlyAchievements.length) msg += ' 🏆 Achievement: ' + res.newlyAchievements.map(id => (C.ACHIEVEMENT_DEFS.find(a => a.id === id) || {}).name || id).join(', ');
+      if (!alreadyDone) {
+        let msg = isCorrect ? `✓ Correct! +${xpGot} XP` : 'Not quite — no XP lost, review scheduled.';
+        if (bonusGot) msg += ' Daily bonus +15 XP 🎉';
+        if (cloud && cloudUser && !serverData) msg += ' (saved offline — XP syncs when you reconnect)';
+        if (C.levelForXp(state.xp.total) > prevLevel0) msg += ` Level ${C.levelForXp(state.xp.total)} reached!`;
+        const newlyAch = (res && res.newlyAchievements) || [];
+        if (newlyAch.length) msg += ' 🏆 Achievement: ' + newlyAch.map(id => (C.ACHIEVEMENT_DEFS.find(a => a.id === id) || {}).name || id).join(', ');
         toast(msg);
       }
       return;
     }
+    else if (act === 'claim-weekly') { await claimBonus('weekly'); return; }
+    else if (act === 'claim-milestone') { await claimBonus('milestone', el.dataset.id); return; }
     else if (act === 'pet-select') {
       const nameEl = $('#petNameInput');
       C.createPet(state, el.dataset.type, nameEl ? nameEl.value : '');

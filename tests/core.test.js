@@ -299,7 +299,7 @@ check('syllabus library: official NIE PDFs present with verified metadata', () =
 
 check('question bank: validated originals for the 3 daily subjects', () => {
   const BANK = require('../js/question-bank.js');
-  assert.ok(Array.isArray(BANK) && BANK.length >= 42, 'bank size ' + BANK.length);
+  assert.ok(Array.isArray(BANK) && BANK.length >= 60, 'bank size ' + BANK.length);
   const ids = new Set();
   const counts = {};
   BANK.forEach(q => {
@@ -397,6 +397,30 @@ check('XP levels, pet stages/outfits, achievements', () => {
   assert.strictEqual(C.petStageForLevel(C.levelForXp(s.xp.total)), 'growing');
   C.checkAchievements(s);
   assert.ok(s.achievements['growing-together']);
+});
+
+check('weekly + milestone bonuses: eligibility, idempotency, week boundaries', () => {
+  assert.strictEqual(C.mondayOfWeekKey('2026-12-10'), '2026-12-07'); // Thursday -> Monday
+  assert.strictEqual(C.mondayOfWeekKey('2026-12-07'), '2026-12-07'); // Monday stays
+  assert.strictEqual(C.mondayOfWeekKey('2026-12-13'), '2026-12-07'); // Sunday -> same Monday
+  const s = C.blankState({ name: 'W', email: 'w@x.y' });
+  for (let i = 0; i < 4; i++) s.dailyChallenges[C.addLocalDays('2026-12-07', i)] = { date: C.addLocalDays('2026-12-07', i), slots: [], bonusAwarded: true };
+  assert.strictEqual(C.claimWeeklyBonus(s, '2026-12-10').awarded, false); // only 4 completed days
+  s.dailyChallenges['2026-12-11'] = { date: '2026-12-11', slots: [], bonusAwarded: true };
+  const w1 = C.claimWeeklyBonus(s, '2026-12-10');
+  assert.strictEqual(w1.awarded, true); assert.strictEqual(w1.count, 5);
+  assert.strictEqual(C.claimWeeklyBonus(s, '2026-12-12').awarded, false); // same week: no double claim
+  assert.strictEqual(s.xp.total, 25);
+  // Milestones from completed-topic count
+  const st = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0)); // demo has 4 completed topics
+  assert.strictEqual(C.countCompletedTopics(st), 5); // demo seed completions
+  assert.strictEqual(C.claimMilestoneBonus(st, 'topics-10').awarded, false);
+  const subj = st.subjects[0];
+  for (let i = 0; i < 5; i++) st.syllabus.push({ id: 'u' + i, subjectId: subj.id, title: 'U' + i, topics: [{ id: 't' + i, title: 'T' + i, done: true }] });
+  const m1 = C.claimMilestoneBonus(st, 'topics-10');
+  assert.strictEqual(m1.awarded, true); assert.strictEqual(m1.count, 10);
+  assert.strictEqual(C.claimMilestoneBonus(st, 'topics-10').awarded, false); // idempotent
+  assert.strictEqual(C.claimMilestoneBonus(st, 'bogus').awarded, false);
 });
 
 console.log(`\nAll ${passed} tests passed ✅`);

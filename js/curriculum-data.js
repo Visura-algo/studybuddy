@@ -1,9 +1,13 @@
 /* StudyBuddy curriculum catalogue — subject names/categories/streams.
-   Source: owner-supplied initial catalogue (2026-12-10) transcribed from the
-   Sri Lankan examination subject lists. VERIFICATION STATUS: pending check
-   against the current Department of Examinations year list (doenets.lk) —
-   treat codes/availability as unverified until an admin records a verified
-   source document (see syllabus_documents). No official syllabus topics are
+   Source: owner-supplied initial catalogue (2026-12-10). AUDIT 2026-12-10:
+   subject NAMES cross-checked against the official DoE timetables —
+   O/L Examination 2025(2026) and A/L Examination 2026 (doenets.lk). All 53
+   O/L names matched; 8 missing A/L subjects were added (Mathematics 07,
+   Korean 88, Technology subjects 14–19). Topic-level syllabus structures are
+   still NOT verified here (they live in each student's own syllabus units),
+   and no subject below should be treated as having an official topic list
+   until an admin records a verified source document (see syllabus_documents
+   and CURRICULUM_AUDIT.md). No official syllabus topics are
    stored here; official chapter/topic structures must come from NIE/DoE
    documents recorded by admins (see EXISTING_PROJECT_AUDIT.md). */
 (function (root, factory) {
@@ -79,6 +83,7 @@
     { id: 'biology', name: 'Biology', streams: ['science'], icon: 'leaf', fb: '🧬', color: '#34d399', si: 'ජීව විද්‍යාව', ta: 'உயிரியல்' },
     { id: 'agricultural-science', name: 'Agricultural Science', streams: ['science'], icon: 'sprout', fb: '🌱', color: '#4ade80' },
     { id: 'higher-mathematics', name: 'Higher Mathematics', streams: ['science'], icon: 'sigma', fb: '∑', color: '#818cf8' },
+    { id: 'mathematics-al', name: 'Mathematics', streams: ['commerce', 'arts'], icon: 'calculator', fb: '🧮', color: '#6366f1' },
     // Commerce stream
     { id: 'accounting', name: 'Accounting', streams: ['commerce'], icon: 'book-open', fb: '📒', color: '#34d399' },
     { id: 'business-studies', name: 'Business Studies', streams: ['commerce'], icon: 'briefcase', fb: '💼', color: '#60a5fa' },
@@ -116,6 +121,7 @@
     { id: 'hindi-al', name: 'Hindi', streams: ['arts'], icon: 'languages', fb: '🌐', color: '#f472b6' },
     { id: 'chinese-al', name: 'Chinese', streams: ['arts'], icon: 'languages', fb: '🌐', color: '#f87171' },
     { id: 'japanese-al', name: 'Japanese', streams: ['arts'], icon: 'languages', fb: '🌐', color: '#fb7185' },
+    { id: 'korean-al', name: 'Korean', streams: ['arts'], icon: 'languages', fb: '🌐', color: '#f472b6' },
     { id: 'art-al', name: 'Art', streams: ['arts'], icon: 'palette', fb: '🎨', color: '#f472b6' },
     { id: 'music-oriental-al', name: 'Music (Oriental)', streams: ['arts'], icon: 'music', fb: '🎵', color: '#f472b6' },
     { id: 'music-western-al', name: 'Music (Western)', streams: ['arts'], icon: 'music', fb: '🎵', color: '#a78bfa' },
@@ -126,6 +132,12 @@
     { id: 'drama-tamil-al', name: 'Drama and Theatre (Tamil)', streams: ['arts'], icon: 'drama', fb: '🎭', color: '#fb923c' },
     { id: 'drama-english-al', name: 'Drama and Theatre (English)', streams: ['arts'], icon: 'drama', fb: '🎭', color: '#38bdf8' },
     // Technology stream
+    { id: 'civil-technology', name: 'Civil Technology', streams: ['technology'], icon: 'hard-hat', fb: '👷', color: '#94a3b8' },
+    { id: 'mechanical-technology', name: 'Mechanical Technology', streams: ['technology'], icon: 'cog', fb: '⚙️', color: '#64748b' },
+    { id: 'electrical-electronic-it', name: 'Electrical, Electronic and Information Technology', streams: ['technology'], icon: 'cpu', fb: '🔌', color: '#38bdf8' },
+    { id: 'food-technology', name: 'Food Technology', streams: ['technology'], icon: 'apple', fb: '🍎', color: '#fb923c' },
+    { id: 'agro-technology', name: 'Agro Technology', streams: ['technology'], icon: 'sprout', fb: '🌱', color: '#4ade80' },
+    { id: 'bio-resource-technology', name: 'Bio Resource Technology', streams: ['technology'], icon: 'leaf', fb: '🧬', color: '#34d399' },
     { id: 'engineering-technology', name: 'Engineering Technology', streams: ['technology'], icon: 'cog', fb: '⚙️', color: '#94a3b8' },
     { id: 'bio-systems-technology', name: 'Bio Systems Technology', streams: ['technology'], icon: 'leaf', fb: '🧬', color: '#34d399' },
     { id: 'science-for-technology', name: 'Science for Technology', streams: ['technology'], icon: 'atom', fb: '⚛️', color: '#38bdf8' },

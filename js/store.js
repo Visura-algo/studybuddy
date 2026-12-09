@@ -713,7 +713,7 @@
     const date = dateKey || localDateKey(new Date());
     return state.dailyChallenges[date] || null;
   }
-  function answerDailyQuestion(state, bank, dateKey, required, choice, hintUsed) {
+  function answerDailyQuestion(state, bank, dateKey, required, choice, hintUsed, opts) {
     ensureLearningState(state);
     const date = dateKey || localDateKey(new Date());
     const challenge = getOrCreateDailyChallenge(state, bank, date);
@@ -726,7 +726,7 @@
     const correct = choice === question.answer;
     const xp = correct ? (hintUsed ? 7 : 10) : 0;
     slot.answer = { choice, correct, hintUsed: !!hintUsed, xp, answeredAt: new Date().toISOString() };
-    if (xp > 0) awardXp(state, xp, 'daily-answer', 'daily:' + date + ':' + required, slot.questionId);
+    if (xp > 0 && !(opts && opts.skipXp)) awardXp(state, xp, 'daily-answer', 'daily:' + date + ':' + required, slot.questionId);
     // Spaced-repetition update for the revised topic.
     const p = state.revisionProgress[slot.topicKey] || { attempts: 0, correct: 0, wrong: 0, stage: 0 };
     p.attempts++;
@@ -745,8 +745,11 @@
     let bonus = 0;
     const answerable = challenge.slots.filter(s => s.questionId);
     if (answerable.length && answerable.every(s => s.answer) && !challenge.bonusAwarded) {
-      const r = awardXp(state, 15, 'daily-complete', 'daily:' + date + ':complete', date);
-      if (r.awarded) bonus = 15;
+      if (opts && opts.skipXp) { bonus = 15; }
+      else {
+        const r = awardXp(state, 15, 'daily-complete', 'daily:' + date + ':complete', date);
+        if (r.awarded) bonus = 15;
+      }
       challenge.bonusAwarded = true;
     }
     const newly = checkAchievements(state);
@@ -820,6 +823,41 @@
     return newly;
   }
 
+  function mondayOfWeekKey(key) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!m) return localDateKey(new Date());
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    const offset = (d.getDay() + 6) % 7; // Monday = 0
+    return addLocalDays(key, -offset);
+  }
+  function claimWeeklyBonus(state, dateKey) {
+    ensureLearningState(state);
+    const date = dateKey || localDateKey(new Date());
+    const weekStart = mondayOfWeekKey(date);
+    const weekEnd = addLocalDays(weekStart, 6);
+    const days = new Set(Object.values(state.dailyChallenges)
+      .filter(ch => ch.date >= weekStart && ch.date <= weekEnd && ch.bonusAwarded)
+      .map(ch => ch.date));
+    if (days.size < 5) return { awarded: false, reason: 'need-5-completed-days', count: days.size, weekStart };
+    const r = awardXp(state, 25, 'weekly-complete', 'weekly:' + weekStart, weekStart);
+    return Object.assign({}, r, { count: days.size, weekStart });
+  }
+  const MILESTONES = { 'topics-10': 10, 'topics-25': 25, 'topics-50': 50 };
+  function countCompletedTopics(state) {
+    let n = 0;
+    (state.syllabus || []).forEach(u => (u.topics || []).forEach(t => { if (topicStatus(t) === 'completed') n++; }));
+    return n;
+  }
+  function claimMilestoneBonus(state, milestoneId) {
+    ensureLearningState(state);
+    const threshold = MILESTONES[milestoneId];
+    if (!threshold) return { awarded: false, reason: 'unknown-milestone' };
+    const count = countCompletedTopics(state);
+    if (count < threshold) return { awarded: false, reason: 'not-enough-topics', count, threshold };
+    const r = awardXp(state, 30, 'syllabus-milestone', 'milestone:' + milestoneId, milestoneId);
+    return Object.assign({}, r, { count, threshold });
+  }
+
   /* ---------------- Export / import ---------------- */
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
@@ -834,5 +872,6 @@
            QUOTES, localDateKey, quoteForDateKey, resolveQuoteState, nextQuote, manualQuoteState,
            REQUIRED_DAILY_SUBJECTS, SRS_INTERVALS, ensureLearningState, xpForLevel, levelForXp, petStageForLevel,
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
-           PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements };
+           PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
+           mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES };
 });
