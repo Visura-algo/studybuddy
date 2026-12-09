@@ -7,6 +7,8 @@
   free project `studybuddy` (Singapore), email sign-up/log-in (confirmation OFF for instant start),
   per-user synced state in `study_state` (RLS). Public anon key in `js/config.js`.
   Verified: REST backend test (signup/upsert/read/anon-sees-0) + UI test (signup→logout→login). Local/demo offline fallback retained.
+- Default subjects for every new account (owner request): **Mathematics, Biology, Physics, Chemistry, ICT**
+  (`defaultSubjects()` in store.js; demo seed remapped to the same five). SW cache bumped to v3.
 
 ## 1.0.0 — 2026-12-09 (Session 1: autonomous build)
 ### Added

@@ -27,7 +27,10 @@ check('blank state has all collections', () => {
 check('demo seed: counts, syllabus progress, analytics streak', () => {
   const now = new Date('2026-12-09T10:00:00');
   const s = C.seedDemo(now);
-  assert.strictEqual(s.subjects.length, 3);
+  assert.strictEqual(s.subjects.length, 5);
+  assert.deepStrictEqual(s.subjects.map(x => x.name), ['Mathematics', 'Biology', 'Physics', 'Chemistry', 'ICT']);
+  assert.deepStrictEqual(C.blankState({ name: 'New', email: 'n@x.y' }).subjects.map(x => x.name),
+    ['Mathematics', 'Biology', 'Physics', 'Chemistry', 'ICT']);
   assert.strictEqual(s.cards.length, 6);
   const math = s.subjects.find(x => x.name === 'Mathematics');
   assert.deepStrictEqual(C.syllabusProgress(s, math.id), { done: 2, total: 3, pct: 67 });

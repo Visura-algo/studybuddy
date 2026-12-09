@@ -19,12 +19,23 @@
   }
   const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '').trim());
 
+  /* Default subjects every new account starts with (owner request, Session 2). */
+  function defaultSubjects() {
+    return [
+      { id: uid(), name: 'Mathematics', color: '#7c6cff' },
+      { id: uid(), name: 'Biology', color: '#34d399' },
+      { id: uid(), name: 'Physics', color: '#f472b6' },
+      { id: uid(), name: 'Chemistry', color: '#fb923c' },
+      { id: uid(), name: 'ICT', color: '#22d3ee' }
+    ];
+  }
+
   function blankState(user) {
     return {
       version: 1,
       user: user || null,
       settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '' },
-      subjects: [], syllabus: [], tasks: [], notes: [], cards: [],
+      subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       lastSyncedAt: null
     };
@@ -35,53 +46,61 @@
     now = now || new Date();
     const day = isoDay(now), inDays = n => isoDay(new Date(now.getTime() + n * 864e5));
     const ago = n => isoDay(new Date(now.getTime() - n * 864e5));
-    const math = uid(), sci = uid(), eng = uid();
+    const math = uid(), bio = uid(), phys = uid(), chem = uid(), ict = uid();
     const st = blankState({ name: 'Demo Student', email: 'demo@studybuddy.local' });
     st.subjects = [
       { id: math, name: 'Mathematics', color: '#7c6cff' },
-      { id: sci, name: 'Science', color: '#22d3ee' },
-      { id: eng, name: 'English', color: '#f472b6' }
+      { id: bio, name: 'Biology', color: '#34d399' },
+      { id: phys, name: 'Physics', color: '#f472b6' },
+      { id: chem, name: 'Chemistry', color: '#fb923c' },
+      { id: ict, name: 'ICT', color: '#22d3ee' }
     ];
     st.syllabus = [
       { id: uid(), subjectId: math, title: 'Algebra', topics: [
         { id: uid(), title: 'Quadratic equations', done: true },
         { id: uid(), title: 'Functions & graphs', done: true },
         { id: uid(), title: 'Trigonometry basics', done: false } ] },
-      { id: uid(), subjectId: sci, title: 'Biology', topics: [
+      { id: uid(), subjectId: bio, title: 'Biology', topics: [
         { id: uid(), title: 'Photosynthesis', done: true },
         { id: uid(), title: 'Cell structure', done: false },
         { id: uid(), title: 'Human digestive system', done: false } ] },
-      { id: uid(), subjectId: eng, title: 'Grammar', topics: [
-        { id: uid(), title: 'Tenses', done: true },
-        { id: uid(), title: 'Reported speech', done: false } ] }
+      { id: uid(), subjectId: phys, title: 'Forces & Motion', topics: [
+        { id: uid(), title: "Newton's laws", done: true },
+        { id: uid(), title: 'Speed, distance & time', done: false } ] },
+      { id: uid(), subjectId: chem, title: 'Acids, Bases & Salts', topics: [
+        { id: uid(), title: 'Indicators & pH', done: false },
+        { id: uid(), title: 'Neutralisation', done: false } ] },
+      { id: uid(), subjectId: ict, title: 'Computer Basics', topics: [
+        { id: uid(), title: 'Parts of a computer', done: true },
+        { id: uid(), title: 'Hardware vs software', done: false } ] }
     ];
     st.tasks = [
       { id: uid(), title: 'Finish trigonometry worksheet', subjectId: math, due: day, priority: 'high', done: false, createdAt: now.toISOString() },
-      { id: uid(), title: 'Revise cell diagram', subjectId: sci, due: day, priority: 'medium', done: false, createdAt: now.toISOString() },
-      { id: uid(), title: 'Read chapter 4 — Biology', subjectId: sci, due: inDays(1), priority: 'low', done: false, createdAt: now.toISOString() },
-      { id: uid(), title: 'Submit English essay draft', subjectId: eng, due: ago(1), priority: 'medium', done: true, createdAt: now.toISOString() }
+      { id: uid(), title: 'Revise cell diagram', subjectId: bio, due: day, priority: 'medium', done: false, createdAt: now.toISOString() },
+      { id: uid(), title: 'Read chapter 4 — Biology', subjectId: bio, due: inDays(1), priority: 'low', done: false, createdAt: now.toISOString() },
+      { id: uid(), title: 'Complete ICT worksheet on hardware', subjectId: ict, due: ago(1), priority: 'medium', done: true, createdAt: now.toISOString() }
     ];
     st.notes = [
-      { id: uid(), title: 'Photosynthesis', subjectId: sci, pinned: true, updatedAt: now.toISOString(), tags: 'biology, plants',
+      { id: uid(), title: 'Photosynthesis', subjectId: bio, pinned: true, updatedAt: now.toISOString(), tags: 'biology, plants',
         body: 'Photosynthesis is the process by which green plants make food using sunlight, water and carbon dioxide. It takes place in chloroplasts using the pigment chlorophyll. The products are glucose and oxygen. Glucose is stored as starch or used for energy for growth.' },
       { id: uid(), title: 'Quadratic formula', subjectId: math, pinned: false, updatedAt: now.toISOString(), tags: 'algebra, maths',
         body: 'For ax² + bx + c = 0, the solutions are x = (-b ± √(b² − 4ac)) / 2a. The discriminant b² − 4ac tells us how many real solutions exist: positive means two, zero means one, negative means none.' }
     ];
     const mk = (front, back, sid, dueDays) => ({ id: uid(), front, back, subjectId: sid, reps: 0, lapses: 0, interval: 0, ease: 250, dueAt: addDaysISO(now, dueDays) });
     st.cards = [
-      mk('What is photosynthesis?', 'The process by which green plants make food from sunlight, water and carbon dioxide, producing glucose and oxygen.', sci, 0),
+      mk('What is photosynthesis?', 'The process by which green plants make food from sunlight, water and carbon dioxide, producing glucose and oxygen.', bio, 0),
       mk('What is the quadratic formula?', 'x = (-b ± √(b² − 4ac)) / 2a, for ax² + bx + c = 0.', math, 0),
       mk('What does a positive discriminant mean?', 'The equation has two distinct real solutions.', math, 2),
-      mk('Which pigment absorbs sunlight in leaves?', 'Chlorophyll', sci, 1),
-      mk('Past tense of "teach"?', 'taught', eng, 0),
-      mk('What are the products of photosynthesis?', 'Glucose and oxygen', sci, 3)
+      mk('Which pigment absorbs sunlight in leaves?', 'Chlorophyll', bio, 1),
+      mk('What does CPU stand for?', 'Central Processing Unit', ict, 0),
+      mk('What are the products of photosynthesis?', 'Glucose and oxygen', bio, 3)
     ];
-    st.exams = [{ id: uid(), title: 'Science Unit Test', subjectId: sci, date: inDays(12), notes: 'Chapters 1–4: cells, plants, digestion.' }];
+    st.exams = [{ id: uid(), title: 'Biology Unit Test', subjectId: bio, date: inDays(12), notes: 'Chapters 1–4: cells, plants, digestion.' }];
     st.mistakes = [
       { id: uid(), question: 'Simplify: 3(x + 4)', correct: '3x + 12', myAnswer: '3x + 4', subjectId: math, reason: 'Forgot to multiply every term in brackets', status: 'open', createdAt: now.toISOString() },
-      { id: uid(), question: 'Past tense of "teach"', correct: 'taught', myAnswer: 'teached', subjectId: eng, reason: 'Irregular verb — memorise pattern', status: 'reviewed', createdAt: now.toISOString() }
+      { id: uid(), question: 'What is the SI unit of force?', correct: 'Newton (N)', myAnswer: 'Joule (J)', subjectId: phys, reason: 'Force is measured in newtons; joule is energy', status: 'reviewed', createdAt: now.toISOString() }
     ];
-    const sess = [[0, math, 25], [0, sci, 15], [1, math, 40], [2, eng, 20], [3, sci, 30], [4, math, 35], [6, eng, 15]];
+    const sess = [[0, math, 25], [0, bio, 15], [1, math, 40], [2, phys, 20], [3, bio, 30], [4, math, 35], [6, ict, 15]];
     st.sessions = sess.map(([d, sid, m]) => ({ id: uid(), subjectId: sid, minutes: m, date: ago(d), topic: 'Study session' }));
     return st;
   }
@@ -230,7 +249,7 @@
     return Object.assign(blankState(parsed.user), parsed, { version: 1 });
   }
 
-  return { uid, isoDay, hashPassword, validEmail, blankState, seedDemo, srsGrade, isDue,
+  return { uid, isoDay, hashPassword, validEmail, blankState, defaultSubjects, seedDemo, srsGrade, isDue,
            syllabusProgress, computeAnalytics, generateQuiz, sentences, summarizeText,
            makeFlashcardsFromText, tutorAnswer, sanitizeForCloud, exportJSON, importJSON };
 });
