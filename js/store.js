@@ -51,6 +51,8 @@
       profile: { level: '', subjects: [], complete: false },
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
+      dailyChallenges: {}, revisionProgress: {}, revisionHistory: [],
+      xp: { total: 0, transactions: [] }, achievements: {}, pet: null,
       lastSyncedAt: null
     };
   }
@@ -469,6 +471,7 @@
     topic.status = status;
     topic.done = status === 'completed';
     topic.lastStudied = isoDay(new Date());
+    if (status === 'completed' && !topic.completedAt) topic.completedAt = topic.lastStudied;
     return topic;
   }
   function computeTopicStats(state) {
@@ -571,6 +574,252 @@
     return c;
   }
 
+  /* ---------------- Daily Revision engine, XP, pet, achievements ----------------
+     Pure logic over the synced student state (same architecture as the rest
+     of the app). The question bank is injected (js/question-bank.js in the
+     browser) so this logic stays testable and data stays expandable. */
+  const REQUIRED_DAILY_SUBJECTS = ['Combined Mathematics', 'Physics', 'ICT'];
+  const SRS_INTERVALS = [1, 3, 7, 14, 30];
+  const XP_THRESHOLDS = [0, 100, 250, 450, 700, 1000, 1250, 1500, 1700, 2000, 2350, 2750, 3150, 3550, 4000];
+  function ensureLearningState(state) {
+    if (!state || typeof state !== 'object') return state;
+    if (!state.dailyChallenges || typeof state.dailyChallenges !== 'object') state.dailyChallenges = {};
+    if (!state.revisionProgress || typeof state.revisionProgress !== 'object') state.revisionProgress = {};
+    if (!Array.isArray(state.revisionHistory)) state.revisionHistory = [];
+    if (!state.xp || typeof state.xp !== 'object') state.xp = { total: 0, transactions: [] };
+    if (!Array.isArray(state.xp.transactions)) state.xp.transactions = [];
+    if (typeof state.xp.total !== 'number' || isNaN(state.xp.total)) state.xp.total = state.xp.transactions.reduce((s, t) => s + (+t.amount || 0), 0);
+    if (!state.achievements || typeof state.achievements !== 'object') state.achievements = {};
+    if (!('pet' in state)) state.pet = null;
+    return state;
+  }
+  function xpForLevel(level) {
+    level = Math.max(1, Math.floor(level || 1));
+    if (level <= XP_THRESHOLDS.length) return XP_THRESHOLDS[level - 1];
+    let total = XP_THRESHOLDS[XP_THRESHOLDS.length - 1];
+    for (let l = XP_THRESHOLDS.length + 1; l <= level; l++) total += 450 + (l - 16) * 50;
+    return total;
+  }
+  function levelForXp(xp) {
+    xp = Math.max(0, +xp || 0);
+    let level = 1;
+    while (xp >= xpForLevel(level + 1)) level++;
+    return level;
+  }
+  function petStageForLevel(level) { return level >= 16 ? 'adult' : level >= 6 ? 'growing' : 'baby'; }
+  function addLocalDays(key, days) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!m) return localDateKey(new Date());
+    return localDateKey(new Date(+m[1], +m[2] - 1, +m[3] + days));
+  }
+  function awardXp(state, amount, type, refId, ref) {
+    ensureLearningState(state);
+    amount = Math.floor(+amount || 0);
+    if (!state || amount <= 0 || !refId) return { awarded: false, total: state ? state.xp.total : 0, level: levelForXp(state ? state.xp.total : 0) };
+    if (state.xp.transactions.some(t => t.id === refId)) return { awarded: false, total: state.xp.total, level: levelForXp(state.xp.total) };
+    state.xp.transactions.push({ id: refId, type, amount, ref: ref || '', date: localDateKey(new Date()), createdAt: new Date().toISOString() });
+    state.xp.total += amount;
+    return { awarded: true, total: state.xp.total, level: levelForXp(state.xp.total) };
+  }
+  function subjectMatchesRequired(subjectName, required) {
+    const n = String(subjectName || '').toLowerCase();
+    if (required === 'Combined Mathematics') return n.includes('combined mathematics') || n === 'mathematics' || n.includes('mathematics');
+    if (required === 'Physics') return n.includes('physics');
+    if (required === 'ICT') return n.includes('ict') || n.includes('information and communication');
+    return n === String(required).toLowerCase();
+  }
+  function completedTopicsFor(state, required) {
+    const out = [];
+    (state.subjects || []).filter(s => subjectMatchesRequired(s.name, required)).forEach(s => {
+      (state.syllabus || []).filter(u => u.subjectId === s.id).forEach(u => {
+        (u.topics || []).forEach(t => {
+          if (topicStatus(t) === 'completed') out.push({
+            subjectId: s.id, subjectName: s.name, unitId: u.id, unitTitle: u.title,
+            topicId: t.id, topicTitle: t.title,
+            key: s.id + '|' + u.id + '|' + t.id
+          });
+        });
+      });
+    });
+    return out;
+  }
+  function questionMatchesTopic(question, topic) {
+    const title = String(topic.topicTitle || '').toLowerCase();
+    const unit = String(topic.unitTitle || '').toLowerCase();
+    const hay = title + ' ' + unit;
+    const kws = (question.keywords || []).map(k => String(k).toLowerCase());
+    if (kws.some(k => k && hay.includes(k))) return true;
+    const qt = String(question.topic || '').toLowerCase();
+    return !!qt && (hay.includes(qt) || qt.includes(title));
+  }
+  function hash01(str) {
+    let h = 5381;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return (h % 1000) / 1000;
+  }
+  function topicPriority(state, topic, dateKey, prevKeys) {
+    const prog = state.revisionProgress[topic.key];
+    let score;
+    if (!prog) score = 10;
+    else {
+      score = 0;
+      if (prog.dueDate && prog.dueDate < dateKey) score += 40;
+      else if (prog.dueDate === dateKey) score += 25;
+      const total = (prog.correct || 0) + (prog.wrong || 0);
+      if (total >= 2) {
+        const acc = prog.correct / total;
+        if (acc < 0.5) score += 30; else if (acc < 0.75) score += 12;
+      }
+      if (prog.lastDate && prog.lastDate < addLocalDays(dateKey, -1) && prog.dueDate && prog.dueDate >= dateKey) score += 8;
+      if (score === 0) score = 5;
+    }
+    if (prevKeys && prevKeys.has(topic.key)) score -= 6;
+    return score;
+  }
+  function pickDailyQuestion(state, bank, required, dateKey, prevKeys) {
+    const topics = completedTopicsFor(state, required);
+    if (!topics.length) return { status: 'locked', topics };
+    let best = null;
+    (bank || []).filter(q => q.subject === required).forEach(q => {
+      const matched = topics.filter(t => questionMatchesTopic(q, t));
+      if (!matched.length) return;
+      matched.sort((a, b) => topicPriority(state, b, dateKey, prevKeys) - topicPriority(state, a, dateKey, prevKeys));
+      const topic = matched[0];
+      const score = topicPriority(state, topic, dateKey, prevKeys) + hash01(dateKey + ':' + q.id) * 9;
+      if (!best || score > best.score) best = { score, question: q, topic };
+    });
+    if (!best) return { status: 'no-questions', topics };
+    return { status: 'ready', question: best.question, topic: best.topic, topics };
+  }
+  function getOrCreateDailyChallenge(state, bank, dateKey) {
+    ensureLearningState(state);
+    const date = dateKey || localDateKey(new Date());
+    const existing = state.dailyChallenges[date];
+    if (existing && Array.isArray(existing.slots) && existing.slots.length === REQUIRED_DAILY_SUBJECTS.length) return existing;
+    const prev = state.dailyChallenges[addLocalDays(date, -1)];
+    const prevKeys = new Set(((prev && prev.slots) || []).map(s => s.topicKey).filter(Boolean));
+    const slots = REQUIRED_DAILY_SUBJECTS.map(required => {
+      const pick = pickDailyQuestion(state, bank, required, date, prevKeys);
+      if (pick.status !== 'ready') return { subject: required, questionId: null, topicKey: null, topicTitle: null, status: pick.status, answer: null };
+      return { subject: required, questionId: pick.question.id, topicKey: pick.topic.key, topicTitle: pick.topic.topicTitle, status: 'ready', answer: null };
+    });
+    const challenge = { date, slots, bonusAwarded: false, createdAt: new Date().toISOString() };
+    state.dailyChallenges[date] = challenge;
+    return challenge;
+  }
+  function peekDailyChallenge(state, dateKey) {
+    if (!state || !state.dailyChallenges) return null;
+    const date = dateKey || localDateKey(new Date());
+    return state.dailyChallenges[date] || null;
+  }
+  function answerDailyQuestion(state, bank, dateKey, required, choice, hintUsed) {
+    ensureLearningState(state);
+    const date = dateKey || localDateKey(new Date());
+    const challenge = getOrCreateDailyChallenge(state, bank, date);
+    const slot = challenge.slots.find(s => s.subject === required);
+    if (!slot) return { error: 'unknown-subject' };
+    if (slot.answer) return { already: true, answer: slot.answer, challenge };
+    const question = (bank || []).find(q => q.id === slot.questionId);
+    if (!question) return { error: 'question-missing' };
+    if (!Number.isInteger(choice) || choice < 0 || choice >= question.options.length) return { error: 'invalid-choice' };
+    const correct = choice === question.answer;
+    const xp = correct ? (hintUsed ? 7 : 10) : 0;
+    slot.answer = { choice, correct, hintUsed: !!hintUsed, xp, answeredAt: new Date().toISOString() };
+    if (xp > 0) awardXp(state, xp, 'daily-answer', 'daily:' + date + ':' + required, slot.questionId);
+    // Spaced-repetition update for the revised topic.
+    const p = state.revisionProgress[slot.topicKey] || { attempts: 0, correct: 0, wrong: 0, stage: 0 };
+    p.attempts++;
+    if (correct) p.correct++; else p.wrong++;
+    p.stage = correct ? Math.min(SRS_INTERVALS.length - 1, (p.stage || 0) + 1) : 0;
+    p.interval = SRS_INTERVALS[p.stage];
+    p.dueDate = addLocalDays(date, p.interval);
+    p.lastDate = date;
+    p.lastCorrect = correct;
+    state.revisionProgress[slot.topicKey] = p;
+    const histId = 'rev:' + date + ':' + required + ':' + question.id;
+    if (!state.revisionHistory.some(h => h.id === histId)) {
+      state.revisionHistory.push({ id: histId, date, subject: required, topicKey: slot.topicKey, topicTitle: slot.topicTitle, questionId: question.id, correct, hintUsed: !!hintUsed, xp });
+    }
+    // Completion bonus (idempotent): all answered slots done -> +15 once.
+    let bonus = 0;
+    const answerable = challenge.slots.filter(s => s.questionId);
+    if (answerable.length && answerable.every(s => s.answer) && !challenge.bonusAwarded) {
+      const r = awardXp(state, 15, 'daily-complete', 'daily:' + date + ':complete', date);
+      if (r.awarded) bonus = 15;
+      challenge.bonusAwarded = true;
+    }
+    const newly = checkAchievements(state);
+    return { correct, xp, bonus, explanation: question.explanation, correctIndex: question.answer, challenge, newlyAchievements: newly, level: levelForXp(state.xp.total), totalXp: state.xp.total };
+  }
+  const PET_TYPES = ['dragon', 'fox', 'owl', 'cat', 'panda', 'rabbit'];
+  const OUTFIT_DEFS = [
+    { id: 'none', name: 'No outfit', unlockLevel: 1 },
+    { id: 'school', name: 'School', unlockLevel: 1 },
+    { id: 'seasonal', name: 'Seasonal scarf & earmuffs', unlockLevel: 4 },
+    { id: 'scientist', name: 'Scientist', unlockLevel: 3 },
+    { id: 'wizard', name: 'Wizard', unlockLevel: 5 },
+    { id: 'astronaut', name: 'Astronaut', unlockLevel: 8 },
+    { id: 'graduation', name: 'Graduation', unlockLevel: 10 }
+  ];
+  const SKILL_DEFS = [
+    { id: 'dance', name: 'Happy Dance', unlockLevel: 1 },
+    { id: 'jump', name: 'Excited Jump', unlockLevel: 2 },
+    { id: 'study', name: 'Study Mode', unlockLevel: 3 },
+    { id: 'fly', name: 'Flying', unlockLevel: 6 },
+    { id: 'sparkles', name: 'Magic Sparkles', unlockLevel: 8 },
+    { id: 'victory', name: 'Victory Celebration', unlockLevel: 10 },
+    { id: 'aura', name: 'Special Aura', unlockLevel: 12 },
+    { id: 'legendary', name: 'Legendary Animation', unlockLevel: 16 }
+  ];
+  const ACHIEVEMENT_DEFS = [
+    { id: 'first-question', name: 'First Question', desc: 'Answer your first daily revision question.' },
+    { id: 'first-perfect-day', name: 'First Perfect Day', desc: 'Get all 3 daily questions right first time.' },
+    { id: 'seven-day-learner', name: 'Seven-Day Learner', desc: 'Revise on 7 different days (or reach a 7-day study streak).' },
+    { id: 'subject-explorer', name: 'Subject Explorer', desc: 'Revise questions in all three daily subjects.' },
+    { id: 'revision-master', name: 'Revision Master', desc: 'Complete 50 daily revision questions.' },
+    { id: 'growing-together', name: 'Growing Together', desc: 'Help your pet reach the Growing stage (Level 6).' }
+  ];
+  function createPet(state, type, name) {
+    ensureLearningState(state);
+    if (state.pet) return state.pet;
+    const t = PET_TYPES.includes(type) ? type : 'dragon';
+    state.pet = {
+      type: t,
+      name: String(name || 'Buddy').trim().slice(0, 24) || 'Buddy',
+      outfit: 'none',
+      accessories: { glasses: false, scarf: false },
+      stageSeen: 'baby',
+      createdAt: new Date().toISOString()
+    };
+    return state.pet;
+  }
+  function outfitUnlocked(state, outfitId) {
+    const def = OUTFIT_DEFS.find(o => o.id === outfitId);
+    if (!def) return false;
+    return levelForXp(state && state.xp ? state.xp.total : 0) >= (def.unlockLevel || 1);
+  }
+  function checkAchievements(state) {
+    ensureLearningState(state);
+    const newly = [];
+    const award = (id, when) => {
+      if (!state.achievements[id]) { state.achievements[id] = { earnedAt: new Date().toISOString(), date: when || localDateKey(new Date()) }; newly.push(id); }
+    };
+    const hist = state.revisionHistory;
+    if (hist.length >= 1) award('first-question');
+    const perfect = Object.values(state.dailyChallenges).some(ch =>
+      ch.slots && ch.slots.length === 3 && ch.slots.every(s => s.answer && s.answer.correct && !s.answer.hintUsed));
+    if (perfect) award('first-perfect-day');
+    const activeDays = new Set(hist.map(h => h.date)).size;
+    let streak = 0;
+    try { streak = computeAnalytics(state).streak || 0; } catch (e) { streak = 0; }
+    if (activeDays >= 7 || streak >= 7) award('seven-day-learner');
+    if (new Set(hist.map(h => h.subject)).size >= 3) award('subject-explorer');
+    if (hist.length >= 50) award('revision-master');
+    if (state.pet && levelForXp(state.xp.total) >= 6) award('growing-together');
+    return newly;
+  }
+
   /* ---------------- Export / import ---------------- */
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
@@ -582,5 +831,8 @@
   return { uid, isoDay, hashPassword, validEmail, blankState, defaultSubjects, ensureDefaultSubjects, seedDemo, srsGrade, isDue,
            syllabusProgress, computeAnalytics, generateQuiz, sentences, summarizeText,
            makeFlashcardsFromText, tutorAnswer, normalizeDeadline, taskDeadlineStatus, topicStatus, setTopicStatus, computeTopicStats, sanitizeForCloud, exportJSON, importJSON,
-           QUOTES, localDateKey, quoteForDateKey, resolveQuoteState, nextQuote, manualQuoteState };
+           QUOTES, localDateKey, quoteForDateKey, resolveQuoteState, nextQuote, manualQuoteState,
+           REQUIRED_DAILY_SUBJECTS, SRS_INTERVALS, ensureLearningState, xpForLevel, levelForXp, petStageForLevel,
+           awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
+           PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements };
 });

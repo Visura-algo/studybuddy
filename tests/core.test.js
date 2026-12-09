@@ -297,4 +297,106 @@ check('syllabus library: official NIE PDFs present with verified metadata', () =
   });
 });
 
+check('question bank: validated originals for the 3 daily subjects', () => {
+  const BANK = require('../js/question-bank.js');
+  assert.ok(Array.isArray(BANK) && BANK.length >= 42, 'bank size ' + BANK.length);
+  const ids = new Set();
+  const counts = {};
+  BANK.forEach(q => {
+    assert.ok(q.id && !ids.has(q.id), 'dup id ' + q.id); ids.add(q.id);
+    assert.ok(['Combined Mathematics', 'Physics', 'ICT'].includes(q.subject), q.id + ' subject');
+    counts[q.subject] = (counts[q.subject] || 0) + 1;
+    assert.strictEqual(q.validation, 'validated', q.id);
+    assert.ok(q.text && q.topic && q.explanation && q.hint && q.source, q.id + ' fields');
+    assert.ok(Array.isArray(q.options) && q.options.length === 4 && new Set(q.options).size === 4, q.id + ' options');
+    assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, q.id + ' answer index');
+    assert.ok(Array.isArray(q.keywords) && q.keywords.length >= 1, q.id + ' keywords');
+  });
+  ['Combined Mathematics', 'Physics', 'ICT'].forEach(s => assert.ok(counts[s] >= 12, s + ' only ' + counts[s]));
+});
+
+check('daily challenge: exactly 3 slots, only from completed topics, stable per day', () => {
+  const BANK = require('../js/question-bank.js');
+  const s = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0));
+  C.ensureLearningState(s);
+  const ch = C.getOrCreateDailyChallenge(s, BANK, '2026-12-10');
+  assert.deepStrictEqual(ch.slots.map(x => x.subject), ['Combined Mathematics', 'Physics', 'ICT']);
+  ch.slots.forEach(slot => {
+    assert.strictEqual(slot.status, 'ready', slot.subject + ' should unlock from demo completed topics');
+    const q = BANK.find(x => x.id === slot.questionId);
+    assert.ok(q && q.subject === slot.subject, slot.subject + ' question subject mismatch');
+    const doneTitles = C.completedTopicsFor(s, slot.subject).map(t => t.topicTitle);
+    assert.ok(doneTitles.includes(slot.topicTitle), slot.subject + ' topic not completed: ' + slot.topicTitle);
+  });
+  const again = C.getOrCreateDailyChallenge(s, BANK, '2026-12-10');
+  assert.strictEqual(again, ch); // same challenge object on refresh — never regenerated
+  assert.deepStrictEqual(again.slots.map(x => x.questionId), ch.slots.map(x => x.questionId));
+  // Locked subject: no completed topics -> never substituted with another subject
+  const blank = C.blankState({ name: 'B', email: 'b@x.y' });
+  const locked = C.getOrCreateDailyChallenge(blank, BANK, '2026-12-10');
+  assert.ok(locked.slots.every(x => x.status === 'locked' && !x.questionId));
+});
+
+check('daily answers: XP 10/7/0, completion bonus 15 (max 45), idempotent, SRS due dates', () => {
+  const BANK = require('../js/question-bank.js');
+  const s = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0));
+  const date = '2026-12-10';
+  const ch = C.getOrCreateDailyChallenge(s, BANK, date);
+  const ansOf = subj => BANK.find(q => q.id === ch.slots.find(x => x.subject === subj).questionId).answer;
+  const r1 = C.answerDailyQuestion(s, BANK, date, 'Combined Mathematics', ansOf('Combined Mathematics'), false);
+  assert.strictEqual(r1.correct, true); assert.strictEqual(r1.xp, 10);
+  const dup = C.answerDailyQuestion(s, BANK, date, 'Combined Mathematics', ansOf('Combined Mathematics'), false);
+  assert.strictEqual(dup.already, true); assert.strictEqual(s.xp.total, 10); // no double XP
+  const wrongChoice = (ansOf('Physics') + 1) % 4;
+  const r2 = C.answerDailyQuestion(s, BANK, date, 'Physics', wrongChoice, false);
+  assert.strictEqual(r2.correct, false); assert.strictEqual(r2.xp, 0); assert.strictEqual(s.xp.total, 10);
+  const r3 = C.answerDailyQuestion(s, BANK, date, 'ICT', ansOf('ICT'), true);
+  assert.strictEqual(r3.correct, true); assert.strictEqual(r3.xp, 7); assert.strictEqual(r3.bonus, 15);
+  assert.strictEqual(s.xp.total, 32); // 10 + 0 + 7 + 15
+  assert.strictEqual(new Set(s.xp.transactions.map(t => t.id)).size, s.xp.transactions.length); // unique ledger ids
+  const progM = s.revisionProgress[ch.slots[0].topicKey];
+  const progP = s.revisionProgress[ch.slots[1].topicKey];
+  assert.strictEqual(progM.dueDate, '2026-12-13'); // correct first time: stage 1 -> +3 days
+  assert.strictEqual(progP.dueDate, '2026-12-11'); // wrong: stage 0 -> +1 day
+  assert.ok(s.achievements['first-question'], 'first-question achievement');
+  assert.ok(!s.achievements['first-perfect-day'], 'no perfect day with a wrong answer');
+  // Perfect day on a fresh state
+  const s2 = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0));
+  const ch2 = C.getOrCreateDailyChallenge(s2, BANK, date);
+  ['Combined Mathematics', 'Physics', 'ICT'].forEach(subj => {
+    const qq = BANK.find(q => q.id === ch2.slots.find(x => x.subject === subj).questionId);
+    C.answerDailyQuestion(s2, BANK, date, subj, qq.answer, false);
+  });
+  assert.strictEqual(s2.xp.total, 45); // daily maximum: 3×10 + 15
+  assert.ok(s2.achievements['first-perfect-day'], 'perfect-day achievement');
+});
+
+check('XP levels, pet stages/outfits, achievements', () => {
+  assert.strictEqual(C.xpForLevel(2), 100);
+  assert.strictEqual(C.xpForLevel(5), 700);
+  assert.strictEqual(C.xpForLevel(10), 2000);
+  assert.strictEqual(C.xpForLevel(15), 4000);
+  assert.strictEqual(C.levelForXp(0), 1);
+  assert.strictEqual(C.levelForXp(99), 1);
+  assert.strictEqual(C.levelForXp(100), 2);
+  assert.strictEqual(C.levelForXp(4000), 15);
+  assert.strictEqual(C.petStageForLevel(1), 'baby');
+  assert.strictEqual(C.petStageForLevel(6), 'growing');
+  assert.strictEqual(C.petStageForLevel(16), 'adult');
+  const s = C.blankState({ name: 'P', email: 'p@x.y' });
+  const pet = C.createPet(s, 'fox', 'Mochi');
+  assert.strictEqual(pet.type, 'fox'); assert.strictEqual(pet.name, 'Mochi');
+  assert.strictEqual(C.createPet(s, 'dragon', 'Other').type, 'fox'); // never overwritten
+  assert.strictEqual(C.outfitUnlocked(s, 'school'), true);
+  assert.strictEqual(C.outfitUnlocked(s, 'wizard'), false);
+  const a1 = C.awardXp(s, 2000, 'test-grant', 'test:2000', '');
+  assert.strictEqual(a1.awarded, true); assert.strictEqual(a1.level, 10);
+  const a2 = C.awardXp(s, 2000, 'test-grant', 'test:2000', '');
+  assert.strictEqual(a2.awarded, false); assert.strictEqual(s.xp.total, 2000); // idempotent
+  assert.strictEqual(C.outfitUnlocked(s, 'wizard'), true);
+  assert.strictEqual(C.petStageForLevel(C.levelForXp(s.xp.total)), 'growing');
+  C.checkAchievements(s);
+  assert.ok(s.achievements['growing-together']);
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);

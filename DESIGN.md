@@ -89,3 +89,25 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
   (`assets/pdfjs/`, lazy-loaded; scroll/zoom/page-jump, lazy page rendering for memory) with
   download + open-in-new-tab fallbacks; file availability is HEAD-checked in the UI
   and unverifiable documents must be marked unavailable, never faked.
+
+## Smart Daily Revision, XP & Pet Companion (master-spec build)
+- **Daily Revision**: exactly 3 questions/day (Combined Mathematics, Physics, ICT — one each),
+  drawn only from topics the student marked Completed in their syllabus tracking, matched to the
+  validated original question bank (`js/question-bank.js`, 42 questions aligned to the NIE 2017
+  syllabuses, each with explanation/hint/source). Locked subjects show the unlock message and are
+  never substituted. One challenge per local calendar day, resumable, never regenerated.
+- **Spaced repetition**: per-topic stage intervals 1/3/7/14/30 days; correct advances a stage,
+  wrong resets to +1 day; selection prioritises overdue → weak → due → not-recent, avoiding
+  yesterday's topics where possible. History is appended, never rewritten.
+- **XP**: +10 first-try correct, +7 after hint, +15 daily completion bonus (45/day max), no
+  deductions. Ledger (`state.xp.transactions`) uses deterministic unique IDs so rewards are
+  idempotent; levels follow the spec milestones (100/250/450/700…2000@10, 4000@15, then a
+  rising formula). Known limitation: XP lives in the per-user synced state (RLS-protected), so
+  there is no separate server-side validator yet — see PROJECT_STATUS.
+- **Pet Companion**: 6 pets (dragon/fox/owl/cat/panda/rabbit) built procedurally in Three.js
+  (lazy-loaded only on the Pet page; emoji fallback if WebGL/CDN unavailable, never blocks the
+  app). Stages Baby 1–5 / Growing 6–15 / Fully Grown 16+ change proportions with an evolution
+  animation (no XP loss). Cosmetic-only skills (dance→legendary) and outfits (school→graduation)
+  unlock by level; accessories glasses/scarf by level. No hunger/sickness/guilt mechanics.
+  Achievements (6) are computed from verified activity and stored idempotently; dashboard shows
+  compact Pet / Daily / Achievements widgets without displacing existing panels.

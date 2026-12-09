@@ -27,6 +27,10 @@ for later. Local/demo mode is still the offline fallback.
 - Data safety: JSON export/import backup, reset, demo-data loader (Settings)
 - Browser extension (MV3): Quick Capture popup → tasks/notes in extension storage (`extension/`)
 - Backend schema: Supabase Postgres tables + RLS policies (`backend/schema.sql`)
+- Daily Revision + XP + Pet (2026-12-10): exactly-3 daily questions from Completed topics only
+  (validated bank `js/question-bank.js`), SRS stages 1/3/7/14/30d, idempotent XP ledger
+  (+10/+7/+15, max 45/day), spec levels, 6 pets with lazy Three.js models + emoji fallback,
+  cosmetic skills/outfits, 6 achievements, dashboard widgets (`js/store.js` engine, tests 22/22)
 
 ## 🧪 Test evidence (Session 1)
 - `node tests/core.test.js` — **9/9 pass** (hashing, seed, SRS intervals, quiz integrity, text tools, tutor, import/export rejection)
@@ -38,6 +42,8 @@ for later. Local/demo mode is still the offline fallback.
 - Native Android/iOS: PWA installable now; `mobile/capacitor.config.ts` ready — native builds not compiled (needs SDKs; iOS needs paid Apple account)
 - Cloud AI: tutor is local today; plug-in point designed in `store.js` (`C.tutorAnswer`)
 - Extension→app sync: captures stored locally in extension; needs cloud sync release for 1-click push
+- XP authority: XP/pet state lives in the per-user synced JSON (RLS = own rows only) with an
+  idempotent in-app ledger; a separate server-side XP validator is NOT yet built
 
 ## Next unfinished task
 1. **UI redesign DEPLOYED 2026-12-10** (StudyBuddy branding, liquid-glass Focus Centre, grouped nav,

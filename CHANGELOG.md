@@ -76,6 +76,14 @@
   PDF viewer (vendored PDF.js canvas rendering with scroll/zoom/page-jump, download + new-tab
   fallbacks, HEAD availability check).
   Core tests 18/18. SW cache v21.
+- **Smart Daily Revision + XP + Pet Companion (master spec):** exactly-3 daily questions
+  (Combined Maths/Physics/ICT, only from Completed topics, locked subjects never substituted),
+  spaced-repetition stages 1/3/7/14/30d, one resumable challenge per local day; validated
+  original question bank (42 Qs, explanations/hints/NIE-2017 sources in `js/question-bank.js`);
+  idempotent XP ledger (+10/+7/+15 bonus, 45/day max) with spec level milestones; 6-pet companion
+  with lazy Three.js models (emoji fallback), Baby/Growing/Fully-Grown evolution, cosmetic
+  skills/outfits/accessories, 6 achievements; dashboard Pet/Daily/Achievements widgets; light
+  accent aligned to spec (#087E98). Core tests 22/22. SW cache v23.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

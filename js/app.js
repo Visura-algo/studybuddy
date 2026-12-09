@@ -22,6 +22,9 @@
   let focusState = { total: 25 * 60, left: 25 * 60, running: false, timer: null, subjectId: '' };
   let chat = [];
   let openDocId = null;
+  let dailyReaction = '';
+  const PET_FB = { dragon: '🐲', fox: '🦊', owl: '🦉', cat: '🐱', panda: '🐼', rabbit: '🐰' };
+  const PET_NAMES = { dragon: 'Dragon', fox: 'Fox', owl: 'Owl', cat: 'Cat', panda: 'Panda', rabbit: 'Rabbit' };
   let tutorBusy = false, lastFailedQ = '';
 
   /* ---------- cloud (Supabase) — optional; local-only mode if not configured ---------- */
@@ -101,6 +104,7 @@
       { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'tutor' },
       { view: 'notes', focus: 'lab', icon: 'flask-conical', fb: '🧪', key: 'studyLab' },
       { view: 'revision', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'revision' },
+      { view: 'daily', focus: '', icon: 'zap', fb: '⚡', key: 'dailyRevision' },
       { view: 'analytics', focus: '', icon: 'trending-up', fb: '📊', key: 'analytics' },
       { view: 'settings', focus: '', icon: 'settings', fb: '⚙️', key: 'settings' } ] },
     { label: 'navMore', items: [
@@ -110,7 +114,8 @@
       { view: 'exams', focus: '', icon: 'clipboard-list', fb: '📝', key: 'exams' },
       { view: 'mistakes', focus: '', icon: 'flag', fb: '⚠️', key: 'mistakes' },
       { view: 'notes', focus: 'list', icon: 'library', fb: '🗂️', key: 'resourceLibrary' },
-      { view: 'focus', focus: '', icon: 'target', fb: '🎯', key: 'focusCentre' } ] }
+      { view: 'focus', focus: '', icon: 'target', fb: '🎯', key: 'focusCentre' },
+      { view: 'pet', focus: '', icon: 'paw-print', fb: '🐾', key: 'petCompanion' } ] }
   ];
   const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
   const t = k => window.sbT(k, state ? state.settings.lang : 'en');
@@ -191,6 +196,7 @@
   function enterApp(email, freshState) {
     state = freshState || loadState(email) || C.blankState(accounts()[email] ? { name: accounts()[email].name, email } : { name: 'Student', email });
     C.ensureDefaultSubjects(state); // older accounts get any missing default subjects (Maths/Bio/Physics/Chemistry/ICT)
+    C.ensureLearningState(state); // daily revision / XP / pet / achievements fields (safe for older accounts)
     if (!chat.length) chat = [{ role: 'bot', text: C.tutorAnswer('hello', state) }];
     localStorage.setItem(SES_KEY, email);
     $('#authScreen').classList.add('hidden');
@@ -424,6 +430,8 @@
     if (view === 'focus') titleKey = 'focusTitle';
     if (view === 'curriculum') titleKey = 'curriculumHub';
     if (view === 'syllabusLibrary') titleKey = 'syllabusLibrary';
+    if (view === 'daily') titleKey = 'dailyRevision';
+    if (view === 'pet') titleKey = 'petCompanion';
     $('#viewTitle').textContent = view === 'dashboard'
       ? t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋'
       : t(titleKey);
@@ -456,7 +464,7 @@
   }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet };
     root.innerHTML = (renders[view] || vDashboard)();
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     if (view === 'curriculum') loadHubDocs();
@@ -684,6 +692,25 @@
       return `<div class="dl-row"><span class="tl-dot" style="background:${dotColor}"></span><div class="grow"><b>${esc(tk.title)}</b><small>${esc(subj(tk.subjectId))} · ${esc(when)}${dl.time ? ' · ' + esc(dl.time) : ''}</small></div>${st === 'overdue' ? `<span class="chip high">${esc(t('overdue'))}</span>` : st === 'due-today' ? `<span class="chip warn">${esc(t('todayTasks'))}</span>` : ''}</div>`;
     };
     const dailyQuote = loadQuoteState();
+    C.ensureLearningState(state);
+    const dailyPeek = C.peekDailyChallenge(state);
+    const answeredCount = dailyPeek ? dailyPeek.slots.filter(s => s.answer).length : 0;
+    const xpLvl = C.levelForXp(state.xp.total);
+    const xpCur = state.xp.total - C.xpForLevel(xpLvl);
+    const xpSpan = Math.max(1, C.xpForLevel(xpLvl + 1) - C.xpForLevel(xpLvl));
+    const petStageNow = C.petStageForLevel(xpLvl);
+    const petStageLabel = petStageNow === 'adult' ? 'Fully Grown' : petStageNow === 'growing' ? 'Growing' : 'Baby';
+    const nextSkillDef = C.SKILL_DEFS.find(s => s.unlockLevel > xpLvl);
+    const earnedAch = C.ACHIEVEMENT_DEFS.filter(a => state.achievements[a.id]);
+    const dailyRowsHtml = C.REQUIRED_DAILY_SUBJECTS.map(subjName => {
+      const slot = dailyPeek ? dailyPeek.slots.find(s => s.subject === subjName) : null;
+      let status = 'Not started', cls = '';
+      if (slot && slot.status === 'locked') { status = '🔒 Complete a topic to unlock'; cls = 'warn'; }
+      else if (slot && slot.status === 'no-questions') { status = 'No validated questions yet'; cls = 'warn'; }
+      else if (slot && slot.answer) { status = slot.answer.correct ? '✓ Done (+' + slot.answer.xp + ' XP)' : '✗ Answered — review scheduled'; cls = slot.answer.correct ? 'low' : 'high'; }
+      else if (slot) status = 'Ready';
+      return `<div class="dl-row"><span class="tl-dot" style="background:${slot && slot.answer ? (slot.answer.correct ? 'var(--good)' : 'var(--bad)') : 'var(--brand2)'}"></span><div class="grow"><b>${esc(subjName)}</b><small>${esc(slot ? slot.topicTitle || '' : '')}</small></div><span class="chip ${cls}">${esc(status)}</span></div>`;
+    }).join('');
     return `
     <section class="hero-panel glass welcome-band">
       <div>
@@ -783,6 +810,31 @@
           <button type="button" class="qt-btn qt-mobile" data-nav="tasks" data-focus="calendar"><i data-lucide="calendar">📅</i>${esc(t('calendar'))}</button>
           <button type="button" class="qt-btn qt-mobile" data-nav="analytics"><i data-lucide="trending-up">📊</i>${esc(t('analytics'))}</button>
         </div>
+      </div>
+      <div class="panel panel-pet">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <h3 style="margin:0">🐾 Pet Companion</h3>
+          ${state.pet ? `<span class="chip low">${esc(petStageLabel)}</span>` : ''}
+        </div>
+        ${state.pet ? `<div class="pet-widget"><span class="pet-widget-emoji">${PET_FB[state.pet.type] || '🐾'}</span>
+          <div class="grow"><b>${esc(state.pet.name)}</b><small>Level ${xpLvl} · ${esc(petStageLabel)}</small>
+          <div class="progress" style="margin-top:6px"><span style="width:${Math.round(xpCur / xpSpan * 100)}%"></span></div>
+          <small>${state.xp.total} XP${nextSkillDef ? ' · Next unlock: ' + esc(nextSkillDef.name) + ' at Lv ' + nextSkillDef.unlockLevel : ''}</small></div></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-nav="pet">Open Pet →</button>`
+        : `<p class="sub">Choose a study buddy pet and grow together as you learn.</p><button type="button" class="btn btn-primary btn-sm" data-nav="pet">Choose your pet →</button>`}
+      </div>
+      <div class="panel panel-dailyrev">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <h3 style="margin:0">⚡ Daily Revision</h3><span class="chip">${answeredCount}/3 answered</span>
+        </div>
+        <div class="progress" style="margin-bottom:8px"><span style="width:${Math.round(answeredCount / 3 * 100)}%"></span></div>
+        ${dailyRowsHtml}
+        <button type="button" class="btn btn-primary btn-sm" style="margin-top:10px" data-nav="daily">${answeredCount ? 'Continue challenge →' : "Open today's challenge →"}</button>
+      </div>
+      <div class="panel panel-ach">
+        <h3 style="margin-top:0">🏆 Achievements</h3>
+        ${earnedAch.length ? earnedAch.slice(-3).reverse().map(a => `<div class="dl-row"><span>🏅</span><div class="grow"><b>${esc(a.name)}</b><small>${esc(state.achievements[a.id].date || '')}</small></div></div>`).join('') : '<p class="sub">Answer daily questions to earn your first achievement.</p>'}
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="pet">View all →</button>
       </div>
       <div class="panel motivation quote-panel" aria-label="Daily motivational quote">${quoteCardHTML(dailyQuote)}</div>
     </div>`;
@@ -1029,6 +1081,326 @@
       }).join('') || '<div class="panel"><p class="empty">No syllabus documents have been verified yet.</p></div>'}
     </div>
     <p class="micro" style="margin-top:14px">More subjects will be added to this library only after their official NIE/Department of Examinations documents are verified and downloaded.</p>`;
+  }
+
+  /* ---------- Daily Revision ---------- */
+  const DAILY_SUBJECT_ICONS = { 'Combined Mathematics': '🧮', 'Physics': '⚛️', 'ICT': '💻' };
+  function vDaily() {
+    C.ensureLearningState(state);
+    const bank = window.SB_QuestionBank || [];
+    const ch = C.getOrCreateDailyChallenge(state, bank);
+    save();
+    const answered = ch.slots.filter(s => s.answer);
+    const correctN = answered.filter(s => s.answer.correct).length;
+    const xpToday = answered.reduce((sum, s) => sum + (s.answer.xp || 0), 0) + (ch.bonusAwarded ? 15 : 0);
+    const dateLabel = new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const slotHtml = slot => {
+      const icon = DAILY_SUBJECT_ICONS[slot.subject] || '📚';
+      if (slot.status === 'locked') return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)} <span class="chip warn">🔒 Locked</span></h3>
+        <p class="sub">Complete a topic in this subject to unlock daily revision.</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="curriculum">Open Curriculum Hub →</button></div>`;
+      if (slot.status === 'no-questions' || !slot.questionId) return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)}</h3>
+        <p class="sub">You have completed topics here, but our validated question bank has no matching question yet. We only show verified questions — new ones are added over time.</p></div>`;
+      const q = bank.find(x => x.id === slot.questionId);
+      if (!q) return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)}</h3><p class="empty">Question unavailable.</p></div>`;
+      const prog = state.revisionProgress[slot.topicKey];
+      const opts = q.options.map((op, i) => {
+        if (slot.answer) {
+          const cls = i === q.answer ? ' right' : (i === slot.answer.choice ? ' wrong' : '');
+          return `<button type="button" class="opt-btn${cls}" disabled>${'ABCD'[i]}. ${esc(op)}</button>`;
+        }
+        return `<button type="button" class="opt-btn" data-action="daily-answer" data-subject="${esc(slot.subject)}" data-idx="${i}">${'ABCD'[i]}. ${esc(op)}</button>`;
+      }).join('');
+      const foot = slot.answer
+        ? `<div class="daily-explain ${slot.answer.correct ? 'ok' : 'miss'}"><b>${slot.answer.correct ? '✓ Correct' : 'Not quite'}${slot.answer.xp ? ' · +' + slot.answer.xp + ' XP' : ''}</b>
+            <p style="margin:6px 0 0">${esc(q.explanation)}</p>
+            <small>Next review for “${esc(slot.topicTitle)}”: ${esc(prog && prog.dueDate ? prog.dueDate : '—')}</small></div>`
+        : (slot.hintShown
+          ? `<p class="micro" style="text-align:left">💡 Hint: ${esc(q.hint)} <span style="color:var(--muted)">(correct after a hint earns +7 XP)</span></p>`
+          : `<button type="button" class="btn btn-ghost btn-sm" data-action="daily-hint" data-subject="${esc(slot.subject)}">💡 Show hint (+7 XP if correct)</button>`);
+      return `<div class="panel daily-card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">${icon} ${esc(slot.subject)}</h3>
+        <span class="chip low">${esc(slot.topicTitle || q.topic)}</span><span class="chip">Difficulty ${q.difficulty}/3</span>${q.type === 'numerical' ? '<span class="chip warn">Numerical</span>' : ''}</div>
+        <p class="daily-qtext">${esc(q.text)}</p>
+        <div class="daily-opts">${opts}</div>
+        ${foot}
+      </div>`;
+    };
+    const allDone = ch.slots.filter(s => s.questionId).every(s => s.answer) && ch.slots.some(s => s.questionId);
+    return `
+    <div class="panel photo-band photo-night">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div><h3 style="margin:0 0 4px">⚡ Daily Revision</h3><p class="sub" style="margin:0">${esc(dateLabel)} · One question each from Combined Mathematics, Physics and ICT — only from topics you have completed.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${answered.length}/3 answered</span><span class="chip low">✓ ${correctN} correct</span><span class="chip warn">+${xpToday} XP today</span></div>
+      </div>
+      <div class="progress" style="margin-top:12px"><span style="width:${Math.round(answered.length / 3 * 100)}%"></span></div>
+      ${dailyReaction ? `<p class="micro" style="margin-top:10px">${esc(dailyReaction)}</p>` : ''}
+    </div>
+    ${ch.slots.map(slotHtml).join('')}
+    ${allDone ? `<div class="panel"><h3>🎉 Challenge complete!</h3><p class="sub">You answered ${answered.length} question(s) and earned ${xpToday} XP today${ch.bonusAwarded ? ' (including the +15 completion bonus)' : ''}. Missed days never erase progress — tomorrow brings a fresh challenge.</p></div>` : ''}`;
+  }
+
+  /* ---------- Pet Companion (lazy 3D with emoji fallback) ---------- */
+  const PET_PERSONALITY = { dragon: 'Brave and curious', fox: 'Clever and playful', owl: 'Wise and calm', cat: 'Independent and cosy', panda: 'Gentle and patient', rabbit: 'Quick and cheerful' };
+  let petThree = { mode: 'idle', until: 0, raf: 0 };
+  function loadThree() {
+    if (window.THREE) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('3D library failed to load'));
+      document.head.appendChild(s);
+    });
+  }
+  function buildPetModel(type, stage, outfit, accessories) {
+    const M = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? 0.75 : r, metalness: 0.05, flatShading: true });
+    const sph = (r, c, sx, sy, sz) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), M(c)); m.scale.set(sx || 1, sy || 1, sz || 1); return m; };
+    const cone = (r, h, c) => new THREE.Mesh(new THREE.ConeGeometry(r, h, 16), M(c));
+    const box = (w, h, d, c) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c));
+    const cyl = (r1, r2, h, c) => new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 18), M(c));
+    const g = new THREE.Group();
+    const parts = {};
+    const PAL = {
+      dragon: { main: 0x38bdf8, light: 0xe0f2fe, dark: 0x1769d2 },
+      fox: { main: 0xf59e0b, light: 0xfff7ed, dark: 0xb45309 },
+      owl: { main: 0x92600f, light: 0xfde68a, dark: 0x78350f },
+      cat: { main: 0xfbbf24, light: 0xfffbeb, dark: 0xd97706 },
+      panda: { main: 0xf8fafc, light: 0xffffff, dark: 0x1e293b },
+      rabbit: { main: 0xe2e8f0, light: 0xffffff, dark: 0x94a3b8 }
+    }[type] || { main: 0x38bdf8, light: 0xe0f2fe, dark: 0x1769d2 };
+    const headScale = stage === 'baby' ? 1.28 : stage === 'adult' ? 1.02 : 1.14;
+    const body = sph(0.62, PAL.main, type === 'owl' ? 1.12 : 1, 1.05, 1); body.position.y = 0; g.add(body);
+    const belly = sph(0.46, PAL.light, 1, 1.05, 0.72); belly.position.set(0, -0.08, 0.22); g.add(belly);
+    const head = new THREE.Group(); head.position.y = 0.82; head.scale.setScalar(headScale); g.add(head); parts.head = head;
+    const skull = sph(0.5, PAL.main); head.add(skull);
+    const muzzle = sph(0.24, PAL.light, 1.15, 0.72, 0.8); muzzle.position.set(0, -0.1, 0.38); head.add(muzzle);
+    const eyeW = sph(0.085, 0xffffff); eyeW.position.set(-0.18, 0.1, 0.44); head.add(eyeW);
+    const eyeW2 = eyeW.clone(); eyeW2.position.x = 0.18; head.add(eyeW2);
+    [-0.18, 0.18].forEach(x => { const e = sph(0.045, 0x0f172a); e.position.set(x, 0.1, 0.51); head.add(e); });
+    [-0.3, 0.3].forEach(x => { const ch2 = sph(0.075, 0xf9a8d4, 1, 0.6, 0.4); ch2.position.set(x, -0.08, 0.4); head.add(ch2); });
+    const nose = sph(0.055, 0x0f172a, 1.2, 0.8, 0.7); nose.position.set(0, -0.02, 0.58); head.add(nose);
+    [-0.26, 0.26].forEach(x => { const f = sph(0.13, PAL.dark, 1.2, 0.7, 1.3); f.position.set(x, -0.58, 0.28); g.add(f); });
+    if (type === 'dragon') {
+      [-0.22, 0.22].forEach(x => { const h = cone(0.09, 0.3, 0xfde68a); h.position.set(x, 0.52, -0.05); h.rotation.z = x > 0 ? -0.35 : 0.35; head.add(h); });
+      [-0.45, 0.45].forEach(x => { const fin = cone(0.12, 0.34, PAL.dark); fin.position.set(x, 0.12, -0.05); fin.rotation.z = x > 0 ? -1.1 : 1.1; head.add(fin); });
+      const tail = cone(0.16, 0.85, PAL.main); tail.position.set(0, -0.28, -0.72); tail.rotation.x = 2.25; g.add(tail);
+      [-1, 1].forEach(side => {
+        const pivot = new THREE.Group(); pivot.position.set(0.5 * side, 0.32, -0.18);
+        const wing = cone(0.3, 0.95, PAL.dark); wing.scale.set(1, 1, 0.28); wing.position.y = 0.42; wing.rotation.z = side > 0 ? -0.5 : 0.5;
+        pivot.add(wing); pivot.rotation.z = side > 0 ? -0.35 : 0.35; g.add(pivot);
+        parts[side < 0 ? 'wingL' : 'wingR'] = pivot;
+      });
+      [0.42, 0.18, -0.05].forEach(y => { const sp = cone(0.07, 0.18, 0xfde68a); sp.position.set(0, y + 0.35, -0.42); sp.rotation.x = -0.5; g.add(sp); });
+    } else if (type === 'fox') {
+      [-0.26, 0.26].forEach(x => {
+        const ear = cone(0.17, 0.42, PAL.main); ear.position.set(x, 0.5, 0); ear.rotation.z = x > 0 ? -0.22 : 0.22; head.add(ear);
+        const inner = cone(0.09, 0.24, PAL.light); inner.position.set(x * 0.92, 0.46, 0.09); inner.rotation.z = ear.rotation.z; head.add(inner);
+      });
+      const snout = cone(0.16, 0.42, PAL.light); snout.position.set(0, -0.14, 0.5); snout.rotation.x = Math.PI / 2; head.add(snout);
+      const tail = sph(0.34, PAL.main, 0.9, 1.5, 0.9); tail.position.set(0.15, -0.3, -0.62); tail.rotation.x = 0.5; g.add(tail);
+      const tip = sph(0.2, PAL.light); tip.position.set(0.2, -0.62, -0.82); g.add(tip);
+    } else if (type === 'owl') {
+      const face = sph(0.42, PAL.light, 1, 0.9, 0.5); face.position.set(0, 0.04, 0.22); head.add(face);
+      [-0.28, 0.28].forEach(x => { const tuft = cone(0.1, 0.3, PAL.dark); tuft.position.set(x, 0.48, 0); tuft.rotation.z = x > 0 ? -0.4 : 0.4; head.add(tuft); });
+      const beak = cone(0.08, 0.2, 0xf59e0b); beak.position.set(0, -0.08, 0.5); beak.rotation.x = Math.PI / 2; head.add(beak);
+      [-1, 1].forEach(side => { const w = sph(0.3, PAL.dark, 0.35, 1.2, 0.8); w.position.set(0.58 * side, 0.05, 0); w.rotation.z = side * 0.25; g.add(w); });
+      [-0.22, 0.22].forEach(x => { const f = cyl(0.07, 0.09, 0.16, 0xf59e0b); f.position.set(x, -0.62, 0.2); g.add(f); });
+    } else if (type === 'cat') {
+      [-0.26, 0.26].forEach(x => {
+        const ear = cone(0.16, 0.36, PAL.main); ear.position.set(x, 0.48, 0); ear.rotation.z = x > 0 ? -0.2 : 0.2; head.add(ear);
+        const inner = cone(0.08, 0.2, 0xf9a8d4); inner.position.set(x * 0.92, 0.44, 0.08); inner.rotation.z = ear.rotation.z; head.add(inner);
+      });
+      [-1, 1].forEach(side => [0, 1].forEach(k => {
+        const wh = cyl(0.012, 0.012, 0.42, 0xffffff); wh.position.set(side * 0.42, -0.08 - k * 0.07, 0.42);
+        wh.rotation.z = Math.PI / 2 + side * (0.15 + k * 0.18); wh.rotation.y = side * 0.3; head.add(wh);
+      }));
+      const tail = cyl(0.07, 0.09, 0.8, PAL.main); tail.position.set(0.45, -0.15, -0.5); tail.rotation.z = 0.7; tail.rotation.x = 0.5; g.add(tail);
+      const tip = sph(0.1, PAL.light); tip.position.set(0.62, 0.18, -0.68); g.add(tip);
+    } else if (type === 'panda') {
+      [-0.34, 0.34].forEach(x => { const ear = sph(0.17, PAL.dark); ear.position.set(x, 0.4, 0); head.add(ear); });
+      [-0.18, 0.18].forEach(x => { const patch = sph(0.13, PAL.dark, 1, 1.3, 0.5); patch.position.set(x, 0.12, 0.42); patch.rotation.z = x > 0 ? -0.3 : 0.3; head.add(patch); });
+      [-1, 1].forEach(side => { const arm = sph(0.17, PAL.dark, 0.8, 1.3, 0.8); arm.position.set(0.55 * side, 0.05, 0.15); arm.rotation.z = side * 0.4; g.add(arm); });
+    } else if (type === 'rabbit') {
+      [-0.17, 0.17].forEach(x => {
+        const ear = cyl(0.09, 0.11, 0.62, PAL.main); ear.position.set(x, 0.72, 0); ear.rotation.z = x > 0 ? -0.14 : 0.14; head.add(ear);
+        const tip = sph(0.1, PAL.main); tip.position.set(x * 1.15, 1.02, 0); head.add(tip);
+        const inner = cyl(0.045, 0.06, 0.44, 0xf9a8d4); inner.position.set(x, 0.7, 0.07); inner.rotation.z = ear.rotation.z; head.add(inner);
+      });
+      const tooth = box(0.11, 0.13, 0.03, 0xffffff); tooth.position.set(0, -0.24, 0.55); head.add(tooth);
+      const tail = sph(0.18, 0xffffff); tail.position.set(0, -0.25, -0.58); g.add(tail);
+    }
+    // Outfits + accessories
+    const addGlasses = () => {
+      [-0.18, 0.18].forEach(x => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.02, 8, 20), M(0x0f172a)); t.position.set(x, 0.1, 0.52); head.add(t); });
+      const br = box(0.16, 0.03, 0.03, 0x0f172a); br.position.set(0, 0.13, 0.54); head.add(br);
+    };
+    const addScarf = color => {
+      const sc = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.1, 10, 22), M(color || 0x0ea5b7));
+      sc.position.y = 0.48; sc.rotation.x = Math.PI / 2 - 0.25; g.add(sc);
+    };
+    if (outfit === 'school') {
+      const pack = box(0.52, 0.62, 0.28, 0xef4444); pack.position.set(0, 0.12, -0.58); g.add(pack);
+      const cap = cyl(0.26, 0.3, 0.16, 0x1e3a8a); cap.position.y = 0.52; head.add(cap);
+      const brim = box(0.4, 0.04, 0.24, 0x1e3a8a); brim.position.set(0, 0.46, 0.42); head.add(brim);
+    } else if (outfit === 'scientist') {
+      const coat = cyl(0.6, 0.72, 0.85, 0xf8fafc); coat.position.y = -0.08; coat.scale.z = 0.92; g.add(coat);
+      addGlasses();
+    } else if (outfit === 'wizard') {
+      const hat = cone(0.34, 0.78, 0x6d28d9); hat.position.set(0.05, 0.78, 0); hat.rotation.z = 0.14; head.add(hat);
+      const brim = cyl(0.5, 0.5, 0.05, 0x6d28d9); brim.position.y = 0.42; head.add(brim);
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), M(0xfacc15)); star.position.set(0.12, 0.82, 0.3); head.add(star);
+    } else if (outfit === 'astronaut') {
+      const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 18), new THREE.MeshPhongMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.28, shininess: 90 }));
+      helmet.position.y = 0.82; helmet.scale.setScalar(headScale); g.add(helmet);
+      const pack = box(0.5, 0.66, 0.26, 0xcbd5e1); pack.position.set(0, 0.15, -0.58); g.add(pack);
+      const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.04), new THREE.MeshBasicMaterial({ color: 0xfde047 })); lamp.position.set(0, -0.02, 0.68); g.add(lamp);
+    } else if (outfit === 'seasonal') {
+      addScarf(0xdc2626);
+      [-1, 1].forEach(side => { const em = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.055, 8, 18), M(0xdc2626)); em.position.set(0.5 * side, 0.12, 0); em.rotation.y = Math.PI / 2; head.add(em); });
+    } else if (outfit === 'graduation') {
+      const board = box(0.64, 0.07, 0.64, 0x111827); board.position.y = 0.54; board.rotation.y = 0.4; head.add(board);
+      const tass = cyl(0.02, 0.02, 0.3, 0xfacc15); tass.position.set(0.3, 0.36, 0.18); head.add(tass);
+    }
+    if (accessories && accessories.glasses && outfit !== 'scientist') addGlasses();
+    if (accessories && accessories.scarf && outfit !== 'seasonal') addScarf(0x0ea5b7);
+    const aura = new THREE.Mesh(new THREE.SphereGeometry(1.05, 24, 18), new THREE.MeshBasicMaterial({ color: 0x00b8d9, transparent: true, opacity: 0.16 }));
+    aura.visible = false; g.add(aura); parts.aura = aura;
+    const ptsGeo = new THREE.BufferGeometry();
+    const posArr = [];
+    for (let i = 0; i < 90; i++) {
+      const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), rr = 1.15 + Math.random() * 0.5;
+      posArr.push(rr * Math.sin(ph) * Math.cos(th), 0.45 + rr * Math.cos(ph) * 0.8, rr * Math.sin(ph) * Math.sin(th));
+    }
+    ptsGeo.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
+    const sparkles = new THREE.Points(ptsGeo, new THREE.PointsMaterial({ color: 0x67e8f9, size: 0.055, transparent: true, opacity: 0.95 }));
+    sparkles.visible = false; g.add(sparkles); parts.sparkles = sparkles;
+    const book = new THREE.Group();
+    const cover = box(0.72, 0.07, 0.52, 0xb91c1c); book.add(cover);
+    [-1, 1].forEach(side => { const pg = box(0.33, 0.05, 0.46, 0xffffff); pg.position.set(0.17 * side, 0.06, 0); pg.rotation.z = side * -0.14; book.add(pg); });
+    book.position.set(0, -0.32, 0.78); book.rotation.x = -0.35; book.visible = false; g.add(book); parts.book = book;
+    g.scale.setScalar(stage === 'baby' ? 0.78 : stage === 'adult' ? 1.12 : 0.95);
+    return { group: g, parts };
+  }
+  async function initPetViewer(evolved) {
+    const el = $('#pet3d');
+    if (!el || !state.pet) return;
+    const emoji = PET_FB[state.pet.type] || '🐾';
+    try {
+      if (!window.WebGLRenderingContext) throw new Error('no-webgl');
+      await loadThree();
+      if (!el.isConnected) return;
+      const THREEglobal = window.THREE;
+      if (!THREEglobal) throw new Error('three-missing');
+      const renderer = new THREEglobal.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(el.clientWidth || 300, el.clientHeight || 300);
+      el.innerHTML = '';
+      el.appendChild(renderer.domElement);
+      const scene = new THREEglobal.Scene();
+      const camera = new THREEglobal.PerspectiveCamera(42, (el.clientWidth || 300) / (el.clientHeight || 300), 0.1, 100);
+      camera.position.set(0, 1.15, 5.4); camera.lookAt(0, 0.55, 0);
+      scene.add(new THREEglobal.AmbientLight(0xffffff, 0.85));
+      const dir = new THREEglobal.DirectionalLight(0xffffff, 1.1); dir.position.set(3, 5, 4); scene.add(dir);
+      const dir2 = new THREEglobal.DirectionalLight(0x67e8f9, 0.35); dir2.position.set(-4, 2, -2); scene.add(dir2);
+      const ground = new THREEglobal.Mesh(new THREEglobal.CircleGeometry(1.15, 32), new THREEglobal.MeshBasicMaterial({ color: 0x00b8d9, transparent: true, opacity: 0.14 }));
+      ground.rotation.x = -Math.PI / 2; ground.position.y = -0.72; scene.add(ground);
+      const built = buildPetModel(state.pet.type, C.petStageForLevel(C.levelForXp(state.xp.total)), state.pet.outfit, state.pet.accessories);
+      scene.add(built.group);
+      petThree = { mode: evolved ? 'evolve' : 'idle', until: Date.now() + (evolved ? 3000 : 0), raf: 0, renderer, parts: built.parts, group: built.group };
+      const clock = new THREEglobal.Clock();
+      const tick = () => {
+        if (!el.isConnected) { cancelAnimationFrame(petThree.raf); try { renderer.dispose(); } catch (e) {} return; }
+        petThree.raf = requestAnimationFrame(tick);
+        const t = clock.getElapsedTime();
+        const g = built.group, P = built.parts;
+        let mode = petThree.mode;
+        if (mode !== 'idle' && Date.now() > petThree.until) { mode = 'idle'; petThree.mode = 'idle'; }
+        P.book.visible = mode === 'study';
+        P.sparkles.visible = (mode === 'sparkles' || mode === 'evolve' || mode === 'legendary');
+        P.aura.visible = (mode === 'aura' || mode === 'legendary');
+        if (P.aura.visible) P.aura.scale.setScalar(1 + Math.sin(t * 3) * 0.05);
+        if (P.sparkles.visible) P.sparkles.rotation.y = t * 0.9;
+        g.rotation.set(0, Math.sin(t * 0.6) * 0.16, 0);
+        g.position.y = Math.sin(t * 2) * 0.05;
+        if (P.wingL) P.wingL.rotation.z = 0.35 + Math.sin(t * 2) * 0.06;
+        if (P.wingR) P.wingR.rotation.z = -0.35 - Math.sin(t * 2) * 0.06;
+        if (mode === 'dance' || mode === 'legendary') { g.rotation.y = t * 3.2; g.position.y = Math.abs(Math.sin(t * 5)) * 0.16; }
+        else if (mode === 'jump' || mode === 'victory') { g.position.y = Math.abs(Math.sin(t * 4.2)) * 0.34; if (mode === 'victory') g.rotation.y = t * 2.4; }
+        else if (mode === 'fly') { g.position.y = 0.55 + Math.sin(t * 3) * 0.12; g.rotation.x = -0.12; if (P.wingL) P.wingL.rotation.z = 0.35 + Math.sin(t * 11) * 0.55; if (P.wingR) P.wingR.rotation.z = -0.35 - Math.sin(t * 11) * 0.55; }
+        else if (mode === 'study') { g.position.y = 0; if (P.head) P.head.rotation.x = Math.sin(t * 1.8) * 0.1 + 0.12; }
+        else if (P.head) P.head.rotation.x = 0;
+        if (mode === 'evolve') { const s = (petStageNowScale()) * (1 + Math.sin(t * 9) * 0.1); g.scale.setScalar(s); g.rotation.y = t * 4; }
+        else g.scale.setScalar(petStageNowScale());
+        const w = el.clientWidth || 300, h = el.clientHeight || 300;
+        if (renderer.domElement.width !== Math.floor(w * Math.min(window.devicePixelRatio || 1, 2))) renderer.setSize(w, h);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
+      };
+      function petStageNowScale() { const stg = C.petStageForLevel(C.levelForXp(state.xp.total)); return stg === 'baby' ? 0.78 : stg === 'adult' ? 1.12 : 0.95; }
+      tick();
+    } catch (e) {
+      if (el.isConnected) el.innerHTML = `<div class="pet-fallback">${emoji}</div><p class="micro">3D could not start on this device — your pet is still right here with you!</p>`;
+    }
+  }
+  function vPet() {
+    C.ensureLearningState(state);
+    const lvl = C.levelForXp(state.xp.total);
+    if (!state.pet) {
+      return `<div class="panel"><h3>🐾 Choose your pet</h3>
+        <p class="sub">Pick a study buddy. It grows as you earn XP from daily revision — it never gets sick, hungry or upset with you, and missing a day never hurts it.</p>
+        <label style="max-width:320px">Name your pet<input type="text" id="petNameInput" maxlength="24" placeholder="e.g. Mochi" /></label>
+        <div class="pet-grid" style="margin-top:14px">${C.PET_TYPES.map(tp => `<div class="panel pet-pick" style="margin:0;text-align:center">
+          <div class="pet-pick-emoji">${PET_FB[tp]}</div><b>${PET_NAMES[tp]}</b><p class="sub" style="margin:4px 0 10px">${PET_PERSONALITY[tp]}</p>
+          <button type="button" class="btn btn-primary btn-sm" data-action="pet-select" data-type="${tp}">Choose ${PET_NAMES[tp]}</button></div>`).join('')}</div></div>`;
+    }
+    const pet = state.pet;
+    const stageNow = C.petStageForLevel(lvl);
+    const stageLabel = stageNow === 'adult' ? 'Fully Grown' : stageNow === 'growing' ? 'Growing' : 'Baby';
+    let evolved = false;
+    if (pet.stageSeen !== stageNow) { pet.stageSeen = stageNow; evolved = true; save(); }
+    setTimeout(() => initPetViewer(evolved), 0);
+    const xpCur = state.xp.total - C.xpForLevel(lvl);
+    const xpSpan = Math.max(1, C.xpForLevel(lvl + 1) - C.xpForLevel(lvl));
+    const nextSkillDef = C.SKILL_DEFS.find(s => s.unlockLevel > lvl);
+    return `
+    ${evolved ? `<div class="panel"><h3>✨ ${esc(pet.name)} has evolved!</h3><p class="sub" style="margin:0">Your pet is now ${esc(stageLabel)} (Level ${lvl}). No XP was lost — evolution is pure celebration.</p></div>` : ''}
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div><h3 style="margin:0 0 4px">${esc(pet.name)} <span class="chip low">${esc(PET_NAMES[pet.type] || pet.type)}</span> <span class="chip">${esc(stageLabel)}</span></h3>
+        <p class="sub" style="margin:0">Level ${lvl} · ${state.xp.total} XP ${nextSkillDef ? '· Next unlock: ' + esc(nextSkillDef.name) + ' at Lv ' + nextSkillDef.unlockLevel : '· All skills unlocked!'}</p></div>
+        <div class="syl-actions"><input type="text" id="petRenameInput" maxlength="24" value="${esc(pet.name)}" aria-label="Pet name" style="width:160px" />
+        <button type="button" class="btn btn-ghost btn-sm" data-action="pet-rename">Rename</button></div>
+      </div>
+      <div class="pet3d" id="pet3d" aria-label="3D preview of ${esc(pet.name)}"><div class="pet-fallback">${PET_FB[pet.type] || '🐾'}</div></div>
+      <div class="progress" style="margin:10px 0 4px"><span style="width:${Math.round(xpCur / xpSpan * 100)}%"></span></div>
+      <small style="color:var(--muted)">${xpCur} / ${xpSpan} XP to Level ${lvl + 1}</small>
+      <h3 style="margin:18px 0 8px">Skills & animations</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${C.SKILL_DEFS.map(s => {
+        const un = lvl >= s.unlockLevel;
+        return `<button type="button" class="btn ${un ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="pet-anim" data-anim="${s.id}" ${un ? '' : 'disabled'} title="${un ? esc(s.name) : 'Unlocks at Level ' + s.unlockLevel}">${un ? '▶' : '🔒'} ${esc(s.name)}${un ? '' : ' · Lv ' + s.unlockLevel}</button>`;
+      }).join('')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="pet-accessory" data-acc="glasses" ${lvl >= 2 ? '' : 'disabled'}>👓 Glasses ${pet.accessories && pet.accessories.glasses ? '(on)' : '(off)'}${lvl >= 2 ? '' : ' · Lv 2'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="pet-accessory" data-acc="scarf" ${lvl >= 4 ? '' : 'disabled'}>🧣 Scarf ${pet.accessories && pet.accessories.scarf ? '(on)' : '(off)'}${lvl >= 4 ? '' : ' · Lv 4'}</button>
+      </div>
+    </div>
+    <div class="panel"><h3>👒 Outfits</h3>
+      <div class="pet-grid">${C.OUTFIT_DEFS.map(o => {
+        const un = C.outfitUnlocked(state, o.id);
+        const cur = pet.outfit === o.id;
+        return `<div class="panel pet-outfit" style="margin:0"><b>${esc(o.name)}</b>
+          <p class="sub" style="margin:4px 0 10px">${un ? (cur ? 'Equipped' : 'Unlocked') : 'Unlocks at Level ' + o.unlockLevel}</p>
+          <button type="button" class="btn ${cur ? 'btn-ghost' : 'btn-primary'} btn-sm" data-action="pet-outfit" data-id="${o.id}" ${un && !cur ? '' : 'disabled'}>${cur ? 'Equipped ✓' : un ? 'Equip' : '🔒 Lv ' + o.unlockLevel}</button></div>`;
+      }).join('')}</div>
+    </div>
+    <div class="panel"><h3>🏆 Achievements</h3>
+      <div class="pet-grid">${C.ACHIEVEMENT_DEFS.map(a => {
+        const got = state.achievements[a.id];
+        return `<div class="panel pet-outfit" style="margin:0"><b>${got ? '🏅' : '🔒'} ${esc(a.name)}</b>
+          <p class="sub" style="margin:4px 0 0">${esc(a.desc)}${got ? '<br>Earned ' + esc(got.date || '') : ''}</p></div>`;
+      }).join('')}</div>
+    </div>`;
   }
 
   function vTasks() {
@@ -1476,6 +1848,72 @@
     else if (act === 'profile-logout') { closePops(); logout(); return; }
     else if (act === 'lib-open') { openDocId = id; renderView(); window.scrollTo({ top: 0 }); return; }
     else if (act === 'lib-back') { openDocId = null; pdfToken++; renderView(); return; }
+    else if (act === 'daily-hint') {
+      const chH = C.peekDailyChallenge(state);
+      const slotH = chH && chH.slots.find(s => s.subject === el.dataset.subject);
+      if (slotH && !slotH.answer) { slotH.hintShown = true; save(); renderView(); }
+      return;
+    }
+    else if (act === 'daily-answer') {
+      const subjName = el.dataset.subject;
+      const chA = C.getOrCreateDailyChallenge(state, window.SB_QuestionBank || []);
+      const slotA = chA.slots.find(s => s.subject === subjName);
+      const prevLevel = C.levelForXp(state.xp.total);
+      const res = C.answerDailyQuestion(state, window.SB_QuestionBank || [], chA.date, subjName, +el.dataset.idx, !!(slotA && slotA.hintShown));
+      if (res.error) { toast('Could not save that answer — please try again.'); return; }
+      const petName = state.pet ? state.pet.name : '';
+      const petFace = state.pet ? (PET_FB[state.pet.type] || '🐾') : '';
+      if (res.already) { dailyReaction = ''; }
+      else if (res.correct) dailyReaction = petName ? `${petFace} ${petName} cheers: +${res.xp} XP! 🎉` : `Correct! +${res.xp} XP 🎉`;
+      else dailyReaction = petName ? `${petFace} ${petName} says: good try — review it once, you have got this. 💪` : 'Not quite — check the explanation and keep going. 💪';
+      save();
+      renderView();
+      if (!res.already) {
+        let msg = res.correct ? `✓ Correct! +${res.xp} XP` : 'Not quite — no XP lost, review scheduled.';
+        if (res.bonus) msg += ' Daily bonus +15 XP 🎉';
+        if (C.levelForXp(state.xp.total) > prevLevel) msg += ` Level ${C.levelForXp(state.xp.total)} reached!`;
+        if (res.newlyAchievements && res.newlyAchievements.length) msg += ' 🏆 Achievement: ' + res.newlyAchievements.map(id => (C.ACHIEVEMENT_DEFS.find(a => a.id === id) || {}).name || id).join(', ');
+        toast(msg);
+      }
+      return;
+    }
+    else if (act === 'pet-select') {
+      const nameEl = $('#petNameInput');
+      C.createPet(state, el.dataset.type, nameEl ? nameEl.value : '');
+      save(); renderView();
+      toast(`🐾 Welcome, ${state.pet.name}! Your pet grows as you earn XP.`);
+      return;
+    }
+    else if (act === 'pet-rename') {
+      const nameEl = $('#petRenameInput');
+      if (state.pet && nameEl && nameEl.value.trim()) { state.pet.name = nameEl.value.trim().slice(0, 24); save(); renderView(); toast('🐾 Renamed to ' + state.pet.name); }
+      return;
+    }
+    else if (act === 'pet-outfit') {
+      if (state.pet && C.outfitUnlocked(state, el.dataset.id)) { state.pet.outfit = el.dataset.id; save(); renderView(); }
+      return;
+    }
+    else if (act === 'pet-accessory') {
+      if (!state.pet) return;
+      const acc = el.dataset.acc;
+      const lvlNow = C.levelForXp(state.xp.total);
+      if (acc === 'glasses' && lvlNow < 2) { toast('👓 Glasses unlock at Level 2'); return; }
+      if (acc === 'scarf' && lvlNow < 4) { toast('🧣 Scarf unlocks at Level 4'); return; }
+      state.pet.accessories = state.pet.accessories || {};
+      state.pet.accessories[acc] = !state.pet.accessories[acc];
+      save(); renderView();
+      return;
+    }
+    else if (act === 'pet-anim') {
+      const skill = C.SKILL_DEFS.find(s => s.id === el.dataset.anim);
+      if (!skill || C.levelForXp(state.xp.total) < skill.unlockLevel) return;
+      if (petThree && petThree.renderer) { petThree.mode = skill.id; petThree.until = Date.now() + (skill.id === 'legendary' ? 5000 : 3500); }
+      else {
+        const fb = $('.pet-fallback');
+        if (fb) { fb.classList.add('pet-bounce'); setTimeout(() => fb.classList.remove('pet-bounce'), 1200); }
+      }
+      return;
+    }
     else if (act === 'doc-prev') { gotoPdfPage(pdfCurrentPage - 1); return; }
     else if (act === 'doc-next') { gotoPdfPage(pdfCurrentPage + 1); return; }
     else if (act === 'doc-page-go') { const inp = $('#docPageInput'); gotoPdfPage(inp ? +inp.value : 1); return; }
