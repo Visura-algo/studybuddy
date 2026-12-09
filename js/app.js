@@ -509,7 +509,7 @@
           <label>${esc(t('theme'))}<select name="theme"><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>🌙 ${esc(t('dark'))}</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>☀️ ${esc(t('light'))}</option></select></label>
         </div>
         <h3 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h3>
-        <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. For <b>any</b> question, add a free API key (e.g. Groq: console.groq.com → API Keys — free tier, no card). Your key is stored <b>only on this device</b>: never synced to the cloud and never published.</p>
+        <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. Logged-in students automatically get ChatGPT-style cloud AI when the site owner has connected the server key — no setup needed. The fields below are an optional personal key (e.g. your own free Groq key from console.groq.com): stored <b>only on this device</b>, never synced or published.</p>
         <div class="inline-form">
           <label>Provider<select name="aiProvider">${Object.entries(AI_PRESETS).map(([k, p]) => `<option value="${k}" ${s.aiProvider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>
           <label>Model<input type="text" name="aiModel" value="${esc(s.aiModel || '')}" placeholder="${esc((AI_PRESETS[s.aiProvider] || AI_PRESETS.groq).model)}" /></label>
@@ -660,22 +660,41 @@
     });
     return best && bestScore > 0 ? `From the student's note "${best.title}": ${C.summarizeText(best.body, 2)}` : '';
   }
+  function buildTutorMessages(q) {
+    const context = relevantNoteContext(q);
+    const system = 'You are StudyX Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language. ' + context;
+    const history = chat.slice(-6).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }));
+    return [{ role: 'system', content: system }, ...history, { role: 'user', content: q }];
+  }
+  /* Preferred path: Supabase Edge Function proxy holding the Groq key server-side.
+     Works for every logged-in user with zero manual setup. */
+  async function askProxyTutor(q) {
+    const s = state.settings || {};
+    const model = String(s.aiModel || '').trim() || undefined;
+    const { data, error } = await cloud.functions.invoke('tutor-ai', { body: { messages: buildTutorMessages(q), model } });
+    if (error) {
+      let msg = error.message || 'proxy unavailable';
+      try { const body = await error.context.json(); if (body && body.error && body.error.message) msg = body.error.message; } catch (e) { /* keep generic */ }
+      throw new Error(msg);
+    }
+    const text = data && data.choices && data.choices[0] && data.choices[0].message && String(data.choices[0].message.content || '').trim();
+    if (!text) throw new Error('empty reply from AI server');
+    return text;
+  }
   async function askCloudTutor(q) {
     const s = state.settings || {};
     const preset = AI_PRESETS[s.aiProvider] || AI_PRESETS.groq;
     const base = String(s.aiBaseUrl || preset.base).replace(/\/+$/, '');
     const model = String(s.aiModel || preset.model || '').trim();
     if (!base || !model) throw new Error('provider base URL / model not set in Settings');
-    const context = relevantNoteContext(q);
-    const system = 'You are StudyX Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language. ' + context;
-    const history = chat.slice(-6).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }));
+    const messages = buildTutorMessages(q);
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 25000) : null;
     try {
       const res = await fetch(base + '/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + String(s.aiApiKey).trim() },
-        body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, ...history, { role: 'user', content: q }] }),
+        body: JSON.stringify({ model, messages }),
         signal: ctrl ? ctrl.signal : undefined
       });
       if (!res.ok) {
@@ -696,12 +715,17 @@
     renderView();
     let box = $('#chatBox'); if (box) box.scrollTop = box.scrollHeight;
     let answer = null, cloudErr = '';
-    if (state.settings && String(state.settings.aiApiKey || '').trim()) {
-      try { answer = await askCloudTutor(q); } catch (e) { cloudErr = e && e.message ? e.message : 'connection failed'; }
+    // 1) Server proxy (Groq key held in Supabase secrets) — zero setup for logged-in users
+    if (cloud && cloudUser) {
+      try { answer = await askProxyTutor(q); } catch (e) { cloudErr = e && e.message ? e.message : 'connection failed'; }
+    }
+    // 2) Personal API key from Settings (optional fallback)
+    if (!answer && state.settings && String(state.settings.aiApiKey || '').trim()) {
+      try { answer = await askCloudTutor(q); cloudErr = ''; } catch (e) { cloudErr = e && e.message ? e.message : 'connection failed'; }
     }
     if (!answer) {
       answer = C.tutorAnswer(q, state, prevUserQ || undefined);
-      if (cloudErr) answer += `\n\n(Cloud AI couldn't connect: ${cloudErr}. I answered from my built-in lessons instead — check the key/provider in Settings.)`;
+      if (cloudErr) answer += `\n\n(Cloud AI couldn't connect: ${cloudErr}. I answered from my built-in lessons instead.)`;
     }
     chat.push({ role: 'bot', text: answer });
     renderView();

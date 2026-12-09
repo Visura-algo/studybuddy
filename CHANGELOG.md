@@ -27,6 +27,9 @@
   100 conversations × 3 turns (greeting cycled Hi/Hello/Hey/Ayubowan/Vanakkam → topic → follow-up,
   20 topics/subject): 87/100 → **100/100 conversations, 300/300 turns**. Watchable at
   `tutor-conversations.html`. SW cache v8.
+- **Cloud AI proxy built (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
+  server-side; logged-in users get ChatGPT-style answers with zero manual setup, personal-key mode
+  retained as fallback. Activation pending owner pasting their Groq key into Supabase secrets. SW v9.
 - **Rebrand (owner request): StudyBuddy → StudyX** everywhere user-visible (site title/brand, manifest,
   extension, docs, backup filenames); GitHub repo renamed `studybuddy` → `studyx`
   (live: https://visura-algo.github.io/studyx/). Internal keys/storage unchanged. SW cache v5.

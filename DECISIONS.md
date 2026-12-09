@@ -72,3 +72,10 @@ Fix: `tutorAnswer(question, state, context)` resolves follow-ups against the pre
 picks the most relevant lesson sentence (length-weighted, stem-aware scoring); greeting+question
 combined now answers the question. Result 100/100 conversations (300/300 turns), watched live in
 `tutor-conversations.html`.
+
+## D13 · Cloud AI via server proxy — users never enter a key (owner request, Session 2)
+Embedding a Groq key in frontend code would leak it to anyone viewing page source (quota abuse,
+revocation). Instead: Supabase Edge Function `tutor-ai` (`supabase/functions/tutor-ai/index.ts`)
+holds `GROQ_API_KEY` as a server secret, requires a valid signed-in StudyX JWT, and forwards to
+Groq. Frontend tries the proxy first for logged-in users; personal-key mode remains as fallback.
+Activation needs the owner's own Groq account key pasted into Supabase secrets (never into git/chat).
