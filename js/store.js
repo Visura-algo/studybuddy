@@ -498,7 +498,7 @@
      Pure logic only (no DOM/localStorage here): the app shell persists the
      resolved state. Authors are shown only where attribution is well
      documented; everything else is intentionally authorless. */
-  const QUOTES = [
+  const FALLBACK_QUOTES = [
     { id: 'small-things', text: 'Great things are done by a series of small things brought together.', author: 'Vincent van Gogh' },
     { id: 'getting-ahead', text: 'The secret of getting ahead is getting started.', author: '' },
     { id: 'future-today', text: 'Your future is created by what you do today.', author: '' },
@@ -514,6 +514,12 @@
     { id: 'imagination', text: 'We suffer more often in imagination than in reality.', author: 'Seneca' },
     { id: 'never-exhausts', text: 'Learning never exhausts the mind.', author: '' }
   ];
+  /* Production list comes from js/quotes-data.js (loaded before store.js in
+     the browser) so quotes can be added without touching this logic. The
+     built-in fallback above keeps Node tests/services self-contained. */
+  const QUOTES = (typeof globalThis !== 'undefined' && Array.isArray(globalThis.SB_QUOTES) && globalThis.SB_QUOTES.length)
+    ? globalThis.SB_QUOTES.slice()
+    : FALLBACK_QUOTES;
   function localDateKey(d) { // local calendar day (user timezone), not UTC
     const x = d instanceof Date ? d : new Date(d);
     if (isNaN(x.getTime())) return '';
@@ -531,7 +537,7 @@
     return QUOTES[(((dayNumber * step + 7) % n) + n) % n];
   }
   function quoteStateFor(quote, rotationDate, manual) {
-    return { quoteId: quote.id, text: quote.text, author: quote.author || '', rotationDate, manual: !!manual, updatedAt: new Date().toISOString() };
+    return { quoteId: quote.id, text: quote.text, author: quote.author || '', category: quote.category || '', source: quote.source || '', rotationDate, manual: !!manual, updatedAt: new Date().toISOString() };
   }
   function resolveQuoteState(stored, todayKey) {
     const today = todayKey || localDateKey(new Date());

@@ -21,6 +21,7 @@
   let ovPeriod = 'this';
   let focusState = { total: 25 * 60, left: 25 * 60, running: false, timer: null, subjectId: '' };
   let chat = [];
+  let openDocId = null;
   let tutorBusy = false, lastFailedQ = '';
 
   /* ---------- cloud (Supabase) — optional; local-only mode if not configured ---------- */
@@ -105,6 +106,7 @@
     { label: 'navMore', items: [
       { view: 'syllabus', focus: 'subjects', icon: 'graduation-cap', fb: '📚', key: 'mySubjects' },
       { view: 'syllabus', focus: '', icon: 'book-open', fb: '📖', key: 'syllabus' },
+      { view: 'syllabusLibrary', focus: '', icon: 'landmark', fb: '🏛️', key: 'syllabusLibrary' },
       { view: 'exams', focus: '', icon: 'clipboard-list', fb: '📝', key: 'exams' },
       { view: 'mistakes', focus: '', icon: 'flag', fb: '⚠️', key: 'mistakes' },
       { view: 'notes', focus: 'list', icon: 'library', fb: '🗂️', key: 'resourceLibrary' },
@@ -157,10 +159,11 @@
     return quoteState;
   }
   function quoteCardHTML(q) {
+    const meta = [q.author, q.category].filter(Boolean).join(' · ');
     return `<div class="quote-head"><span class="eyebrow">Daily quote</span>`
       + `<button type="button" class="quote-refresh" data-action="quote-refresh" aria-label="Show another quote" title="Show another quote"><i data-lucide="refresh-cw">↻</i></button></div>`
       + `<blockquote class="quote-text">&ldquo;${esc(q.text)}&rdquo;</blockquote>`
-      + (q.author ? `<p class="quote-author">— ${esc(q.author)}</p>` : '');
+      + (meta ? `<p class="quote-author">${q.author ? '— ' : ''}${esc(meta)}</p>` : '');
   }
   function updateQuoteCardDom(animate) {
     const card = $('.quote-panel');
@@ -420,6 +423,7 @@
     if (view === 'syllabus') titleKey = navFocus === 'subjects' ? 'mySubjects' : 'syllabus';
     if (view === 'focus') titleKey = 'focusTitle';
     if (view === 'curriculum') titleKey = 'curriculumHub';
+    if (view === 'syllabusLibrary') titleKey = 'syllabusLibrary';
     $('#viewTitle').textContent = view === 'dashboard'
       ? t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋'
       : t(titleKey);
@@ -441,6 +445,7 @@
   }
   function showView(v, focus) {
     view = v; flipped = false;
+    if (v !== 'syllabusLibrary') openDocId = null;
     navFocus = focus || (v === 'tasks' ? 'tasks' : v === 'notes' ? 'lab' : '');
     closePops();
     renderNav(); renderView();
@@ -451,7 +456,7 @@
   }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary };
     root.innerHTML = (renders[view] || vDashboard)();
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     if (view === 'curriculum') loadHubDocs();
@@ -585,7 +590,7 @@
       ? [['', 'All'], ['compulsory', t('compulsory')], ['cat1', t('catI')], ['cat2', t('catII')], ['cat3', t('catIII')]]
       : [['', 'All'], ['science', 'Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['general', lang === 'si' ? 'සාමාන්‍ය' : lang === 'ta' ? 'பொது' : 'General']];
     return `
-    <div class="panel glass-strong">
+    <div class="panel glass-strong photo-band photo-books">
       <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <h3>🧭 ${esc(t('curriculumHub'))}</h3>
@@ -611,6 +616,7 @@
         </div>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px" data-action="hub-edit-profile">✏️ ${esc(t('editProfile'))}</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px;margin-left:8px" data-nav="syllabusLibrary">🏛️ ${esc(t('syllabusLibrary'))}</button>
     </div>
     ${hubDetailHtml()}
     <div class="panel">
@@ -781,6 +787,97 @@
       <div class="panel motivation quote-panel" aria-label="Daily motivational quote">${quoteCardHTML(dailyQuote)}</div>
     </div>`;
   }
+  /* ---------- Syllabus Library (official NIE PDFs, js/syllabus-data.js) ---------- */
+  const syllabusDocs = () => (window.SB_SyllabusLibrary && Array.isArray(SB_SyllabusLibrary.documents)) ? SB_SyllabusLibrary.documents : [];
+  function verifySyllabusFiles() {
+    const root = $('#viewRoot');
+    if (!root || root.dataset.sylChecked) return;
+    root.dataset.sylChecked = '1';
+    syllabusDocs().filter(d => d.status === 'available').forEach(async d => {
+      try {
+        const r = await fetch(d.file, { method: 'HEAD' });
+        if (!r.ok) markDocUnavailable(d.id);
+      } catch (e) { /* network hiccup: trust the verified metadata, don't flicker */ }
+    });
+  }
+  function markDocUnavailable(id) {
+    const chip = document.querySelector(`[data-doc-status="${id}"]`);
+    if (chip) { chip.textContent = 'Unavailable'; chip.classList.add('high'); }
+    const openBtn = document.querySelector(`[data-action="lib-open"][data-id="${id}"]`);
+    if (openBtn) openBtn.disabled = true;
+    const dl = document.querySelector(`[data-doc-download="${id}"]`);
+    if (dl) { dl.removeAttribute('href'); dl.classList.add('btn-disabled'); dl.setAttribute('aria-disabled', 'true'); }
+  }
+  function syllabusDocViewer(doc) {
+    const avail = doc.status === 'available';
+    return `
+    <div class="panel doc-viewer">
+      <div class="doc-toolbar">
+        <div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="lib-back">← ${esc(t('syllabusLibrary'))}</button>
+          <h3 style="margin-top:12px">📄 ${esc(doc.subject)}</h3>
+          <p class="sub" style="margin:4px 0 0">${esc(doc.level)} · ${esc(doc.version)} · ${esc(doc.language)}${doc.pages ? ' · ' + doc.pages + ' pages' : ''}</p>
+        </div>
+        <div class="syl-actions">
+          ${avail ? `<a class="btn btn-primary btn-sm" href="${esc(doc.file)}" download>⬇ Download PDF</a>
+          <a class="btn btn-ghost btn-sm" href="${esc(doc.file)}" target="_blank" rel="noopener">Open in new tab ↗</a>` : '<span class="chip high">Unavailable</span>'}
+          <a class="btn btn-ghost btn-sm" href="${esc(doc.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>
+        </div>
+      </div>
+      ${avail ? `<iframe class="doc-frame" src="${esc(doc.file)}" title="${esc(doc.subject)} — official syllabus PDF"></iframe>
+      <p class="micro">Scroll, zoom and page navigation are provided by your browser's built-in PDF viewer. On phones that cannot show PDFs inline, use Download or “Open in new tab” above.</p>`
+      : '<p class="empty">This document is marked unavailable because it could not be verified yet. We never substitute unofficial notes for the official syllabus.</p>'}
+    </div>`;
+  }
+  function vSyllabusLibrary() {
+    const docs = syllabusDocs();
+    if (openDocId) {
+      const doc = docs.find(d => d.id === openDocId);
+      if (doc) return syllabusDocViewer(doc);
+      openDocId = null;
+    }
+    setTimeout(verifySyllabusFiles, 0);
+    const verifiedOn = docs.length ? docs.map(d => d.lastVerified).sort().slice(-1)[0] : '';
+    return `
+    <section class="panel photo-band photo-lib">
+      <span class="eyebrow" style="color:var(--brand2);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800">Official documents</span>
+      <h3 style="margin:8px 0 6px">🏛️ ${esc(t('syllabusLibrary'))}</h3>
+      <p class="sub" style="max-width:620px;margin-bottom:12px">Original G.C.E. Advanced Level syllabus PDFs from the National Institute of Education (NIE), preserved unmodified. No notes, summaries or past papers — only verified official documents.</p>
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <span class="chip">✓ ${docs.filter(d => d.status === 'available').length} official PDFs</span>
+        <span class="chip low">English medium</span>
+        ${verifiedOn ? `<span class="chip warn">Last verified ${esc(verifiedOn)}</span>` : ''}
+      </div>
+    </section>
+    <div class="syl-grid">
+      ${docs.map(doc => {
+        const avail = doc.status === 'available';
+        return `<article class="panel syl-card">
+          <div class="syl-card-img" style="background:var(--photo-scrim),url('${esc(doc.image || 'assets/images/library-hall.jpg')}') center/cover no-repeat,var(--card2)">
+            <span class="syl-ico" style="color:${esc(doc.color || '#1769D2')}"><i data-lucide="${esc(doc.icon || 'book-open')}">${esc(doc.fb || '📚')}</i></span>
+            <span class="chip ${avail ? 'low' : 'high'}" data-doc-status="${esc(doc.id)}">${avail ? 'Available' : 'Unavailable'}</span>
+          </div>
+          <div class="syl-card-body">
+            <h3 style="margin-bottom:4px">${esc(doc.subject)}</h3>
+            <p class="sub" style="margin-bottom:0">${esc(doc.level)}</p>
+            <dl class="syl-meta">
+              <div><dt>Version</dt><dd>${esc(doc.version)}</dd></div>
+              <div><dt>Language</dt><dd>${esc(doc.language)}</dd></div>
+              <div><dt>Pages</dt><dd>${doc.pages || '—'}</dd></div>
+              <div><dt>Last verified</dt><dd>${esc(doc.lastVerified || '—')}</dd></div>
+              <div style="grid-column:1/-1"><dt>Source</dt><dd><a href="${esc(doc.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--brand2);text-decoration:underline">${esc(doc.sourceName)} ↗</a></dd></div>
+            </dl>
+            <div class="syl-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="lib-open" data-id="${esc(doc.id)}" ${avail ? '' : 'disabled'}>Open document</button>
+              ${avail ? `<a class="btn btn-ghost btn-sm" href="${esc(doc.file)}" download data-doc-download="${esc(doc.id)}">⬇ Download PDF</a>` : '<span class="micro" style="margin:0">Not yet verified — no fake document shown.</span>'}
+            </div>
+          </div>
+        </article>`;
+      }).join('') || '<div class="panel"><p class="empty">No syllabus documents have been verified yet.</p></div>'}
+    </div>
+    <p class="micro" style="margin-top:14px">More subjects will be added to this library only after their official NIE/Department of Examinations documents are verified and downloaded.</p>`;
+  }
+
   function vTasks() {
     const editing = state.tasks.find(x => x.id === editingTaskId);
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + calOffset);
@@ -980,6 +1077,7 @@
     const weakTopics = topicWeakList();
     const card = due[0];
     return `
+    <div class="panel photo-band photo-night"><h3>🔁 ${esc(t('revision'))}</h3><p class="sub" style="margin-bottom:0">${due.length} ${esc(t('cardsDue'))} · ${esc(t('weakTopics'))}: ${weakTopics.length}</p></div>
     ${weakTopics.length ? `<div class="panel"><h3>⚠️ ${esc(t('weakTopics'))} (${weakTopics.length})</h3><p class="sub">${esc(t('statusNeedsRevision'))} · ${esc(t('difficult'))}</p>
       ${weakTopics.slice(0, 6).map(w => `<div class="item"><div class="grow"><b>${esc(w.title)}</b><small>${esc(w.subject)} · ${esc(w.status)}</small></div><button type="button" class="btn btn-primary btn-sm" data-action="topic-revised" data-unit="${w.unitId}" data-topic="${w.topicId}">Mark revised</button></div>`).join('')}
     </div>` : ''}
@@ -1057,7 +1155,7 @@
     const off = Math.round(CIRC * (1 - focusState.left / focusState.total));
     const recent = [...state.sessions].sort((x, y) => String(y.date).localeCompare(String(x.date))).slice(0, 5);
     return `
-    <div class="panel focus-hero glass-strong">
+    <div class="panel focus-hero glass-strong photo-band photo-forest">
       <div class="focus-presets">${[15, 25, 45, 60].map(m => `<button type="button" class="preset ${focusState.total === m * 60 ? 'active' : ''}" data-action="focus-preset" data-mins="${m}">${m} ${esc(t('minutes'))}</button>`).join('')}</div>
       <div class="focus-ring-wrap">
         <svg class="focus-ring" width="230" height="230" viewBox="0 0 230 230" aria-hidden="true">
@@ -1223,6 +1321,8 @@
       return;
     }
     else if (act === 'profile-logout') { closePops(); logout(); return; }
+    else if (act === 'lib-open') { openDocId = id; renderView(); window.scrollTo({ top: 0 }); return; }
+    else if (act === 'lib-back') { openDocId = null; renderView(); return; }
     else if (act === 'quote-refresh') { refreshQuote(); return; }
     else if (act === 'dash-continue') {
       selectedHubSlug = el.dataset.slug || '';

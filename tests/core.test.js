@@ -1,5 +1,7 @@
 /* StudyBuddy core-logic tests — run: node tests/core.test.js */
 const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
 const C = require('../js/store.js');
 
 let passed = 0;
@@ -237,6 +239,62 @@ check('quote persistence: manual pick survives the day, resets next day, invalid
   // nextQuote excludes the current quote for any random value
   assert.notStrictEqual(C.nextQuote(scheduled.quoteId, () => 0).id, scheduled.quoteId);
   assert.notStrictEqual(C.nextQuote(scheduled.quoteId, () => 0.99999).id, scheduled.quoteId);
+});
+
+check('quote library data: expandable, categorized, no invented authors', () => {
+  const QUOTES = require('../js/quotes-data.js');
+  assert.ok(Array.isArray(QUOTES) && QUOTES.length >= 60, 'library should hold 60+ quotes, got ' + QUOTES.length);
+  const cats = ['Discipline', 'Consistency', 'Focus', 'Education', 'Success', 'Productivity', 'Personal Growth', 'Determination'];
+  const ids = new Set(), counts = {};
+  // Only well-documented attributions (plus our own originals) may carry a name.
+  const allowedAuthors = new Set(['StudyBuddy', 'Vincent van Gogh', 'Isaac Newton', 'Nelson Mandela', 'B.B. King', 'Marie Curie', 'Michael Jordan', 'Seneca', 'Jim Ryun', 'Stephen King', 'Muhammad Ali', 'Helen Keller']);
+  QUOTES.forEach(q => {
+    assert.ok(q.id && !ids.has(q.id), 'duplicate/empty id ' + q.id); ids.add(q.id);
+    assert.ok(typeof q.text === 'string' && q.text.trim().length >= 10, q.id);
+    assert.ok(cats.includes(q.category), q.id + ' category ' + q.category);
+    counts[q.category] = (counts[q.category] || 0) + 1;
+    assert.ok((q.author || '') === '' || allowedAuthors.has(q.author), q.id + ' unexpected author ' + q.author);
+    if (q.author === 'StudyBuddy') assert.strictEqual(q.source, 'Original', q.id);
+  });
+  cats.forEach(c => assert.ok(counts[c] >= 6, c + ' has only ' + counts[c]));
+});
+
+check('quote engine uses the full production library when loaded (js/quotes-data.js)', () => {
+  globalThis.SB_QUOTES = require('../js/quotes-data.js');
+  delete require.cache[require.resolve('../js/store.js')];
+  const CP = require('../js/store.js');
+  assert.strictEqual(CP.QUOTES.length, globalThis.SB_QUOTES.length);
+  assert.ok(CP.QUOTES.length >= 60);
+  let prev = null;
+  for (let i = 0; i < 120; i++) {
+    const key = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+    const q = CP.quoteForDateKey(key);
+    if (prev) assert.notStrictEqual(q.id, prev, 'repeat at ' + key);
+    prev = q.id;
+  }
+  const st = CP.resolveQuoteState(null, '2026-12-10');
+  assert.ok(st.category && catsSafe(st), st.quoteId);
+  function catsSafe(s) { return ['Discipline', 'Consistency', 'Focus', 'Education', 'Success', 'Productivity', 'Personal Growth', 'Determination'].includes(s.category); }
+  delete globalThis.SB_QUOTES;
+});
+
+check('syllabus library: official NIE PDFs present with verified metadata', () => {
+  const lib = require('../js/syllabus-data.js');
+  assert.ok(lib && Array.isArray(lib.documents) && lib.documents.length >= 3);
+  const subjects = lib.documents.map(d => d.subject).join(' | ');
+  ['Combined Mathematics', 'Physics', 'ICT'].forEach(s => assert.ok(subjects.includes(s), subjects));
+  lib.documents.forEach(d => {
+    assert.strictEqual(d.status, 'available', d.id);
+    assert.ok(/^https:\/\/(www\.)?nie\.lk\//.test(d.sourceUrl), d.id + ' source must be NIE');
+    assert.ok(/2017/.test(d.version), d.id + ' version');
+    assert.strictEqual(d.language, 'English', d.id);
+    assert.ok(d.pages > 0 && d.retrieved && d.lastVerified, d.id);
+    const file = path.join(__dirname, '..', d.file);
+    assert.ok(fs.existsSync(file), d.id + ' file missing: ' + d.file);
+    const head = fs.readFileSync(file).subarray(0, 4).toString('latin1');
+    assert.strictEqual(head, '%PDF', d.id + ' is not a PDF');
+    assert.ok(fs.statSync(file).size > 100000, d.id + ' suspiciously small');
+  });
 });
 
 console.log(`\nAll ${passed} tests passed ✅`);

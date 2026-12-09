@@ -66,6 +66,15 @@
   repeats, authors only where verified), ↻ refresh saved for the day without changing the rotation
   date, cross-tab sync via `storage` events, invalid-storage fallback. Light theme aligned to the
   ocean palette (#1769D2/#00B8D9). Core tests 15/15. SW cache v20.
+- **Visual expansion + Syllabus Library (owner request):** 8 more photos (auth showcase, Curriculum
+  Hub header, Focus hero, Revision banner, Syllabus Library header/cards, homepage CTA) under the
+  same ocean scrims with card-colour fallbacks; quote library moved to expandable `js/quotes-data.js`
+  (64 quotes × 8 categories, originals credited to StudyBuddy, no invented authors) with the same
+  daily/refresh/tab-sync behaviour; new **Syllabus Library** section with verified official NIE
+  PDFs preserved unmodified (Combined Mathematics eff. 2017 · 84pp, Physics impl. 2017 · 72pp,
+  ICT eff. 2017 · 63pp; metadata + source + verified 2026-12-10 in `js/syllabus-data.js`), in-app
+  PDF viewer (native scroll/zoom/pages, download + new-tab fallbacks, HEAD availability check).
+  Core tests 18/18. SW cache v21.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

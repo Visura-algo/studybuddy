@@ -65,13 +65,26 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
 - Liquid glass extended to homepage nav, dashboard-preview browser frame (sheen + blur),
   feature/step/pricing/FAQ cards. Layout, routes and all functionality preserved.
 
-## Background images & daily quote (owner spec)
-- Real photos (Unsplash, resized/compressed locally under `assets/images/`) are used selectively:
-  homepage hero (library), dashboard welcome band (study desk), quote card (landscape) — always
-  under a theme-aware ocean scrim (`--photo-scrim`), with the existing card colour as fallback.
-  Functional areas (planner, analytics, forms) stay clean; images are SW-precached for offline use.
-- The dashboard motivation card is now the Daily Quote card: one quote per local calendar day
+## Background images, quote library & Syllabus Library (owner spec)
+- Real photos (Unsplash, resized/compressed locally under `assets/images/`, 11 images) are used
+  selectively: homepage hero (library) + contact CTA (reading room), dashboard welcome band
+  (study desk), quote card (landscape), auth showcase (university), Curriculum Hub header (books),
+  Focus hero (forest light), Revision banner (night), Syllabus Library header (library hall) and
+  per-subject syllabus card accents — always under a theme-aware ocean scrim (`--photo-scrim`),
+  with the existing card colour as fallback if an image fails. Functional areas (planner,
+  analytics, forms, chat) stay clean; hero/welcome/quote images are SW-precached, the rest are
+  runtime-cached after first view to keep install light.
+- The dashboard motivation card is the Daily Quote card: one quote per local calendar day
   (deterministic cycle in `store.js`, never the same two days running), authors only where well
-  documented. The ↻ button picks a different quote, saves it for the day (`sb_quote_pref_v1`,
-  in-memory fallback if storage is unavailable) without changing the day's rotation date, and
-  the `storage` event syncs the choice to other open tabs. Rotation resets at local midnight.
+  documented. Quotes live in the expandable `js/quotes-data.js` (64 quotes, 8 categories:
+  Discipline/Consistency/Focus/Education/Success/Productivity/Personal Growth/Determination;
+  originals credited to StudyBuddy). The ↻ button picks a different quote, saves it for the day
+  (`sb_quote_pref_v1`, in-memory fallback if storage is unavailable) without changing the day's
+  rotation date, and the `storage` event syncs the choice to other open tabs.
+- **Syllabus Library** (separate nav section): official G.C.E. A/L syllabus PDFs preserved
+  unmodified under `assets/syllabus/` with metadata in `js/syllabus-data.js` (subject, version,
+  language, pages, source URL, retrieved/last-verified dates). Verified from NIE on 2026-12-10:
+  Combined Mathematics (effective 2017, 84pp), Physics (implemented 2017, 72pp), ICT (effective
+  2017, 63pp) — English medium. In-app viewer uses the browser's native PDF viewer (scroll/zoom/
+  pages) with download + open-in-new-tab fallbacks; file availability is HEAD-checked in the UI
+  and unverifiable documents must be marked unavailable, never faked.
