@@ -35,9 +35,9 @@ begin
         and (t ->> 'status' = 'completed' or coalesce((t ->> 'done')::boolean, false))
     union all
     select 'official' as subject_id, split_part(e.key, '/', 1) as unit_id, split_part(e.key, '/', 2) as topic_id,
-           coalesce(e.val ->> 'topicTitle', e.key) as topic_title, coalesce(e.val ->> 'unitTitle', '') as unit_title
-    from jsonb_each(case when jsonb_typeof(v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end)) = 'object' then v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end) else '{}'::jsonb end) e(k, val)
-    where e.val ->> 'status' = 'completed' and array_length(string_to_array(e.key, '/'), 1) = 2
+           coalesce(e.value ->> 'topicTitle', e.key) as topic_title, coalesce(e.value ->> 'unitTitle', '') as unit_title
+    from jsonb_each(case when jsonb_typeof(v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end)) = 'object' then v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end) else '{}'::jsonb end) e
+    where e.value ->> 'status' = 'completed' and array_length(string_to_array(e.key, '/'), 1) = 2
     )
     select count(*) into v_topics from topics;
 
@@ -63,9 +63,9 @@ begin
         and (t ->> 'status' = 'completed' or coalesce((t ->> 'done')::boolean, false))
     union all
     select 'official' as subject_id, split_part(e.key, '/', 1) as unit_id, split_part(e.key, '/', 2) as topic_id,
-           coalesce(e.val ->> 'topicTitle', e.key) as topic_title, coalesce(e.val ->> 'unitTitle', '') as unit_title
-    from jsonb_each(case when jsonb_typeof(v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end)) = 'object' then v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end) else '{}'::jsonb end) e(k, val)
-    where e.val ->> 'status' = 'completed' and array_length(string_to_array(e.key, '/'), 1) = 2
+           coalesce(e.value ->> 'topicTitle', e.key) as topic_title, coalesce(e.value ->> 'unitTitle', '') as unit_title
+    from jsonb_each(case when jsonb_typeof(v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end)) = 'object' then v_state -> 'officialProgress' -> (case v_subj when 'Combined Mathematics' then 'combined-mathematics' when 'Physics' then 'physics' else 'ict-al' end) else '{}'::jsonb end) e
+    where e.value ->> 'status' = 'completed' and array_length(string_to_array(e.key, '/'), 1) = 2
     )
     select q.id as qid, tp.subject_id, tp.unit_id, tp.topic_id, tp.topic_title
       into v_pick
