@@ -85,6 +85,7 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
   unmodified under `assets/syllabus/` with metadata in `js/syllabus-data.js` (subject, version,
   language, pages, source URL, retrieved/last-verified dates). Verified from NIE on 2026-12-10:
   Combined Mathematics (effective 2017, 84pp), Physics (implemented 2017, 72pp), ICT (effective
-  2017, 63pp) — English medium. In-app viewer uses the browser's native PDF viewer (scroll/zoom/
-  pages) with download + open-in-new-tab fallbacks; file availability is HEAD-checked in the UI
+  2017, 63pp) — English medium. In-app viewer renders pages with vendored PDF.js
+  (`assets/pdfjs/`, lazy-loaded; scroll/zoom/page-jump, lazy page rendering for memory) with
+  download + open-in-new-tab fallbacks; file availability is HEAD-checked in the UI
   and unverifiable documents must be marked unavailable, never faked.

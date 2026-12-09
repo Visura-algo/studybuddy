@@ -810,6 +810,7 @@
   }
   function syllabusDocViewer(doc) {
     const avail = doc.status === 'available';
+    if (avail) setTimeout(() => initPdfViewer(doc), 0);
     return `
     <div class="panel doc-viewer">
       <div class="doc-toolbar">
@@ -824,11 +825,163 @@
           <a class="btn btn-ghost btn-sm" href="${esc(doc.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>
         </div>
       </div>
-      ${avail ? `<iframe class="doc-frame" src="${esc(doc.file)}" title="${esc(doc.subject)} — official syllabus PDF"></iframe>
-      <p class="micro">Scroll, zoom and page navigation are provided by your browser's built-in PDF viewer. On phones that cannot show PDFs inline, use Download or “Open in new tab” above.</p>`
+      ${avail ? `<div class="doc-controls" style="margin-bottom:12px">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-prev" aria-label="Previous page">‹ Prev</button>
+        <label style="margin:0">Page <input class="doc-page-input" id="docPageInput" type="number" min="1" value="1" aria-label="Page number" /></label>
+        <button type="button" class="btn btn-primary btn-sm" data-action="doc-page-go">Go</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-next" aria-label="Next page">Next ›</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-zoom-out" aria-label="Zoom out">−</button>
+        <span id="docZoomLabel" class="micro" style="margin:0;min-width:44px;text-align:center">100%</span>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="doc-zoom-in" aria-label="Zoom in">+</button>
+        <span id="docPageInfo" class="micro" style="margin:0"></span>
+      </div>
+      <div class="doc-pages" id="docPages" tabindex="0" aria-label="${esc(doc.subject)} syllabus PDF pages"><p class="micro">Loading document…</p></div>
+      <p class="micro">Scroll through all pages, zoom with − / +, or jump to a page number. Download or “Open in new tab” above if you prefer the original file.</p>`
       : '<p class="empty">This document is marked unavailable because it could not be verified yet. We never substitute unofficial notes for the official syllabus.</p>'}
     </div>`;
   }
+  /* PDF.js canvas viewer (lazy-loaded only when a document is opened) */
+  let pdfDoc = null, pdfScale = 1, pdfMeta = [], pdfToken = 0, pdfObserver = null, pdfCurrentPage = 1, pdfLastPrune = 0;
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'assets/pdfjs/pdf.min.js';
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('PDF library failed to load'));
+      document.head.appendChild(s);
+    });
+  }
+  async function initPdfViewer(doc) {
+    const box = $('#docPages');
+    if (!box) return;
+    const token = ++pdfToken;
+    pdfDoc = null; pdfMeta = []; pdfScale = 1; pdfCurrentPage = 1; pdfLastPrune = 0;
+    try {
+      await loadPdfJs();
+      if (window.pdfjsLib && pdfjsLib.GlobalWorkerOptions) pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdfjs/pdf.worker.min.js';
+      const buf = await (await fetch(doc.file)).arrayBuffer();
+      if (token !== pdfToken || !box.isConnected) return;
+      pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      box.innerHTML = '';
+      for (let i = 1; i <= pdfDoc.numPages; i++) {
+        const page = await pdfDoc.getPage(i);
+        const vp1 = page.getViewport({ scale: 1 });
+        pdfMeta[i] = { w: vp1.width, h: vp1.height, rendered: false, rendering: false };
+        const wrap = document.createElement('div');
+        wrap.className = 'doc-page'; wrap.dataset.page = i;
+        const canvas = document.createElement('canvas');
+        canvas.dataset.page = i; canvas.setAttribute('aria-label', 'Page ' + i);
+        wrap.appendChild(canvas);
+        box.appendChild(wrap);
+        sizePdfCanvas(i);
+      }
+      if (pdfObserver) pdfObserver.disconnect();
+      pdfObserver = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) renderPdfPage(+en.target.dataset.page, token); });
+      }, { root: box, rootMargin: '600px 0px' });
+      box.querySelectorAll('.doc-page').forEach(el => pdfObserver.observe(el));
+      const inp = $('#docPageInput');
+      if (inp) {
+        inp.max = pdfDoc.numPages;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); gotoPdfPage(+inp.value); } });
+      }
+      box.addEventListener('scroll', () => { updatePdfPageInfo(); prunePdfPages(token); }, { passive: true });
+      updatePdfPageInfo();
+    } catch (e) {
+      if (token === pdfToken && box.isConnected) box.innerHTML = '<p class="empty">Could not display this PDF here — please use Download PDF or “Open in new tab” above.</p>';
+    }
+  }
+  function pdfFitScale(meta) {
+    const box = $('#docPages');
+    const avail = box ? Math.max(280, box.clientWidth - 32) : 800;
+    return Math.min(avail, 880) / meta.w * pdfScale;
+  }
+  function sizePdfCanvas(i) {
+    const meta = pdfMeta[i];
+    const canvas = document.querySelector(`#docPages canvas[data-page="${i}"]`);
+    if (!meta || !canvas) return 1;
+    const scale = pdfFitScale(meta);
+    canvas.style.width = Math.round(meta.w * scale) + 'px';
+    canvas.style.height = Math.round(meta.h * scale) + 'px';
+    return scale;
+  }
+  async function renderPdfPage(i, token) {
+    const meta = pdfMeta[i];
+    if (!pdfDoc || !meta || meta.rendered || meta.rendering) return;
+    meta.rendering = true;
+    try {
+      const page = await pdfDoc.getPage(i);
+      const scale = sizePdfCanvas(i);
+      const vp = page.getViewport({ scale });
+      const canvas = document.querySelector(`#docPages canvas[data-page="${i}"]`);
+      if (!canvas || token !== pdfToken) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(vp.width * dpr);
+      canvas.height = Math.floor(vp.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, vp.width, vp.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      meta.rendered = true;
+    } catch (e) { /* page will retry when scrolled back into view */ } finally { meta.rendering = false; }
+  }
+  function prunePdfPages(token) {
+    if (token !== pdfToken) return;
+    const box = $('#docPages');
+    if (!box || !pdfDoc || Math.abs(box.scrollTop - pdfLastPrune) < 600) return;
+    pdfLastPrune = box.scrollTop;
+    pdfMeta.forEach((m, i) => {
+      if (!i || !m || !m.rendered) return;
+      const wrap = box.querySelector(`.doc-page[data-page="${i}"]`);
+      if (wrap && Math.abs(wrap.offsetTop - box.scrollTop) > 2600) {
+        const c = wrap.querySelector('canvas');
+        if (c) { c.width = 0; c.height = 0; }
+        m.rendered = false;
+      }
+    });
+  }
+  function setPdfZoom(factor) {
+    pdfScale = Math.min(3, Math.max(0.5, +(pdfScale * factor).toFixed(2)));
+    const z = $('#docZoomLabel');
+    if (z) z.textContent = Math.round(pdfScale * 100) + '%';
+    const box = $('#docPages');
+    if (!box) return;
+    pdfMeta.forEach((m, i) => {
+      if (!i || !m) return;
+      sizePdfCanvas(i);
+      if (m.rendered) {
+        const c = box.querySelector(`canvas[data-page="${i}"]`);
+        if (c) { c.width = 0; c.height = 0; }
+        m.rendered = false;
+      }
+    });
+    box.querySelectorAll('.doc-page').forEach(w => {
+      const top = w.offsetTop - box.scrollTop;
+      if (top > -300 && top < box.clientHeight + 500) renderPdfPage(+w.dataset.page, pdfToken);
+    });
+  }
+  function gotoPdfPage(n) {
+    const box = $('#docPages');
+    if (!box || !pdfDoc) return;
+    n = Math.min(pdfDoc.numPages, Math.max(1, n || 1));
+    const wrap = box.querySelector(`.doc-page[data-page="${n}"]`);
+    if (wrap) box.scrollTo({ top: Math.max(0, wrap.offsetTop - 12), behavior: 'smooth' });
+  }
+  function updatePdfPageInfo() {
+    const box = $('#docPages');
+    if (!box || !pdfDoc) return;
+    const probe = box.scrollTop + box.clientHeight * 0.4;
+    let cur = 1;
+    box.querySelectorAll('.doc-page').forEach(w => { if (w.offsetTop <= probe) cur = +w.dataset.page; });
+    pdfCurrentPage = cur;
+    const info = $('#docPageInfo');
+    if (info) info.textContent = 'Page ' + cur + ' of ' + pdfDoc.numPages;
+    const inp = $('#docPageInput');
+    if (inp && document.activeElement !== inp) inp.value = cur;
+  }
+
   function vSyllabusLibrary() {
     const docs = syllabusDocs();
     if (openDocId) {
@@ -1322,7 +1475,12 @@
     }
     else if (act === 'profile-logout') { closePops(); logout(); return; }
     else if (act === 'lib-open') { openDocId = id; renderView(); window.scrollTo({ top: 0 }); return; }
-    else if (act === 'lib-back') { openDocId = null; renderView(); return; }
+    else if (act === 'lib-back') { openDocId = null; pdfToken++; renderView(); return; }
+    else if (act === 'doc-prev') { gotoPdfPage(pdfCurrentPage - 1); return; }
+    else if (act === 'doc-next') { gotoPdfPage(pdfCurrentPage + 1); return; }
+    else if (act === 'doc-page-go') { const inp = $('#docPageInput'); gotoPdfPage(inp ? +inp.value : 1); return; }
+    else if (act === 'doc-zoom-in') { setPdfZoom(1.25); return; }
+    else if (act === 'doc-zoom-out') { setPdfZoom(0.8); return; }
     else if (act === 'quote-refresh') { refreshQuote(); return; }
     else if (act === 'dash-continue') {
       selectedHubSlug = el.dataset.slug || '';

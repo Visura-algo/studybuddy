@@ -319,8 +319,12 @@ details.chap summary::-webkit-details-marker{display:none}
 .syl-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn-disabled{opacity:.5;pointer-events:none}
 .doc-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
-.doc-frame{width:100%;height:min(78vh,900px);min-height:420px;border:1px solid var(--border);border-radius:14px;background:var(--card2)}
-@media(max-width:560px){.doc-frame{height:70vh;min-height:360px}.syl-card-img{height:120px}}
+.doc-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.doc-page-input{width:64px;padding:6px 8px}
+.doc-pages{height:min(78vh,900px);min-height:420px;overflow:auto;border:1px solid var(--border);border-radius:14px;background:var(--card2);padding:16px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.doc-page{background:#fff;box-shadow:var(--shadow-sm);line-height:0}
+.doc-page canvas{display:block}
+@media(max-width:560px){.doc-pages{height:70vh;min-height:360px;padding:8px}.syl-card-img{height:120px}}
 .date-chip{margin-left:auto;background:color-mix(in srgb,var(--card2) 70%,transparent);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:14px;padding:12px 16px;text-align:right;flex:none}
 .date-chip span{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
 .date-chip small{color:var(--muted);font-size:.78rem}

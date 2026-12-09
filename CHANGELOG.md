@@ -73,7 +73,8 @@
   daily/refresh/tab-sync behaviour; new **Syllabus Library** section with verified official NIE
   PDFs preserved unmodified (Combined Mathematics eff. 2017 · 84pp, Physics impl. 2017 · 72pp,
   ICT eff. 2017 · 63pp; metadata + source + verified 2026-12-10 in `js/syllabus-data.js`), in-app
-  PDF viewer (native scroll/zoom/pages, download + new-tab fallbacks, HEAD availability check).
+  PDF viewer (vendored PDF.js canvas rendering with scroll/zoom/page-jump, download + new-tab
+  fallbacks, HEAD availability check).
   Core tests 18/18. SW cache v21.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
