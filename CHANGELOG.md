@@ -101,6 +101,13 @@
   level/stream/subject/version filters; Textbook Library with 4 hosted NIE books + PDF.js
   reader; dashboard My Learning Progress panel. Server daily generation v2 reads official
   completions. Core tests 25/25. SW cache v25.
+- **Live-deployment investigation fixes (owner report):** returning visitors could be served
+  stale JS indefinitely (SW was cache-first for code) — service worker is now network-first for
+  JS/CSS (v26), registration uses `updateViaCache:'none'`, Netlify serves `sw.js` with
+  `no-store` and rewrites `/app → /app.html`; the auth screen's static text no longer claims
+  device-only storage. Curriculum: O/L compulsory subjects grouped as **Core subjects** and an
+  A/L **Common** stream added (General English + Common General Test in every stream), with
+  legacy `science` profile back-compat. Verified live on Netlify (fresh + returning + fresh-login).
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

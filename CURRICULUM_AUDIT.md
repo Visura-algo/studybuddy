@@ -57,6 +57,14 @@ No catalogue A/L subject was found that is absent from the official timetable.
 - Learning objectives per topic are not stored anywhere yet; question-bank entries cite
   the NIE syllabus topic they align to (see `js/question-bank.js` sources).
 
+## Update — Core subjects & Common stream (2026-12-10, later)
+- O/L compulsory entries (11: 5 religions, Sinhala/Tamil language & literature, English,
+  Mathematics, History, Science) are now grouped and labelled **Core subjects** in the Hub.
+- A/L gained a **Common** stream: General English + Common General Test (available in every
+  stream, tagged `common` plus each named stream). Onboarding stream choices now use
+  Physical/Biological/Commerce/Arts/Technology/Common, with back-compat for old `science`
+  profiles (`subjectsFor` maps legacy `science` → physical ∪ biological).
+
 ## Rule going forward
 A subject/topic may only be labelled “official/verified” after its NIE or DoE source
 document is recorded with version + URL + verification date. Anything else stays
