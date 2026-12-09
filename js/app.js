@@ -351,7 +351,7 @@
           <label>Medium<select name="tMedium"><option value="si" ${(prof.medium || lang) === 'si' ? 'selected' : ''}>සිංහල</option><option value="ta" ${(prof.medium || lang) === 'ta' ? 'selected' : ''}>தமிழ்</option><option value="en" ${(prof.medium || lang) === 'en' ? 'selected' : ''}>English</option></select></label>
           <label>${esc(t('language'))}<select name="lang"><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
         </div>
-        <div class="ob-section" id="obStreamWrap" style="display:${prof.level === 'A/L' ? '' : 'none'}"><label>Stream (A/L)<select name="tStream"><option value="">—</option>${['science', 'commerce', 'arts', 'technology'].map(x => `<option value="${x}" ${prof.stream === x ? 'selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select></label>
+        <div class="ob-section" id="obStreamWrap" style="display:${prof.level === 'A/L' ? '' : 'none'}"><label>Stream (A/L)<select name="tStream"><option value="">—</option>${[['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['common', 'Common (undecided)']].map(([x, l]) => `<option value="${x}" ${prof.stream === x ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <p class="micro" style="margin-top:8px">Subject combinations must follow official examination rules for your stream.</p></div>
         <div class="ob-section"><b>${esc(t('chooseSubjects'))}</b><div class="subject-chips" id="obSubjects">${obChipsHtml()}</div>
           <p class="micro">Only pick subjects you actually study — you can change these anytime in the Curriculum Hub.</p></div>
@@ -629,7 +629,7 @@
       const topics = personal ? state.syllabus.filter(u => u.subjectId === personal.id).flatMap(u => u.topics || []) : [];
       const done = topics.filter(t => C.topicStatus(t) === 'completed').length;
       const pct = topics.length ? Math.round(done / topics.length * 100) : 0;
-      const catLabel = cat.level === 'OL' ? t(cat.cat === 'compulsory' ? 'compulsory' : cat.cat === 'cat1' ? 'catI' : cat.cat === 'cat2' ? 'catII' : 'catIII') : (cat.cat === 'general' ? t('navMain') : (cat.streams || []).join(' · '));
+      const catLabel = cat.level === 'OL' ? (cat.cat === 'compulsory' ? '⭐ Core subject' : t(cat.cat === 'cat1' ? 'catI' : cat.cat === 'cat2' ? 'catII' : 'catIII')) : (cat.cat === 'general' ? 'Common subject' : (cat.streams || []).join(' · '));
       return `<article class="panel hub-card" style="margin:0">
         <div class="hub-ico" style="--sc:${esc(cat.color || '#7c6cff')}"><i data-lucide="${esc(cat.icon || 'book-open')}">${esc(cat.fb || '📚')}</i></div>
         <h3>${esc(SB_Curriculum.displayName(cat, lang))}</h3>
@@ -753,7 +753,7 @@
     const a = C.computeAnalytics(state);
     const lang = state.settings.lang;
     const catChips = hubLevel === 'OL'
-      ? [['', 'All'], ['compulsory', t('compulsory')], ['cat1', t('catI')], ['cat2', t('catII')], ['cat3', t('catIII')]]
+      ? [['', 'All'], ['compulsory', '⭐ Core subjects'], ['cat1', t('catI')], ['cat2', t('catII')], ['cat3', t('catIII')]]
       : [['', 'All'], ['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['general', lang === 'si' ? 'සාමාන්‍ය' : lang === 'ta' ? 'பொது' : 'General']];
     return `
     <div class="panel glass-strong photo-band photo-books">
@@ -765,7 +765,7 @@
             <button type="button" class="preset ${hubLevel === 'OL' ? 'active' : ''}" data-action="hub-level" data-level="OL">GCE Ordinary Level (O/L)</button>
             <button type="button" class="preset ${hubLevel === 'AL' ? 'active' : ''}" data-action="hub-level" data-level="AL">GCE Advanced Level (A/L)</button>
           </div>
-          ${hubLevel === 'AL' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" role="group" aria-label="Stream">${[['', 'All streams'], ['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology']].map(([v, l]) => `<button type="button" class="chip ${hubStream === v ? 'warn' : ''}" data-action="hub-streamval" data-val="${v}" style="cursor:pointer;border:1px solid var(--border)">${l}</button>`).join('')}</div>` : ''}
+          ${hubLevel === 'AL' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" role="group" aria-label="Stream">${[['', 'All streams'], ['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['common', 'Common']].map(([v, l]) => `<button type="button" class="chip ${hubStream === v ? 'warn' : ''}" data-action="hub-streamval" data-val="${v}" style="cursor:pointer;border:1px solid var(--border)">${l}</button>`).join('')}</div>` : ''}
           <label style="display:block;max-width:360px;margin-bottom:10px">🔍 <input type="search" id="hubSearch" value="${esc(hubSearchQ)}" placeholder="Search subjects…" aria-label="Search subjects" /></label>
           <p class="sub" style="margin-bottom:10px">
             ${prof.level ? `<span class="chip">${esc(prof.level)}</span> ` : ''}${prof.grade ? `<span class="chip">${esc(prof.grade)}</span> ` : ''}${prof.examYear ? `<span class="chip">${esc(prof.examYear)}</span> ` : ''}${prof.medium ? `<span class="chip">${esc(prof.medium.toUpperCase())}</span> ` : ''}${prof.stream ? `<span class="chip">${esc(prof.stream)}</span> ` : ''}
@@ -1248,7 +1248,7 @@
     </section>
     <div class="panel"><div style="display:flex;gap:12px;flex-wrap:wrap">
       ${libSel('libLevelSel', libLevelF, [['ALL', 'All levels'], ['OL', 'O/L'], ['AL', 'A/L']], 'Level')}
-      ${libSel('libStreamSel', libStreamF, [['ALL', 'All streams'], ['Physical', 'Physical Science'], ['Biological', 'Biological Science'], ['Commerce', 'Commerce'], ['Arts', 'Arts'], ['Technology', 'Technology']], 'Stream')}
+      ${libSel('libStreamSel', libStreamF, [['ALL', 'All streams'], ['Physical', 'Physical Science'], ['Biological', 'Biological Science'], ['Commerce', 'Commerce'], ['Arts', 'Arts'], ['Technology', 'Technology'], ['Common', 'Common']], 'Stream')}
       ${libSel('libSubjectSel', libSubjectF, [['ALL', 'All subjects'], ...libSubjects.map(s => [s, s])], 'Subject')}
       ${libSel('libVersionSel', libVersionF, [['ALL', 'All versions'], ...libVersions.map(v => [v, v])], 'Version')}
     </div></div>
@@ -2072,7 +2072,7 @@
           <label>Grade<select name="tGrade"><option value="">—</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
           <label>Exam year<select name="tYear"><option value="">—</option>${[2026, 2027, 2028, 2029, 2030, 2031].map(y => `<option value="${y}" ${String(prof.examYear || '') === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
           <label>Medium<select name="tMedium"><option value="si" ${prof.medium === 'si' ? 'selected' : ''}>සිංහල</option><option value="ta" ${prof.medium === 'ta' ? 'selected' : ''}>தமிழ்</option><option value="en" ${prof.medium === 'en' ? 'selected' : ''}>English</option></select></label>
-          <label>Stream<select name="tStream"><option value="">—</option>${['science', 'commerce', 'arts', 'technology'].map(x => `<option value="${x}" ${prof.stream === x ? 'selected' : ''}>${x[0].toUpperCase() + x.slice(1)}</option>`).join('')}</select></label>
+          <label>Stream<select name="tStream"><option value="">—</option>${[['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['common', 'Common (undecided)']].map(([x, l]) => `<option value="${x}" ${prof.stream === x ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         </div>
         <h3 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h3>
         <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. Logged-in students automatically get ChatGPT-style cloud AI when the site owner has connected the server key — no setup needed. The fields below are an optional personal key (e.g. your own free Groq key from console.groq.com): stored <b>only on this device</b>, never synced or published.</p>

@@ -143,8 +143,8 @@
     { id: 'science-for-technology', name: 'Science for Technology', streams: ['technology'], icon: 'atom', fb: '⚛️', color: '#38bdf8' },
     { id: 'ict-al', name: 'Information and Communication Technology', streams: ['technology', 'physical'], icon: 'monitor', fb: '💻', color: '#22d3ee' },
     // General examination components (not main-stream subjects)
-    { id: 'general-english', name: 'General English', cat: 'general', streams: ['science', 'commerce', 'arts', 'technology'], icon: 'languages', fb: '🌐', color: '#60a5fa' },
-    { id: 'common-general-test', name: 'Common General Test', cat: 'general', streams: ['science', 'commerce', 'arts', 'technology'], icon: 'clipboard-list', fb: '📋', color: '#94a3b8' },
+    { id: 'general-english', name: 'General English', cat: 'general', streams: ['physical', 'biological', 'commerce', 'arts', 'technology', 'common'], icon: 'languages', fb: '🌐', color: '#60a5fa' },
+    { id: 'common-general-test', name: 'Common General Test', cat: 'general', streams: ['physical', 'biological', 'commerce', 'arts', 'technology', 'common'], icon: 'clipboard-list', fb: '📋', color: '#94a3b8' },
   ].map(s => ({ ...s, level: 'AL' }));
 
   const ALL = [...OL, ...AL];
@@ -152,7 +152,11 @@
   ALL.forEach(s => { byId[s.id] = s; });
 
   function subjectsFor(level, stream) {
-    if (level === 'AL' && stream) return ALL.filter(s => s.level === 'AL' && (s.streams || []).includes(stream));
+    if (level === 'AL' && stream) {
+      // Back-compat: profiles saved before the Physical/Biological split used 'science'.
+      if (stream === 'science') return ALL.filter(s => s.level === 'AL' && ((s.streams || []).includes('physical') || (s.streams || []).includes('biological')));
+      return ALL.filter(s => s.level === 'AL' && (s.streams || []).includes(stream));
+    }
     return ALL.filter(s => s.level === (level === 'AL' ? 'AL' : 'OL'));
   }
   function displayName(subject, lang) {

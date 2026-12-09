@@ -463,6 +463,15 @@ check('catalogue audit: 53 O/L + 64 A/L, stream split, textbook library verified
   const phys = CAT.byId['combined-mathematics'];
   assert.ok(phys.streams.includes('physical') && !phys.streams.includes('biological'));
   assert.ok(CAT.byId['biology'].streams.includes('biological'));
+  // O/L core subjects + A/L common stream
+  const core = CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'compulsory');
+  assert.ok(core.length >= 10, 'core subjects: ' + core.length);
+  ['general-english', 'common-general-test'].forEach(id => {
+    assert.ok(CAT.byId[id].streams.includes('common'), id + ' must be in Common stream');
+    assert.ok(CAT.byId[id].streams.includes('physical') && CAT.byId[id].streams.includes('biological'), id + ' in every science stream');
+  });
+  assert.ok(CAT.subjectsFor('AL', 'common').length >= 2);
+  assert.ok(CAT.subjectsFor('AL', 'science').length >= 4, 'legacy science profiles still resolve');
   const TB = require('../js/textbook-data.js');
   assert.ok(TB.books.length >= 4);
   const ids = new Set();
