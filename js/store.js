@@ -47,7 +47,7 @@
     return {
       version: 1,
       user: user || null,
-      settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '' },
+      settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '' },
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       lastSyncedAt: null
@@ -218,7 +218,32 @@
     { keys: ['tenses', 'grammar', 'past tense', 'reported speech'], a: 'Tenses show WHEN: past (did), present (do), future (will do). Irregular verbs must be memorised: teach→taught, go→went, buy→bought. Reported speech: “I am happy,” she said → She said that she was happy (verb shifts back one step).' },
     { keys: ['forget', 'remember', 'memor', 'revise', 'revision'], a: 'To remember longer: 1) space your revision (today, tomorrow, in 3 days, in a week — that is exactly what the Revision Centre does), 2) test yourself instead of re-reading, 3) turn facts into flashcards, 4) teach the topic out loud as if explaining to a friend.' },
     { keys: ['exam', 'nervous', 'panic', 'stress'], a: 'Exam calm-down plan: revise with timed mini-tests this week, sleep well the night before, arrive early, read all questions first, answer the easy ones first, and if you get stuck, move on and return later. You have prepared — trust your revision.' },
-    { keys: ['democracy'], a: 'Democracy is government by the people, usually through elected representatives. Key features: free and fair elections, rule of law, freedom of speech, and protection of minority rights.' }
+    { keys: ['democracy'], a: 'Democracy is government by the people, usually through elected representatives. Key features: free and fair elections, rule of law, freedom of speech, and protection of minority rights.' },
+    // --- Mathematics ---
+    { keys: ['percent'], a: 'Percentage: % means “out of 100”. To find p% of n: multiply n × p ÷ 100. Example: 25% of 200 = 200 × 25 ÷ 100 = 50. Percentage change = (change ÷ original) × 100. Tip: 10% is easy (move the decimal one place), then build up (e.g. 30% = 10% + 10% + 10%).' },
+    { keys: ['linear equation', 'solve for x', 'algebra'], a: 'Solving linear equations: keep x on one side using inverse operations. Example: 3x + 5 = 20 → subtract 5 from both sides (3x = 15) → divide by 3 (x = 5). Always check by putting your answer back into the original equation.' },
+    { keys: ['trigonometr', 'sine', 'cosine', 'tan ', 'sin ', 'cos '], a: 'Trigonometry (right-angled triangles): sin = Opposite/Hypotenuse, cos = Adjacent/Hypotenuse, tan = Opposite/Adjacent (SOH-CAH-TOA). Example: if the opposite side is 3 and hypotenuse is 5, sin(θ) = 3/5 = 0.6, so θ ≈ 37°.' },
+    { keys: ['area of', 'perimeter', 'volume of', 'circumference'], a: 'Area & perimeter: rectangle area = length × width, perimeter = 2(l+w). Triangle area = ½ × base × height. Circle: circumference = 2πr, area = πr². Volume: cuboid = l×w×h, cylinder = πr²h. Remember: perimeter is a length (cm), area is cm², volume is cm³.' },
+    { keys: ['probabilit'], a: 'Probability = favourable outcomes ÷ total possible outcomes. It is always between 0 and 1 (or 0%–100%). Example: rolling a fair die, P(6) = 1/6. For combined events multiply probabilities (e.g. two heads in two coin flips = ½ × ½ = ¼).' },
+    // --- Biology ---
+    { keys: ['respiration', 'aerobic', 'anaerobic'], a: 'Respiration releases energy from glucose. Aerobic (with oxygen): glucose + oxygen → carbon dioxide + water + energy. Anaerobic (without oxygen, e.g. in muscles/yeast): glucose → lactic acid (or ethanol + CO₂) + less energy. Breathing simply moves air in and out — respiration happens in every cell.' },
+    { keys: ['digestion', 'digestive'], a: 'Digestion breaks food into small soluble molecules the body can absorb. Journey: mouth (teeth + saliva enzymes) → oesophagus → stomach (acid + protease) → small intestine (enzymes finish digestion, nutrients absorbed into blood through villi) → large intestine (water absorbed) → rectum/anus (waste out).' },
+    { keys: ['ecosystem', 'food chain', 'food web', 'habitat'], a: 'An ecosystem is all the living organisms in an area plus their environment. A food chain shows who eats whom: producer (plant) → primary consumer (herbivore) → secondary consumer → decomposers break down dead material and recycle nutrients. Energy decreases at each step (~10% passes on).' },
+    { keys: ['heart', 'circulat', 'blood vessel', 'artery', 'vein'], a: 'The heart pumps blood around the body: right side collects used blood from the body and sends it to the lungs; left side receives oxygenated blood from the lungs and pumps it to the body. Arteries carry blood away from the heart, veins return it, capillaries exchange substances. Valves stop backflow.' },
+    // --- Physics ---
+    { keys: ['speed', 'velocity'], a: 'Speed = distance ÷ time (speed = distance/time). Example: 100 km in 2 hours → 100 ÷ 2 = 50 km/h. Watch units: km/h vs m/s — to convert km/h to m/s, divide by 3.6. Distance–time graphs: steep line = fast, flat line = stationary, curve = accelerating.' },
+    { keys: ['electric', 'voltage', 'current', 'circuit', 'ohm'], a: 'Electricity basics: current (I, in amperes) is the flow of charge; voltage (V, in volts) is the “pushing” energy per charge; resistance (R, in ohms) opposes flow. Ohm’s law: V = I × R. A complete circuit needs a power source, wires and a load in a closed loop. Fuses/safety: higher voltage with low resistance = dangerous current.' },
+    { keys: ['light ray', 'reflection', 'refraction', 'lens', 'mirror'], a: 'Light: reflection bounces off surfaces (angle in = angle out); mirrors form images. Refraction bends light when it changes speed between materials (e.g. air → water), which is why a straw looks broken in a glass. Convex lenses converge light (magnifiers, cameras); concave lenses diverge it.' },
+    // --- Chemistry ---
+    { keys: ['acid', 'alkali', 'indicator', 'neutralis', 'neutraliz'], a: 'Acids and bases: pH scale runs 0–14. Acids are below 7 (e.g. lemon juice ~2–3), neutral is 7 (pure water), alkalis are above 7 (e.g. soap ~9–10). Indicators change colour: litmus is red in acid, blue in alkali; universal indicator gives a rainbow by pH. Acid + alkali → neutralisation (salt + water).' },
+    { keys: ['atom', 'element', 'compound', 'periodic', 'molecule'], a: 'Atoms are the building blocks: protons (+), neutrons (neutral) and electrons (−) around a nucleus. An element (e.g. oxygen, iron) has atoms of one type; a compound (e.g. water H₂O, CO₂) joins different elements chemically. The periodic table arranges elements by atomic number; metals on the left, non-metals on the right.' },
+    { keys: ['metal', 'rust'], a: 'Metals: usually shiny, good conductors of heat/electricity, malleable and ductile. They react with oxygen forming oxides; iron + oxygen + water → rust (hydrated iron oxide) — prevent it by painting, oiling or galvanising (zinc coating). The reactivity series orders metals from most reactive (potassium) to least (gold).' },
+    // --- ICT ---
+    { keys: ['cpu', 'processor'], a: 'CPU = Central Processing Unit — the “brain” of the computer in your ICT lessons. It fetches instructions from memory (RAM), decodes them and executes them, doing billions of calculations per second. Speed is measured in GHz; more cores = more tasks at once. Storage (SSD/HDD) keeps data when the power is off.' },
+    { keys: ['hardware', 'software'], a: 'Hardware = the physical parts you can touch (monitor, keyboard, CPU, cables). Software = the programs/instructions you cannot touch (operating system like Windows/Linux, apps like a browser). Input devices put data in (keyboard, mouse, microphone); output devices show results (monitor, printer, speakers).' },
+    { keys: ['input device', 'output device'], a: 'Input devices send data INTO the computer: keyboard (text), mouse (pointer), microphone (sound), scanner/camera (images). Output devices present results OUT: monitor (screen), printer (paper), speakers (sound). Many devices do both, e.g. a touchscreen or a headset with microphone.' },
+    { keys: ['internet safety', 'online safety', 'strong password', 'cyber'], a: 'Internet safety: use long unique passwords (a passphrase like 4 random words is strong and memorable), turn on two-factor authentication where offered, never share personal details or photos with strangers, think before you click (phishing links often look “almost right”), and tell a trusted adult if something feels wrong online.' },
+    { keys: ['spreadsheet', 'excel'], a: 'Spreadsheets (Excel/Sheets): cells are where columns (A, B, C…) meet rows (1, 2, 3…). Formulas start with = e.g. =SUM(A1:A5) adds a range, =AVERAGE(B1:B10) finds the mean. Change a value and every formula using it updates automatically — that is why spreadsheets replaced paper ledgers.' }
   ];
   function tutorAnswer(question, state) {
     const q = ' ' + String(question || '').toLowerCase() + ' ';
@@ -234,23 +259,48 @@
         || state.notes.find(n => words.some(w => n.body.toLowerCase().includes(w)));
       if (hit) return `From your note “${hit.title}”:\n\n${summarizeText(hit.body, 3)}\n\nWant flashcards from this? Open Study Lab → paste the text → “Make flashcards”.`;
     }
+    // Numeric solvers: give a worked answer, not just a formula
+    const fmt = x => String(Math.round(x * 100) / 100);
+    const pctM = q.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
+    if (pctM) {
+      const p = parseFloat(pctM[1]), n = parseFloat(pctM[2]);
+      return `${fmt(p)}% of ${fmt(n)} = ${fmt(n)} × ${fmt(p)} ÷ 100 = ${fmt(n * p / 100)}.\n\nMethod: “% of” means multiply the number by the percentage, then divide by 100. Try: what is ${fmt(p)}% of ${fmt(n * 2)}?`;
+    }
+    const nums = (q.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+    if (/(speed|velocity)/.test(q) && nums.length >= 2 && !/acceleration/.test(q)) {
+      return `Speed = distance ÷ time.\n\n${fmt(nums[0])} ÷ ${fmt(nums[1])} = ${fmt(nums[0] / nums[1])} (in whatever distance÷time units you gave, e.g. km/h).\n\nCheck units: if distance was in km and time in hours, the answer is km/h.`;
+    }
     for (const k of KNOWLEDGE) if (k.keys.some(key => q.includes(key))) return k.a;
-    if (state && state.cards && state.cards.length && /(quiz|test me|flashcard)/.test(q))
-      return `You have ${state.cards.length} flashcards. Go to Revision Centre → Quiz to test yourself — wrong answers can be sent straight to your Mistake Bank.`;
+    // Flashcard search: answer from the student's own cards when they match
+    if (state && state.cards && state.cards.length) {
+      if (/(quiz|test me|flashcard)/.test(q) && !q.includes('what') && !q.includes('explain'))
+        return `You have ${state.cards.length} flashcards. Go to Revision Centre to review them, or Exam Centre to quiz yourself — wrong answers go straight to your Mistake Bank.`;
+      const stop = new Set(['what','does','did','mean','means','explain','tell','about','please','find','from','your','card','flashcard','flashcards','this','that','with','have','question','answer']);
+      const words = [...new Set(q.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !stop.has(w)))];
+      let best = null, bestScore = 0;
+      state.cards.forEach(c => {
+        const front = (c.front || '').toLowerCase(), back = (c.back || '').toLowerCase();
+        let score = 0;
+        words.forEach(w => { if (front.includes(w)) score += 2; else if (back.includes(w)) score += 1; });
+        if (score > bestScore) { bestScore = score; best = c; }
+      });
+      if (best && bestScore >= 2)
+        return `From your flashcard “${best.front}”:\n\n${best.back}\n\nWant more practice? Open Revision Centre and flip through your deck.`;
+    }
     // Keyword search inside notes as fallback knowledge source
     if (state && state.notes) {
       const words = q.replace(/[^a-z ]/g, '').split(/\s+/).filter(w => w.length > 3);
       const hit = state.notes.find(n => words.some(w => n.body.toLowerCase().includes(w)));
       if (hit) return `In your note “${hit.title}” I found:\n\n${summarizeText(hit.body, 3)}`;
     }
-    return 'Good question! I don’t have that exact topic in my built-in lessons yet. Try: 1) rephrase it (e.g. “explain photosynthesis”), 2) check if it’s in your Study Lab notes (I can summarise those), or 3) add it as a flashcard and we’ll review it together. You can also ask me for study techniques anytime.';
+    return 'Here are topics I can teach right now — ask me about any of these:\n\n🧮 Maths: percentages (try “what is 25% of 200?”), fractions, algebra & quadratics, trigonometry, area & volume, probability\n🧬 Biology: photosynthesis, cells, respiration, digestion, ecosystems, the heart\n⚛️ Physics: Newton’s laws & forces, speed (try giving me distance + time), electricity, light\n🧪 Chemistry: acids & bases, pH and indicators, atoms & elements, metals & rust\n💻 ICT: CPU & computer parts, hardware vs software, input/output devices, internet safety, spreadsheets\n\nI can also summarise your notes (“summarise my … note”) and answer from your flashcards. For questions beyond these, add an optional Cloud AI key in Settings → AI Tutor.';
   }
 
   /* Cloud copy of state: strip anything that must never leave the device
      (manual Supabase URL/key fields from Settings) before syncing. */
   function sanitizeForCloud(state) {
     const c = JSON.parse(JSON.stringify(state));
-    if (c.settings) { c.settings.supabaseUrl = ''; c.settings.supabaseKey = ''; }
+    if (c.settings) { c.settings.supabaseUrl = ''; c.settings.supabaseKey = ''; c.settings.aiApiKey = ''; }
     return c;
   }
 

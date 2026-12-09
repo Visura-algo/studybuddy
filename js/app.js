@@ -382,7 +382,7 @@
         <label style="flex:1"><input type="text" name="q" required placeholder="Ask your tutor…" autocomplete="off" /></label>
         <button class="btn btn-primary" type="submit">${esc(t('ask'))} →</button>
       </form>
-      <p class="micro">On-device tutor: built-in lessons + your own notes. Connect a free AI API later for open-ended answers — see BLOCKERS.md.</p>
+      <p class="micro">Built-in tutor covers Maths · Biology · Physics · Chemistry · ICT (offline), answers from your notes & flashcards, and solves simple % / speed questions. For any other question, add an optional free Cloud AI key in Settings → AI Tutor.</p>
     </div>`;
   }
 
@@ -507,6 +507,14 @@
           <label>${esc(t('email'))}<input type="email" value="${esc(state.user.email)}" disabled /></label>
           <label>${esc(t('language'))}<select name="lang"><option value="en" ${s.lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${s.lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${s.lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
           <label>${esc(t('theme'))}<select name="theme"><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>🌙 ${esc(t('dark'))}</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>☀️ ${esc(t('light'))}</option></select></label>
+        </div>
+        <h3 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h3>
+        <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. For <b>any</b> question, add a free API key (e.g. Groq: console.groq.com → API Keys — free tier, no card). Your key is stored <b>only on this device</b>: never synced to the cloud and never published.</p>
+        <div class="inline-form">
+          <label>Provider<select name="aiProvider">${Object.entries(AI_PRESETS).map(([k, p]) => `<option value="${k}" ${s.aiProvider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>
+          <label>Model<input type="text" name="aiModel" value="${esc(s.aiModel || '')}" placeholder="${esc((AI_PRESETS[s.aiProvider] || AI_PRESETS.groq).model)}" /></label>
+          <label>API key<input type="password" name="aiApiKey" value="${esc(s.aiApiKey || '')}" placeholder="gsk_… / sk-…" autocomplete="off" /></label>
+          <label>Base URL (custom only)<input type="url" name="aiBaseUrl" value="${esc(s.aiBaseUrl || '')}" placeholder="https://api.groq.com/openai/v1" /></label>
         </div>
         <h3 style="margin-top:8px">☁️ ${esc(t('backup'))}</h3>
         <p class="sub" style="margin-top:6px">${esc(t('supabaseNote'))}</p>
@@ -633,12 +641,70 @@
     save(); renderNav(); showView('exams');
   }
 
-  function askTutor(q) {
+  /* Optional cloud AI (OpenAI-compatible). Key lives ONLY in this device's
+     settings (never synced — see sanitizeForCloud) and never in the repo. */
+  const AI_PRESETS = {
+    groq: { base: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', label: 'Groq (free tier)' },
+    openai: { base: 'https://api.openai.com/v1', model: 'gpt-4o-mini', label: 'OpenAI' },
+    openrouter: { base: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', label: 'OpenRouter' },
+    custom: { base: '', model: '', label: 'Custom (enter base URL + model)' }
+  };
+  function relevantNoteContext(q) {
+    if (!state.notes || !state.notes.length) return '';
+    const words = q.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3);
+    let best = null, bestScore = 0;
+    state.notes.forEach(n => {
+      const hay = (n.title + ' ' + (n.tags || '') + ' ' + n.body).toLowerCase();
+      const score = words.reduce((a, w) => a + (hay.includes(w) ? 1 : 0), 0);
+      if (score > bestScore) { bestScore = score; best = n; }
+    });
+    return best && bestScore > 0 ? `From the student's note "${best.title}": ${C.summarizeText(best.body, 2)}` : '';
+  }
+  async function askCloudTutor(q) {
+    const s = state.settings || {};
+    const preset = AI_PRESETS[s.aiProvider] || AI_PRESETS.groq;
+    const base = String(s.aiBaseUrl || preset.base).replace(/\/+$/, '');
+    const model = String(s.aiModel || preset.model || '').trim();
+    if (!base || !model) throw new Error('provider base URL / model not set in Settings');
+    const context = relevantNoteContext(q);
+    const system = 'You are StudyX Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language. ' + context;
+    const history = chat.slice(-6).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }));
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 25000) : null;
+    try {
+      const res = await fetch(base + '/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + String(s.aiApiKey).trim() },
+        body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, ...history, { role: 'user', content: q }] }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (!res.ok) {
+        let msg = 'HTTP ' + res.status;
+        try { const j = await res.json(); if (j.error && j.error.message) msg = j.error.message; } catch (e) { /* keep status */ }
+        throw new Error(msg);
+      }
+      const data = await res.json();
+      const text = data.choices && data.choices[0] && data.choices[0].message && String(data.choices[0].message.content || '').trim();
+      if (!text) throw new Error('empty reply from provider');
+      return text;
+    } finally { if (timer) clearTimeout(timer); }
+  }
+  async function askTutor(q) {
     q = (q || '').trim(); if (!q) return;
     chat.push({ role: 'user', text: q });
-    chat.push({ role: 'bot', text: C.tutorAnswer(q, state) });
     renderView();
-    const box = $('#chatBox'); if (box) box.scrollTop = box.scrollHeight;
+    let box = $('#chatBox'); if (box) box.scrollTop = box.scrollHeight;
+    let answer = null, cloudErr = '';
+    if (state.settings && String(state.settings.aiApiKey || '').trim()) {
+      try { answer = await askCloudTutor(q); } catch (e) { cloudErr = e && e.message ? e.message : 'connection failed'; }
+    }
+    if (!answer) {
+      answer = C.tutorAnswer(q, state);
+      if (cloudErr) answer += `\n\n(Cloud AI couldn't connect: ${cloudErr}. I answered from my built-in lessons instead — check the key/provider in Settings.)`;
+    }
+    chat.push({ role: 'bot', text: answer });
+    renderView();
+    box = $('#chatBox'); if (box) box.scrollTop = box.scrollHeight;
     const input = $('input[name="q"]'); if (input) input.focus();
   }
 
@@ -726,6 +792,10 @@
       state.settings.theme = val(f, 'theme') || 'dark';
       state.settings.supabaseUrl = val(f, 'supabaseUrl');
       state.settings.supabaseKey = val(f, 'supabaseKey');
+      state.settings.aiProvider = val(f, 'aiProvider') || 'groq';
+      state.settings.aiModel = val(f, 'aiModel');
+      state.settings.aiBaseUrl = val(f, 'aiBaseUrl');
+      state.settings.aiApiKey = val(f, 'aiApiKey');
       applySettings(); save(); renderNav(); renderView();
       toast('✅ Settings saved'); return;
     } else return;

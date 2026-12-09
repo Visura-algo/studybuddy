@@ -11,6 +11,11 @@
   (`defaultSubjects()` in store.js; demo seed remapped to the same five). SW cache bumped to v3.
 - Fix: accounts created BEFORE default subjects existed showed none — `ensureDefaultSubjects()`
   now runs on every login (app.js enterApp) adding only missing subjects by name; existing untouched. SW cache v4.
+- **AI Tutor fixed (owner request):** lessons expanded to all five subjects (percentages, algebra,
+  trigonometry, respiration, digestion, ecosystems, speed, electricity, light, acids/pH, atoms, metals,
+  CPU/hardware-software, internet safety, spreadsheets…), numeric solvers for %/speed, answers from the
+  student's own flashcards, topic-menu fallback, and OPTIONAL cloud AI (Settings → AI Tutor: bring your
+  own free Groq/OpenAI/OpenRouter key; key stored on-device only, stripped from sync). SW cache v6.
 - **Rebrand (owner request): StudyBuddy → StudyX** everywhere user-visible (site title/brand, manifest,
   extension, docs, backup filenames); GitHub repo renamed `studybuddy` → `studyx`
   (live: https://visura-algo.github.io/studyx/). Internal keys/storage unchanged. SW cache v5.

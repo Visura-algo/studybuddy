@@ -51,3 +51,12 @@ Supabase Auth (email/password) + one JSON document per user in `study_state`
 (last-write-wins, see schema.sql) synced from the existing local-first state.
 Local/demo mode remains the offline fallback. Anon key ships in `js/config.js`
 (public client key, safe because RLS restricts rows to their owner — D7).
+
+## D12 · AI Tutor fixed: much bigger built-in lessons + optional cloud AI (owner request, Session 2)
+Owner reported the tutor useless ("fix the ai") — it only knew ~10 topics and dead-ended otherwise
+(verified: chemistry pH, ICT CPU, % and speed calculations, digestion, voltage all fell back).
+Fix: (a) built-in lessons expanded across all five subjects, (b) numeric solvers for "% of N" and
+speed=distance÷time, (c) answers from the student's own flashcards, (d) a topic-menu fallback.
+Plus optional true cloud AI: OpenAI-compatible endpoints (Groq/OpenAI/OpenRouter/custom) with the
+user's own API key stored ONLY in device settings (stripped by sanitizeForCloud, never in git).
+Without a key everything above works fully offline.

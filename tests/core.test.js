@@ -89,6 +89,20 @@ check('AI tutor: topics, notes search, greeting, fallback', () => {
   assert.ok(C.tutorAnswer('summarise my photosynthesis note', s).includes('Photosynthesis'));
   assert.ok(C.tutorAnswer('How do I remember better?', s).includes('flashcard'));
   assert.ok(C.tutorAnswer('quantum zebra flux', s).length > 40);
+  // Expanded lessons (previously fell back with "don't have that topic")
+  assert.ok(C.tutorAnswer('What is pH and indicators in chemistry?', s).includes('litmus') || C.tutorAnswer('What is pH?', s).toLowerCase().includes('ph'));
+  assert.ok(C.tutorAnswer('Explain acids and bases', s).includes('7'));
+  assert.ok(C.tutorAnswer('How does digestion work?', s).toLowerCase().includes('small intestine'));
+  assert.ok(C.tutorAnswer('What is voltage?', s).includes('Ohm'));
+  assert.ok(C.tutorAnswer('What is probability?', s).includes('outcomes'));
+  // Flashcard search (CPU card exists in demo deck)
+  const cpu = C.tutorAnswer('What does CPU stand for in ICT?', s);
+  assert.ok(cpu.includes('Central Processing Unit'), cpu.slice(0, 120));
+  // Numeric solvers
+  assert.ok(C.tutorAnswer('What is 25% of 200?', s).includes('= 50'));
+  assert.ok(C.tutorAnswer('A car travels 100 km in 2 hours, what is its speed?', s).includes('= 50'));
+  // Fallback now lists real topics instead of a dead end
+  assert.ok(C.tutorAnswer('quantum zebra flux', s).includes('Chemistry'));
 });
 
 check('export/import round-trip + invalid import rejected', () => {
@@ -117,9 +131,11 @@ check('cloud sanitiser strips manual Supabase URL/key from synced state', () => 
   const s = C.seedDemo(new Date());
   s.settings.supabaseUrl = 'https://xyz.supabase.co';
   s.settings.supabaseKey = 'eyJ-secret-looking';
+  s.settings.aiApiKey = 'gsk-secret-looking';
   const clean = C.sanitizeForCloud(s);
   assert.strictEqual(clean.settings.supabaseUrl, '');
   assert.strictEqual(clean.settings.supabaseKey, '');
+  assert.strictEqual(clean.settings.aiApiKey, ''); // AI key never leaves the device
   assert.strictEqual(s.settings.supabaseKey, 'eyJ-secret-looking'); // original untouched
   assert.strictEqual(clean.notes.length, s.notes.length);
 });
