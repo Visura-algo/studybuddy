@@ -99,11 +99,20 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
 - **Spaced repetition**: per-topic stage intervals 1/3/7/14/30 days; correct advances a stage,
   wrong resets to +1 day; selection prioritises overdue → weak → due → not-recent, avoiding
   yesterday's topics where possible. History is appended, never rewritten.
-- **XP**: +10 first-try correct, +7 after hint, +15 daily completion bonus (45/day max), no
-  deductions. Ledger (`state.xp.transactions`) uses deterministic unique IDs so rewards are
-  idempotent; levels follow the spec milestones (100/250/450/700…2000@10, 4000@15, then a
-  rising formula). Known limitation: XP lives in the per-user synced state (RLS-protected), so
-  there is no separate server-side validator yet — see PROJECT_STATUS.
+- **XP (server-authoritative for signed-in users)**: Postgres RPCs in
+  `supabase/migrations/20261212_xp_daily.sql` own the balance — `xp_balances` + unique-per-user
+  `xp_ledger` rows written only inside SECURITY DEFINER functions that re-validate the question,
+  answer, hint flag and idempotency, with row locks for concurrency. `sb_get_daily_challenge`
+  generates slots server-side from the stored synced topics + the seeded `daily_questions` table
+  (correct answers are never exposed before submission); `sb_submit_daily_answer`,
+  `sb_claim_weekly_bonus` (5 completed days/week → +25) and `sb_claim_milestone_bonus`
+  (10/25/50 completed topics → +30 each) are the only award paths. Existing balances/transactions
+  were migrated as opening ledger rows. Demo/local accounts keep the pure local engine
+  (`awardXp` etc. in `store.js`); signed-in users record locally for SRS/history with
+  `skipXp` and the server total always wins on sync. Residual trust note: topic completion itself
+  still originates from the student's synced syllabus state (read server-side from the DB row,
+  not from the claim request), and the JS question bank ships answers client-side for offline
+  play — the server guarantees amounts/idempotency, not answer secrecy.
 - **Pet Companion**: 6 pets (dragon/fox/owl/cat/panda/rabbit) built procedurally in Three.js
   (lazy-loaded only on the Pet page; emoji fallback if WebGL/CDN unavailable, never blocks the
   app). Stages Baby 1–5 / Growing 6–15 / Fully Grown 16+ change proportions with an evolution

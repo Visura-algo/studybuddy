@@ -42,8 +42,11 @@ for later. Local/demo mode is still the offline fallback.
 - Native Android/iOS: PWA installable now; `mobile/capacitor.config.ts` ready — native builds not compiled (needs SDKs; iOS needs paid Apple account)
 - Cloud AI: tutor is local today; plug-in point designed in `store.js` (`C.tutorAnswer`)
 - Extension→app sync: captures stored locally in extension; needs cloud sync release for 1-click push
-- XP authority: XP/pet state lives in the per-user synced JSON (RLS = own rows only) with an
-  idempotent in-app ledger; a separate server-side XP validator is NOT yet built
+- XP authority (2026-12-10 audit round): signed-in XP is server-side in Postgres
+  (`xp_balances`/`xp_ledger`, SECURITY DEFINER RPCs in `20261212_xp_daily.sql`, balances
+  migrated from client history); demo/local accounts keep the pure local engine.
+  Residual: topic completion still originates from synced syllabus state (read server-side
+  from the DB), and offline answers sync on reconnect (pendingSync) rather than awarding locally
 
 ## Next unfinished task
 1. **UI redesign DEPLOYED 2026-12-10** (StudyBuddy branding, liquid-glass Focus Centre, grouped nav,

@@ -84,6 +84,14 @@
   with lazy Three.js models (emoji fallback), Baby/Growing/Fully-Grown evolution, cosmetic
   skills/outfits/accessories, 6 achievements; dashboard Pet/Daily/Achievements widgets; light
   accent aligned to spec (#087E98). Core tests 22/22. SW cache v23.
+- **Post-deployment audit round (owner request):** server-side XP authority via Postgres RPCs
+  (`20261212_xp_daily.sql`: xp_balances/xp_ledger/daily_questions/daily_challenges/daily_slots,
+  RLS own-read, direct writes revoked, existing balances migrated as opening ledger rows);
+  weekly (+25) and syllabus-milestone (+30) rewards with server + local idempotent claims;
+  question bank expanded 44 → 68 validated originals; Curriculum Hub audited against official
+  DoE O/L 2025(2026) + A/L 2026 timetables — all 53 O/L names verified, 8 missing A/L subjects
+  added (Mathematics, Korean, six Technology subjects; names only, no invented topics;
+  see CURRICULUM_AUDIT.md). Core tests 23/23. SW cache v24.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.
