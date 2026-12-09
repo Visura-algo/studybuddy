@@ -92,6 +92,15 @@
   DoE O/L 2025(2026) + A/L 2026 timetables — all 53 O/L names verified, 8 missing A/L subjects
   added (Mathematics, Korean, six Technology subjects; names only, no invented topics;
   see CURRICULUM_AUDIT.md). Core tests 23/23. SW cache v24.
+- **Curriculum Hub / Syllabus / Textbook restore (critical spec):** required pages surfaced in
+  sidebar + 6-item mobile nav (incl. new Textbook Library + Achievements pages); Hub header with
+  O/L–A/L selector, Physical/Biological Science stream split and search; verified official
+  unit→topic→subtopic hierarchies with ☐/◐/☑ checklists for Combined Mathematics/Physics/ICT
+  (from preserved NIE PDFs, progress in synced `officialProgress`, leaf-only counting);
+  My Syllabus search/status filters + soft-remove preserving progress; Syllabus Library
+  level/stream/subject/version filters; Textbook Library with 4 hosted NIE books + PDF.js
+  reader; dashboard My Learning Progress panel. Server daily generation v2 reads official
+  completions. Core tests 25/25. SW cache v25.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

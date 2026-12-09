@@ -702,7 +702,9 @@
     const statusLabel = s => s === 'completed' ? t('completedStatus') : s === 'learning' ? t('statusLearning') : s === 'needs-revision' ? t('statusNeedsRevision') : t('statusNotStarted');
     return `<div class="panel" id="hubDetail">
       <h3>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h3>
-      <p class="sub"><span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span> · ${done}/${topics.length} topics</p>
+      <p class="sub">${(window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects && SB_OfficialSyllabus.subjects[cat.id])
+        ? `📄 Official syllabus (2017) — National Institute of Education`
+        : `<span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>`} · ${done}/${topics.length} personal topics</p>
       ${officialHtmlFor(cat.id)}
       ${units.length ? units.map((u, ui) => {
         const ud = (u.topics || []).filter(x => C.topicStatus(x) === 'completed').length;

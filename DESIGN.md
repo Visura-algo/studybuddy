@@ -90,6 +90,31 @@ all pre-selected). Stored in `state.profile` (synced like everything else; demo 
   download + open-in-new-tab fallbacks; file availability is HEAD-checked in the UI
   and unverifiable documents must be marked unavailable, never faked.
 
+## Curriculum Hub restore — navigation, official hierarchies, Textbook Library (critical spec)
+- Sidebar now leads with the required eight: Dashboard, Curriculum Hub, My Syllabus, Syllabus
+  Library, Textbook Library, Daily Revision (+ Pet/Achievements in the tools group); the phone
+  bottom bar carries Dashboard/Hub/My Syllabus/Syllabus Library/Daily/Pet, with textbooks and
+  achievements one tap away via dashboard quick actions and the Pet page.
+- Hub header carries the exact subtitle, O/L–A/L level selector, A/L stream chips
+  (Physical/Biological Science split in the catalogue, not a generic “Science”), subject search,
+  and completed/in-progress/remaining counts. Subject detail shows the **verified official
+  hierarchy** for Combined Mathematics/Physics/ICT (`js/official-syllabus-data.js`, extracted
+  from the preserved NIE PDFs): expandable units → topics → subtopics, each with a ☐/◐/☑
+  tri-state control cycling Not Started → In Progress → Completed. Progress is stored in
+  `state.officialProgress` (synced, survives logout/refresh; topic-title snapshots included so
+  the server RPC can read eligibility from the DB). Progress % counts leaf items only.
+- My Syllabus = the personal tracker, enhanced with topic search, status filter chips,
+  per-subject completed/in-progress/remaining counts, continue-from-last-studied, and
+  soft-remove (deselect keeps all progress; Add back restores the listing).
+- Syllabus Library gained level/stream/subject/version filters. **Textbook Library** is a
+  separate page: 4 verified NIE publications hosted locally (Physics Resource Book G12 2020,
+  Combined Maths Practice Questions, Statics I, ICT Resource Book G13) with filters,
+  Read Online (shared PDF.js viewer), Download, and source links; empty filters honestly
+  show “Textbook not yet available.” Daily Revision eligibility includes official Completed
+  topics in both engines (local `completedTopicsFor` + server `sb_get_daily_challenge` v2 in
+  `20261213_official_daily.sql`); un-completing a topic removes future eligibility while
+  revision history is preserved.
+
 ## Smart Daily Revision, XP & Pet Companion (master-spec build)
 - **Daily Revision**: exactly 3 questions/day (Combined Mathematics, Physics, ICT — one each),
   drawn only from topics the student marked Completed in their syllabus tracking, matched to the
