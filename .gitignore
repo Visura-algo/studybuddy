@@ -1,0 +1,16 @@
+# Dependencies & OS noise
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# NEVER publish personal StudyBuddy data: exported backups can contain
+# notes, tasks and (if pasted in Settings) your Supabase URL/anon key.
+studybuddy-backup*.json
+*-backup*.json
+sb_state*.json
+
+# Local env / secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,36 @@
+# StudyBuddy — Changelog
+
+## Unreleased — 2026-12-09 (scope + cloud accounts)
+- Owner clarified scope: **website only for now**; cloud sync + native apps deferred to later
+  (scaffolds parked, see DECISIONS D10). Re-verified website: core tests + UI smoke test pass.
+- Owner then requested real accounts (Session 2, DECISIONS D11): **Supabase cloud accounts live** —
+  free project `studybuddy` (Singapore), email sign-up/log-in (confirmation OFF for instant start),
+  per-user synced state in `study_state` (RLS). Public anon key in `js/config.js`.
+  Verified: REST backend test (signup/upsert/read/anon-sees-0) + UI test (signup→logout→login). Local/demo offline fallback retained.
+
+## 1.0.0 — 2026-12-09 (Session 1: autonomous build)
+### Added
+- **Web app** (root): sign-up/log-in/local accounts + seeded demo account; dashboard with
+  streaks and study-session logging; calendar & tasks (month view, priorities, filters);
+  syllabus tracker (subjects/units/topics + progress); AI Study Lab (notes CRUD/search/pin/tags,
+  text summariser, auto-flashcards from text); on-device AI Tutor (lessons + searches your notes);
+  Exam Centre with countdowns and auto-generated MCQ quizzes; Mistake Bank (quiz wrong answers
+  saved automatically); Revision Centre with SM-2-style spaced repetition; Analytics
+  (weekly chart, by-subject minutes, syllabus %, quiz history).
+- **Languages**: full UI in English, Sinhala (සිංහල) and Tamil (தமிழ்); **themes**: dark/light.
+- **Offline-first PWA**: `manifest.webmanifest`, `icon.svg`, `sw.js` service-worker shell cache.
+- **Browser extension** (`extension/`): MV3 Quick Capture popup for Chrome/Edge/Firefox.
+- **Backend prepared** (`backend/`): Supabase Postgres schema (10 tables) + RLS + sync README.
+- **Mobile prepared** (`mobile/`): Capacitor config; PWA install path documented.
+- **Project memory**: README, PROJECT_STATUS, IMPLEMENTATION_PLAN, DECISIONS, BLOCKERS, this changelog.
+### Tests
+- `tests/core.test.js`: 9/9 pass (hashing, demo seed, analytics/streak, SRS scheduling,
+  quiz option integrity, summarise/flashcard extraction, tutor topics + note search, export/import).
+- Manual jsdom UI smoke test: demo login, all 10 views, flashcard flip+grade, tutor Q&A,
+  full quiz → persisted quiz result; 0 JS errors.
+- Two template typos found by `node --check` and fixed in-session (analytics headings).
+### Known limitations (honest status — see BLOCKERS.md)
+- Cloud sync not connected (needs owner's free Supabase project URL + anon key).
+- Local accounts are demo-grade (not production security) until Supabase Auth lands.
+- Native Android/iOS builds not compiled yet (PWA installable today; Capacitor ready).
+- Tutor is on-device; cloud LLM is a later optional upgrade.

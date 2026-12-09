@@ -1,0 +1,111 @@
+/* StudyBuddy core-logic tests — run: node tests/core.test.js */
+const assert = require('node:assert');
+const C = require('../js/store.js');
+
+let passed = 0;
+function check(name, fn) { fn(); passed++; console.log('  ok -', name); }
+
+console.log('StudyBuddy core tests');
+
+check('email validation', () => {
+  assert.strictEqual(C.validEmail('a@b.com'), true);
+  assert.strictEqual(C.validEmail('nope'), false);
+  assert.strictEqual(C.validEmail(''), false);
+});
+
+check('password hash is deterministic and different per password', () => {
+  assert.strictEqual(C.hashPassword('secret'), C.hashPassword('secret'));
+  assert.notStrictEqual(C.hashPassword('secret'), C.hashPassword('other'));
+});
+
+check('blank state has all collections', () => {
+  const s = C.blankState({ name: 'A', email: 'a@b.c' });
+  ['subjects', 'syllabus', 'tasks', 'notes', 'cards', 'exams', 'mistakes', 'sessions'].forEach(k =>
+    assert.ok(Array.isArray(s[k]), k));
+});
+
+check('demo seed: counts, syllabus progress, analytics streak', () => {
+  const now = new Date('2026-12-09T10:00:00');
+  const s = C.seedDemo(now);
+  assert.strictEqual(s.subjects.length, 3);
+  assert.strictEqual(s.cards.length, 6);
+  const math = s.subjects.find(x => x.name === 'Mathematics');
+  assert.deepStrictEqual(C.syllabusProgress(s, math.id), { done: 2, total: 3, pct: 67 });
+  const a = C.computeAnalytics(s, now);
+  assert.strictEqual(a.streak, 5);            // sessions on days 0,1,2,3,4 (gap at 5,6 has one)
+  assert.strictEqual(a.totalMinutes, 180);    // 25+15+40+20+30+35+15
+  assert.ok(a.dueCards >= 3);
+  assert.strictEqual(a.openMistakes, 1);
+  assert.strictEqual(a.last7.length, 7);
+  assert.strictEqual(a.last7[6].minutes, 40); // today: 25 + 15
+});
+
+check('SRS grading: again / good / easy scheduling', () => {
+  const now = new Date('2026-12-09T10:00:00');
+  const base = { reps: 0, lapses: 0, interval: 0, ease: 250, dueAt: now.toISOString() };
+  const again = C.srsGrade(base, 'again', now);
+  assert.strictEqual(again.reps, 0); assert.strictEqual(again.lapses, 1);
+  assert.ok(new Date(again.dueAt) > now && new Date(again.dueAt) <= new Date(now.getTime() + 11 * 60 * 1000));
+  const g1 = C.srsGrade(base, 'good', now);
+  assert.strictEqual(g1.interval, 1);
+  const g2 = C.srsGrade(g1, 'good', now);
+  assert.strictEqual(g2.interval, 3);
+  const g3 = C.srsGrade(g2, 'good', now);
+  assert.ok(g3.interval >= 7, 'interval grows with ease (got ' + g3.interval + ')');
+  const easy = C.srsGrade(base, 'easy', now);
+  assert.ok(easy.interval >= 4 && easy.ease > 250);
+  assert.strictEqual(C.isDue(base, now), true);
+  assert.strictEqual(C.isDue(g1, now), false);
+});
+
+check('quiz generation: correct answer present, 4 unique options', () => {
+  const s = C.seedDemo(new Date());
+  const quiz = C.generateQuiz(s.cards, 4, () => 0.42);
+  assert.strictEqual(quiz.length, 4);
+  quiz.forEach(q => {
+    assert.strictEqual(q.options.length, 4);
+    assert.strictEqual(new Set(q.options).size, 4);
+    assert.strictEqual(q.options[q.answer], q.correct);
+  });
+});
+
+check('text tools: summary + flashcards from text', () => {
+  const text = 'Photosynthesis is the process by which plants make food. Chlorophyll is a green pigment. Plants need sunlight for photosynthesis.';
+  const sum = C.summarizeText(text, 2);
+  assert.ok(sum.includes('Photosynthesis'), sum);
+  const cards = C.makeFlashcardsFromText(text, 'x');
+  assert.ok(cards.length >= 2);
+  assert.ok(cards[0].front.toLowerCase().includes('photosynthesis'));
+});
+
+check('AI tutor: topics, notes search, greeting, fallback', () => {
+  const s = C.seedDemo(new Date('2026-12-09T10:00:00'));
+  assert.ok(C.tutorAnswer('Explain photosynthesis please', s).includes('glucose'));
+  assert.ok(C.tutorAnswer('What is the quadratic formula?', s).includes('discriminant'));
+  assert.ok(C.tutorAnswer('hello', s).includes('Demo Student'));
+  assert.ok(C.tutorAnswer('summarise my photosynthesis note', s).includes('Photosynthesis'));
+  assert.ok(C.tutorAnswer('How do I remember better?', s).includes('flashcard'));
+  assert.ok(C.tutorAnswer('quantum zebra flux', s).length > 40);
+});
+
+check('export/import round-trip + invalid import rejected', () => {
+  const s = C.seedDemo(new Date());
+  const restored = C.importJSON(C.exportJSON(s));
+  assert.strictEqual(restored.subjects.length, s.subjects.length);
+  assert.strictEqual(restored.cards.length, s.cards.length);
+  assert.throws(() => C.importJSON('{"nope":1}'), /Invalid/);
+  assert.throws(() => C.importJSON('not json'));
+});
+
+check('cloud sanitiser strips manual Supabase URL/key from synced state', () => {
+  const s = C.seedDemo(new Date());
+  s.settings.supabaseUrl = 'https://xyz.supabase.co';
+  s.settings.supabaseKey = 'eyJ-secret-looking';
+  const clean = C.sanitizeForCloud(s);
+  assert.strictEqual(clean.settings.supabaseUrl, '');
+  assert.strictEqual(clean.settings.supabaseKey, '');
+  assert.strictEqual(s.settings.supabaseKey, 'eyJ-secret-looking'); // original untouched
+  assert.strictEqual(clean.notes.length, s.notes.length);
+});
+
+console.log(`\nAll ${passed} tests passed ✅`);
