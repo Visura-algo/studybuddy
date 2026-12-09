@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
       const copy = res.clone();
       if (res.ok) caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html', { ignoreSearch: true })));
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html', { ignoreSearch: true }))));
     return;
   }
   e.respondWith(
