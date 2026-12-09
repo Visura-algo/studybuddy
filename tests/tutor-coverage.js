@@ -1,4 +1,4 @@
-/* StudyX tutor 1000-question coverage check (built-in tutor, blank state:
+/* StudyBuddy tutor 1000-question coverage check (built-in tutor, blank state:
    no notes/cards/cloud — pass = on-topic answer, not the topic-menu fallback).
    Run: node tests/tutor-coverage.js  (also part of npm test) */
 const assert = require('node:assert');

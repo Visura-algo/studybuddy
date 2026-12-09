@@ -1,4 +1,4 @@
-/* StudyX tutor coverage topics: 40 syllabus topics x 5 subjects, 5 phrasings each = 1000 questions.
+/* StudyBuddy tutor coverage topics: 40 syllabus topics x 5 subjects, 5 phrasings each = 1000 questions.
    Shared by tests/tutor-coverage.js (node) and tests/tutor-check.html (watchable browser runner). */
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();

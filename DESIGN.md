@@ -1,0 +1,55 @@
+# StudyX — UI/UX Audit & Design System (Redesign, Session 3)
+
+## Audit of the previous UI (2026-12-09)
+Strengths kept: dark/light themes, EN/SI/TA i18n, Supabase cloud accounts + Groq proxy,
+1000-question & 100-conversation tutor quality, offline-first PWA, responsive base layout.
+
+Problems found:
+1. **Navigation:** one flat list of 10 items, no grouping; AI Tutor visually identical to everything else;
+   Calendar+Tasks and Subjects+Syllabus were conflated; no Focus Centre or Resource Library entry points.
+2. **Dashboard:** four equal stat boxes + two panels — no hierarchy, no personalised hero/goal,
+   no per-subject progress, no recent materials, no upcoming exams+tasks combined, no quick actions.
+3. **Onboarding:** none — new students landed on an empty dashboard with no level/language/subject setup.
+   Sign-up password hint said "4 characters" while cloud accounts require 6.
+4. **Visual system:** every card had equal weight; no elevation scale, no section eyebrows in-app,
+   weak hover/press feedback, no `:focus-visible` rings, no reduced-motion handling.
+5. **Mobile:** bottom nav worked but labels were tiny and ungrouped; tablet widths wasted the sidebar.
+
+## Design system (this redesign)
+- **Colour — dark:** deep navy `#050816` bg, `#0e1230` cards, `#151a3e` raised surfaces,
+  purple `#7c6cff` → sky `#38bdf8` gradient accents, pink `#f472b6` tertiary. Muted text `#a6abd4` (≥7:1 on cards).
+- **Colour — light:** white cards on `#f5f6fc`, soft lavender `#eef0ff` raised, ink `#171a38`, deeper brand `#6a5cff` for contrast.
+- **Type scale:** page title 1.7rem/700 tight, panel titles 1.05rem, body 15px/1.55, micro 0.85rem muted.
+  Headings `letter-spacing:-0.02em`. Numbers in timers use tabular figures.
+- **Radius/elevation:** cards 18px, inputs 12px, pills 999px; shadows layered (card hover lift + soft shadow).
+- **Components:** buttons (primary gradient / ghost / danger / sm / block, press-scale), cards, nav items
+  (grouped sidebar with left indicator), chips & choice-cards (radio/checkbox), progress bars (animated width),
+  inputs with focus ring, dialog overlay (onboarding), toast notifications, calendar, task items, charts (CSS bars + SVG ring).
+- **Motion:** view fade-up on mount, staggered card entrances, progress transitions, dialog pop, hover lifts —
+  all disabled under `prefers-reduced-motion`. No layout-shifting animations.
+- **Layout:** grouped sidebar (Main / Study / Support / Insights) → icon rail ≤1100px → bottom nav ≤820px.
+  Content max-width fluid with 34px gutters (16px mobile). Dashboard uses hero + stat row + 2-column module grid.
+- **i18n resilience:** nav labels ellipsis-safe, flexible chip wrapping, min-width:0 on flex children;
+  new strings added in EN/SI/TA (`js/i18n.js`).
+
+## Navigation mapping (no fake features)
+Dashboard · Calendar (Tasks view, calendar focus) · My Tasks (Tasks view, list focus) ·
+My Subjects (Syllabus view, subjects focus) · Syllabus · AI Study Lab (notes, lab focus) ·
+AI Tutor · Exam Centre · Revision Centre · Mistake Bank · Resource Library (notes, list focus) ·
+Focus Centre (new real Pomodoro timer that logs study sessions) · Analytics · Settings.
+
+## Onboarding
+After first sign-up/login: name, O/L–A/L level, language, subject multi-select (the five defaults,
+all pre-selected). Stored in `state.profile` (synced like everything else; demo skips it; skippable).
+
+## Focus Centre liquid-glass repair (follow-up spec)
+- Duplicated inner title/description removed — topbar heading is the single page heading.
+- Glass system (`--glass-bg/border/hi`, backdrop blur + saturation, inset highlight) applied to
+  panels/cards, hero panel, auth card, onboarding dialog and toast — same tokens, varied layouts.
+- Glass-strong container for Focus: violet ambient gradient + top sheen; duration presets are one
+  glass segmented control; timer ring enlarged (264px) with violet→cyan gradient + glow and the
+  time text sized to fit *inside* the ring at all widths; glass subject select; pill Pause/Reset.
+- Sidebar: Lucide icons (CDN, emoji fallback offline), group labels, hidden scrollbars,
+  icon-rail only ≤900px (labels visible above, incl. small laptops), bottom nav ≤820px.
+- Verified in browser: preset/start/pause/resume/reset/subject-change + accelerated finish logs a
+  real session; console clean. Timer remains fully functional — no decorative controls.

@@ -1,4 +1,4 @@
-/* StudyX UI translations: English / Sinhala (සිංහල) / Tamil (தமிழ்).
+/* StudyBuddy UI translations: English / Sinhala (සිංහල) / Tamil (தமிழ்).
    Missing keys fall back to English. Content typed by the student stays as-is. */
 window.SB_I18N = {
   en: {
@@ -30,7 +30,16 @@ window.SB_I18N = {
     saveSettings:'Save settings', dangerZone:'Danger zone', resetAll:'Reset all my data',
     login:'Log in', signup:'Create account', name:'Your name', email:'Email', password:'Password',
     demo:'Explore demo account', authNote:'Your account lives only on this device until cloud sync is connected. No data leaves your browser.',
-    save:'Save', delete:'Delete', cancel:'Cancel', edit:'Edit', close:'Close'
+    save:'Save', delete:'Delete', cancel:'Cancel', edit:'Edit', close:'Close',
+    calendar:'Calendar', myTasks:'My Tasks', mySubjects:'My Subjects', resourceLibrary:'Resource Library', focusCentre:'Focus Centre',
+    navMain:'Main', navStudy:'Study', navSupport:'Support', navInsight:'Insights',
+    todaysGoals:"Today's study goals", upcoming:'Upcoming', subjectProgress:'Subject progress', recentMaterials:'Recent study materials', quickActions:'Quick actions',
+    startFocus:'Start focus session', askAi:'Ask AI Tutor', focusTitle:'Focus Centre', focusSub:'Study in timed sessions — finishing logs your study time automatically.',
+    start:'Start', pause:'Pause', resume:'Resume', reset:'Reset', level:'Level', ol:'O/L', al:'A/L',
+    onboardingTitle:'Welcome to StudyBuddy 👋', onboardingSub:'Set up your profile in 30 seconds — you can change everything later in Settings.',
+    startStudying:'Start studying', skipForNow:'Skip for now', chooseSubjects:'Choose your subjects',
+    home:'Home', features:'Features', about:'About', pricing:'Pricing', faq:'FAQ', contact:'Contact', getStarted:'Get Started',
+    heroTitle:'Study Smarter. Achieve More.', heroSub:'Your all-in-one study platform with AI assistance, smart planning and powerful learning tools.', startFree:'Start Free Now', watchDemo:'Watch Demo', searchNotesPh:'Search notes…'
   },
   si: {
     dashboard:'මුල් පිටුව', tasks:'දින දර්ශනය සහ කාර්යයන්', syllabus:'පාඨමාලා නිරීක්ෂකය', studyLab:'AI අධ්‍යයන රසායනාගාරය',
@@ -61,7 +70,16 @@ window.SB_I18N = {
     saveSettings:'සැකසීම් සුරකින්න', dangerZone:'අනතුරු කලාපය', resetAll:'මගේ සියලු දත්ත මකන්න',
     login:'ඇතුළු වන්න', signup:'ගිණුමක් සාදන්න', name:'ඔබේ නම', email:'විද්‍යුත් තැපෑල', password:'මුරපදය',
     demo:'ආදර්ශ ගිණුම නරඹන්න', authNote:'වලාකුළු සමමුහුර්තය සම්බන්ධ වන තෙක් ඔබේ ගිණුම මෙම උපාංගයේ පමණි.',
-    save:'සුරකින්න', delete:'මකන්න', cancel:'අවලංගු කරන්න', edit:'සංස්කරණය කරන්න', close:'වසන්න'
+    save:'සුරකින්න', delete:'මකන්න', cancel:'අවලංගු කරන්න', edit:'සංස්කරණය කරන්න', close:'වසන්න',
+    calendar:'දින දර්ශනය', myTasks:'මගේ කාර්යයන්', mySubjects:'මගේ විෂයන්', resourceLibrary:'සම්පත් පුස්තකාලය', focusCentre:'අවධානය මධ්‍යස්ථානය',
+    navMain:'ප්‍රධාන', navStudy:'අධ්‍යයනය', navSupport:'සහාය', navInsight:'අවබෝධය',
+    todaysGoals:'අද අධ්‍යයන ඉලක්ක', upcoming:'ඉදිරියේදී', subjectProgress:'විෂය ප්‍රගතිය', recentMaterials:'මෑත අධ්‍යයන ද්‍රව්‍ය', quickActions:'ඉක්මන් ක්‍රියා',
+    startFocus:'අවධානය ආරම්භ කරන්න', askAi:'AI ගුරුවරයාගෙන් අසන්න', focusTitle:'අවධානය මධ්‍යස්ථානය', focusSub:'නිශ්චිත වේලාවන් තුළ අධ්‍යයනය කරන්න — අවසන් කළ විට ඔබේ වේලාව ස්වයංක්‍රීයව සටහන් වේ.',
+    start:'ආරම්භ කරන්න', pause:'තාවකාලිකව නවත්වන්න', resume:'ආবার ආරම්භ කරන්න', reset:'නැවත සකසන්න', level:'අධ්‍යාපන මට්ටම', ol:'O/L', al:'A/L',
+    onboardingTitle:'StudyBuddy වෙත සාදරයෙන් පිළිගනිමු 👋', onboardingSub:'තත්පර 30කින් ඔබේ පැතිකඩ සකසන්න — පසුව සැකසීම්වලින් වෙනස් කළ හැකිය.',
+    startStudying:'අධ්‍යයනය ආරම්භ කරන්න', skipForNow:'දැනට මඟහරින්න', chooseSubjects:'ඔබේ විෂයන් තෝරන්න',
+    home:'මුල් පිටුව', features:'විශේෂාංග', about:'අප ගැන', pricing:'මිල ගණන්', faq:'නිතර අසන ප්‍රශ්න', contact:'සම්බන්ධ වන්න', getStarted:'ආරම්භ කරන්න',
+    heroTitle:'බුද්ධිමත්ව ඉගෙන ගන්න. වැඩිදුර ලබා ගන්න.', heroSub:'AI සහාය, ස්මාර්ට් සැලසුම් සහ බලවත් ඉගෙනුම් මෙවලම් සහිත ඔබේ අධ්‍යයන වේදිකාව.', startFree:'දැන් නොමිලේ ආරම්භ කරන්න', watchDemo:'ආදර්ශය බලන්න', searchNotesPh:'සටහන් සොයන්න…'
   },
   ta: {
     dashboard:'முகப்பு', tasks:'நாட்காட்டி & பணிகள்', syllabus:'பாடத்திட்ட கண்காணிப்பு', studyLab:'AI படிப்பு ஆய்வகம்',
@@ -92,7 +110,16 @@ window.SB_I18N = {
     saveSettings:'அமைப்புகளைச் சேமி', dangerZone:'அபாய மண்டலம்', resetAll:'என் எல்லா தரவையும் அழி',
     login:'உள்நுழை', signup:'கணக்கை உருவாக்கு', name:'உங்கள் பெயர்', email:'மின்னஞ்சல்', password:'கடவுச்சொல்',
     demo:'டெமோ கணக்கைப் பார்', authNote:'கிளவுட் ஒத்திசைவு இணையும் வரை உங்கள் கணக்கு இந்த சாதனத்தில் மட்டுமே.',
-    save:'சேமி', delete:'நீக்கு', cancel:'ரத்து செய்', edit:'திருத்து', close:'மூடு'
+    save:'சேமி', delete:'நீக்கு', cancel:'ரத்து செய்', edit:'திருத்து', close:'மூடு',
+    calendar:'நாட்காட்டி', myTasks:'என் பணிகள்', mySubjects:'என் பாடங்கள்', resourceLibrary:'வள நூலகம்', focusCentre:'கவன மையம்',
+    navMain:'முக்கியம்', navStudy:'படிப்பு', navSupport:'உதவி', navInsight:'பகுப்பாய்வு',
+    todaysGoals:'இன்றைய படிப்பு இலக்குகள்', upcoming:'வரவிருப்பவை', subjectProgress:'பாட முன்னேற்றம்', recentMaterials:'சமீபத்திய படிப்பு பொருட்கள்', quickActions:'விரைவு செயல்கள்',
+    startFocus:'கவன அமர்வைத் தொடங்கு', askAi:'AI ஆசிரியரிடம் கேள்', focusTitle:'கவன மையம்', focusSub:'நேர அமர்வுகளில் படியுங்கள் — முடித்ததும் உங்கள் நேரம் தானாகப் பதிவாகும்.',
+    start:'தொடங்கு', pause:'இடைநிறுத்து', resume:'தொடரவும்', reset:'மீட்டமை', level:'கல்வி நிலை', ol:'O/L', al:'A/L',
+    onboardingTitle:'StudyBuddy-க்கு வரவேற்கிறோம் 👋', onboardingSub:'30 வினாடியில் உங்கள் சுயவிவரத்தை அமைக்கவும் — பின்னர் அமைப்புகளில் மாற்றலாம்.',
+    startStudying:'படிக்கத் தொடங்குங்கள்', skipForNow:'தற்போது தவிர்க்கவும்', chooseSubjects:'உங்கள் பாடங்களைத் தேர்ந்தெடுக்கவும்',
+    home:'முகப்பு', features:'அம்சங்கள்', about:'பற்றி', pricing:'விலை', faq:'அடிக்கடி கேள்விகள்', contact:'தொடர்பு', getStarted:'தொடங்குங்கள்',
+    heroTitle:'புத்திசாலித்தனமாகப் படியுங்கள். அதிகம் சாதியுங்கள்.', heroSub:'AI உதவி, ஸ்மார்ட் திட்டமிடல் மற்றும் சக்திவாய்ந்த கற்றல் கருவிகளுடன் கூடிய உங்கள் படிப்புத் தளம்.', startFree:'இப்போது இலவசமாகத் தொடங்குங்கள்', watchDemo:'டெமோவைப் பார்க்கவும்', searchNotesPh:'குறிப்புகளைத் தேடுங்கள்…'
   }
 };
 window.sbT = function (key, lang) {

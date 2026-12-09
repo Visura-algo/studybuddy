@@ -39,9 +39,12 @@ for later. Local/demo mode is still the offline fallback.
 - Cloud AI: tutor is local today; plug-in point designed in `store.js` (`C.tutorAnswer`)
 - Extension→app sync: captures stored locally in extension; needs cloud sync release for 1-click push
 
-## Next unfinished task (website-only scope)
-1. Website polish from owner feedback (run it: `npm start` → http://localhost:8000 → demo account)
-2. _Deferred until owner re-opens:_ Supabase cloud sync, extension sync, Capacitor native builds, cloud AI
+## Next unfinished task
+1. **Owner approval to deploy the local UI redesign** (StudyBuddy branding, liquid-glass Focus Centre,
+   grouped nav, dashboard, onboarding, public homepage) — implemented + tested locally, commit on
+   `main` ahead of origin, NOT pushed (spec Part 18 gate). See `EXISTING_PROJECT_AUDIT.md` + `DESIGN.md`.
+2. Website polish from owner feedback on the redesign screenshots (run it: `npm start` → http://localhost:8000)
+3. _Deferred until owner re-opens:_ extension sync, Capacitor native builds
 
 ## How to run
 `cd studybuddy && npm start` → http://localhost:8000 → "Explore demo account".

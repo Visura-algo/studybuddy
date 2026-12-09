@@ -73,6 +73,14 @@ picks the most relevant lesson sentence (length-weighted, stem-aware scoring); g
 combined now answers the question. Result 100/100 conversations (300/300 turns), watched live in
 `tutor-conversations.html`.
 
+## D14 · UI redesign in place; deployment gated (owner spec, Session 3)
+Evolve the existing vanilla app (no framework rewrite yet): StudyBuddy branding/logo/tokens,
+grouped Lucide nav, redesigned dashboard, onboarding, real Focus timer, separate `home.html`
+public homepage. Liquid-glass tokens applied via `.panel/.glass/.glass-strong` without forcing
+layouts. Timer text must fit inside the ring (measured). Implemented + tested LOCALLY only —
+no push/deploy until owner approves publishing (spec Part 18). GitHub repo still named `studyx`
+until that approved deployment renames it to `studybuddy`.
+
 ## D13 · Cloud AI via server proxy — users never enter a key (owner request, Session 2)
 Embedding a Groq key in frontend code would leak it to anyone viewing page source (quota abuse,
 revocation). Instead: Supabase Edge Function `tutor-ai` (`supabase/functions/tutor-ai/index.ts`)

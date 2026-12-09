@@ -27,6 +27,12 @@
   100 conversations × 3 turns (greeting cycled Hi/Hello/Hey/Ayubowan/Vanakkam → topic → follow-up,
   20 topics/subject): 87/100 → **100/100 conversations, 300/300 turns**. Watchable at
   `tutor-conversations.html`. SW cache v8.
+- **UI/UX redesign + Focus Centre liquid-glass repair (local, NOT yet deployed):** StudyBuddy rebrand
+  (SVG graduation-cap logo, spec colour tokens), grouped sidebar with Lucide icons + AI card,
+  redesigned dashboard (hero goal ring, goals, weekly activity + log-session, subject progress,
+  upcoming, recent materials, quick actions), onboarding (level/language/subjects), Focus Centre
+  (glass segmented presets, glowing ring with timer text fitted inside, glass subject select) and a
+  separate public homepage (`home.html`). All timer actions + session logging browser-tested; console clean.
 - **Cloud AI proxy LIVE (owner request):** Supabase Edge Function `tutor-ai` holds the Groq key
   server-side (owner pasted it into Supabase secrets; agent never saw it); logged-in users get
   ChatGPT-style answers with zero manual setup, personal-key mode retained as fallback.

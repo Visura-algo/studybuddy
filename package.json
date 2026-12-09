@@ -2,7 +2,7 @@
   "name": "studyx",
   "version": "1.0.0",
   "private": true,
-  "description": "StudyX — offline-first study platform (web PWA, extension, Supabase-ready backend). No paid dependencies.",
+  "description": "StudyBuddy — offline-first study platform (web PWA, extension, Supabase-ready backend). No paid dependencies.",
   "scripts": {
     "test": "node tests/core.test.js && node tests/tutor-coverage.js",
     "start": "python -m http.server 8000"

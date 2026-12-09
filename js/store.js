@@ -1,4 +1,4 @@
-/* StudyX core logic — pure, testable, dependency-free.
+/* StudyBuddy core logic — pure, testable, dependency-free.
    UMD: works in the browser (window.StudyCore) and in Node (module.exports) for tests.
    NOTE: hashPassword is a simple local demo hash, NOT real security.
    Real auth must use Supabase Auth (see backend/schema.sql + BLOCKERS.md). */
@@ -48,6 +48,7 @@
       version: 1,
       user: user || null,
       settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '' },
+      profile: { level: '', subjects: [], complete: false },
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       lastSyncedAt: null
@@ -60,7 +61,7 @@
     const day = isoDay(now), inDays = n => isoDay(new Date(now.getTime() + n * 864e5));
     const ago = n => isoDay(new Date(now.getTime() - n * 864e5));
     const math = uid(), bio = uid(), phys = uid(), chem = uid(), ict = uid();
-    const st = blankState({ name: 'Demo Student', email: 'demo@studyx.local' });
+    const st = blankState({ name: 'Demo Student', email: 'demo@studybuddy.local' });
     st.subjects = [
       { id: math, name: 'Mathematics', color: '#7c6cff' },
       { id: bio, name: 'Biology', color: '#34d399' },
@@ -68,6 +69,7 @@
       { id: chem, name: 'Chemistry', color: '#fb923c' },
       { id: ict, name: 'ICT', color: '#22d3ee' }
     ];
+    st.profile = { level: 'O/L', subjects: ['Mathematics', 'Biology', 'Physics', 'Chemistry', 'ICT'], complete: true };
     st.syllabus = [
       { id: uid(), subjectId: math, title: 'Algebra', topics: [
         { id: uid(), title: 'Quadratic equations', done: true },
@@ -366,7 +368,7 @@
       const rest = q.replace(/\b(hi|hello|hey|namaste|vanakkam|ayubowan)\b/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
       if (rest.length <= 2) {
         const name = state && state.user && state.user.name ? ` ${state.user.name}` : '';
-        return `Hello${name}! 👋 I’m your StudyX tutor. Ask me to explain a topic, summarise one of your notes (try: “summarise my photosynthesis note”), or ask for study tips.`;
+        return `Hello${name}! 👋 I’m your StudyBuddy tutor. Ask me to explain a topic, summarise one of your notes (try: “summarise my photosynthesis note”), or ask for study tips.`;
       }
       // greeting + a real question: fall through and answer the question
     }
@@ -454,7 +456,7 @@
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
     const parsed = JSON.parse(json);
-    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.subjects)) throw new Error('Invalid StudyX backup file.');
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.subjects)) throw new Error('Invalid StudyBuddy backup file.');
     return Object.assign(blankState(parsed.user), parsed, { version: 1 });
   }
 

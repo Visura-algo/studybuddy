@@ -1,11 +1,11 @@
-/* StudyX core-logic tests — run: node tests/core.test.js */
+/* StudyBuddy core-logic tests — run: node tests/core.test.js */
 const assert = require('node:assert');
 const C = require('../js/store.js');
 
 let passed = 0;
 function check(name, fn) { fn(); passed++; console.log('  ok -', name); }
 
-console.log('StudyX core tests');
+console.log('StudyBuddy core tests');
 
 check('email validation', () => {
   assert.strictEqual(C.validEmail('a@b.com'), true);
@@ -22,6 +22,8 @@ check('blank state has all collections', () => {
   const s = C.blankState({ name: 'A', email: 'a@b.c' });
   ['subjects', 'syllabus', 'tasks', 'notes', 'cards', 'exams', 'mistakes', 'sessions'].forEach(k =>
     assert.ok(Array.isArray(s[k]), k));
+  assert.strictEqual(s.profile.complete, false);
+  assert.strictEqual(s.subjects.length, 5); // default subjects on new accounts
 });
 
 check('demo seed: counts, syllabus progress, analytics streak', () => {
@@ -104,8 +106,8 @@ check('AI tutor: topics, notes search, greeting, fallback', () => {
   // Fallback now lists real topics instead of a dead end
   assert.ok(C.tutorAnswer('quantum zebra flux', s).includes('Chemistry'));
   // Conversations: greeting-only, greeting+question, and follow-ups with context
-  assert.ok(/StudyX tutor/.test(C.tutorAnswer('Ayubowan', s)));
-  assert.ok(/StudyX tutor/.test(C.tutorAnswer('Vanakkam', s)));
+  assert.ok(/StudyBuddy tutor/.test(C.tutorAnswer('Ayubowan', s)));
+  assert.ok(/StudyBuddy tutor/.test(C.tutorAnswer('Vanakkam', s)));
   assert.ok(C.tutorAnswer('Hi, what is photosynthesis?', s).includes('glucose'));
   const fu1 = C.tutorAnswer('Give a simple example of that', s, 'What is photosynthesis?');
   assert.ok(/glucose|oxygen|sunlight/i.test(fu1) && !fu1.startsWith('Here are topics'), fu1.slice(0, 120));

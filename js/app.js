@@ -1,4 +1,4 @@
-/* StudyX UI — vanilla JS, local-first (localStorage). All data stays on device
+/* StudyBuddy UI — vanilla JS, local-first (localStorage). All data stays on device
    until Supabase cloud sync is connected (see BLOCKERS.md / backend/). */
 (function () {
   'use strict';
@@ -17,6 +17,8 @@
   let calOffset = 0, selectedDay = null, taskSubjectFilter = '';
   let flipped = false, editingNoteId = null, noteQuery = '';
   let quiz = null, labResult = '';
+  let navFocus = '';
+  let focusState = { total: 25 * 60, left: 25 * 60, running: false, timer: null, subjectId: '' };
   let chat = [];
 
   /* ---------- cloud (Supabase) — optional; local-only mode if not configured ---------- */
@@ -61,11 +63,27 @@
     enterApp(email, initial);
   }
 
-  const NAV = [
-    ['dashboard', '🏠'], ['tasks', '📅'], ['syllabus', '📚'], ['notes', '🧪'],
-    ['tutor', '🤖'], ['exams', '📝'], ['mistakes', '🎯'], ['revision', '🔁'],
-    ['analytics', '📊'], ['settings', '⚙️']
+    const NAV_GROUPS = [
+    { label: 'navMain', items: [
+      { view: 'dashboard', focus: '', icon: 'home', fb: '🏠', key: 'dashboard' },
+      { view: 'tasks', focus: 'calendar', icon: 'calendar', fb: '📅', key: 'calendar' },
+      { view: 'tasks', focus: 'tasks', icon: 'list-checks', fb: '✅', key: 'myTasks' } ] },
+    { label: 'navStudy', items: [
+      { view: 'syllabus', focus: 'subjects', icon: 'graduation-cap', fb: '📚', key: 'mySubjects' },
+      { view: 'syllabus', focus: '', icon: 'book-open', fb: '📖', key: 'syllabus' },
+      { view: 'notes', focus: 'lab', icon: 'flask-conical', fb: '🧪', key: 'studyLab' },
+      { view: 'notes', focus: 'list', icon: 'library', fb: '🗂️', key: 'resourceLibrary' },
+      { view: 'focus', focus: '', icon: 'target', fb: '🎯', key: 'focusCentre' } ] },
+    { label: 'navSupport', items: [
+      { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'tutor' },
+      { view: 'exams', focus: '', icon: 'clipboard-list', fb: '📝', key: 'exams' },
+      { view: 'revision', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'revision' },
+      { view: 'mistakes', focus: '', icon: 'flag', fb: '⚠️', key: 'mistakes' } ] },
+    { label: 'navInsight', items: [
+      { view: 'analytics', focus: '', icon: 'trending-up', fb: '📊', key: 'analytics' },
+      { view: 'settings', focus: '', icon: 'settings', fb: '⚙️', key: 'settings' } ] }
   ];
+  const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
   const t = k => window.sbT(k, state ? state.settings.lang : 'en');
   const subj = id => (state.subjects.find(s => s.id === id) || {}).name || '—';
   const subjColor = id => (state.subjects.find(s => s.id === id) || {}).color || '#7c6cff';
@@ -103,6 +121,7 @@
     $('#authScreen').classList.add('hidden');
     $('#app').classList.remove('hidden');
     applySettings(); renderNav(); showView('dashboard'); save();
+    maybeShowOnboarding();
   }
   function logout() {
     if (cloud && cloudUser) { cloud.auth.signOut().catch(() => {}); cloudUser = null; }
@@ -110,6 +129,36 @@
     state = null; chat = []; quiz = null;
     $('#app').classList.add('hidden'); $('#authScreen').classList.remove('hidden');
   }
+  function hideOnboarding() { const root = $('#onboardingRoot'); if (root) { root.innerHTML = ''; root.classList.add('hidden'); } }
+  function maybeShowOnboarding() {
+    if (!state || !state.profile || state.profile.complete) return;
+    const root = $('#onboardingRoot'); if (!root) return;
+    const prof = state.profile, lang = state.settings.lang || 'en';
+    root.innerHTML = `
+    <div class="overlay"><div class="dialog-card glass" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+      <div class="brand" style="margin-bottom:14px"><img class="brand-logo" src="logo.svg" alt="" width="34" height="34" /><span>StudyBuddy</span></div>
+      <h2 id="obTitle">${esc(t('onboardingTitle'))}</h2><p class="sub">${esc(t('onboardingSub'))}</p>
+      <form id="onboardingForm">
+        <div class="ob-section"><label>${esc(t('name'))}<input type="text" name="name" value="${esc(state.user.name)}" required autocomplete="name" /></label></div>
+        <div class="ob-section"><b>${esc(t('level'))}</b><div class="choice-row">
+          <label class="choice"><input type="radio" name="level" value="O/L" ${prof.level === 'O/L' ? 'checked' : ''} /><span>${esc(t('ol'))}<small>G.C.E. O/L</small></span></label>
+          <label class="choice"><input type="radio" name="level" value="A/L" ${prof.level === 'A/L' ? 'checked' : ''} /><span>${esc(t('al'))}<small>G.C.E. A/L</small></span></label>
+          <label class="choice"><input type="radio" name="level" value="" ${!prof.level ? 'checked' : ''} /><span>${esc(t('skipForNow'))}</span></label>
+        </div></div>
+        <div class="ob-section"><label>${esc(t('language'))}<select name="lang"><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label></div>
+        <div class="ob-section"><b>${esc(t('chooseSubjects'))}</b><div class="subject-chips">
+          ${state.subjects.map(s => `<label class="chip-choice"><input type="checkbox" name="subject" value="${esc(s.name)}" checked /><span><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</span></label>`).join('')}
+        </div></div>
+        <p class="form-error" id="obError" role="alert"></p>
+        <div class="ob-actions">
+          <button type="submit" class="btn btn-primary">${esc(t('startStudying'))} →</button>
+          <button type="button" class="btn btn-ghost" data-action="onboarding-skip">${esc(t('skipForNow'))}</button>
+        </div>
+      </form>
+    </div></div>`;
+    root.classList.remove('hidden');
+  }
+
   function initAuth() {
     $$('.auth-tab').forEach(b => b.addEventListener('click', () => {
       $$('.auth-tab').forEach(x => x.classList.toggle('active', x === b));
@@ -148,24 +197,26 @@
         if (!data.session) { err.textContent = 'Account created — please check your email to confirm, then log in.'; return; }
         err.textContent = '';
         await enterCloudApp(data.user, name);
-        toast(`Welcome to StudyX, ${name}! 🎓 Your account now works on every device.`);
+        toast(`Welcome to StudyBuddy, ${name}! 🎓 Your account now works on every device.`);
         return;
       }
       const accs = accounts();
       if (accs[email]) return err.textContent = 'An account with this email already exists. Please log in.';
       accs[email] = { name, passHash: C.hashPassword(pass) }; saveAccounts(accs);
       enterApp(email, C.blankState({ name, email }));
-      toast(`Welcome to StudyX, ${name}! 🎓 Add a subject in Syllabus Tracker to begin.`);
+      toast(`Welcome to StudyBuddy, ${name}! 🎓 Add a subject in Syllabus Tracker to begin.`);
     });
     $('#demoBtn').addEventListener('click', () => {
       cloudUser = null; // demo mode is local-only, never pushed to cloud
-      const email = 'demo@studyx.local';
+      const email = 'demo@studybuddy.local';
       const accs = accounts(); accs[email] = { name: 'Demo Student', passHash: C.hashPassword('demo1234') }; saveAccounts(accs);
       const seeded = C.seedDemo(); seeded.user = { name: 'Demo Student', email };
       localStorage.setItem(stateKey(email), JSON.stringify(seeded));
       enterApp(email, seeded);
       toast('Demo loaded — explore Tasks, Revision, the AI Tutor and more! 🚀');
     });
+    if (location.hash.includes('signup')) { const b = document.querySelector('[data-auth-tab="signup"]'); if (b) b.click(); }
+    if (location.hash.includes('demo')) { setTimeout(() => { const b = $('#demoBtn'); if (b) b.click(); }, 500); }
     const restoreLocal = () => {
       const session = localStorage.getItem(SES_KEY);
       if (session && accounts()[session]) enterApp(session);
@@ -185,21 +236,31 @@
   /* ---------- chrome ---------- */
   function badges() {
     const a = C.computeAnalytics(state);
-    return { tasks: a.dueCards ? 0 : 0, revision: a.dueCards, mistakes: a.openMistakes, exams: state.exams.filter(e => e.date >= todayISO()).length };
+    return { overdue: a.overdueTasks, revision: a.dueCards, mistakes: a.openMistakes, exams: state.exams.filter(e => e.date >= todayISO()).length };
   }
-  function renderNav() {
+    function renderNav() {
     const b = badges();
-    const html = NAV.map(([id, icon]) => {
-      const count = id === 'revision' ? b.revision : id === 'mistakes' ? b.mistakes : 0;
-      return `<button type="button" class="nav-link ${view === id ? 'active' : ''}" data-nav="${id}"><span>${icon}</span><span>${esc(t(id === 'notes' ? 'studyLab' : id))}</span>${count ? `<span class="count">${count}</span>` : ''}</button>`;
-    }).join('');
-    $('#sideNav').innerHTML = html; $('#mobileNav').innerHTML = html;
+    const itemHtml = it => {
+      const active = it.view === view && (it.focus || '') === (navFocus || '');
+      const count = it.view === 'revision' ? b.revision : it.view === 'mistakes' ? b.mistakes : (it.key === 'myTasks' ? b.overdue : 0);
+      return `<button type="button" class="nav-link ${active ? 'active' : ''}" data-nav="${it.view}" data-focus="${it.focus || ''}" title="${esc(t(it.key))}" aria-current="${active ? 'page' : 'false'}"><span class="nav-ico"><i data-lucide="${it.icon}">${it.fb || ''}</i></span><span class="nav-label">${esc(t(it.key))}</span>${count ? `<span class="count">${count}</span>` : ''}</button>`;
+    };
+    $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.map(itemHtml).join('')).join('');
+    $('#mobileNav').innerHTML = NAV_ITEMS.map(itemHtml).join('');
+    if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* emoji fallbacks inside <i> remain */ } }
+    const aiBtn = $('#aiCardBtn'); if (aiBtn) aiBtn.textContent = '🤖 ' + t('askAi');
     $('#userNameSide').textContent = state.user.name;
     $('#userAvatar').textContent = (state.user.name[0] || 'S').toUpperCase();
     $('#logoutBtn').textContent = '🚪 ' + t('logout');
-    const titles = { dashboard: t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋', tasks: t('tasks'), syllabus: t('syllabus'), notes: t('studyLab'), tutor: t('tutor'), exams: t('exams'), mistakes: t('mistakes'), revision: t('revision'), analytics: t('analytics'), settings: t('settings') };
-    $('#viewTitle').textContent = titles[view];
-    $('#viewSub').textContent = { dashboard: new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), tutor: t('tutorHint'), notes: 'Notes + AI tools: summarise text and auto-make flashcards.', revision: t('revisionDue') }[view] || '';
+    let titleKey = view;
+    if (view === 'tasks') titleKey = navFocus === 'calendar' ? 'calendar' : 'myTasks';
+    if (view === 'notes') titleKey = navFocus === 'list' ? 'resourceLibrary' : 'studyLab';
+    if (view === 'syllabus') titleKey = navFocus === 'subjects' ? 'mySubjects' : 'syllabus';
+    if (view === 'focus') titleKey = 'focusTitle';
+    $('#viewTitle').textContent = view === 'dashboard'
+      ? t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋'
+      : t(titleKey);
+    $('#viewSub').textContent = { dashboard: new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), tutor: t('tutorHint'), notes: 'Notes + AI tools: summarise text and auto-make flashcards.', revision: t('revisionDue'), focus: t('focusSub') }[view] || '';
   }
   function applySettings() {
     document.documentElement.dataset.theme = state.settings.theme;
@@ -207,10 +268,18 @@
     $('#langSelect').value = state.settings.lang;
     $('#themeBtn').textContent = state.settings.theme === 'dark' ? '☀️' : '🌙';
   }
-  function showView(v) { view = v; flipped = false; renderNav(); renderView(); window.scrollTo({ top: 0 }); }
+  function showView(v, focus) {
+    view = v; flipped = false;
+    navFocus = focus || (v === 'tasks' ? 'tasks' : v === 'notes' ? 'lab' : '');
+    renderNav(); renderView();
+    const anchors = { calendar: '#calPanel', tasks: '#taskListPanel', subjects: '#subjectsPanel', lab: '#labPanel', list: '#notesList' };
+    const target = anchors[navFocus] ? $(anchors[navFocus]) : null;
+    if (target) { try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo({ top: 0 }); } }
+    else window.scrollTo({ top: 0 });
+  }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus };
     root.innerHTML = (renders[view] || vDashboard)();
   }
   const barsHtml = data => `<div class="bars">${data.map(d => `<div class="col"><small>${d.minutes ? d.minutes + 'm' : ''}</small><div class="bar" style="height:${Math.max(3, data._max ? d.minutes / data._max * 100 : 0)}%"></div><small>${esc(d.label || d.date.slice(5))}</small></div>`).join('')}</div>`;
@@ -224,39 +293,104 @@
     </div>`;
 
   /* ---------- views ---------- */
-  function vDashboard() {
+    function vDashboard() {
     const a = C.computeAnalytics(state), today = todayISO();
     const todays = state.tasks.filter(x => !x.done && x.due && x.due <= today).sort((x, y) => x.due.localeCompare(y.due));
+    const dueTodayAll = state.tasks.filter(x => x.due === today);
+    const dueTodayDone = dueTodayAll.filter(x => x.done).length;
+    const goalPct = dueTodayAll.length ? Math.round(dueTodayDone / dueTodayAll.length * 100) : 100;
+    const upcomingTasks = state.tasks.filter(x => !x.done && x.due && x.due > today).sort((x, y) => x.due.localeCompare(y.due)).slice(0, 4);
     const exams = [...state.exams].filter(e => e.date >= today).sort((x, y) => x.date.localeCompare(y.date)).slice(0, 3);
     const max7 = Math.max(...a.last7.map(d => d.minutes), 1); a.last7._max = max7;
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    a.last7.forEach(d => d.label = dayNames[new Date(d.date + 'T00:00:00').getDay()]);
     const syl = C.syllabusProgress(state);
+    const recentNotes = [...state.notes].sort((x, y) => String(y.updatedAt).localeCompare(String(x.updatedAt))).slice(0, 3);
+    const R = 52, CIRC = Math.round(2 * Math.PI * R);
+    const statCard = (ico, bg, label, big, note) => `<div class="stat-card"><small><span class="stat-ico" style="background:${bg}">${ico}</span>${label}</small><span class="big">${big}</span><span class="sub-note">${note}</span></div>`;
     return `
+    <section class="hero-panel glass">
+      <div>
+        <h2>${esc(t('welcomeBack'))}, ${esc(state.user.name.split(' ')[0])} 👋</h2>
+        <p class="sub">${a.streak ? `🔥 ${a.streak} ${esc(t('studyStreak'))} — keep it going!` : esc(t('todaysGoals'))} ${todays.length ? `· ${todays.length} ${esc(t('todayTasks')).toLowerCase()}` : ''}${a.dueCards ? ` · ${a.dueCards} flashcards due` : ''}</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-nav="focus">🎯 ${esc(t('startFocus'))}</button>
+          <button type="button" class="btn btn-ghost" data-nav="tutor">🤖 ${esc(t('askAi'))}</button>
+        </div>
+      </div>
+      <div class="goal-wrap">
+        <div style="position:relative;width:132px;height:132px;margin:0 auto">
+          <svg class="goal-ring" width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+            <defs><linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+            <circle class="ring-bg" cx="66" cy="66" r="${R}" fill="none" stroke-width="11"/>
+            <circle class="ring-val" cx="66" cy="66" r="${R}" fill="none" stroke-width="11" stroke-dasharray="${CIRC}" stroke-dashoffset="${Math.round(CIRC * (1 - goalPct / 100))}"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span class="goal-center">${goalPct}%</span></div>
+        </div>
+        <p class="goal-cap">${esc(t('todaysGoals'))}<br>${dueTodayDone}/${dueTodayAll.length}</p>
+      </div>
+    </section>
     <div class="cards-row">
-      <div class="stat-card"><small>📅 ${esc(t('todayTasks'))}</small><span class="big">${todays.length}</span></div>
-      <div class="stat-card"><small>🔁 ${esc(t('cardsDue'))}</small><span class="big">${a.dueCards}</span></div>
-      <div class="stat-card"><small>🔥 ${esc(t('studyStreak'))}</small><span class="big">${a.streak}</span></div>
-      <div class="stat-card"><small>🎯 ${esc(t('openMistakes'))}</small><span class="big">${a.openMistakes}</span></div>
+      ${statCard('📅', 'rgba(124,58,237,.18)', esc(t('todayTasks')), todays.length, a.overdueTasks ? `⚠️ ${a.overdueTasks} ${esc(t('overdue'))}` : `${dueTodayDone}/${dueTodayAll.length} done`)}
+      ${statCard('🔁', 'rgba(56,189,248,.15)', esc(t('cardsDue')), a.dueCards, esc(t('revisionDue')))}
+      ${statCard('🔥', 'rgba(244,114,182,.15)', esc(t('studyStreak')), a.streak, `${a.totalHours} ${esc(t('hours'))} ${esc(t('totalStudy')).toLowerCase()}`)}
+      ${statCard('🎯', 'rgba(251,191,36,.15)', esc(t('openMistakes')), a.openMistakes, `${state.mistakes.filter(m => m.status === 'reviewed').length} reviewed`)}
     </div>
-    <div class="grid-2">
-      <div class="panel"><h3>📅 ${esc(t('todayTasks'))}</h3><p class="sub">${a.overdueTasks ? `⚠️ ${a.overdueTasks} ${esc(t('overdue'))}` : new Date().toLocaleDateString()}</p>
-        ${todays.length ? todays.map(taskItem).join('') : `<p class="empty">🎉 ${esc(t('noTasks'))}</p>`}
-        <button type="button" class="btn btn-ghost btn-sm" data-nav="tasks">📅 ${esc(t('tasks'))}</button></div>
-      <div class="panel"><h3>⏱️ ${esc(t('logSession'))}</h3><p class="sub">${esc(t('totalStudy'))}: <b>${a.totalHours} ${esc(t('hours'))}</b></p>
-        <form id="sessionForm" class="inline-form">
-          <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions('')}</select></label>
-          <label>${esc(t('minutes'))}<input type="number" name="minutes" min="1" max="600" value="25" required /></label>
-          <label>${esc(t('topic'))}<input type="text" name="topic" placeholder="Algebra…" /></label>
-          <button class="btn btn-primary" type="submit">+ ${esc(t('save'))}</button>
-        </form>
-        <h3 style="margin-top:14px">📚 ${esc(t('syllabus'))} · ${syl.pct}%</h3>
-        <div class="progress"><span style="width:${syl.pct}%"></span></div>
-        <p class="sub" style="margin-top:8px">${syl.done}/${syl.total} ${esc(t('topicTitle'))}s</p>
-        ${exams.map(e => `<div class="item"><div class="grow"><b>${esc(e.title)}</b><small>${esc(e.date)} · ${esc(subj(e.subjectId))}</small></div><span class="chip">${Math.max(0, Math.ceil((new Date(e.date) - new Date(today)) / 864e5))} ${esc(t('daysLeft'))}</span></div>`).join('')}
+    <div class="dash-grid">
+      <div class="dash-col">
+        <div class="panel">
+          <h3>📅 ${esc(t('todaysGoals'))}</h3><p class="sub">${new Date().toLocaleDateString()}</p>
+          ${todays.length ? todays.map(taskItem).join('') : `<p class="empty">🎉 ${esc(t('noTasks'))}</p>`}
+          <button type="button" class="btn btn-ghost btn-sm" data-nav="tasks" data-focus="tasks">${esc(t('myTasks'))} →</button>
+        </div>
+        <div class="panel">
+          <h3>🗂️ ${esc(t('recentMaterials'))}</h3><p class="sub">${esc(t('resourceLibrary'))}</p>
+          ${recentNotes.length ? recentNotes.map(n => `<button type="button" class="up-item recent-note" data-action="recent-note" data-id="${n.id}"><span class="pill-dot" style="background:${subjColor(n.subjectId)}"></span><span class="grow"><b>${esc(n.title)}</b><small>${esc(subj(n.subjectId))} · ${esc(String(n.updatedAt).slice(0, 10))}</small></span><span>→</span></button>`).join('') : `<p class="empty">No notes yet — add one in the AI Study Lab.</p>`}
+          <button type="button" class="btn btn-ghost btn-sm" data-nav="notes" data-focus="list">${esc(t('resourceLibrary'))} →</button>
+        </div>
+      </div>
+      <div class="dash-col">
+        <div class="panel">
+          <h3>📊 ${esc(t('weekly'))}</h3><p class="sub">${esc(t('totalStudy'))}: <b>${a.totalHours} ${esc(t('hours'))}</b></p>
+          ${barsHtml(a.last7)}
+          <form id="sessionForm" class="inline-form" style="margin-top:16px;margin-bottom:0">
+            <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions('')}</select></label>
+            <label>${esc(t('minutes'))}<input type="number" name="minutes" min="1" max="600" value="25" required /></label>
+            <label>${esc(t('topic'))}<input type="text" name="topic" placeholder="Algebra…" /></label>
+            <button class="btn btn-primary" type="submit">+ ${esc(t('logSession'))}</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>📚 ${esc(t('subjectProgress'))} · ${syl.pct}%</h3>
+          <div class="progress" style="margin-bottom:16px"><span style="width:${syl.pct}%"></span></div>
+          ${state.subjects.length ? state.subjects.map(s => { const p = C.syllabusProgress(state, s.id); const mins = (a.bySubject[s.id] || {}).minutes || 0; return `<div class="item"><span class="pill-dot" style="background:${esc(s.color)}"></span><span style="min-width:110px;font-weight:700">${esc(s.name)}</span><span class="grow"><span class="progress"><span style="width:${p.pct}%"></span></span></span><span class="chip">${p.pct}%</span><small>${mins}m</small></div>`; }).join('') : '<p class="sub">Add subjects in Syllabus Tracker.</p>'}
+          <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabus" data-focus="subjects">${esc(t('mySubjects'))} →</button>
+        </div>
+        <div class="panel">
+          <h3>🗓️ ${esc(t('upcoming'))}</h3><p class="sub">${esc(t('exams'))} · ${esc(t('tasks'))}</p>
+          ${exams.map(e => `<div class="item"><div class="grow"><b>${esc(e.title)}</b><small>${esc(e.date)} · ${esc(subj(e.subjectId))}</small></div><span class="chip">${Math.max(0, Math.ceil((new Date(e.date) - new Date(today)) / 864e5))} ${esc(t('daysLeft'))}</span></div>`).join('')}
+          ${upcomingTasks.map(ut => `<div class="item"><div class="grow"><b>${esc(ut.title)}</b><small>${esc(ut.due)} · ${esc(subj(ut.subjectId))}</small></div><span class="chip ${esc(ut.priority)}">${esc(ut.priority)}</span></div>`).join('')}
+          ${!exams.length && !upcomingTasks.length ? '<p class="empty">Nothing upcoming — add a task or exam.</p>' : ''}
+        </div>
+        <div class="ai-card" style="margin-top:0">
+          <b>🤖 ${esc(t('askAi'))}</b>
+          <p>${esc(t('tutorHint'))}</p>
+          <button type="button" class="btn btn-primary btn-sm btn-block" data-nav="tutor">${esc(t('askAi'))} →</button>
+        </div>
       </div>
     </div>
-    <div class="panel"><h3>📊 ${esc(t('weekly'))}</h3>${barsHtml(a.last7)}</div>`;
+    <div class="panel" style="margin-top:18px">
+      <h3>⚡ ${esc(t('quickActions'))}</h3><p class="sub">Jump straight in.</p>
+      <div class="quick-grid">
+        <button type="button" class="quick-action" data-nav="focus"><span class="q-ico">🎯</span>${esc(t('startFocus'))}</button>
+        <button type="button" class="quick-action" data-nav="tutor"><span class="q-ico">🤖</span>${esc(t('askAi'))}</button>
+        <button type="button" class="quick-action" data-nav="revision"><span class="q-ico">🔁</span>${esc(t('revision'))}</button>
+        <button type="button" class="quick-action" data-nav="exams"><span class="q-ico">📝</span>${esc(t('exams'))}</button>
+        <button type="button" class="quick-action" data-nav="notes" data-focus="lab"><span class="q-ico">🧪</span>${esc(t('newNote'))}</button>
+        <button type="button" class="quick-action" data-nav="tasks" data-focus="tasks"><span class="q-ico">✅</span>${esc(t('addTask'))}</button>
+      </div>
+    </div>`;
   }
-
   function vTasks() {
     const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + calOffset);
     const y = base.getFullYear(), m = base.getMonth();
@@ -286,11 +420,11 @@
       <label style="max-width:260px">${esc(t('all'))}<select id="taskSubjectFilter"><option value="">${esc(t('all'))}</option>${state.subjects.map(s => `<option value="${s.id}" ${s.id === taskSubjectFilter ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
     </div>
     <div class="grid-2">
-      <div class="panel"><div class="cal-head"><button type="button" class="icon-btn" data-action="cal-prev">‹</button><b>${esc(monthName)}</b><button type="button" class="icon-btn" data-action="cal-next">›</button></div>
+      <div class="panel" id="calPanel"><div class="cal-head"><button type="button" class="icon-btn" data-action="cal-prev">‹</button><b>${esc(monthName)}</b><button type="button" class="icon-btn" data-action="cal-next">›</button></div>
         <div class="cal-grid">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('')}${cells}</div>
         <button type="button" class="btn btn-ghost btn-sm" data-action="cal-today" style="margin-top:12px">${esc(t('todayTasks'))}</button>
         ${selectedDay ? `<button type="button" class="btn btn-ghost btn-sm" data-action="cal-clear">✕ ${esc(selectedDay)}</button>` : ''}</div>
-      <div class="panel"><h3>${selectedDay ? esc(selectedDay) : '📌 ' + esc(t('all'))}</h3><p class="sub">${list.filter(x => !x.done).length} open</p>
+      <div class="panel" id="taskListPanel"><h3>${selectedDay ? esc(selectedDay) : '📌 ' + esc(t('all'))}</h3><p class="sub">${list.filter(x => !x.done).length} open</p>
         ${list.length ? list.map(taskItem).join('') : `<p class="empty">${esc(t('noTasks'))}</p>`}</div>
     </div>`;
   }
@@ -298,7 +432,7 @@
   function vSyllabus() {
     const unitOpts = state.syllabus.map(u => `<option value="${u.id}">${esc(subj(u.subjectId))} — ${esc(u.title)}</option>`).join('');
     return `
-    <div class="panel"><h3>🎨 ${esc(t('addSubject'))}</h3><p class="sub">${esc(t('subjectName'))}</p>
+    <div class="panel" id="subjectsPanel"><h3>🎨 ${esc(t('addSubject'))}</h3><p class="sub">${esc(t('subjectName'))}</p>
       <form id="subjectForm" class="inline-form">
         <label>${esc(t('subjectName'))}<input type="text" name="name" required placeholder="History" /></label>
         <label style="max-width:110px">Color<input type="color" name="color" value="#22d3ee" /></label>
@@ -345,7 +479,7 @@
   function vNotes() {
     const editing = state.notes.find(n => n.id === editingNoteId);
     return `
-    <div class="panel"><h3>🧪 AI Study Lab — ${esc(t('makeCards'))} / ${esc(t('summarise'))}</h3>
+    <div class="panel" id="labPanel"><h3>🧪 AI Study Lab — ${esc(t('makeCards'))} / ${esc(t('summarise'))}</h3>
       <p class="sub">Paste any textbook text. “${esc(t('summarise'))}” picks the key sentences; “${esc(t('makeCards'))}” turns “X is Y” sentences into flashcards automatically.</p>
       <form id="labForm">
         <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions('')}</select></label>
@@ -497,8 +631,58 @@
     </div>`;
   }
 
+  function fmtFocusTime(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function focusStop() { focusState.running = false; if (focusState.timer) { clearInterval(focusState.timer); focusState.timer = null; } }
+  function focusTick() {
+    focusState.left--;
+    if (focusState.left <= 0) {
+      focusStop();
+      const mins = Math.max(1, Math.round(focusState.total / 60));
+      state.sessions.push({ id: C.uid(), subjectId: focusState.subjectId || '', minutes: mins, date: todayISO(), topic: 'Focus session' });
+      focusState.left = focusState.total;
+      save(); toast('🎉 ' + t('focusDone') + ' ' + mins + ' ' + t('minutes')); renderView(); return;
+    }
+    const el = $('#focusTime'); if (el) el.textContent = fmtFocusTime(focusState.left);
+    const ring = $('#focusRingVal');
+    if (ring) { const CIRC = 2 * Math.PI * 84; ring.style.strokeDashoffset = String(Math.round(CIRC * (1 - focusState.left / focusState.total))); }
+  }
+  function vFocus() {
+    if (!focusState.subjectId) focusState.subjectId = (state.subjects[0] || {}).id || '';
+    const a = C.computeAnalytics(state);
+    const todayMins = state.sessions.filter(x => x.date === todayISO()).reduce((sum, x) => sum + (+x.minutes || 0), 0);
+    const CIRC = Math.round(2 * Math.PI * 84);
+    const off = Math.round(CIRC * (1 - focusState.left / focusState.total));
+    const recent = [...state.sessions].sort((x, y) => String(y.date).localeCompare(String(x.date))).slice(0, 5);
+    return `
+    <div class="panel focus-hero glass-strong">
+      <div class="focus-presets">${[15, 25, 45, 60].map(m => `<button type="button" class="preset ${focusState.total === m * 60 ? 'active' : ''}" data-action="focus-preset" data-mins="${m}">${m} ${esc(t('minutes'))}</button>`).join('')}</div>
+      <div class="focus-ring-wrap">
+        <svg class="focus-ring" width="230" height="230" viewBox="0 0 230 230" aria-hidden="true">
+          <defs><linearGradient id="focusGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+          <circle class="ring-bg" cx="115" cy="115" r="84" fill="none" stroke-width="13"/>
+          <circle id="focusRingVal" class="ring-val" cx="115" cy="115" r="84" fill="none" stroke-width="13" stroke-dasharray="${CIRC}" stroke-dashoffset="${off}"/>
+        </svg>
+        <div class="focus-center"><div class="focus-time" id="focusTime">${fmtFocusTime(focusState.left)}</div><small style="color:var(--muted)">${focusState.running ? '▶ running' : ''}</small></div>
+      </div>
+      <label style="max-width:290px;margin:18px auto 0;text-align:left">${esc(t('subject'))}<select id="focusSubject">${subjectOptions(focusState.subjectId)}</select></label>
+      <div class="focus-controls">
+        <button type="button" class="btn btn-primary" data-action="focus-toggle">${focusState.running ? '⏸ ' + esc(t('pause')) : '▶ ' + esc(t('start'))}</button>
+        <button type="button" class="btn btn-ghost" data-action="focus-reset">${esc(t('reset'))}</button>
+      </div>
+    </div>
+    <div class="cards-row" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card"><small>⏱️ ${esc(t('todayTasks'))}</small><span class="big">${todayMins}m</span><span class="sub-note">${esc(t('totalStudy'))} ${esc(t('todayTasks')).toLowerCase()}</span></div>
+      <div class="stat-card"><small>🔥 ${esc(t('studyStreak'))}</small><span class="big">${a.streak}</span><span class="sub-note">days</span></div>
+      <div class="stat-card"><small>📊 ${esc(t('totalStudy'))}</small><span class="big">${a.totalHours} ${esc(t('hours'))}</span><span class="sub-note">${state.sessions.length} sessions</span></div>
+    </div>
+    <div class="panel"><h3>🕘 ${esc(t('recentMaterials'))}</h3><p class="sub">${esc(t('logSession'))}</p>
+      ${recent.length ? recent.map(s => `<div class="item"><span class="pill-dot" style="background:${subjColor(s.subjectId)}"></span><div class="grow"><b>${esc(s.topic || 'Study session')}</b><small>${esc(s.date)} · ${esc(subj(s.subjectId))}</small></div><span class="chip">${s.minutes}m</span></div>`).join('') : '<p class="empty">No sessions yet — finish a focus timer above.</p>'}
+    </div>`;
+  }
+
   function vSettings() {
     const s = state.settings;
+    const prof = state.profile || { level: '', subjects: [], complete: false };
     return `
     <div class="panel"><h3>👤 ${esc(t('profile'))}</h3>
       <form id="settingsForm">
@@ -507,6 +691,7 @@
           <label>${esc(t('email'))}<input type="email" value="${esc(state.user.email)}" disabled /></label>
           <label>${esc(t('language'))}<select name="lang"><option value="en" ${s.lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${s.lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${s.lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
           <label>${esc(t('theme'))}<select name="theme"><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>🌙 ${esc(t('dark'))}</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>☀️ ${esc(t('light'))}</option></select></label>
+          <label>${esc(t('level'))}<select name="tLevel"><option value="">—</option><option value="O/L" ${prof.level === 'O/L' ? 'selected' : ''}>O/L</option><option value="A/L" ${prof.level === 'A/L' ? 'selected' : ''}>A/L</option></select></label>
         </div>
         <h3 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h3>
         <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. Logged-in students automatically get ChatGPT-style cloud AI when the site owner has connected the server key — no setup needed. The fields below are an optional personal key (e.g. your own free Groq key from console.groq.com): stored <b>only on this device</b>, never synced or published.</p>
@@ -540,7 +725,7 @@
   /* ---------- global events ---------- */
   document.addEventListener('click', e => {
     const navBtn = e.target.closest('[data-nav]');
-    if (navBtn) { showView(navBtn.dataset.nav); return; }
+    if (navBtn) { showView(navBtn.dataset.nav, navBtn.dataset.focus || ''); return; }
     const el = e.target.closest('[data-action]');
     if (!el || !state) return;
     const act = el.dataset.action, id = el.dataset.id;
@@ -561,6 +746,15 @@
     else if (act === 'topic-del') { const u = state.syllabus.find(x => x.id === el.dataset.unit); if (u) u.topics = u.topics.filter(x => x.id !== id); }
     else if (act === 'note-del') { state.notes = state.notes.filter(n => n.id !== id); if (editingNoteId === id) editingNoteId = null; }
     else if (act === 'note-pin') { const n = state.notes.find(x => x.id === id); if (n) n.pinned = !n.pinned; }
+    else if (act === 'recent-note') { editingNoteId = id; showView('notes', 'lab'); return; }
+    else if (act === 'onboarding-skip') { state.profile = Object.assign({}, state.profile || {}, { complete: true }); hideOnboarding(); save(); return; }
+    else if (act === 'focus-preset') { focusStop(); focusState.total = (+el.dataset.mins || 25) * 60; focusState.left = focusState.total; renderView(); return; }
+    else if (act === 'focus-toggle') {
+      if (focusState.running) focusStop();
+      else { focusState.running = true; focusState.timer = setInterval(focusTick, 1000); }
+      renderView(); return;
+    }
+    else if (act === 'focus-reset') { focusStop(); focusState.left = focusState.total; renderView(); return; }
     else if (act === 'note-edit') { editingNoteId = id; renderView(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     else if (act === 'note-cancel') { editingNoteId = null; renderView(); return; }
     else if (act === 'tutor-chip') { askTutor(el.dataset.q); return; }
@@ -592,7 +786,7 @@
       const seed = C.seedDemo(); seed.user = state.user; seed.settings = state.settings; state = seed; labResult = '';
     }
     else if (act === 'reset-all') {
-      if (!confirm('Delete ALL your StudyX data on this device? This cannot be undone.')) return;
+      if (!confirm('Delete ALL your StudyBuddy data on this device? This cannot be undone.')) return;
       const keep = state.settings, user = state.user;
       state = C.blankState(user); state.settings = keep; editingNoteId = null; quiz = null; labResult = '';
       toast('All data reset. Fresh start! 🌱');
@@ -607,6 +801,7 @@
     if (taskId) { const x = state.tasks.find(v => v.id === taskId); if (x) x.done = e.target.checked; save(); renderNav(); renderView(); return; }
     const topicId = e.target.dataset.changeTopic;
     if (topicId) { const u = state.syllabus.find(v => v.id === e.target.dataset.unit); const tp = u && u.topics.find(v => v.id === topicId); if (tp) tp.done = e.target.checked; save(); renderView(); return; }
+    if (e.target.id === 'focusSubject') { focusState.subjectId = e.target.value; return; }
     if (e.target.id === 'taskSubjectFilter') { taskSubjectFilter = e.target.value; renderView(); return; }
     if (e.target.id === 'importFile' && e.target.files[0]) {
       const file = e.target.files[0];
@@ -662,7 +857,7 @@
   }
   function buildTutorMessages(q) {
     const context = relevantNoteContext(q);
-    const system = 'You are StudyX Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language. ' + context;
+    const system = 'You are StudyBuddy Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language. ' + context;
     const history = chat.slice(-6).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }));
     return [{ role: 'system', content: system }, ...history, { role: 'user', content: q }];
   }
@@ -736,7 +931,7 @@
   function downloadBackup() {
     const blob = new Blob([C.exportJSON(state)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'studyx-backup-' + todayISO() + '.json';
+    a.href = URL.createObjectURL(blob); a.download = 'studybuddy-backup-' + todayISO() + '.json';
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast('⬇ Backup downloaded — keep it safe!');
   }
@@ -809,12 +1004,26 @@
       if (pool.length < 2) { toast('⚠️ You need at least 2 flashcards for a quiz. Add some in Revision Centre or Study Lab.'); return; }
       quiz = { questions: C.generateQuiz(pool, count), idx: 0, score: 0, picked: null, picks: [], subjectId: sid };
       renderView(); window.scrollTo({ top: 0 }); return;
+    } else if (f.id === 'onboardingForm') {
+      e.preventDefault();
+      const nm = val(f, 'name'), errEl = $('#obError');
+      if (nm.length < 2) { if (errEl) errEl.textContent = 'Please enter your name.'; return; }
+      const subjects = $$('input[name="subject"]:checked', f).map(el => el.value);
+      state.user.name = nm;
+      state.settings.lang = val(f, 'lang') || state.settings.lang || 'en';
+      state.profile = { level: val(f, 'level') || '', subjects, complete: true };
+      const accs = accounts(); if (accs[state.user.email]) { accs[state.user.email].name = nm; saveAccounts(accs); }
+      hideOnboarding(); applySettings(); save(); renderNav(); renderView();
+      toast('🎉 ' + t('welcomeBack') + ', ' + nm.split(' ')[0] + '!');
+      return;
     } else if (f.id === 'settingsForm') {
       e.preventDefault();
       const nm = val(f, 'name');
       if (nm.length >= 2) { state.user.name = nm; const a = accounts(); if (a[state.user.email]) { a[state.user.email].name = nm; saveAccounts(a); } }
       state.settings.lang = val(f, 'lang') || 'en';
       state.settings.theme = val(f, 'theme') || 'dark';
+      if (!state.profile) state.profile = { level: '', subjects: [], complete: false };
+      state.profile.level = val(f, 'tLevel') || '';
       state.settings.supabaseUrl = val(f, 'supabaseUrl');
       state.settings.supabaseKey = val(f, 'supabaseKey');
       state.settings.aiProvider = val(f, 'aiProvider') || 'groq';
@@ -825,6 +1034,11 @@
       toast('✅ Settings saved'); return;
     } else return;
     save(); renderNav(); renderView();
+  });
+
+  const globalSearch = $('#globalSearch');
+  if (globalSearch) globalSearch.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { noteQuery = e.target.value.trim(); showView('notes', 'list'); }
   });
 
   $('#themeBtn').addEventListener('click', () => {
