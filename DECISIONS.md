@@ -1,4 +1,4 @@
-# StudyBuddy — Decisions Log
+# StudyX — Decisions Log
 
 ## D1 · Local-first, zero paid services (Session 1)
 All features work offline in `localStorage` with a sync-ready data model
@@ -37,7 +37,7 @@ key must never ship in the app.
 `esc()` in `app.js` for all rendered user strings (XSS hygiene for notes/titles).
 
 ## D9 · Demo account ships with seed data
-`demo@studybuddy.local` one-click demo (seeded relative to "today" so streaks/charts are alive).
+`demo@studyx.local` one-click demo (seeded relative to "today" so streaks/charts are alive).
 Real sign-up starts empty; teachers/students can load demo data from Settings on demand.
 
 ## D10 · Current scope is the website only (owner decision, 2026-12-09)

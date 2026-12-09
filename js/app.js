@@ -1,4 +1,4 @@
-/* StudyBuddy UI — vanilla JS, local-first (localStorage). All data stays on device
+/* StudyX UI — vanilla JS, local-first (localStorage). All data stays on device
    until Supabase cloud sync is connected (see BLOCKERS.md / backend/). */
 (function () {
   'use strict';
@@ -148,18 +148,18 @@
         if (!data.session) { err.textContent = 'Account created — please check your email to confirm, then log in.'; return; }
         err.textContent = '';
         await enterCloudApp(data.user, name);
-        toast(`Welcome to StudyBuddy, ${name}! 🎓 Your account now works on every device.`);
+        toast(`Welcome to StudyX, ${name}! 🎓 Your account now works on every device.`);
         return;
       }
       const accs = accounts();
       if (accs[email]) return err.textContent = 'An account with this email already exists. Please log in.';
       accs[email] = { name, passHash: C.hashPassword(pass) }; saveAccounts(accs);
       enterApp(email, C.blankState({ name, email }));
-      toast(`Welcome to StudyBuddy, ${name}! 🎓 Add a subject in Syllabus Tracker to begin.`);
+      toast(`Welcome to StudyX, ${name}! 🎓 Add a subject in Syllabus Tracker to begin.`);
     });
     $('#demoBtn').addEventListener('click', () => {
       cloudUser = null; // demo mode is local-only, never pushed to cloud
-      const email = 'demo@studybuddy.local';
+      const email = 'demo@studyx.local';
       const accs = accounts(); accs[email] = { name: 'Demo Student', passHash: C.hashPassword('demo1234') }; saveAccounts(accs);
       const seeded = C.seedDemo(); seeded.user = { name: 'Demo Student', email };
       localStorage.setItem(stateKey(email), JSON.stringify(seeded));
@@ -584,7 +584,7 @@
       const seed = C.seedDemo(); seed.user = state.user; seed.settings = state.settings; state = seed; labResult = '';
     }
     else if (act === 'reset-all') {
-      if (!confirm('Delete ALL your StudyBuddy data on this device? This cannot be undone.')) return;
+      if (!confirm('Delete ALL your StudyX data on this device? This cannot be undone.')) return;
       const keep = state.settings, user = state.user;
       state = C.blankState(user); state.settings = keep; editingNoteId = null; quiz = null; labResult = '';
       toast('All data reset. Fresh start! 🌱');
@@ -645,7 +645,7 @@
   function downloadBackup() {
     const blob = new Blob([C.exportJSON(state)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'studybuddy-backup-' + todayISO() + '.json';
+    a.href = URL.createObjectURL(blob); a.download = 'studyx-backup-' + todayISO() + '.json';
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast('⬇ Backup downloaded — keep it safe!');
   }

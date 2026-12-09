@@ -1,4 +1,4 @@
--- StudyBuddy — Supabase (PostgreSQL) schema. LOCAL-FIRST app: run this in a FREE
+-- StudyX — Supabase (PostgreSQL) schema. LOCAL-FIRST app: run this in a FREE
 -- Supabase project when you are ready for cloud sync (see backend/README.md).
 -- Security: Row Level Security is enabled on every table; users can only touch
 -- their own rows (auth.uid() = user_id). Never disable RLS to "make it pass".

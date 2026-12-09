@@ -1,4 +1,4 @@
-# StudyBuddy backend — Supabase (free tier, prepared but NOT connected)
+# StudyX backend — Supabase (free tier, prepared but NOT connected)
 
 Everything works locally today (offline-first, `localStorage`). This folder is
 the ready-to-use cloud layer — no credentials are stored here and none were invented.
@@ -8,7 +8,7 @@ the ready-to-use cloud layer — no credentials are stored here and none were in
 1. Create a free account/project at <https://supabase.com> (no card needed).
 2. In the project: **SQL Editor** → paste all of `schema.sql` → Run.
 3. **Project Settings → API**: copy the **Project URL** and **anon public key**.
-4. In the StudyBuddy app: **Settings → paste URL + anon key → Save**.
+4. In the StudyX app: **Settings → paste URL + anon key → Save**.
 5. Wire the sync client (see TODO below) using Supabase Auth + the tables above.
    The `anon` key is safe to expose in a browser **only because RLS is enabled** —
    never put the `service_role` key in the app.

@@ -1,4 +1,4 @@
-# StudyBuddy — Blockers & owner actions
+# StudyX — Blockers & owner actions
 
 Only items needing the **owner** (credentials / money / legal decisions) live here.
 Everything else is handled autonomously. Nothing below blocks using the app today.
@@ -8,7 +8,7 @@ Everything else is handled autonomously. Nothing below blocks using the app toda
 1. Create a project at <https://supabase.com>
 2. SQL Editor → paste `backend/schema.sql` → Run
 3. Project Settings → API → copy **Project URL** + **anon public key**
-4. StudyBuddy → **Settings** → paste both → Save
+4. StudyX → **Settings** → paste both → Save
 
 Then the sync client + Supabase Auth can be wired (Phase 4). Until then, everything
 works locally and nothing is sent anywhere. _Never share the `service_role` key._

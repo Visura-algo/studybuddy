@@ -1,9 +1,9 @@
-# StudyBuddy — Project Status
+# StudyX — Project Status
 
 _Last updated: 2026-12-09 · Session 1 (autonomous build)_
 
 ## Verdict
-A **functioning local-first StudyBuddy website** is built, tested and documented.
+A **functioning local-first StudyX website** is built, tested and documented.
 
 **Owner scope update (2026-12-09, Session 2):** website first, then the owner explicitly
 asked for real accounts — **cloud sign-up/log-in is now connected** (Supabase Auth + synced

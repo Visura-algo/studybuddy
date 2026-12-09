@@ -1,4 +1,4 @@
-/* StudyBuddy UI translations: English / Sinhala (සිංහල) / Tamil (தமிழ்).
+/* StudyX UI translations: English / Sinhala (සිංහල) / Tamil (தமிழ்).
    Missing keys fall back to English. Content typed by the student stays as-is. */
 window.SB_I18N = {
   en: {

@@ -1,4 +1,4 @@
-/* StudyBuddy extension popup: quick-capture tasks/notes into chrome.storage.
+/* StudyX extension popup: quick-capture tasks/notes into chrome.storage.
    The web app's Import (Settings) accepts this shape; a future sync release
    pushes these straight to Supabase. Captures never leave the device on their own. */
 const KEY = 'sb_captures_v1';
@@ -9,7 +9,7 @@ $('due').value = today;
 async function refreshCount() {
   const data = await chrome.storage.local.get(KEY);
   const n = (data[KEY] || []).length;
-  $('count').textContent = n ? `${n} capture(s) waiting — open StudyBuddy → Settings → Import (export from here: see README)` : 'No captures yet.';
+  $('count').textContent = n ? `${n} capture(s) waiting — open StudyX → Settings → Import (export from here: see README)` : 'No captures yet.';
 }
 async function prefillFromTab() {
   try {

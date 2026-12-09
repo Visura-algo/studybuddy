@@ -1,4 +1,4 @@
-# StudyBuddy — Implementation Plan (roadmap → reality)
+# StudyX — Implementation Plan (roadmap → reality)
 
 Order matters: each phase builds on the previous. "Done" = implemented + tested + documented.
 

@@ -1,4 +1,4 @@
-# StudyBuddy — Changelog
+# StudyX — Changelog
 
 ## Unreleased — 2026-12-09 (scope + cloud accounts)
 - Owner clarified scope: **website only for now**; cloud sync + native apps deferred to later
@@ -11,6 +11,9 @@
   (`defaultSubjects()` in store.js; demo seed remapped to the same five). SW cache bumped to v3.
 - Fix: accounts created BEFORE default subjects existed showed none — `ensureDefaultSubjects()`
   now runs on every login (app.js enterApp) adding only missing subjects by name; existing untouched. SW cache v4.
+- **Rebrand (owner request): StudyBuddy → StudyX** everywhere user-visible (site title/brand, manifest,
+  extension, docs, backup filenames); GitHub repo renamed `studybuddy` → `studyx`
+  (live: https://visura-algo.github.io/studyx/). Internal keys/storage unchanged. SW cache v5.
 
 ## 1.0.0 — 2026-12-09 (Session 1: autonomous build)
 ### Added

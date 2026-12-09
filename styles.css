@@ -1,4 +1,4 @@
-/* StudyBuddy — dark (default) + light themes. Brand vars in :root. */
+/* StudyX — dark (default) + light themes. Brand vars in :root. */
 :root{
   --bg:#070812; --bg2:#0b0d1d; --card:#10132a; --card2:#171b3d; --input:#0b0d1d;
   --border:rgba(255,255,255,.09); --text:#f2f3ff; --muted:#9aa0c3;

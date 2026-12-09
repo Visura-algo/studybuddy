@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "StudyBuddy — Quick Capture",
-  "short_name": "StudyBuddy",
+  "name": "StudyX — Quick Capture",
+  "short_name": "StudyX",
   "version": "1.0.0",
-  "description": "Capture a note or task to StudyBuddy from any page. Your captures sync into the StudyBuddy web app export flow.",
+  "description": "Capture a note or task to StudyX from any page. Your captures sync into the StudyX web app export flow.",
   "permissions": ["storage", "activeTab"],
-  "action": { "default_popup": "popup.html", "default_title": "StudyBuddy Quick Capture" },
+  "action": { "default_popup": "popup.html", "default_title": "StudyX Quick Capture" },
   "icons": { "128": "../icon.svg" }
 }

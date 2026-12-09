@@ -4,8 +4,9 @@ node_modules/
 Thumbs.db
 *.log
 
-# NEVER publish personal StudyBuddy data: exported backups can contain
+# NEVER publish personal StudyX data: exported backups can contain
 # notes, tasks and (if pasted in Settings) your Supabase URL/anon key.
+studyx-backup*.json
 studybuddy-backup*.json
 *-backup*.json
 sb_state*.json

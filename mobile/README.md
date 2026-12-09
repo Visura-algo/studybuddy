@@ -1,4 +1,4 @@
-# StudyBuddy mobile
+# StudyX mobile
 
 ## Today: installable PWA (Android + iOS, no app-store account needed)
 The web app at the project root is a **Progressive Web App**:

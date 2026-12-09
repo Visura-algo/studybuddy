@@ -1,11 +1,11 @@
-/* StudyBuddy core-logic tests — run: node tests/core.test.js */
+/* StudyX core-logic tests — run: node tests/core.test.js */
 const assert = require('node:assert');
 const C = require('../js/store.js');
 
 let passed = 0;
 function check(name, fn) { fn(); passed++; console.log('  ok -', name); }
 
-console.log('StudyBuddy core tests');
+console.log('StudyX core tests');
 
 check('email validation', () => {
   assert.strictEqual(C.validEmail('a@b.com'), true);

@@ -1,4 +1,4 @@
-/* StudyBuddy cloud config — Supabase (free project "studybuddy", Singapore).
+/* StudyX cloud config — Supabase (free project "studybuddy", Singapore).
    The anon key is a PUBLIC client key: safe to ship in browser code ONLY because
    Row Level Security restricts every user to their own rows (backend/schema.sql).
    NEVER put the service_role key here. */
