@@ -664,6 +664,9 @@
     const ls = $('#langSelect'); if (ls) ls.value = state.settings.lang;
     $$('.theme-seg button').forEach(b => b.classList.toggle('active', b.dataset.val === pref));
     try { localStorage.setItem('sb_theme_pref', pref); } catch (e) {}
+    // Cosmic Universe canvas follows the theme (its own MutationObserver also
+    // catches this; the explicit call is idempotent and covers load order).
+    try { if (window.SB_Cosmic) SB_Cosmic.setEnabled(resolved === 'cosmic'); } catch (e) {}
   }
   function closePops() {
     const n = $('#notifPanel'), p = $('#profilePanel');

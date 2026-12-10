@@ -614,4 +614,51 @@ check('widget snapshot: today tasks, daily status, progress — no answers/token
   assert.strictEqual(snap2.progress.total, 0);
 });
 
+check('cosmic black-hole scheduler: 600 active seconds, 20s event, pauses, single instance', () => {
+  const CU = require('../js/cosmic.js');
+  assert.strictEqual(CU.HOLE_INTERVAL, 600);
+  assert.strictEqual(CU.HOLE_DURATION, 20);
+  const s = CU.createHoleScheduler({});
+  let started = 0, ended = 0;
+  const run = (secs, enabled) => {
+    const steps = Math.round(secs / 0.1);
+    for (let i = 0; i < steps; i++) {
+      const r = s.tick(0.1, enabled);
+      if (r.started) started++;
+      if (r.ended) ended++;
+    }
+  };
+  run(599.9, true);
+  assert.strictEqual(s.state().holeActive, false);
+  assert.strictEqual(started, 0);
+  run(0.2, true); // crosses 600 active seconds
+  assert.strictEqual(started, 1);
+  assert.strictEqual(s.state().holeActive, true);
+  run(19.8, true);
+  assert.strictEqual(s.state().holeActive, true); // still showing at ~20s mark edges
+  run(0.4, true);
+  assert.strictEqual(ended, 1);
+  assert.strictEqual(s.state().holeActive, false);
+  assert.strictEqual(Math.round(s.state().activeSeconds), 0); // cycle restarts from zero
+  run(600, true); // second full cycle repeats
+  assert.strictEqual(started, 2);
+  s.end();
+  // Disabled (Cosmic off): countdown pauses, value retained.
+  const s2 = CU.createHoleScheduler({});
+  s2.tick(0.1, true);
+  const before = s2.state().activeSeconds;
+  s2.tick(0.1, false); s2.tick(0.1, false);
+  assert.strictEqual(s2.state().activeSeconds, before);
+  // Inactive-tab safety: one huge gap counts as at most MAX_DT.
+  const s3 = CU.createHoleScheduler({});
+  s3.tick(3600, true);
+  assert.strictEqual(s3.state().activeSeconds, CU.MAX_DT);
+  // Only one event at a time.
+  const s4 = CU.createHoleScheduler({});
+  assert.strictEqual(s4.trigger(), true);
+  assert.strictEqual(s4.trigger(), false);
+  assert.strictEqual(s4.end(), true);
+  assert.strictEqual(s4.trigger(), true);
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);
