@@ -550,6 +550,13 @@
         return true;
       },
       endBlackHole: function () { var was = !!hole; hole = null; scheduler.end(); return was; },
+      setHoleProgress: function (sec) {
+        if (!hole) return false;
+        hole.t = Math.max(0, Math.min(HOLE_DURATION, +sec || 0));
+        hole.alpha = holeAlpha(hole.t);
+        return true;
+      },
+      spawnMeteor: function () { spawnMeteor(); return meteors.length; },
       setActiveSeconds: function (s) { scheduler.setActiveSeconds(s); },
       schedulerState: function () { return scheduler.state(); }
     }
