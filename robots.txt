@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /js/
+Allow: /styles.css
+Disallow: /app.html
+Disallow: /admin.html
+Disallow: /tutor-check.html
+Disallow: /tutor-conversations.html
+
+Sitemap: https://visura-algo.github.io/studybuddy/sitemap.xml
