@@ -6,7 +6,8 @@
     try {
       var pref = localStorage.getItem('sb_theme_pref');
       if (pref === 'light' || pref === 'dark' || pref === 'cosmic') document.documentElement.dataset.theme = pref;
-      else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+      else if (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+      else if (pref !== 'system') document.documentElement.dataset.theme = 'cosmic'; // no/unrecognised preference → Cosmic default (explicit choices above always win)
     } catch (e) {}
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -116,6 +117,12 @@
     <main class="main">
       <div class="mobile-head">
         <div class="brand"><img class="brand-logo" src="logo.svg" alt="" width="34" height="34" /><span>StudyBuddy<small class="mh-tag">Learn Better. Go Further.</small></span></div>
+        <select id="mobileThemeSelect" class="mobile-theme-select" aria-label="Theme">
+          <option value="cosmic">✨ Cosmic</option>
+          <option value="dark">🌙 Dark</option>
+          <option value="light">☀️ Light</option>
+          <option value="system">💻 System</option>
+        </select>
         <button type="button" class="btn btn-ghost btn-sm notif-btn" data-action="notif-toggle" aria-label="Notifications"><i data-lucide="bell">🔔</i><span class="notif-badge mobile-notif-badge hidden">0</span></button>
         <button type="button" class="avatar mh-avatar profile-btn" data-action="profile-toggle" id="mobAvatar" aria-label="Profile">S</button>
       </div>

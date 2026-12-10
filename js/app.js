@@ -657,11 +657,12 @@
     $('#viewSub').textContent = { dashboard: new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), tutor: t('tutorHint'), notes: 'Notes + AI tools: summarise text and auto-make flashcards.', revision: t('revisionDue'), focus: t('focusSub') }[view] || '';
   }
   function applySettings() {
-    const pref = state.settings.theme || 'dark';
+    const pref = state.settings.theme || 'cosmic'; // Atlas: Cosmic is the default for accounts without a saved preference; explicit choices are never overwritten
     const resolved = pref === 'system' ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : pref;
     document.documentElement.dataset.theme = resolved;
     document.documentElement.lang = state.settings.lang === 'si' ? 'si' : state.settings.lang === 'ta' ? 'ta' : 'en';
     const ls = $('#langSelect'); if (ls) ls.value = state.settings.lang;
+    const mts = $('#mobileThemeSelect'); if (mts) mts.value = pref; // keep mobile switcher showing the active theme
     $$('.theme-seg button').forEach(b => b.classList.toggle('active', b.dataset.val === pref));
     try { localStorage.setItem('sb_theme_pref', pref); } catch (e) {}
     // Cosmic Universe canvas follows the theme (its own MutationObserver also
@@ -3007,6 +3008,12 @@
   $('#langSelect').addEventListener('change', e => {
     if (!state) return;
     state.settings.lang = e.target.value; save(); renderNav(); renderView();
+  });
+  // Mobile theme switcher (sidebar switcher is desktop-only): applies immediately + persists like every other theme control.
+  const mobileThemeSel = $('#mobileThemeSelect');
+  if (mobileThemeSel) mobileThemeSel.addEventListener('change', e => {
+    if (!state) return;
+    state.settings.theme = e.target.value; applySettings(); save();
   });
   $('#logoutBtn').addEventListener('click', logout);
 

@@ -47,7 +47,7 @@
     return {
       version: 1,
       user: user || null,
-      settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' }, widgetHideQuestions: true },
+      settings: { theme: 'cosmic', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' }, widgetHideQuestions: true },
       profile: { level: '', subjects: [], complete: false },
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],

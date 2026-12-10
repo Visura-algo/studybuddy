@@ -672,4 +672,25 @@ check('cosmic android lifecycle: suspend/resume hooks + singleton guard wired bo
   assert.ok(main.includes('protected void onPause()') && main.includes('protected void onResume()'), 'lifecycle overrides present');
 });
 
+check('atlas theme default: new accounts Cosmic, explicit saved preferences preserved', () => {
+  const fresh = C.blankState({ name: 'N', email: 'n@x.y' });
+  assert.strictEqual(fresh.settings.theme, 'cosmic'); // new users / no saved preference
+  const demo = C.seedDemo(new Date());
+  assert.strictEqual(demo.settings.theme, 'cosmic');
+  // An existing account's explicit choice survives import/restore untouched.
+  const mine = C.blankState({ name: 'M', email: 'm@x.y' });
+  mine.settings.theme = 'light';
+  const restored = C.importJSON(C.exportJSON(mine));
+  assert.strictEqual(restored.settings.theme, 'light');
+  const mine2 = C.blankState({ name: 'M2', email: 'm2@x.y' });
+  mine2.settings.theme = 'dark';
+  assert.strictEqual(C.importJSON(C.exportJSON(mine2)).settings.theme, 'dark');
+  // Mobile theme select wiring exists in both shells (app.html + handler).
+  const appHtml = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+  assert.ok(appHtml.includes('id="mobileThemeSelect"'), 'mobile theme select in app.html');
+  const appJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJs.includes("settings.theme || 'cosmic'"), 'applySettings falls back to cosmic');
+  assert.ok(appJs.includes('mobileThemeSelect'), 'mobile select synced in applySettings');
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);
