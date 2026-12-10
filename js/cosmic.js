@@ -96,7 +96,7 @@
     var verts = 10 + Math.floor(r() * 4), pts = [];
     for (var i = 0; i < verts; i++) {
       var a = (i / verts) * Math.PI * 2;
-      var rad = base * (0.72 + r() * 0.42);
+      var rad = base * (0.55 + r() * 0.72);
       pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
     }
     var grad = g.createLinearGradient(cx - base, cy - base, cx + base, cy + base);
@@ -231,7 +231,7 @@
     var area = W * H;
     var mobile = W < 640;
     return {
-      stars: Math.round(clamp(area / 12000, mobile ? 45 : 60, mobile ? 90 : 175)),
+      stars: Math.round(clamp(area / 9000, mobile ? 50 : 70, mobile ? 100 : 190)),
       asteroids: Math.round(clamp(area / 170000, mobile ? 5 : 8, mobile ? 8 : 14)),
       planets: W > 900 ? 3 : 2,
       nebulae: mobile ? 3 : 5
@@ -240,7 +240,7 @@
 
   function newAsteroid(anywhere) {
     var depth = Math.random(); // 0 far → 1 near
-    var size = 16 + depth * depth * 74 + rand(0, 12);
+    var size = 14 + depth * depth * 54 + rand(0, 10);
     var speed = (7 + depth * 22) * (Math.random() < 0.5 ? 1 : -1);
     var vy = rand(-1, 1) * (3 + depth * 7);
     var edge = Math.random() < 0.5 ? -1 : 1;
@@ -263,12 +263,14 @@
     asteroids = [];
     for (var j = 0; j < tc.asteroids; j++) asteroids.push(newAsteroid(true));
     planets = [];
+    var planetSlots = [[0.16, 0.18], [0.58, 0.4], [0.86, 0.58]];
     for (var p = 0; p < tc.planets; p++) {
+      var slot = planetSlots[p % planetSlots.length];
       planets.push({
         sprite: p % sprites.planets.length,
-        x: rand(0.08, 0.92) * W, y: rand(0.08, 0.62) * H,
-        size: rand(54, 120) * (p === 0 ? 1.25 : 0.8),
-        vx: rand(-2.2, 2.2), alpha: rand(0.5, 0.85)
+        x: (slot[0] + rand(-0.05, 0.05)) * W, y: (slot[1] + rand(-0.05, 0.05)) * H,
+        size: rand(54, 110) * (p === 0 ? 1.2 : 0.8),
+        vx: rand(-2.2, 2.2), alpha: rand(0.5, 0.8)
       });
     }
     nebulae = [];
@@ -329,7 +331,7 @@
     // nebulae (slow drift, wrap)
     nebulae.forEach(function (n) {
       if (animate) { n.x += n.vx * dt; n.y += n.vy * dt; wrapDrift(n, n.size); }
-      ctx.globalAlpha = 0.85;
+      ctx.globalAlpha = 0.6;
       ctx.drawImage(sprites.nebulae[n.sprite], n.x - n.size / 2, n.y - n.size / 2, n.size, n.size);
     });
     ctx.globalAlpha = 1;
