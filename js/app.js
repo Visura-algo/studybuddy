@@ -55,10 +55,12 @@
       // Conflict check: if the server row changed since we loaded it (another
       // device/session saved meanwhile), merge per-collection instead of
       // blindly overwriting with this session's stale whole document.
-      const { data: row, error: fetchErr } = await cloud.from('study_state').select('updated_at,state').eq('user_id', cloudUser.id).maybeSingle();
+      const { data: row, error: fetchErr } = await cloud.from('study_state').select('updated_at').eq('user_id', cloudUser.id).maybeSingle();
       if (fetchErr) throw fetchErr;
       if (row && baseSyncedAt && row.updated_at !== baseSyncedAt) {
-        state = C.mergeCloudStates(state, row.state);
+        const { data: fullRow, error: fullErr } = await cloud.from('study_state').select('state').eq('user_id', cloudUser.id).maybeSingle();
+        if (fullErr) throw fullErr;
+        state = C.mergeCloudStates(state, (fullRow && fullRow.state) || {});
         C.ensureLearningState(state);
         suppressCloud = true; save(); suppressCloud = false;
       }
