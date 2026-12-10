@@ -503,4 +503,17 @@ check('generated syllabus docs: hosted files exist, external links are official 
   assert.ok(cov.includes('117 catalogue entries'), 'coverage report must list all 117');
 });
 
+check('official syllabus load order: generated subjects merge into manual data (browser order)', () => {
+  const vm = require('node:vm');
+  const ctx = { console };
+  ctx.self = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-data.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-generated.js'), 'utf8'), ctx);
+  const subjects = ctx.SB_OfficialSyllabus.subjects;
+  assert.ok(subjects['combined-mathematics'], 'manual subject kept');
+  assert.ok(subjects['mathematics-al'], 'generated subject merged');
+  assert.ok(subjects['accounting'] === undefined || subjects['science-for-technology'], 'generated set present');
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);
