@@ -12,6 +12,11 @@
    static frame under prefers-reduced-motion. Theme-gated: does nothing
    unless the Cosmic theme is active.
 
+   Android (Capacitor WebView): MainActivity calls setNativeSuspended(true/false)
+   from onPause/onResume — the loop (and the 600s countdown) fully pause in the
+   background and resume with a fresh timestamp, and a singleton guard keeps
+   exactly one controller per page load across back/deep-link navigation.
+
    UMD: in Node (tests) only the pure black-hole scheduler is exported;
    in the browser it auto-initialises against #cosmicCanvas. */
 (function (root, factory) {
@@ -67,12 +72,16 @@
 
   var pure = { createHoleScheduler: createHoleScheduler, HOLE_INTERVAL: HOLE_INTERVAL, HOLE_DURATION: HOLE_DURATION, MAX_DT: MAX_DT };
   if (!root || !root.document) return pure;
+  /* Singleton guard: a second inclusion (or a WebView reload race) must never
+     create a duplicate controller/loop — return the live instance instead. */
+  if (root.__SB_COSMIC_INSTANCE__) return root.__SB_COSMIC_INSTANCE__;
 
   /* ---------------- browser controller ---------------- */
   var doc = root.document;
   var canvas = null, ctx = null;
   var W = 0, H = 0, DPR = 1;
   var enabled = false, reduced = false, raf = null, lastTs = 0, destroyed = false;
+  var nativeSuspended = false; // Android app backgrounded (MainActivity onPause)
   var quality = 1; // adaptive: 1 → .7 → .45 under sustained slow frames
   var frameEMA = 16, frameCount = 0;
   var scheduler = createHoleScheduler({});
@@ -416,7 +425,7 @@
   }
 
   function frame(ts) {
-    if (!enabled || destroyed) { raf = null; return; }
+    if (!enabled || destroyed || nativeSuspended) { raf = null; return; }
     var dtMs = ts - lastTs; lastTs = ts;
     var dt = clamp(dtMs / 1000, 0, MAX_DT);
     // adaptive quality (simple EMA, adjusts rarely)
@@ -448,7 +457,7 @@
   }
 
   function startLoop() {
-    if (raf !== null || reduced || !enabled || destroyed) return;
+    if (raf !== null || reduced || !enabled || destroyed || nativeSuspended) return;
     lastTs = performance.now();
     raf = root.requestAnimationFrame(frame);
   }
@@ -519,6 +528,26 @@
     setEnabled(doc.documentElement.dataset.theme === 'cosmic');
   }
 
+  /* Android lifecycle (called by MainActivity onPause/onResume via evaluateJavascript).
+     Suspend: cancel the loop — no rendering, no scheduler ticks, no timers keep
+     running. Resume: fresh timestamp (no catch-up burst; dt clamp also applies). */
+  function setNativeSuspended(suspended) {
+    if (destroyed) return;
+    suspended = !!suspended;
+    if (suspended === nativeSuspended) {
+      if (!suspended) startLoop();
+      return;
+    }
+    nativeSuspended = suspended;
+    if (suspended) {
+      stopLoop();
+    } else {
+      lastTs = performance.now();
+      if (enabled && reduced) draw(performance.now(), 0, false);
+      else startLoop();
+    }
+  }
+
   function destroy() {
     destroyed = true;
     stopLoop();
@@ -533,12 +562,13 @@
     createHoleScheduler: createHoleScheduler,
     HOLE_INTERVAL: HOLE_INTERVAL, HOLE_DURATION: HOLE_DURATION,
     setEnabled: setEnabled,
+    setNativeSuspended: setNativeSuspended,
     isEnabled: function () { return enabled; },
     destroy: destroy,
     state: function () {
       var s = scheduler.state();
       return {
-        enabled: enabled, reducedMotion: reduced, quality: quality,
+        enabled: enabled, reducedMotion: reduced, quality: quality, nativeSuspended: nativeSuspended,
         activeSeconds: s.activeSeconds, holeActive: !!hole, holeT: hole ? hole.t : 0, holeAlpha: hole ? hole.alpha : 0,
         stars: stars.length, asteroids: asteroids.length, meteors: meteors.length, loopClock: loopClock
       };
@@ -566,6 +596,7 @@
     }
   };
 
+  root.__SB_COSMIC_INSTANCE__ = api;
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
   return api;

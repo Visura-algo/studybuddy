@@ -661,4 +661,15 @@ check('cosmic black-hole scheduler: 600 active seconds, 20s event, pauses, singl
   assert.strictEqual(s4.trigger(), true);
 });
 
+check('cosmic android lifecycle: suspend/resume hooks + singleton guard wired both sides', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'cosmic.js'), 'utf8');
+  assert.ok(src.includes('function setNativeSuspended'), 'cosmic.js exposes setNativeSuspended');
+  assert.ok(src.includes('__SB_COSMIC_INSTANCE__'), 'cosmic.js singleton guard');
+  assert.ok(src.includes('nativeSuspended: nativeSuspended'), 'state reports suspension');
+  const main = fs.readFileSync(path.join(__dirname, '..', 'mobile', 'android', 'app', 'src', 'main', 'java', 'com', 'studybuddy', 'app', 'MainActivity.java'), 'utf8');
+  assert.ok(main.includes('setNativeSuspended(true)'), 'MainActivity suspends on pause');
+  assert.ok(main.includes('setNativeSuspended(false)'), 'MainActivity resumes on resume');
+  assert.ok(main.includes('protected void onPause()') && main.includes('protected void onResume()'), 'lifecycle overrides present');
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);

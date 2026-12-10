@@ -48,6 +48,36 @@ public class MainActivity extends BridgeActivity {
         });
     }
 
+    /**
+     * Cosmic Universe lifecycle: suspend the canvas loop (and its 600s
+     * black-hole countdown) while the app is backgrounded; resume on return.
+     * BridgeActivity/WebView already pauses rendering in onPause — this makes
+     * the pause explicit and guarantees timers/timestamps reset cleanly.
+     */
+    @Override
+    protected void onPause() {
+        postJs("(window.SB_Cosmic && window.SB_Cosmic.setNativeSuspended && window.SB_Cosmic.setNativeSuspended(true)) || false");
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        postJs("(window.SB_Cosmic && window.SB_Cosmic.setNativeSuspended && window.SB_Cosmic.setNativeSuspended(false)) || false");
+    }
+
+    /** Evaluate JS on the WebView's UI thread; silently no-ops before the bridge exists. */
+    private void postJs(String js) {
+        try {
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                final android.webkit.WebView wv = getBridge().getWebView();
+                wv.post(() -> wv.evaluateJavascript(js, null));
+            }
+        } catch (Exception ignored) {
+            // Cosmic is decorative — a missed lifecycle call must never break the app.
+        }
+    }
+
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
