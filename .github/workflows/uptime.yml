@@ -22,6 +22,8 @@ jobs:
         run: |
           curl -sfL --retry 3 --retry-delay 5 -o /dev/null https://studybuddy-lk.netlify.app/
           curl -sfL --retry 3 --retry-delay 5 -o /dev/null https://studybuddy-lk.netlify.app/app.html
-      - name: Check Supabase REST root (auth surface reachable)
+      - name: Check Supabase REST root (reachable; 401 without API key is OK)
         run: |
-          curl -sf --retry 3 --retry-delay 5 -o /dev/null https://dvzoqfsbaovyqbtidxtb.supabase.co/rest/v1/
+          code=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 5 https://dvzoqfsbaovyqbtidxtb.supabase.co/rest/v1/)
+          echo "Supabase REST responded HTTP $code"
+          test "$code" != "000"
