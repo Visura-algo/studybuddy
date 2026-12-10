@@ -308,16 +308,20 @@
 
   function spawnHole() {
     var r = clamp(Math.min(W, H) * 0.19, 84, 170);
+    // Safe zone: inside the main content area (never behind the opaque
+    // sidebar), so the glow reads through the translucent glass panels.
+    var xMin = W > 900 ? 330 : W * 0.14;
+    var xMax = Math.max(xMin + 40, W - 90);
     hole = {
-      x: rand(0.18, 0.82) * W, y: rand(0.16, 0.68) * H,
+      x: rand(xMin, xMax), y: rand(0.2, 0.66) * H,
       r: r, t: 0, alpha: 0, rot: rand(0, Math.PI * 2)
     };
   }
 
   function spawnMeteor() {
     var fromLeft = Math.random() < 0.5;
-    var sx = fromLeft ? rand(0, W * 0.3) : rand(W * 0.7, W);
-    var sy = rand(0, H * 0.3);
+    var sx = fromLeft ? rand(W * 0.3, W * 0.55) : rand(W * 0.55, W * 0.9);
+    var sy = rand(H * 0.04, H * 0.32);
     var ang = fromLeft ? rand(0.5, 0.9) : Math.PI - rand(0.5, 0.9);
     var sp = rand(420, 680);
     meteors.push({ x: sx, y: sy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: rand(0.9, 1.5) });
