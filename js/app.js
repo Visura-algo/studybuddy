@@ -196,6 +196,19 @@
     clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 3800);
   }
 
+  /* ---------- client error log (beta diagnostics; attached to bug reports) ---------- */
+  const errorLog = [];
+  try { (JSON.parse(localStorage.getItem('sb_error_log') || '[]') || []).forEach(e => errorLog.push(e)); } catch (e) {}
+  function logClientError(msg, src) {
+    const entry = { msg: String(msg || 'Unknown error').slice(0, 300), src: String(src || '').slice(0, 160), at: new Date().toISOString(), page: location.pathname + '#' + view };
+    errorLog.push(entry);
+    if (errorLog.length > 20) errorLog.shift();
+    try { localStorage.setItem('sb_error_log', JSON.stringify(errorLog)); } catch (e) {}
+  }
+  window.addEventListener('error', e => logClientError(e.message || 'Script error', e.filename || ''));
+  window.addEventListener('unhandledrejection', e => logClientError((e.reason && e.reason.message) || String(e.reason || 'Unhandled rejection'), 'promise'));
+  function recentErrorLog() { return errorLog.slice(-5); }
+
   /* ---------- daily quote (device preference, like theme; synced across tabs via storage events) ---------- */
   const QUOTE_KEY = 'sb_quote_pref_v1';
   let quoteMem = null, quoteState = null;
@@ -2164,6 +2177,14 @@
         <a class="btn btn-ghost" href="admin.html">🛡️ Admin dashboard</a>
       </div>
     </div>
+    <div class="panel"><h3>🐞 Report a bug (beta)</h3>
+      <p class="sub">Tell us what went wrong and what you expected. Your current page and any recent error log are attached automatically — no study data is included. Signed-in reports go straight to the team; demo/offline reports are saved on this device.</p>
+      <form id="bugForm">
+        <label>What happened?<textarea name="message" rows="4" required minlength="4" placeholder="e.g. When I mark a topic Completed, the percentage does not change…"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send bug report</button>
+        <a class="btn btn-ghost" href="BETA_GUIDE.md" target="_blank" rel="noopener" style="margin-left:8px">📖 Beta guide</a>
+      </form>
+    </div>
     <div class="panel" style="border-color:rgba(251,113,133,.45)"><h3>⚠️ ${esc(t('dangerZone'))}</h3>
       <p class="sub">${esc(t('resetAll'))} — this cannot be undone. Export a backup first!</p>
       <button type="button" class="btn btn-danger" data-action="reset-all">🗑 ${esc(t('resetAll'))}</button>
@@ -2836,6 +2857,26 @@
       if (state.settings.reminders.enabled && 'Notification' in window) { try { Notification.requestPermission(); } catch (e) {} }
       applySettings(); save(); renderNav(); renderView();
       toast('✅ Settings saved'); return;
+    } else if (f.id === 'bugForm') {
+      e.preventDefault();
+      const msg = val(f, 'message');
+      if (msg.length < 4) { toast('Please describe the problem in a sentence or two.'); return; }
+      const payload = { page: location.pathname + '#' + view, ua: navigator.userAgent, errors: recentErrorLog() };
+      if (cloud && cloudUser) {
+        cloud.rpc('sb_submit_bug', { p_page: payload.page, p_message: msg, p_extra: payload }).then(({ error }) => {
+          if (error) {
+            try { const q = JSON.parse(localStorage.getItem('sb_bug_queue') || '[]'); q.push({ msg, payload, at: new Date().toISOString() }); localStorage.setItem('sb_bug_queue', JSON.stringify(q)); } catch (err) {}
+            toast('⚠ Could not send right now — report saved on this device.');
+          } else {
+            toast('🐞 Bug report sent — thank you!');
+          }
+        }).catch(() => toast('⚠ Could not send right now — please try again when online.'));
+      } else {
+        try { const q = JSON.parse(localStorage.getItem('sb_bug_queue') || '[]'); q.push({ msg, payload, at: new Date().toISOString() }); localStorage.setItem('sb_bug_queue', JSON.stringify(q)); } catch (err) {}
+        toast('🐞 Report saved on this device. Sign in with a cloud account to send it to the team.');
+      }
+      f.reset();
+      return;
     } else return;
     save(); renderNav(); renderView();
   });
