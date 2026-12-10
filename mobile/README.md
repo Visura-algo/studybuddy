@@ -1,26 +1,29 @@
-# StudyBuddy mobile
+# StudyBuddy Android app
 
-## Today: installable PWA (Android + iOS, no app-store account needed)
-The web app at the project root is a **Progressive Web App**:
+The Android app is a **Capacitor** wrap of the root web app (same code, same
+Supabase accounts/sync — no second database or login system) plus three
+native home-screen widgets. Full details:
 
-- `manifest.webmanifest` + `icon.svg` → "Add to Home Screen" on Android & iOS
-- `sw.js` service worker → full offline use after first load
-- Responsive layout with a mobile bottom navigation bar
+- Architecture & bridge contract: `../ANDROID_ARCHITECTURE.md`
+- Widgets: `../ANDROID_WIDGETS.md`
+- Build/sign/release steps: `../ANDROID_BUILD_GUIDE.md`
+- Security review: `../ANDROID_SECURITY_AUDIT.md`
+- Test status: `../ANDROID_TEST_REPORT.md` · Release status: `../ANDROID_RELEASE_REPORT.md`
 
-Serve it over HTTPS (any static host, e.g. `npx serve .` locally / free tiers)
-then on your phone: Chrome → **Install app**, or Safari → **Add to Home Screen**.
+## Quick start (needs JDK 17 + Android SDK — not present on every machine)
 
-## Next: native wrappers with Capacitor (config ready)
-`capacitor.config.ts` is included. To build store apps later:
-
-```bash
-npm i @capacitor/core @capacitor/cli   # one-time, free
-npx cap add android                     # needs Android Studio (free)
-npx cap add ios                         # needs macOS + Xcode (Apple Developer account is PAID — owner's decision)
-npx cap sync
+```powershell
+npm.cmd install
+npm.cmd run sync        # stages ../ into www/ (allowlist) + cap sync android
+cd android
+.\gradlew.bat assembleDebug
 ```
 
-The same web code is reused unchanged — all features (offline, sync-ready data
-model, EN/SI/TA) carry over. Native builds are **not** claimed complete until
-SDKs are installed and the apps are compiled and tested on devices/emulators;
-see `../BLOCKERS.md`.
+Package ID is fixed: `com.studybuddy.app` (min Android 8.0 / API 26).
+Release signing is env-driven (`SB_KEYSTORE_PATH`, `SB_KEYSTORE_PASSWORD`,
+`SB_KEY_ALIAS`, `SB_KEY_PASSWORD`) — keys never live in this repo.
+
+The website remains installable as a PWA too (manifest + service worker),
+but the APK + widgets are the official Android experience once released via
+https://visura-algo.github.io/studybuddy/download/ (direct download only —
+no Play Store).
