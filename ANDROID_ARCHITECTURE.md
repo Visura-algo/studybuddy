@@ -83,3 +83,30 @@ open (by design — see ANDROID_WIDGETS.md).
   + XP integrity); widgets deep-link to the Daily page.
 - No Play billing, no Play listing, no AAB — direct-APK distribution only
   (see ANDROID_BUILD_GUIDE.md).
+
+## Cosmic Universe 2.0 in Android (commit `a6cdeb9`)
+
+The APK ships the **identical** `js/cosmic.js` as the website (staged by
+`prepare-www.js`; SHA-256 verified equal web vs APK assets). Integration is
+lifecycle-only — the universe logic (600s active-time black-hole cycle,
+20s events, adaptive quality, reduced-motion static frame) is untouched:
+
+- **Singleton:** the controller registers itself as
+  `window.__SB_COSMIC_INSTANCE__`; any duplicate inclusion returns the live
+  instance. SPA navigation and Android Back/deep links never reload the
+  page, so exactly one controller/loop exists per app session.
+- **Background suspend:** `MainActivity.onPause` →
+  `SB_Cosmic.setNativeSuspended(true)` (loop cancelled, countdown paused);
+  `onResume` → `setNativeSuspended(false)` (fresh timestamp, no catch-up).
+  This complements the WebView's own onPause rendering pause and the
+  controller's `visibilitychange` handling.
+- **Layering/touch:** the canvas is the same fixed, `z-index:0`,
+  `pointer-events:none` layer as on the web — behind all app content,
+  never intercepting touches in the WebView either.
+- **Theme/reduced-motion:** identical settings state and media-query
+  handling as the web build; WebView storage persists the theme across
+  restarts.
+
+Measured behaviour and the on-device measurement protocol live in
+`ANDROID_COSMIC_PERFORMANCE_REPORT.md`. No physical-device numbers exist
+yet (no JDK/SDK/device on the build machine) — see that report's checklist.
