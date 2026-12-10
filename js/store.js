@@ -815,7 +815,8 @@
       outfit: 'none',
       accessories: { glasses: false, scarf: false },
       stageSeen: 'baby',
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
     };
     return state.pet;
   }
@@ -858,7 +859,7 @@
       status,
       topicTitle: (meta && meta.topicTitle) || prev.topicTitle || '',
       unitTitle: (meta && meta.unitTitle) || prev.unitTitle || '',
-      updatedAt: today
+      updatedAt: new Date().toISOString()
     };
     if (status === 'completed') rec.completedAt = prev.completedAt || today;
     state.officialProgress[subjectKey][itemKey] = rec;
@@ -929,6 +930,112 @@
     return Object.assign({}, r, { count, threshold });
   }
 
+  /* Cloud-state merge: whole-document last-write-wins used to lose edits made
+     in another session. Merging is per-collection and conservative:
+     - officialProgress: per item, the record with the later updatedAt wins
+       (same-day ties keep the local/current change);
+     - personal syllabus: union of units/topics by id, later lastStudied wins;
+     - subjects: union by id (local fields win on conflict);
+     - daily challenges: union by date, answered slots win per subject;
+     - revision history/progress: union by id/key, never erases attempts;
+     - XP: transaction union by id, total = max (XP never decreases);
+     - pet/achievements: pet from the side that has one (newer updatedAt wins
+       when both), achievements union by id;
+     - notes/tasks/cards/exams/mistakes/sessions: union by id, local wins;
+     - settings/profile/user: local (current device) wins. */
+  function mergeCloudStates(local, remote) {
+    if (!local) return remote;
+    if (!remote) return local;
+    const out = Object.assign({}, local);
+    const later = (a, b) => (b || '') > (a || '');
+    // officialProgress
+    const off = {};
+    const offKeys = new Set([...Object.keys(local.officialProgress || {}), ...Object.keys(remote.officialProgress || {})]);
+    offKeys.forEach(sk => {
+      const L = local.officialProgress[sk] || {}, R = remote.officialProgress[sk] || {};
+      const merged = Object.assign({}, R);
+      Object.keys(L).forEach(k => {
+        if (!merged[k] || (L[k].updatedAt || '') >= (merged[k].updatedAt || '')) merged[k] = L[k];
+      });
+      off[sk] = merged;
+    });
+    out.officialProgress = off;
+    // subjects union by id
+    const subjById = {};
+    (remote.subjects || []).forEach(s => { subjById[s.id] = s; });
+    (local.subjects || []).forEach(s => { subjById[s.id] = s; });
+    out.subjects = Object.values(subjById);
+    // syllabus union by unit/topic id, later lastStudied wins per topic
+    const unitMap = new Map();
+    (remote.syllabus || []).forEach(u => unitMap.set(u.id, JSON.parse(JSON.stringify(u))));
+    (local.syllabus || []).forEach(u => {
+      if (!unitMap.has(u.id)) { unitMap.set(u.id, JSON.parse(JSON.stringify(u))); return; }
+      const cur = unitMap.get(u.id);
+      const tmap = new Map((cur.topics || []).map(t => [t.id, t]));
+      (u.topics || []).forEach(t => {
+        const ex = tmap.get(t.id);
+        if (!ex || later(ex.lastStudied || '', t.lastStudied || '')) tmap.set(t.id, JSON.parse(JSON.stringify(t)));
+      });
+      cur.topics = [...tmap.values()];
+      if (u.title) cur.title = u.title;
+      if (u.subjectId) cur.subjectId = u.subjectId;
+    });
+    out.syllabus = [...unitMap.values()];
+    // daily challenges: union by date; answered slots win
+    const chMap = {};
+    [remote, local].forEach(src => {
+      Object.entries(src.dailyChallenges || {}).forEach(([d, ch]) => {
+        if (!chMap[d]) { chMap[d] = JSON.parse(JSON.stringify(ch)); return; }
+        const cur = chMap[d];
+        const slotMap = new Map((cur.slots || []).map(s => [s.subject, s]));
+        (ch.slots || []).forEach(s => {
+          const ex = slotMap.get(s.subject);
+          if (!ex || (!ex.answer && s.answer)) slotMap.set(s.subject, s);
+        });
+        cur.slots = [...slotMap.values()];
+        cur.bonusAwarded = !!(cur.bonusAwarded || ch.bonusAwarded);
+      });
+    });
+    out.dailyChallenges = chMap;
+    // revision progress: later lastDate wins per key
+    const rp = Object.assign({}, remote.revisionProgress || {});
+    Object.entries(local.revisionProgress || {}).forEach(([k, v]) => {
+      if (!rp[k] || later(rp[k].lastDate || '', v.lastDate || '')) rp[k] = v;
+    });
+    out.revisionProgress = rp;
+    // revision history + generic id arrays: union by id (local wins)
+    const unionById = (rArr, lArr) => {
+      const m = new Map();
+      (rArr || []).forEach(x => { if (x && x.id) m.set(x.id, x); });
+      (lArr || []).forEach(x => { if (x && x.id) m.set(x.id, x); });
+      const rest = [...(rArr || []), ...(lArr || [])].filter(x => x && !x.id);
+      return [...m.values(), ...rest];
+    };
+    out.revisionHistory = unionById(remote.revisionHistory, local.revisionHistory);
+    ['tasks', 'notes', 'cards', 'exams', 'mistakes', 'sessions', 'quizResults'].forEach(k => { out[k] = unionById(remote[k], local[k]); });
+    // XP: union transactions, total never decreases
+    const txMap = new Map();
+    ((remote.xp || {}).transactions || []).forEach(t => { if (t && t.id) txMap.set(t.id, t); });
+    ((local.xp || {}).transactions || []).forEach(t => { if (t && t.id) txMap.set(t.id, t); });
+    out.xp = {
+      total: Math.max(+((local.xp || {}).total || 0), +((remote.xp || {}).total || 0)),
+      transactions: [...txMap.values()]
+    };
+    // achievements union (earliest earnedAt kept per id)
+    const ach = {};
+    [remote.achievements || {}, local.achievements || {}].forEach(src => {
+      Object.entries(src).forEach(([k, v]) => {
+        if (!ach[k] || (v.earnedAt || '') < (ach[k].earnedAt || '')) ach[k] = v;
+      });
+    });
+    out.achievements = ach;
+    // pet: one-sided wins; both -> newer updatedAt (fallback local)
+    if (!local.pet && remote.pet) out.pet = remote.pet;
+    else if (local.pet && remote.pet) out.pet = later(local.pet.updatedAt || '', remote.pet.updatedAt || '') ? remote.pet : local.pet;
+    else out.pet = local.pet || null;
+    return out;
+  }
+
   /* ---------------- Export / import ---------------- */
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
@@ -945,5 +1052,5 @@
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary };
+           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, mergeCloudStates };
 });

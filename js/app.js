@@ -48,21 +48,45 @@
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCloudSave(); });
   window.addEventListener('pagehide', () => flushCloudSave());
+  let baseSyncedAt = null, pushRetries = 0;
   async function pushCloudState() {
     if (!cloud || !cloudUser || !state) return;
     try {
+      // Conflict check: if the server row changed since we loaded it (another
+      // device/session saved meanwhile), merge per-collection instead of
+      // blindly overwriting with this session's stale whole document.
+      const { data: row, error: fetchErr } = await cloud.from('study_state').select('updated_at,state').eq('user_id', cloudUser.id).maybeSingle();
+      if (fetchErr) throw fetchErr;
+      if (row && baseSyncedAt && row.updated_at !== baseSyncedAt) {
+        state = C.mergeCloudStates(state, row.state);
+        C.ensureLearningState(state);
+        suppressCloud = true; save(); suppressCloud = false;
+      }
       const nowIso = new Date().toISOString();
       const { error } = await cloud.from('study_state').upsert(
         { user_id: cloudUser.id, state: C.sanitizeForCloud(state), updated_at: nowIso },
         { onConflict: 'user_id' });
       if (error) throw error;
+      baseSyncedAt = nowIso; pushRetries = 0;
       suppressCloud = true; state.lastSyncedAt = nowIso; save(); suppressCloud = false;
-    } catch (e) { /* offline: local save already happened, retried on next change */ }
+      const el = $('#syncStatus');
+      if (el) el.textContent = `synced ${new Date(nowIso).toLocaleString()} · also saved on this device`;
+    } catch (e) {
+      pushRetries++;
+      const el = $('#syncStatus');
+      if (el) el.textContent = '⚠ Cloud save failed — retrying automatically… (progress is kept on this device meanwhile)';
+      if (pushRetries <= 3) {
+        clearTimeout(cloudTimer);
+        cloudTimer = setTimeout(() => { pushCloudState(); }, 4000);
+      } else if (pushRetries === 4) {
+        toast('⚠ Cloud save is failing — your progress is saved on this device and will sync when the connection is back.');
+      }
+    }
   }
   async function fetchCloudState(user) {
     try {
-      const { data, error } = await cloud.from('study_state').select('state').eq('user_id', user.id).maybeSingle();
-      if (!error && data && data.state) return data.state;
+      const { data, error } = await cloud.from('study_state').select('updated_at,state').eq('user_id', user.id).maybeSingle();
+      if (!error && data && data.state) return data; // {updated_at, state}
     } catch (e) { /* fall back to local cache */ }
     return null;
   }
@@ -102,8 +126,13 @@
     cloudUser = user;
     const email = user.email;
     const name = (user.user_metadata && user.user_metadata.full_name) || fallbackName || email.split('@')[0];
-    const remote = await fetchCloudState(user);
-    const initial = remote || loadState(email) || C.blankState({ name, email });
+    const remoteRow = await fetchCloudState(user);
+    const remote = remoteRow ? remoteRow.state : null;
+    baseSyncedAt = remoteRow ? remoteRow.updated_at : null;
+    const localCached = loadState(email);
+    const initial = remote
+      ? (localCached ? C.mergeCloudStates(localCached, remote) : remote)
+      : (localCached || C.blankState({ name, email }));
     initial.user = { name: (initial.user && initial.user.name && initial.user.name !== 'Student') ? initial.user.name : name, email };
     enterApp(email, initial);
     syncServerXp().then(() => { if (state) { save(); if (['dashboard', 'daily', 'pet'].includes(view)) renderView(); } });
@@ -2337,11 +2366,11 @@
     }
     else if (act === 'pet-rename') {
       const nameEl = $('#petRenameInput');
-      if (state.pet && nameEl && nameEl.value.trim()) { state.pet.name = nameEl.value.trim().slice(0, 24); save(); renderView(); toast('🐾 Renamed to ' + state.pet.name); }
+      if (state.pet && nameEl && nameEl.value.trim()) { state.pet.name = nameEl.value.trim().slice(0, 24); state.pet.updatedAt = new Date().toISOString(); save(); renderView(); toast('🐾 Renamed to ' + state.pet.name); }
       return;
     }
     else if (act === 'pet-outfit') {
-      if (state.pet && C.outfitUnlocked(state, el.dataset.id)) { state.pet.outfit = el.dataset.id; save(); renderView(); }
+      if (state.pet && C.outfitUnlocked(state, el.dataset.id)) { state.pet.outfit = el.dataset.id; state.pet.updatedAt = new Date().toISOString(); save(); renderView(); }
       return;
     }
     else if (act === 'pet-accessory') {
@@ -2352,6 +2381,7 @@
       if (acc === 'scarf' && lvlNow < 4) { toast('🧣 Scarf unlocks at Level 4'); return; }
       state.pet.accessories = state.pet.accessories || {};
       state.pet.accessories[acc] = !state.pet.accessories[acc];
+      state.pet.updatedAt = new Date().toISOString();
       save(); renderView();
       return;
     }

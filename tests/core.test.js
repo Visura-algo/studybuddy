@@ -516,4 +516,34 @@ check('official syllabus load order: generated subjects merge into manual data (
   assert.ok(subjects['accounting'] === undefined || subjects['science-for-technology'], 'generated set present');
 });
 
+check('cloud merge: concurrent session edits survive (official/topics/xp/pet)', () => {
+  const base = C.blankState({ name: 'M', email: 'm@x.y' });
+  const local = JSON.parse(JSON.stringify(base));
+  const remote = JSON.parse(JSON.stringify(base));
+  // Session A (local) completed Functions; Session B (remote) completed Polynomials.
+  local.officialProgress = { 'combined-mathematics': { 'cm1/cm-functions': { status: 'completed', updatedAt: '2026-12-10T01:00:00Z' } } };
+  remote.officialProgress = { 'combined-mathematics': { 'cm1/cm-polynomials': { status: 'completed', updatedAt: '2026-12-10T02:00:00Z' } } };
+  // Same item edited both sides: newer timestamp wins.
+  local.officialProgress['combined-mathematics']['cm1/cm-limits'] = { status: 'learning', updatedAt: '2026-12-10T01:00:00Z' };
+  remote.officialProgress['combined-mathematics']['cm1/cm-limits'] = { status: 'completed', updatedAt: '2026-12-10T03:00:00Z' };
+  // Personal syllabus topics from both sides survive.
+  local.subjects = [{ id: 's1', name: 'Mathematics' }];
+  remote.subjects = [{ id: 's1', name: 'Mathematics' }, { id: 's2', name: 'Physics' }];
+  local.syllabus = [{ id: 'u1', subjectId: 's1', title: 'Algebra', topics: [{ id: 't1', title: 'Quadratic', done: true, lastStudied: '2026-12-10' }] }];
+  remote.syllabus = [{ id: 'u2', subjectId: 's2', title: 'Forces', topics: [{ id: 't2', title: 'Newton', done: true, lastStudied: '2026-12-09' }] }];
+  local.xp = { total: 10, transactions: [{ id: 'tx-a', amount: 10 }] };
+  remote.xp = { total: 25, transactions: [{ id: 'tx-b', amount: 25 }] };
+  local.pet = null;
+  remote.pet = { type: 'owl', name: 'Bubbles', updatedAt: '2026-12-10T00:00:00Z' };
+  const m = C.mergeCloudStates(local, remote);
+  assert.strictEqual(m.officialProgress['combined-mathematics']['cm1/cm-functions'].status, 'completed');
+  assert.strictEqual(m.officialProgress['combined-mathematics']['cm1/cm-polynomials'].status, 'completed');
+  assert.strictEqual(m.officialProgress['combined-mathematics']['cm1/cm-limits'].status, 'completed'); // newer wins
+  assert.strictEqual(m.subjects.length, 2);
+  assert.strictEqual(m.syllabus.length, 2);
+  assert.strictEqual(m.xp.total, 25);
+  assert.strictEqual(m.xp.transactions.length, 2);
+  assert.strictEqual(m.pet.name, 'Bubbles');
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);
