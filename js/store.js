@@ -47,7 +47,7 @@
     return {
       version: 1,
       user: user || null,
-      settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' } },
+      settings: { theme: 'dark', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' }, widgetHideQuestions: true },
       profile: { level: '', subjects: [], complete: false },
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
@@ -895,6 +895,104 @@
     const total = leaves.length;
     return { completed, inProgress, remaining: total - completed - inProgress, total, pct: total ? Math.round(completed / total * 100) : 0, byUnit, byTopic };
   }
+  /* Personal-topic progress for ONE personal subject (Hub cards/detail).
+     Distinct from official progress: never merged into it, never double-counted. */
+  function personalProgressFor(state, personalSubjectId) {
+    let completed = 0, inProgress = 0, total = 0;
+    (state.syllabus || []).filter(u => !personalSubjectId || u.subjectId === personalSubjectId).forEach(u =>
+      (u.topics || []).forEach(t => {
+        total++;
+        const s = topicStatus(t);
+        if (s === 'completed') completed++;
+        else if (s === 'learning' || s === 'needs-revision') inProgress++;
+      }));
+    return { completed, inProgress, remaining: total - completed - inProgress, total, pct: total ? Math.round(completed / total * 100) : 0 };
+  }
+  /* Combined per-subject progress for display (Curriculum Hub, dashboard,
+     Android widgets). Headline rule: the OFFICIAL syllabus summary is the
+     headline whenever a verified structure exists for the subject, because
+     that is the syllabus the student is actually tracking there. Personal
+     topics are reported separately alongside it. When there is no official
+     structure, the personal topics are the headline. This never invents or
+     alters progress — it only chooses which stored count to display first,
+     and personal data stays untouched. `showPersonalFraction` is false when
+     the student has added no personal topics, so UIs never render a
+     misleading "0/0" next to real official progress. Pure + testable. */
+  function subjectProgressSummary(state, subjectKey, structSubject, personalSubjectId) {
+    const official = structSubject ? officialProgressSummary(state, subjectKey, structSubject) : null;
+    const personal = personalProgressFor(state, personalSubjectId);
+    const hasOfficial = !!(official && official.total > 0);
+    const headline = hasOfficial
+      ? { source: 'official', pct: official.pct, completed: official.completed, inProgress: official.inProgress, remaining: official.remaining, total: official.total }
+      : { source: 'personal', pct: personal.pct, completed: personal.completed, inProgress: personal.inProgress, remaining: personal.remaining, total: personal.total };
+    return { official, personal, headline, hasOfficial, showPersonalFraction: personal.total > 0 };
+  }
+  /* Sanitized display snapshot for the Android home-screen widgets.
+     Built from the SAME state/logic the web UI shows (today's tasks by the
+     existing deadline rules, daily status by peek — never generating a
+     challenge, progress by subjectProgressSummary). Contains NO tokens, NO
+     question text/options/answers and NO XP-awarding power: the native side
+     can only display it. Pure + testable; opts.catIdForSubject maps a
+     personal subject to its catalogue id, opts.officialSubjects is the
+     SB_OfficialSyllabus.subjects map, opts.xp overrides with server XP. */
+  function buildWidgetSnapshot(state, opts) {
+    opts = opts || {};
+    const today = opts.today || localDateKey(new Date());
+    const subjName = id => { const s = (state.subjects || []).find(x => x.id === id); return s ? s.name : 'General'; };
+    const dueOf = tk => normalizeDeadline(tk.due, tk.dueTime).date;
+    const todays = (state.tasks || []).filter(tk => tk && dueOf(tk) && dueOf(tk) <= today);
+    todays.sort((a, b) => {
+      if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+      return String(dueOf(a)).localeCompare(String(dueOf(b)));
+    });
+    const tasks = todays.slice(0, 12).map(tk => ({ id: tk.id, title: tk.title, subject: subjName(tk.subjectId), done: !!tk.done, due: dueOf(tk) }));
+    const tasksDone = todays.filter(tk => tk.done).length;
+    let daily = [], dailyAnswered = 0;
+    try {
+      const ch = peekDailyChallenge(state, today);
+      if (ch && Array.isArray(ch.slots)) {
+        daily = ch.slots.map(s => ({
+          subject: s.subject,
+          topic: s.topicTitle || '',
+          status: s.answer ? 'answered' : (s.status === 'locked' || s.status === 'no-questions' ? s.status : 'ready')
+        }));
+        dailyAnswered = ch.slots.filter(s => s.answer).length;
+      }
+    } catch (e) { daily = []; dailyAnswered = 0; }
+    const catIdFor = s => (typeof opts.catIdForSubject === 'function') ? opts.catIdForSubject(s) : null;
+    const structFor = catId => (opts.officialSubjects && catId) ? opts.officialSubjects[catId] : null;
+    const subjectRows = (state.subjects || []).filter(s => !s.deselected).slice(0, 6).map(s => {
+      const catId = catIdFor(s);
+      const prog = subjectProgressSummary(state, catId || '', structFor(catId), s.id);
+      return { name: s.name, pct: prog.headline.pct, completed: prog.headline.completed, total: prog.headline.total };
+    });
+    let prog = personalProgressFor(state, null);
+    if (!prog.total) {
+      let oc = 0, ot = 0;
+      (state.subjects || []).filter(s => !s.deselected).forEach(s => {
+        const catId = catIdFor(s), struct = structFor(catId);
+        if (!catId || !struct) return;
+        const sum = officialProgressSummary(state, catId, struct);
+        oc += sum.completed; ot += sum.total;
+      });
+      if (ot > 0) prog = { completed: oc, inProgress: 0, remaining: ot - oc, total: ot, pct: Math.round(oc / ot * 100) };
+    }
+    let streak = 0;
+    try { streak = computeAnalytics(state).streak || 0; } catch (e) { streak = 0; }
+    return {
+      hasUser: !!(state.user && state.user.email),
+      syncState: 'synced',
+      lastSync: opts.lastSync || Date.now(),
+      hideQuestions: opts.hideQuestions !== undefined ? !!opts.hideQuestions : !(state.settings && state.settings.widgetHideQuestions === false),
+      tasks, tasksTotal: todays.length, tasksDone,
+      daily, dailyAnswered, dailyTotal: daily.length,
+      progress: {
+        pct: prog.pct, completed: prog.completed, total: prog.total,
+        xp: opts.xp !== undefined && opts.xp !== null ? opts.xp : ((state.xp || {}).total || 0),
+        streak, subjects: subjectRows
+      }
+    };
+  }
   function mondayOfWeekKey(key) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
     if (!m) return localDateKey(new Date());
@@ -1052,5 +1150,5 @@
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, mergeCloudStates };
+           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates };
 });

@@ -5,7 +5,7 @@
   <script>
     try {
       var pref = localStorage.getItem('sb_theme_pref');
-      if (pref === 'light' || pref === 'dark') document.documentElement.dataset.theme = pref;
+      if (pref === 'light' || pref === 'dark' || pref === 'cosmic') document.documentElement.dataset.theme = pref;
       else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
     } catch (e) {}
   </script>
@@ -105,6 +105,7 @@
           <button type="button" data-action="theme-set" data-val="light" title="Light"><i data-lucide="sun">☀️</i></button>
           <button type="button" data-action="theme-set" data-val="dark" title="Dark"><i data-lucide="moon">🌙</i></button>
           <button type="button" data-action="theme-set" data-val="system" title="System"><i data-lucide="monitor">💻</i></button>
+          <button type="button" data-action="theme-set" data-val="cosmic" title="Cosmic Study Mode"><i data-lucide="sparkles">✨</i></button>
         </div>
         <div class="user-chip"><span class="avatar" id="userAvatar">S</span><span class="uname" id="userNameSide">Student</span></div>
         <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button"></button>

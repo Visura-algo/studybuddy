@@ -546,4 +546,72 @@ check('cloud merge: concurrent session edits survive (official/topics/xp/pet)', 
   assert.strictEqual(m.pet.name, 'Bubbles');
 });
 
+check('hub progress fix: official headline shown, personal 0/0 suppressed, both kept separate', () => {
+  // Reproduces the reported screenshot: Combined Mathematics header 0% with
+  // 0/0 personal topics while the official checklist showed 12% / 8 done.
+  const s = C.blankState({ name: 'H', email: 'h@x.y' });
+  const personal = s.subjects[0]; // exists, but student added NO personal topics
+  const struct = { units: [{ id: 'u1', title: 'Unit 1', topics:
+    Array.from({ length: 67 }, (_, i) => ({ id: 't' + i, title: 'Topic ' + i })) }] };
+  for (let i = 0; i < 8; i++) C.setOfficialProgress(s, 'combined-mathematics', 'u1/t' + i, 'completed', { topicTitle: 'Topic ' + i, unitTitle: 'Unit 1' });
+  const sum = C.subjectProgressSummary(s, 'combined-mathematics', struct, personal.id);
+  assert.strictEqual(sum.hasOfficial, true);
+  assert.strictEqual(sum.headline.source, 'official');
+  assert.strictEqual(sum.headline.completed, 8);
+  assert.strictEqual(sum.headline.total, 67);
+  assert.strictEqual(sum.headline.pct, 12); // 8/67 → the 12% from the screenshot, now the headline
+  assert.strictEqual(sum.personal.total, 0);
+  assert.strictEqual(sum.showPersonalFraction, false); // UI must not render 0/0
+  // Once personal topics exist they are reported separately — never merged or lost.
+  s.syllabus.push({ id: 'pu1', subjectId: personal.id, title: 'Mine', topics: [
+    { id: 'pt1', title: 'My topic', done: true }, { id: 'pt2', title: 'Next', status: 'learning' }] });
+  const sum2 = C.subjectProgressSummary(s, 'combined-mathematics', struct, personal.id);
+  assert.strictEqual(sum2.showPersonalFraction, true);
+  assert.strictEqual(sum2.personal.completed, 1); assert.strictEqual(sum2.personal.total, 2); assert.strictEqual(sum2.personal.inProgress, 1);
+  assert.strictEqual(sum2.headline.source, 'official'); assert.strictEqual(sum2.headline.pct, 12);
+  // No official structure → personal topics are the headline (legacy behaviour).
+  const sum3 = C.subjectProgressSummary(s, 'no-such-subject', null, personal.id);
+  assert.strictEqual(sum3.hasOfficial, false);
+  assert.strictEqual(sum3.headline.source, 'personal');
+  assert.strictEqual(sum3.headline.pct, 50);
+  // Nothing tracked at all → honest zeros, flagged so UI says "No topics yet".
+  const empty = C.subjectProgressSummary(C.blankState({ name: 'E', email: 'e@x.y' }), 'combined-mathematics', struct, 'nope');
+  assert.strictEqual(empty.headline.total, 67); assert.strictEqual(empty.headline.completed, 0);
+  assert.strictEqual(empty.showPersonalFraction, false);
+});
+
+check('widget snapshot: today tasks, daily status, progress — no answers/tokens', () => {
+  const BANK = require('../js/question-bank.js');
+  const s = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0));
+  const dk = s.tasks.find(t => t.title.includes('trigonometry')).due; // seed's own "today", TZ-safe
+  C.getOrCreateDailyChallenge(s, BANK, dk);
+  const snap = C.buildWidgetSnapshot(s, {
+    today: dk, lastSync: 1234567890000,
+    catIdForSubject: sub => sub.name === 'Mathematics' ? 'combined-mathematics' : null,
+    officialSubjects: {}
+  });
+  assert.strictEqual(snap.hasUser, true);
+  assert.strictEqual(snap.lastSync, 1234567890000);
+  // Demo tasks: 2 due today (not done) + 1 overdue-done + 1 tomorrow excluded.
+  assert.strictEqual(snap.tasksTotal, 3);
+  assert.strictEqual(snap.tasksDone, 1);
+  assert.strictEqual(snap.tasks[0].done, false); // incomplete first
+  assert.strictEqual(snap.dailyTotal, 3);
+  assert.strictEqual(snap.daily.length, 3);
+  assert.ok(snap.daily.every(d => ['ready', 'answered', 'locked', 'no-questions'].includes(d.status)));
+  // The snapshot must never carry grading material or credentials.
+  const json = JSON.stringify(snap);
+  assert.ok(!json.includes('"answer"'), 'snapshot leaks answer field');
+  assert.ok(!json.includes('"options"'), 'snapshot leaks options');
+  BANK.slice(0, 5).forEach(q => assert.ok(!json.includes(q.text), 'snapshot leaks question text ' + q.id));
+  assert.ok(!json.toLowerCase().includes('token'), 'snapshot mentions token');
+  assert.strictEqual(snap.hideQuestions, true); // privacy-first default
+  // Logged-out/empty state → hasUser false, zeroed counts (widget shows login prompt).
+  const blank = C.blankState(null);
+  const snap2 = C.buildWidgetSnapshot(blank, { today: '2026-12-10' });
+  assert.strictEqual(snap2.hasUser, false);
+  assert.strictEqual(snap2.tasksTotal, 0);
+  assert.strictEqual(snap2.progress.total, 0);
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);

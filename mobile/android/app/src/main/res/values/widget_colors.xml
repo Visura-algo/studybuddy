@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cosmic palette for native widgets (mirrors the web Cosmic theme tokens). -->
+<resources>
+    <color name="sb_deep_space">#050B18</color>
+    <color name="sb_midnight_navy">#0A1428</color>
+    <color name="sb_nebula_blue">#142B4D</color>
+    <color name="sb_cosmic_purple">#6545B8</color>
+    <color name="sb_stellar_cyan">#35C6E8</color>
+    <color name="sb_aurora_violet">#9B7CFF</color>
+    <color name="sb_starlight">#EAF4FF</color>
+    <color name="sb_muted">#A8BCD4</color>
+    <color name="sb_border">#23406B</color>
+</resources>

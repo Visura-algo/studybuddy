@@ -186,7 +186,59 @@
       ? `synced ${new Date(state.lastSyncedAt).toLocaleString()} · also saved on this device`
       : 'saved on this device (offline-first)';
     scheduleCloudSave();
+    sbSchedulePush();
   }
+  /* ---------- Android app bridge (Capacitor SbBridge plugin; no-op on the web) ----------
+     Pushes a sanitized display snapshot to the native home-screen widgets and
+     consumes widget-originated actions (deep links, queued task toggles).
+     NEVER sends tokens/passwords/question answers — see WidgetStore.java. */
+  const sbBridge = () => { try { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SbBridge) || null; } catch (e) { return null; } };
+  let _sbPushTimer = null;
+  function sbCatIdForSubject(s) {
+    if (!window.SB_Curriculum || !s) return null;
+    if (s.slug && SB_Curriculum.byId[s.slug]) return s.slug;
+    const hit = SB_Curriculum.ALL.find(c => c.name === s.name);
+    return hit ? hit.id : null;
+  }
+  function sbPushSnapshot() {
+    const b = sbBridge();
+    if (!b || !state || !state.user) return;
+    try {
+      const snap = C.buildWidgetSnapshot(state, {
+        today: C.localDateKey(new Date()),
+        officialSubjects: (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) || {},
+        catIdForSubject: sbCatIdForSubject,
+        hideQuestions: state.settings && state.settings.widgetHideQuestions === false ? false : true,
+        lastSync: state.lastSyncedAt ? new Date(state.lastSyncedAt).getTime() : Date.now()
+      });
+      snap.route = view; // lets Android back-navigation return to Dashboard first
+      b.pushSnapshot(snap).catch(() => {});
+    } catch (e) { /* widgets are best-effort; the web app never depends on them */ }
+  }
+  function sbSchedulePush() {
+    if (!sbBridge()) return;
+    clearTimeout(_sbPushTimer);
+    _sbPushTimer = setTimeout(sbPushSnapshot, 800);
+  }
+  async function sbConsumeNativeIntents() {
+    const b = sbBridge();
+    if (!b || !state) return;
+    try {
+      const t = await b.consumePendingToggles();
+      const ids = (t && t.taskIds) || [];
+      let applied = 0;
+      ids.forEach(id => {
+        const tk = (state.tasks || []).find(x => x.id === id);
+        if (tk) { tk.done = !tk.done; applied++; }
+      });
+      if (applied) { save(); toast(`📱 Synced ${applied} task change${applied > 1 ? 's' : ''} from your home-screen widget`); }
+      const r = await b.consumeRoute();
+      const route = r && r.route;
+      const routes = ['dashboard', 'tasks', 'syllabus', 'curriculum', 'daily', 'tutor', 'pet', 'achievements', 'textbooks', 'syllabusLibrary', 'settings', 'focus', 'revision', 'notes', 'exams', 'mistakes', 'analytics'];
+      if (route && routes.includes(route) && route !== view) showView(route);
+    } catch (e) { /* offline/not native: nothing to consume */ }
+  }
+  window.__sbShowView = v => { if (state && v) showView(v); };
   function loadState(email) {
     try { const raw = localStorage.getItem(stateKey(email)); if (raw) return JSON.parse(raw); } catch (e) { /* fall through */ }
     return null;
@@ -363,12 +415,14 @@
     $('#authScreen').classList.add('hidden');
     $('#app').classList.remove('hidden');
     applySettings(); renderNav(); showView('dashboard'); save();
+    sbConsumeNativeIntents(); // Android widget taps / deep links (no-op on web)
     checkReminders();
     if (!window.__sbRemindTimer) window.__sbRemindTimer = setInterval(checkReminders, 60000);
     if (!window.__sbQuoteTimer) window.__sbQuoteTimer = setInterval(checkQuoteDay, 60000);
     maybeShowOnboarding();
   }
   async function logout() {
+    try { const b = sbBridge(); if (b) await b.clearSnapshot(); } catch (e) {} // widgets must not show the previous student
     if (cloud && cloudUser) { try { await flushCloudSave(); } catch (e) {} cloud.auth.signOut().catch(() => {}); cloudUser = null; }
     localStorage.removeItem(SES_KEY);
     state = null; chat = []; quiz = null;
@@ -686,17 +740,22 @@
     const lang = state.settings.lang;
     return hubFilteredSubjects().map(cat => {
       const personal = personalSubjectFor(cat);
-      const topics = personal ? state.syllabus.filter(u => u.subjectId === personal.id).flatMap(u => u.topics || []) : [];
-      const done = topics.filter(t => C.topicStatus(t) === 'completed').length;
-      const pct = topics.length ? Math.round(done / topics.length * 100) : 0;
+      const struct = (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[cat.id] : null;
+      const prog = C.subjectProgressSummary(state, cat.id, struct, personal ? personal.id : null);
+      const h = prog.headline;
       const catLabel = cat.level === 'OL' ? (cat.cat === 'compulsory' ? '⭐ Core subject' : t(cat.cat === 'cat1' ? 'catI' : cat.cat === 'cat2' ? 'catII' : 'catIII')) : (cat.cat === 'general' ? 'Common subject' : (cat.streams || []).join(' · '));
+      const progLine = prog.hasOfficial
+        ? `<div style="margin:12px 0 6px"><div class="progress"><span style="width:${h.pct}%"></span></div><small style="color:var(--muted)"><b>${h.pct}%</b> · ${h.completed}/${h.total} official items completed · ${h.inProgress} in progress · ${h.remaining} remaining${prog.showPersonalFraction ? `<br/>Personal topics: ${prog.personal.completed}/${prog.personal.total} completed` : ''}</small></div>`
+        : prog.showPersonalFraction
+          ? `<div style="margin:12px 0 6px"><div class="progress"><span style="width:${h.pct}%"></span></div><small style="color:var(--muted)"><b>${h.pct}%</b> · ${h.completed}/${h.total} personal topics completed · ${h.inProgress} in progress · ${h.remaining} remaining</small></div>`
+          : `<div style="margin:12px 0 6px"><div class="progress"><span style="width:0%"></span></div><small style="color:var(--muted)">No topics tracked yet — open the syllabus to start.</small></div>`;
       return `<article class="panel hub-card" style="margin:0">
         <div class="hub-ico" style="--sc:${esc(cat.color || '#7c6cff')}"><i data-lucide="${esc(cat.icon || 'book-open')}">${esc(cat.fb || '📚')}</i></div>
         <h3>${esc(SB_Curriculum.displayName(cat, lang))}</h3>
         <p class="sub">${esc(catLabel)}${cat.group === 'religion' ? ' · Religion (choose one)' : ''}</p>
         <span class="chip" data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>
         ${personal
-          ? `<div style="margin:12px 0 6px"><div class="progress"><span style="width:${pct}%"></span></div><small style="color:var(--muted)">${pct}% · ${done}/${topics.length} topics</small></div>
+          ? `${progLine}
              <button type="button" class="btn btn-primary btn-sm" data-action="hub-open" data-slug="${esc(cat.id)}">Open syllabus</button>`
           : `<p class="sub" style="margin:10px 0">Not in your subjects yet.</p>
              <button type="button" class="btn btn-ghost btn-sm" data-action="hub-add" data-slug="${esc(cat.id)}">+ ${esc(t('addSubject'))}</button>`}
@@ -758,14 +817,20 @@
     const units = state.syllabus.filter(u => u.subjectId === personal.id);
     const topics = units.flatMap(u => u.topics || []);
     const done = topics.filter(x => C.topicStatus(x) === 'completed').length;
-    const pct = topics.length ? Math.round(done / topics.length * 100) : 0;
+    const structHere = (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[cat.id] : null;
+    const prog = C.subjectProgressSummary(state, cat.id, structHere, personal.id);
+    const pct = prog.headline.pct;
     const statusOpts = ['not-started', 'learning', 'completed', 'needs-revision'];
     const statusLabel = s => s === 'completed' ? t('completedStatus') : s === 'learning' ? t('statusLearning') : s === 'needs-revision' ? t('statusNeedsRevision') : t('statusNotStarted');
     return `<div class="panel" id="hubDetail">
       <h3>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h3>
       <p class="sub">${(window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects && SB_OfficialSyllabus.subjects[cat.id])
         ? `📄 Official syllabus (2017) — National Institute of Education`
-        : `<span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>`} · ${done}/${topics.length} personal topics</p>
+        : `<span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>`}${prog.hasOfficial
+          ? ` · <b>${prog.official.pct}% official</b> (${prog.official.completed}/${prog.official.total} items)${prog.showPersonalFraction ? ` · ${done}/${topics.length} personal topics` : ' · No personal topics yet — track the official syllabus below'}`
+          : prog.showPersonalFraction
+            ? ` · ${done}/${topics.length} personal topics`
+            : ` · No topics tracked yet`}</p>
       ${officialHtmlFor(cat.id)}
       ${units.length ? units.map((u, ui) => {
         const ud = (u.topics || []).filter(x => C.topicStatus(x) === 'completed').length;
@@ -932,21 +997,42 @@
       return `<div class="dl-row"><span class="tl-dot" style="background:${slot && slot.answer ? (slot.answer.correct ? 'var(--good)' : 'var(--bad)') : 'var(--brand2)'}"></span><div class="grow"><b>${esc(subjName)}</b><small>${esc(slot ? slot.topicTitle || '' : '')}</small></div><span class="chip ${cls}">${esc(status)}</span></div>`;
     }).join('');
     const learnTopicsAll = state.syllabus.flatMap(u => u.topics || []);
-    const learnComp = learnTopicsAll.filter(x => C.topicStatus(x) === 'completed').length;
-    const learnInp = learnTopicsAll.filter(x => C.topicStatus(x) === 'learning').length;
-    const learnRem = Math.max(0, learnTopicsAll.length - learnComp - learnInp);
-    const learnPct = learnTopicsAll.length ? Math.round(learnComp / learnTopicsAll.length * 100) : 0;
+    let learnComp = learnTopicsAll.filter(x => C.topicStatus(x) === 'completed').length;
+    let learnInp = learnTopicsAll.filter(x => C.topicStatus(x) === 'learning').length;
+    let learnRem = Math.max(0, learnTopicsAll.length - learnComp - learnInp);
+    let learnPct = learnTopicsAll.length ? Math.round(learnComp / learnTopicsAll.length * 100) : 0;
+    let learnTotal = learnTopicsAll.length;
+    let learnSource = 'topics';
+    const catForPersonal = s => (window.SB_Curriculum ? ((s.slug && SB_Curriculum.byId[s.slug]) || SB_Curriculum.ALL.find(c => c.name === s.name) || null) : null);
+    const structForCat = catId => (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[catId] : null;
     const learnSubjRows = state.subjects.filter(s => !s.deselected).slice(0, 6).map(s => {
-      const p = C.syllabusProgress(state, s.id);
-      return `<div class="dl-row"><span class="pill-dot" style="background:${esc(s.color)}"></span><div class="grow"><b>${esc(s.name)}</b><small>${p.done}/${p.total} topics</small></div><span class="chip low">${p.pct}%</span></div>`;
+      const cat = catForPersonal(s);
+      const prog = C.subjectProgressSummary(state, cat ? cat.id : '', cat ? structForCat(cat.id) : null, s.id);
+      const h = prog.headline;
+      const detail = prog.hasOfficial
+        ? `${prog.official.completed}/${prog.official.total} official items completed${prog.showPersonalFraction ? ` · ${prog.personal.completed}/${prog.personal.total} personal` : ''}`
+        : prog.showPersonalFraction ? `${prog.personal.completed}/${prog.personal.total} topics` : 'No topics yet';
+      return `<div class="dl-row"><span class="pill-dot" style="background:${esc(s.color)}"></span><div class="grow"><b>${esc(s.name)}</b><small>${esc(detail)}</small></div><span class="chip low">${h.pct}%</span></div>`;
     }).join('');
+    if (!learnTopicsAll.length) {
+      /* No personal topics anywhere: fall back to aggregated OFFICIAL progress
+         instead of a misleading 0% / 0-of-0 overall figure. */
+      let oc = 0, oi = 0, ot = 0;
+      state.subjects.filter(s => !s.deselected).forEach(s => {
+        const cat = catForPersonal(s); if (!cat) return;
+        const st = structForCat(cat.id); if (!st) return;
+        const sum = C.officialProgressSummary(state, cat.id, st);
+        oc += sum.completed; oi += sum.inProgress; ot += sum.total;
+      });
+      if (ot > 0) { learnComp = oc; learnInp = oi; learnRem = Math.max(0, ot - oc - oi); learnTotal = ot; learnPct = Math.round(oc / ot * 100); learnSource = 'official items'; }
+    }
     const learningHtml = `<section class="panel panel-learning">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
         <h3 style="margin:0">📈 My Learning Progress</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${esc((state.profile && state.profile.level) || 'Level not set')}</span><span class="chip low">✓ ${learnComp} completed</span><span class="chip warn">◐ ${learnInp} in progress</span><span class="chip">${learnRem} remaining</span></div>
       </div>
       <div class="progress" style="margin:12px 0 6px"><span style="width:${learnPct}%"></span></div>
-      <p class="micro" style="margin-top:0">Overall syllabus completion: <b>${learnPct}%</b> (${learnComp}/${learnTopicsAll.length} topics)</p>
+      <p class="micro" style="margin-top:0">Overall syllabus completion: <b>${learnPct}%</b> (${learnComp}/${learnTotal} ${learnSource})</p>
       ${learnSubjRows}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button type="button" class="btn btn-primary btn-sm" data-nav="syllabus">Continue My Syllabus →</button>
@@ -2139,7 +2225,7 @@
           <label>${esc(t('name'))}<input type="text" name="name" value="${esc(state.user.name)}" required /></label>
           <label>${esc(t('email'))}<input type="email" value="${esc(state.user.email)}" disabled /></label>
           <label>${esc(t('language'))}<select name="lang"><option value="en" ${s.lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${s.lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${s.lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
-          <label>${esc(t('theme'))}<select name="theme"><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>🌙 ${esc(t('dark'))}</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>☀️ ${esc(t('light'))}</option><option value="system" ${s.theme === 'system' ? 'selected' : ''}>💻 System</option></select></label>
+          <label>${esc(t('theme'))}<select name="theme"><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>🌙 ${esc(t('dark'))}</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>☀️ ${esc(t('light'))}</option><option value="system" ${s.theme === 'system' ? 'selected' : ''}>💻 System</option><option value="cosmic" ${s.theme === 'cosmic' ? 'selected' : ''}>✨ ${esc(t('cosmic') || 'Cosmic')}</option></select></label>
           <label>${esc(t('level'))}<select name="tLevel"><option value="">—</option><option value="O/L" ${prof.level === 'O/L' ? 'selected' : ''}>O/L</option><option value="A/L" ${prof.level === 'A/L' ? 'selected' : ''}>A/L</option></select></label>
           <label>Grade<select name="tGrade"><option value="">—</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
           <label>Exam year<select name="tYear"><option value="">—</option>${[2026, 2027, 2028, 2029, 2030, 2031].map(y => `<option value="${y}" ${String(prof.examYear || '') === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
@@ -2160,6 +2246,12 @@
           <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="remindEnabled" ${rem.enabled ? 'checked' : ''} /> ${esc(t('enableReminders'))}</label>
           <label>${esc(t('remindLead'))}<select name="remindLead"><option value="1day" ${rem.lead === '1day' ? 'selected' : ''}>${esc(t('dayBefore'))}</option><option value="onday" ${rem.lead === 'onday' ? 'selected' : ''}>${esc(t('onDay'))}</option><option value="custom" ${rem.lead === 'custom' ? 'selected' : ''}>${esc(t('customTime'))}</option></select></label>
           <label>${esc(t('remindTime'))}<input type="time" name="remindTime" value="${esc(rem.time || '08:00')}" /></label>
+        </div>
+        <h3 style="margin-top:8px">📱 Home-screen widgets (Android app)</h3>
+        <p class="sub" style="margin-top:6px">In the Android app you can add StudyBuddy Tasks, Daily Revision and Cosmic Progress widgets to your home screen. They show the same data as here — no separate account. Question previews stay hidden on widgets unless you turn this off.</p>
+        <div class="inline-form">
+          <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="widgetHideQuestions" ${s.widgetHideQuestions === false ? '' : 'checked'} /> 🔒 Hide Daily Revision previews on home-screen widgets</label>
+          <button type="button" class="btn btn-ghost" data-action="sb-notify">🔔 Allow gentle reminders</button>
         </div>
         <h3 style="margin-top:8px">☁️ ${esc(t('backup'))}</h3>
         <p class="sub" style="margin-top:6px">${esc(t('supabaseNote'))}</p>
@@ -2267,6 +2359,12 @@
     }
     else if (act === 'topic-note') { pendingNoteSubject = el.dataset.subject || ''; showView('notes', 'lab'); setTimeout(() => { const ti = document.querySelector('#noteForm input[name="title"]'); if (ti) ti.focus(); }, 120); return; }
     else if (act === 'theme-set') { state.settings.theme = el.dataset.val; applySettings(); save(); return; }
+    else if (act === 'sb-notify') {
+      const b = sbBridge();
+      if (!b) { toast('🔔 Gentle reminders work in the Android app — download it from the Download page.'); return; }
+      b.requestNotifications().then(r => toast(r && r.granted ? '🔔 Reminders allowed — at most one gentle nudge a day.' : '🔔 Permission not granted yet — you can allow it in Android Settings › Apps › StudyBuddy.')).catch(() => {});
+      return;
+    }
     else if (act === 'notif-toggle') {
       const p = $('#notifPanel'), prof = $('#profilePanel');
       if (prof) prof.classList.add('hidden');
@@ -2854,6 +2952,8 @@
       state.settings.aiApiKey = val(f, 'aiApiKey');
       const remEl = f.elements.namedItem('remindEnabled');
       state.settings.reminders = { enabled: !!(remEl && remEl.checked), lead: val(f, 'remindLead') || '1day', time: val(f, 'remindTime') || '08:00' };
+      const wEl = f.elements.namedItem('widgetHideQuestions');
+      state.settings.widgetHideQuestions = wEl ? !!wEl.checked : true;
       if (state.settings.reminders.enabled && 'Notification' in window) { try { Notification.requestPermission(); } catch (e) {} }
       applySettings(); save(); renderNav(); renderView();
       toast('✅ Settings saved'); return;

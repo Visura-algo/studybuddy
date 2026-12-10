@@ -1,7 +1,7 @@
 /* StudyBuddy service worker — offline-first app shell cache (bump CACHE on releases).
    Page navigations are network-first (so a new deploy shows up immediately),
    falling back to the cache when offline. Static assets are cache-first. */
-const CACHE = 'studybuddy-v29';
+const CACHE = 'studybuddy-v30';
 const ASSETS = ['./', './index.html', './app.html', './styles.css', './manifest.webmanifest', './icon.svg', './logo.svg',
   './js/config.js', './js/quotes-data.js', './js/store.js', './js/i18n.js', './js/curriculum-data.js', './js/syllabus-data.js', './js/syllabus-docs-generated.js', './js/official-syllabus-generated.js', './js/question-bank.js', './js/official-syllabus-data.js', './js/textbook-data.js', './js/app.js',
   './assets/images/hero-library.jpg', './assets/images/welcome-desk.jpg', './assets/images/quote-landscape.jpg'];

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_tasks_name">StudyBuddy Tasks</string>
+    <string name="widget_tasks_desc">Today\'s StudyBuddy study tasks and progress.</string>
+    <string name="widget_daily_name">StudyBuddy Daily Revision</string>
+    <string name="widget_daily_desc">Today\'s Daily Revision status for Combined Mathematics, Physics and ICT.</string>
+    <string name="widget_progress_name">StudyBuddy Cosmic Progress</string>
+    <string name="widget_progress_desc">Your StudyBuddy XP, streak and subject progress at a glance.</string>
+    <string name="widget_logged_out">Open StudyBuddy and log in to see your widgets.</string>
+</resources>
