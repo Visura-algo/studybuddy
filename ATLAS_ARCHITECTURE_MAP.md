@@ -1,107 +1,113 @@
-# StudyBuddy — Atlas Architecture Map (Phase Zero)
+# StudyBuddy — Atlas Architecture Map (Phase Zero, read-only audit)
 
-Read-only discovery against the live repo at commit `c595039` (main).
-Labels: **VERIFIED** = read in code / measured this round · **UNKNOWN** =
-needs access we don't have here. Old reports were treated as claims to
-re-check, not facts.
+- **Audit snapshot:** repo HEAD `08b62c2` on `main`, working tree clean at audit start.
+- **Method:** direct code/config inspection + gentle live probes (synthetic
+  QA accounts, read-only). No source, schema, settings or deployment changes
+  were made in this Phase Zero round.
+- **Important context:** an earlier Atlas round already landed Cosmic-as-
+  default + mobile theme switcher (`c595039`). This map describes the
+  **current** system, not the pre-Atlas one. Labels: **VERIFIED** (seen in
+  code or measured) · **REQUIRES ACCESS** (dashboard/credentials needed).
 
-## Frontend architecture
+## Frontend
 
-- Static single-page app, no framework, no bundler: `app.html` + `js/app.js`
-  (221 KB, ~3,000 lines) renders all views into `#viewRoot`; `js/store.js`
-  (117 KB) holds all pure, Node-testable domain logic (state, SRS, XP
-  engine, merge, quotes, pet, achievements, widget snapshot builder).
-  **VERIFIED** by inventory + `node --check`.
-- Data modules are static JS: curriculum catalogue (117 entries), official
-  syllabus structures (manual + generated), question bank (68 validated),
-  quotes library, syllabus/textbook metadata. PDFs are hosted files under
-  `assets/` (syllabus ≈10.7 MB, textbooks ≈30.4 MB) and opened with a
-  lazy-loaded local PDF.js (`assets/pdfjs/`, loaded on first open only).
-- **Cosmic Universe 2.0:** `js/cosmic.js` (25 KB) — one Canvas controller
-  for the whole shell (stars/nebulae/planets/asteroids/meteors/black-hole),
-  singleton-guarded, theme-gated, Android-lifecycle-aware.
-- Offline: service worker (`sw.js` v32) network-first for HTML/JS/CSS with
-  cached fallback; localStorage-first state per account.
+- Static SPA, no framework/bundler: `app.html` + `js/app.js` (221 KB) +
+  `js/store.js` (117 KB, pure Node-testable logic) + `styles.css` (43 KB).
+- Static data modules: curriculum catalogue (117 entries), official syllabus
+  structures, question bank (68), quotes, syllabus/textbook metadata.
+  Hosted PDFs under `assets/` (~45 MB total, served on demand, not precached).
+- PDF.js vendored locally (`assets/pdfjs/`), lazy-loaded on first document open.
+- **Cosmic Universe 2.0:** `js/cosmic.js` Canvas controller — one reusable,
+  singleton-guarded background for the whole shell (also the default theme
+  for new/no-preference accounts since `c595039`).
+- Offline: `sw.js` (v32) precaches the shell; navigations and JS/CSS are
+  network-first with cache fallback. State is localStorage-first per account.
+- i18n: EN/SI/TA string tables (`js/i18n.js`), `localStorage` + synced settings.
 
-## Backend architecture (Supabase, single project)
+## Backend (single Supabase project, Singapore)
 
-- **Auth:** Supabase Auth (email/password, password reset). Sessions in the
-  browser/WebView; anon key public-by-design, RLS is the boundary.
-- **REST/RPC (PostgREST):** `profiles`, `study_state` (per-user JSON
-  document — the sync unit), `xp_balances`/`xp_ledger` (server-authoritative
-  XP), `daily_challenges`/`daily_slots`/`daily_questions`,
-  `syllabus_documents` (+chapters/topics/outcomes), `admin_roles`,
-  `user_activity`, `ai_logs`, `admin_audit_log`, `bug_reports`.
-  RPCs: `sb_my_xp`, `sb_get_daily_challenge`, `sb_submit_daily_answer`,
-  `sb_claim_weekly_bonus`, `sb_claim_milestone_bonus`, `sb_submit_bug`,
-  admin RPCs (`admin_stats/set_status/set_role/delete_user`), all
-  `SECURITY DEFINER` with row locks + unique tx ids (migrations
-  `20261210`–`20261215`).
-- **Edge Function:** `tutor-ai` (158 lines TS) — the only place the Groq key
-  exists (server secret). Per-user 12 req/min DB-backed rate limit, 25s
-  fetch timeout, bounded retries/model fallback, `ai_logs` audit logging.
-- **Not present:** Supabase Storage (not used — PDFs are static files),
-  Realtime (not used), queues/cron. **VERIFIED** by repo inventory.
+- **Auth:** Supabase Auth — `signInWithPassword`, `signUp` (with full_name
+  metadata), `resetPasswordForEmail`, `updateUser({password})` in `js/app.js`
+  (lines 517–565). Public anon key in `js/config.js` (JWT role `anon`);
+  RLS is the security boundary.
+- **Postgres/PostgREST tables (VERIFIED in migrations + backend/schema.sql):**
+  `profiles`, `study_state` (per-user JSON sync document), `xp_balances`,
+  `xp_ledger`, `daily_challenges`, `daily_slots`, `daily_questions`,
+  `syllabus_documents/chapters/topics/learning_outcomes`,
+  `curriculum_change_logs`, `admin_roles`, `user_activity`, `ai_logs`,
+  `admin_audit_log`, `bug_reports`; legacy normalized tables from
+  `backend/schema.sql` (subjects, tasks, notes, flashcards, exams, mistakes,
+  sessions, quiz_results) superseded by the `study_state` document model.
+- **RPCs (SECURITY DEFINER):** `sb_my_xp`, `sb_get_daily_challenge`,
+  `sb_submit_daily_answer`, `sb_claim_weekly_bonus`,
+  `sb_claim_milestone_bonus`, `sb_submit_bug`, admin RPCs
+  (`admin_stats`, `admin_set_status/role/delete_user`), helpers
+  (`sb_require_user`, `is_admin_user`, `is_owner_user`, `user_suspended`,
+  syllabus-verification helpers), `handle_new_user` trigger.
+- **RLS (VERIFIED):** 35 policies in migrations (own-row policies using
+  `auth.uid()` on XP/daily/state/bug tables; admin-gated reads/writes on
+  admin tables; verified-doc-gated curriculum writes) + base-schema RLS in
+  `backend/schema.sql`. Live isolation re-confirmed this audit (below).
+- **Edge Function `tutor-ai`** (158 lines, Deno): JWT-verified caller,
+  Groq key only from server env, 12 req/min/user DB-backed limit,
+  25s upstream timeout, bounded retries + model fallback
+  (`openai/gpt-oss-120b` default), `ai_logs` without prompt content.
+  CORS `*` but every non-OPTIONS call requires a valid user JWT.
+- **Not used:** Storage, Realtime, queues — confirmed absent from repo.
 
-## Authentication & sync flows
+## Data & sync
 
-- Sign-in → profile status check (suspended?) → fetch `study_state` →
-  `mergeCloudStates(local, remote)` (per-collection merge, never
-  last-write-wins for topics/XP/pet) → save locally → debounced cloud push
-  with pre-push version check + visible retry status.
-- XP: server RPCs only (daily answers graded server-side; weekly/milestone
-  claims server-validated). Offline answers queue locally and sync later;
-  no XP is ever awarded client-side in cloud mode.
-- Themes: `settings.theme` lives inside the synced account state (so it
-  follows the account across devices) with `sb_theme_pref` as the local
-  pre-paint hint. Atlas default: new/no-preference accounts get Cosmic,
-  explicit choices are never overwritten (commit `c595039`).
+- Sync unit = whole `study_state` JSON per user. Pushes are debounced with
+  a pre-push version check; pulls merge per-collection
+  (`mergeCloudStates`: official progress by timestamp, syllabus union, XP
+  never decreases, pet/achievements union). Failed saves retry with visible UI status.
+- XP is server-authoritative: grading + ledger + bonuses in RPC transactions
+  with unique tx ids and row locks; offline answers queue and are graded on sync.
+- Themes live in synced `settings` (follow the account); `sb_theme_pref`
+  is the device pre-paint hint only.
 
-## Android architecture
+## Android
 
-- Capacitor 9 wrap of the identical web bundle (`mobile/`, staged by
-  `scripts/prepare-www.js`, SHA-256-verified identical `cosmic.js`).
-  Package `com.studybuddy.app`, minSdk 26. Native Java layer: `SbBridge`
-  plugin (widget snapshots — display data only, never tokens/answers),
-  three genuine `AppWidgetProvider`s (Tasks collection widget, Daily
-  Revision status, Cosmic Progress), WorkManager refresh + at-most-daily
-  gentle reminder, MainActivity lifecycle suspend/resume for Cosmic,
-  Android-Back→Dashboard dispatcher, deep links `studybuddy://app/<route>`.
-- **Not yet built:** no JDK/SDK on the build machine (see
-  ANDROID_DEBUG_BUILD_REPORT.md). No Play Store artifacts by design.
+- Capacitor 9.1.1 wrap (`mobile/`, package `com.studybuddy.app`, minSdk 26)
+  of the identical web bundle staged by `scripts/prepare-www.js`
+  (SHA-256 of `cosmic.js` verified identical web↔APK assets in `a6cdeb9` round).
+- Native Java: `SbBridge` plugin, three genuine AppWidget providers
+  (Tasks collection, Daily Revision, Cosmic Progress), WorkManager refresh,
+  `MainActivity` lifecycle (Cosmic suspend/resume, Back→Dashboard, deep links).
+- **Build status: NOT BUILT.** No JDK/SDK/emulator/device on the build
+  machine (portable JDK zip downloaded; SDK install pending). No APK exists;
+  signing key not yet created; download page button disabled by design.
+
+## Deployment
+
+- **GitHub Pages** (canonical, current): serves `/`, `/app.html`,
+  `/download/`; `Cache-Control: max-age=600`, HSTS present (measured).
+- **Netlify:** repo config present (`netlify.toml`: `/app` rewrite,
+  `sw.js` no-store, HTML revalidate) but production still serves an older
+  build — deploy credits paused on free plan (no billing action taken).
+- **CI:** single GitHub Actions workflow `.github/workflows/uptime.yml`.
+- **Git:** single branch `main`, HEAD `08b62c2`; `mobile/android` assets
+  generated at build (`cap sync`), `mobile/www` git-ignored.
 
 ## External dependencies
 
-| Dependency | Role | Pinning |
-|---|---|---|
-| Supabase (Auth/Postgres/PostgREST/Edge Functions) | backend | hosted, single project (Singapore) |
-| Groq API (via Edge Function) | cloud AI tutor | server secret only |
-| jsDelivr | Supabase JS client CDN | `@2` major pin |
-| unpkg | Lucide icons | pinned `0.469.0` |
-| Google Fonts | Inter + Noto Sinhala | stylesheet link |
-| pdf.js | local PDF viewer | vendored in `assets/pdfjs/` |
-| GitHub Pages / Netlify | static hosting | Pages canonical + current; Netlify paused (credits) |
+Supabase (auth/DB/REST/Edge), Groq (server-side only), jsDelivr
+(Supabase JS `@2`), unpkg (Lucide pinned `0.469.0`), Google Fonts,
+vendored PDF.js, GitHub (repo/Pages/Releases), Netlify (stale secondary).
 
 ## Critical request paths
 
-1. App load → `sb_my_xp` + `sb_get_daily_challenge` + `study_state` fetch
-   (dashboard/Hub/Daily all depend on these three).
-2. Topic mark → local save → debounced `study_state` upsert (whole-document
-   JSON; merge protects concurrent devices).
-3. Daily answer → `sb_submit_daily_answer` RPC (grading + XP in one tx).
-4. Tutor chat → Edge Function → Groq (25s timeout, bounded retry) →
-   built-in offline tutor fallback.
-5. Android widget tap → queued toggle/route consumed by web logic on open.
+1. Load: `study_state` fetch + `sb_my_xp` + `sb_get_daily_challenge`.
+2. Topic mark: local save → debounced whole-document upsert (merged).
+3. Daily answer: `sb_submit_daily_answer` RPC (grade + XP atomically).
+4. Tutor: Edge Function → Groq (timeout/retry) → built-in offline fallback.
+5. Android widget tap → queued action consumed by web logic on next open.
 
 ## Single points of failure
 
-- **One Supabase project** (free tier): DB size 500 MB, egress and MAU caps
-  are the scaling ceilings (see ATLAS_CAPACITY_PLAN.md). No staging project.
-- **Whole-document sync:** `study_state` JSON conflicts are merged, but a
-  corrupted document or a buggy merge would affect one user's whole state.
-- **GitHub Pages** is the only up-to-date host while Netlify deploys are
-  credit-paused; Pages is reliable but offers no custom security headers.
-- **Groq key** lives in one Edge Function secret; tutor cloud AI dies with
-  it (built-in tutor unaffected).
-- **No verified backups/restore test yet** (see disaster-recovery report).
-- **No JDK/SDK** on the dev machine → Android build blocked (in progress).
+1. One free-tier Supabase project (auth, DB, API, AI proxy) — plan ceilings unknown until dashboard metrics captured.
+2. One host is current (Pages); Netlify lags behind → URL-dependent version skew.
+3. Whole-document sync model (merge-protected, but structural ceiling).
+4. No staging environment — every deploy is production.
+5. No verified backup/restore (schema in git; data restore untested).
+6. Single Groq secret in the Edge Function (tutor cloud path only).
