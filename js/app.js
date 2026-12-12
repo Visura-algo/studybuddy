@@ -475,8 +475,14 @@
   /* ---------- auth ---------- */
   function enterApp(email, freshState) {
     state = freshState || loadState(email) || C.blankState(accounts()[email] ? { name: accounts()[email].name, email } : { name: 'Student', email });
-    C.ensureDefaultSubjects(state); // older accounts get any missing default subjects (Maths/Bio/Physics/Chemistry/ICT)
-    C.ensureLearningState(state); // daily revision / XP / pet / achievements fields (safe for older accounts)
+    C.ensureLearningState(state); // defaults incl. profile normalization first (safe for older accounts)
+    /* R2: never re-seed subjects for academically-configured registrations
+       (completed or provisional). Legacy accounts (registrationStatus
+       'not_started') keep the historic default-subject migration. */
+    const regStatus = (state.profile && state.profile.registrationStatus) || 'not_started';
+    if (regStatus === 'not_started' && !(state.profile && state.profile.subjectsPending)) {
+      C.ensureDefaultSubjects(state); // older accounts get any missing default subjects (Maths/Bio/Physics/Chemistry/ICT)
+    }
     if (!chat.length) chat = [{ role: 'bot', text: C.tutorAnswer('hello', state) }];
     localStorage.setItem(SES_KEY, email);
     $('#authScreen').classList.add('hidden');
@@ -2641,7 +2647,7 @@
       else if (act === 'comm-report-dismiss') { const r = c.reports.find(x => x.id === id); if (r) r.status = 'dismissed'; }
       commSave(c); renderView(); return;
     }
-    if (act === 'task-del') { state.tasks = state.tasks.filter(x => x.id !== id); }
+    if (act === 'task-del') { C.recordTombstone(state, 'tasks', id); state.tasks = state.tasks.filter(x => x.id !== id); }
     else if (act === 'cal-prev') { calOffset--; renderView(); return; }
     else if (act === 'cal-next') { calOffset++; renderView(); return; }
     else if (act === 'cal-today') { calOffset = 0; selectedDay = todayISO(); renderView(); return; }
@@ -2657,9 +2663,9 @@
       C.archiveSubject(state, id);
       toast('Subject archived — progress kept safe. Restore anytime from My Syllabus.');
     }
-    else if (act === 'unit-del') { state.syllabus = state.syllabus.filter(u => u.id !== id); }
-    else if (act === 'topic-del') { const u = state.syllabus.find(x => x.id === el.dataset.unit); if (u) u.topics = u.topics.filter(x => x.id !== id); }
-    else if (act === 'note-del') { state.notes = state.notes.filter(n => n.id !== id); if (editingNoteId === id) editingNoteId = null; }
+    else if (act === 'unit-del') { C.recordTombstone(state, 'syllabus', id); state.syllabus = state.syllabus.filter(u => u.id !== id); }
+    else if (act === 'topic-del') { C.recordTombstone(state, 'topics', id); const u = state.syllabus.find(x => x.id === el.dataset.unit); if (u) u.topics = u.topics.filter(x => x.id !== id); }
+    else if (act === 'note-del') { C.recordTombstone(state, 'notes', id); state.notes = state.notes.filter(n => n.id !== id); if (editingNoteId === id) editingNoteId = null; }
     else if (act === 'note-pin') { const n = state.notes.find(x => x.id === id); if (n) n.pinned = !n.pinned; }
     else if (act === 'recent-note') { editingNoteId = id; showView('notes', 'lab'); return; }
     else if (act === 'onboarding-skip') { state.profile = Object.assign({}, state.profile || {}, { complete: true }); hideOnboarding(); save(); return; }
@@ -2897,7 +2903,7 @@
     else if (act === 'note-edit') { editingNoteId = id; renderView(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     else if (act === 'note-cancel') { editingNoteId = null; renderView(); return; }
     else if (act === 'tutor-chip') { askTutor(el.dataset.q); return; }
-    else if (act === 'exam-del') { state.exams = state.exams.filter(x => x.id !== id); }
+    else if (act === 'exam-del') { C.recordTombstone(state, 'exams', id); state.exams = state.exams.filter(x => x.id !== id); }
     else if (act === 'quiz-quit') { quiz = null; }
     else if (act === 'quiz-answer') {
       if (!quiz || quiz.picked !== null) return;
@@ -2910,7 +2916,7 @@
       else { quiz.idx++; quiz.picked = null; }
     }
     else if (act === 'mistake-toggle') { const m = state.mistakes.find(x => x.id === id); if (m) m.status = m.status === 'open' ? 'reviewed' : 'open'; }
-    else if (act === 'mistake-del') { state.mistakes = state.mistakes.filter(x => x.id !== id); }
+    else if (act === 'mistake-del') { C.recordTombstone(state, 'mistakes', id); state.mistakes = state.mistakes.filter(x => x.id !== id); }
     else if (act === 'card-flip') { if (state.cards.some(c => C.isDue(c))) { flipped = !flipped; renderView(); } return; }
     else if (act === 'card-grade') {
       const i = state.cards.findIndex(c => c.id === id);
@@ -2918,7 +2924,7 @@
       flipped = false;
       toast(el.dataset.grade === 'again' ? '↩ Will see it again in 10 minutes' : el.dataset.grade === 'easy' ? '🔵 Nice — longer gap scheduled' : '🟢 Scheduled at the right spacing');
     }
-    else if (act === 'card-del') { state.cards = state.cards.filter(c => c.id !== id); }
+    else if (act === 'card-del') { C.recordTombstone(state, 'cards', id); state.cards = state.cards.filter(c => c.id !== id); }
     else if (act === 'export') { downloadBackup(); return; }
     else if (act === 'load-demo') {
       if (!confirm('Replace ALL current data with demo data? Export a backup first if needed.')) return;
@@ -3318,6 +3324,12 @@
           state.subjects.push({ id: C.uid(), name: names[i], color: (cat && cat.color) || '#7c6cff', slug });
         }
       });
+      if (subjectsPending) {
+        /* R2: provisional means no false selection — drop untouched default
+           subjects (no catalogue slug, no syllabus units); keep anything with data. */
+        const withUnits = new Set((state.syllabus || []).map(u => u.subjectId));
+        state.subjects = state.subjects.filter(s => s.slug || withUnits.has(s.id));
+      }
       state.user.name = nm;
       state.settings.lang = val(f, 'lang') || state.settings.lang || 'en';
       state.profile = Object.assign({}, state.profile || {}, {

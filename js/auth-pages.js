@@ -252,7 +252,9 @@
     st.subjects = solid.filter(Boolean).map(id => { const c = catOf(id); return { id: C.uid(), name: c ? c.name : id, color: (c && c.color) || '#7c6cff', slug: id }; });
     if (d.generalEnglish) st.subjects.push({ id: C.uid(), name: 'General English', color: '#60a5fa', slug: 'general-english' });
     if (d.commonGeneralTest) st.subjects.push({ id: C.uid(), name: 'Common General Test', color: '#94a3b8', slug: 'common-general-test' });
-    if (!st.subjects.length) st.subjects = C.defaultSubjects();
+    /* R2: provisional/undecided students get NO seeded subjects — never the
+       default science five. enterApp skips ensureDefaultSubjects for
+       subjects_pending/completed registrations (see app.js). */
     st.settings.lang = d.uiLang || 'en';
     st.profile = Object.assign({}, st.profile, {
       firstName: d.firstName, lastName: d.lastName, displayName: display,

@@ -173,6 +173,24 @@ grant usage on schema private to authenticated;
 grant execute on function private.is_group_member(uuid) to authenticated;
 grant execute on function private.is_group_mod(uuid) to authenticated;
 
+-- Grant hygiene (Supabase RLS guidance): new public tables may arrive with default
+-- privileges for anon/authenticated. Revoke, then grant least-privilege per role.
+revoke all on public.groups, public.group_memberships, public.posts, public.comments,
+  public.reactions, public.reports, public.moderation_actions, public.user_blocks,
+  public.academic_subject_selections from anon;
+grant select, insert, update, delete on public.groups to authenticated;
+grant select, insert, update on public.group_memberships to authenticated;
+grant select, insert, update on public.posts to authenticated;
+grant select, insert, update on public.comments to authenticated;
+grant select, insert, delete on public.reactions to authenticated;
+grant select, insert, update on public.reports to authenticated;
+grant select, insert on public.moderation_actions to authenticated;
+grant select, insert, update, delete on public.user_blocks to authenticated;
+grant select, insert, update, delete on public.academic_subject_selections to authenticated;
+revoke all on public.papers from anon, authenticated;
+grant select on public.papers to anon, authenticated;
+grant insert, update, delete on public.papers to authenticated;
+
 alter table public.groups enable row level security;
 alter table public.group_memberships enable row level security;
 alter table public.posts enable row level security;
@@ -196,9 +214,81 @@ create policy "sb groups update owner or admin" on public.groups for update to a
 drop policy if exists "sb memberships read own or mods" on public.group_memberships;
 create policy "sb memberships read own or mods" on public.group_memberships for select to authenticated
   using (user_id = (select auth.uid()) or (select private.is_group_mod(group_id)) or public.is_admin_user());
+-- R1 fix: nobody can self-assign owner/moderator. Self-insert is role='member' only
+-- ('member' for public groups, 'requested' for private groups). Moderators may add
+-- others but never grant 'owner'; ownership transfer is admin/owner-only (trigger below).
 drop policy if exists "sb memberships insert own or mods" on public.group_memberships;
-create policy "sb memberships insert own or mods" on public.group_memberships for insert to authenticated
-  with check (user_id = (select auth.uid()) or (select private.is_group_mod(group_id)));
+create policy "sb memberships insert self" on public.group_memberships for insert to authenticated
+  with check (
+    user_id = (select auth.uid()) and role = 'member' and (
+      (status = 'member' and exists (select 1 from public.groups g where g.id = group_id and g.visibility = 'public'))
+      or (status = 'requested' and exists (select 1 from public.groups g where g.id = group_id and g.visibility = 'private'))
+    ));
+create policy "sb memberships insert by mods" on public.group_memberships for insert to authenticated
+  with check ((select private.is_group_mod(group_id)) and role <> 'owner');
+
+-- Defence in depth: BEFORE triggers enforce role/transition rules even if a policy is loosened.
+create or replace function public.guard_membership_insert()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.role()) = 'service_role' then return new; end if;
+  if new.user_id = (select auth.uid()) then
+    if new.role <> 'member' then raise exception 'cannot self-assign a role' using errcode = '42501'; end if;
+  elsif not ((select private.is_group_mod(new.group_id)) or public.is_admin_user()) then
+    raise exception 'only moderators/owners may add other members' using errcode = '42501';
+  elsif new.role = 'owner' and not (public.is_admin_user() or exists (select 1 from public.groups g where g.id = new.group_id and g.owner_id = (select auth.uid()))) then
+    raise exception 'only the group owner or an admin may grant ownership' using errcode = '42501';
+  end if;
+  return new;
+end $$;
+drop trigger if exists trg_guard_membership_insert on public.group_memberships;
+create trigger trg_guard_membership_insert before insert on public.group_memberships
+  for each row execute function public.guard_membership_insert();
+
+create or replace function public.guard_membership_update()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.role()) = 'service_role' then return new; end if;
+  if public.is_admin_user() or (select private.is_group_mod(new.group_id)) then
+    if new.role = 'owner' and old.role <> 'owner'
+       and not (public.is_admin_user() or exists (select 1 from public.groups g where g.id = new.group_id and g.owner_id = (select auth.uid()))) then
+      raise exception 'only the group owner or an admin may transfer ownership' using errcode = '42501';
+    end if;
+    if old.role = 'owner' and new.role <> 'owner' and not public.is_admin_user()
+       and not exists (select 1 from public.groups g where g.id = new.group_id and g.owner_id = (select auth.uid())) then
+      raise exception 'the owner role can only be changed by an admin or the owner' using errcode = '42501';
+    end if;
+    return new;
+  end if;
+  -- Ordinary member self-service: role and identity immutable; status may only move to 'left'.
+  if new.user_id = old.user_id and new.user_id = (select auth.uid()) then
+    if new.role <> old.role or new.group_id <> old.group_id then
+      raise exception 'members cannot change their role' using errcode = '42501';
+    end if;
+    if new.status <> old.status and new.status <> 'left' then
+      raise exception 'members may only leave (status=left)' using errcode = '42501';
+    end if;
+    return new;
+  end if;
+  raise exception 'not authorised to update this membership' using errcode = '42501';
+end $$;
+drop trigger if exists trg_guard_membership_update on public.group_memberships;
+create trigger trg_guard_membership_update before update on public.group_memberships
+  for each row execute function public.guard_membership_update();
+
+-- R1 fix: creating a group also creates the owner's membership row, so
+-- is_group_member(owner) is true and the owner can post in their own group.
+create or replace function public.create_owner_membership()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.group_memberships (group_id, user_id, role, status)
+  values (new.id, new.owner_id, 'owner', 'member')
+  on conflict (group_id, user_id) do nothing;
+  return new;
+end $$;
+drop trigger if exists trg_create_owner_membership on public.groups;
+create trigger trg_create_owner_membership after insert on public.groups
+  for each row execute function public.create_owner_membership();
 drop policy if exists "sb memberships update own or mods" on public.group_memberships;
 create policy "sb memberships update own or mods" on public.group_memberships for update to authenticated
   using (user_id = (select auth.uid()) or (select private.is_group_mod(group_id)))
@@ -210,10 +300,15 @@ create policy "sb posts read member" on public.posts for select to authenticated
 drop policy if exists "sb posts insert member" on public.posts;
 create policy "sb posts insert member" on public.posts for insert to authenticated
   with check (author_id = (select auth.uid()) and (select private.is_group_member(group_id)));
+-- R1 fix: authors may edit their own visible posts only (cannot resurrect a
+-- moderator-removed post); moderators/admins may set any status.
 drop policy if exists "sb posts update author or mod" on public.posts;
-create policy "sb posts update author or mod" on public.posts for update to authenticated
-  using (author_id = (select auth.uid()) or (select private.is_group_mod(group_id)) or public.is_admin_user())
-  with check (author_id = (select auth.uid()) or (select private.is_group_mod(group_id)) or public.is_admin_user());
+create policy "sb posts update author" on public.posts for update to authenticated
+  using (author_id = (select auth.uid()) and status = 'visible')
+  with check (author_id = (select auth.uid()) and status = 'visible');
+create policy "sb posts update mod or admin" on public.posts for update to authenticated
+  using ((select private.is_group_mod(group_id)) or public.is_admin_user())
+  with check ((select private.is_group_mod(group_id)) or public.is_admin_user());
 
 drop policy if exists "sb comments read member" on public.comments;
 create policy "sb comments read member" on public.comments for select to authenticated
@@ -222,14 +317,22 @@ drop policy if exists "sb comments insert member" on public.comments;
 create policy "sb comments insert member" on public.comments for insert to authenticated
   with check (author_id = (select auth.uid()) and exists (select 1 from public.posts p where p.id = post_id and (select private.is_group_member(p.group_id))));
 
+-- R1 fix: reactions are per-operation. Members may read counts, insert/delete
+-- only their OWN reaction; nobody may update or delete another user's reaction.
 drop policy if exists "sb reactions own toggle read member" on public.reactions;
-create policy "sb reactions own toggle read member" on public.reactions for all to authenticated
-  using ((select private.is_group_member((select group_id from public.posts where id = post_id))))
-  with check (user_id = (select auth.uid()));
+create policy "sb reactions read member" on public.reactions for select to authenticated
+  using ((select private.is_group_member((select group_id from public.posts where id = post_id))));
+create policy "sb reactions insert own" on public.reactions for insert to authenticated
+  with check (user_id = (select auth.uid()) and (select private.is_group_member((select group_id from public.posts where id = post_id))));
+create policy "sb reactions delete own" on public.reactions for delete to authenticated
+  using (user_id = (select auth.uid()) and (select private.is_group_member((select group_id from public.posts where id = post_id))));
+-- (no UPDATE policy: reactions are immutable toggles, insert/delete only)
 
 drop policy if exists "sb reports insert own read queue" on public.reports;
+-- R1 fix: reporters can only create reports in the initial 'open' state;
+-- 'actioned'/'dismissed' are moderator-only outcomes (reports update policy below).
 create policy "sb reports insert own read queue" on public.reports for insert to authenticated
-  with check (reporter_id = (select auth.uid()));
+  with check (reporter_id = (select auth.uid()) and status = 'open');
 create policy "sb reports read own or mods" on public.reports for select to authenticated
   using (reporter_id = (select auth.uid()) or public.is_admin_user() or (group_id is not null and (select private.is_group_mod(group_id))));
 drop policy if exists "sb reports update mods" on public.reports;

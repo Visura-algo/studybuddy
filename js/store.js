@@ -52,7 +52,7 @@
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       dailyChallenges: {}, revisionProgress: {}, revisionHistory: [],
-      xp: { total: 0, transactions: [] }, achievements: {}, pet: null, savedResources: [],
+      xp: { total: 0, transactions: [] }, achievements: {}, pet: null, savedResources: [], tombstones: {},
       lastSyncedAt: null
     };
   }
@@ -593,6 +593,7 @@
     if (!('pet' in state)) state.pet = null;
     if (!state.officialProgress || typeof state.officialProgress !== 'object') state.officialProgress = {};
     if (!Array.isArray(state.savedResources)) state.savedResources = [];
+    if (!state.tombstones || typeof state.tombstones !== 'object') state.tombstones = {};
     /* Academic profile defaults (additive; existing profiles keep their values). */
     if (!state.profile || typeof state.profile !== 'object') state.profile = { level: '', subjects: [], complete: false };
     const profDefaults = { grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started' };
@@ -1188,7 +1189,46 @@
     if (!local.pet && remote.pet) out.pet = remote.pet;
     else if (local.pet && remote.pet) out.pet = later(local.pet.updatedAt || '', remote.pet.updatedAt || '') ? remote.pet : local.pet;
     else out.pet = local.pet || null;
+    /* Tombstones (Phase R3): deletions recorded per collection survive merges,
+       so a stale device cannot resurrect deleted records. Additive/back-compatible:
+       states without tombstones behave exactly as before. Later deletion wins. */
+    const tomb = {};
+    [remote.tombstones, local.tombstones].forEach(src => {
+      Object.entries(src || {}).forEach(([coll, ids]) => {
+        tomb[coll] = tomb[coll] || {};
+        Object.entries(ids || {}).forEach(([rid, at]) => {
+          if (!tomb[coll][rid] || at > tomb[coll][rid]) tomb[coll][rid] = at;
+        });
+      });
+    });
+    out.tombstones = tomb;
+    const notDeleted = (coll, arr) => (arr || []).filter(x => x && x.id && !(tomb[coll] || {})[x.id]);
+    ['tasks', 'notes', 'cards', 'exams', 'mistakes', 'sessions', 'quizResults'].forEach(k => { out[k] = notDeleted(k, out[k]); });
+    out.syllabus = (out.syllabus || [])
+      .filter(u => !(tomb.syllabus || {})[u.id])
+      .map(u => Object.assign({}, u, { topics: (u.topics || []).filter(tp => !(tomb.topics || {})[tp.id]) }));
+    /* Saved resources: union by key, later savedAt wins; a removal tombstone
+       newer than the save wins over a stale copy. */
+    const savedMap = new Map();
+    [remote.savedResources, local.savedResources].forEach(arr => (arr || []).forEach(x => {
+      if (!x || !x.key) return;
+      const ex = savedMap.get(x.key);
+      if (!ex || (x.savedAt || '') >= (ex.savedAt || '')) savedMap.set(x.key, x);
+    }));
+    out.savedResources = [...savedMap.values()].filter(x => {
+      const delAt = (tomb.savedResources || {})[x.key];
+      return !delAt || delAt < (x.savedAt || '');
+    });
     return out;
+  }
+
+  /* Record a deletion tombstone (Phase R3). `at` injectable for tests. */
+  function recordTombstone(state, collection, id, at) {
+    if (!state || !collection || !id) return false;
+    if (!state.tombstones || typeof state.tombstones !== 'object') state.tombstones = {};
+    if (!state.tombstones[collection] || typeof state.tombstones[collection] !== 'object') state.tombstones[collection] = {};
+    state.tombstones[collection][id] = at || new Date().toISOString();
+    return true;
   }
 
   /* ---------------- Cloud-read safety (Phase C0) ----------------
@@ -1235,7 +1275,8 @@
     if (!state || !item || !item.key) return false;
     if (!Array.isArray(state.savedResources)) state.savedResources = [];
     const i = state.savedResources.findIndex(x => x.key === item.key);
-    if (i >= 0) { state.savedResources.splice(i, 1); return false; }
+    if (i >= 0) { state.savedResources.splice(i, 1); recordTombstone(state, 'savedResources', item.key); return false; }
+    if (state.tombstones && state.tombstones.savedResources) delete state.tombstones.savedResources[item.key];
     state.savedResources.push(Object.assign({}, item));
     return true;
   }
@@ -1260,5 +1301,5 @@
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject,
-           toggleSavedResource, isSavedResource };
+           toggleSavedResource, isSavedResource, recordTombstone };
 });

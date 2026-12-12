@@ -71,3 +71,14 @@
 ## Commits (local only)
 See `git log studybuddy-upgrade` — academic core, app upgrade, auth pages, docs.
 Nothing was pushed, merged or deployed.
+
+---
+
+# Addendum — Pre-release remediation R1–R3 (2026-12-12, local only)
+
+Source of truth: `PRE_RELEASE_AUDIT.md` (P0/P1 findings).
+- **R1 (Community migration):** membership INSERT split (self = member/requested only; mods cannot grant owner) + BEFORE INSERT/UPDATE guard triggers (role immutability for non-mods; self-service limited to leaving) + owner membership auto-created by AFTER INSERT trigger on groups + reactions split into read/insert-own/delete-own (no UPDATE policy) + reports INSERT forced `status='open'` + least-privilege GRANT/REVOKE hardening. pgTAP suite written at `supabase/tests/community_rls_test.sql` (23 assertions: anon deny, outsider deny, self-promotion deny, private invisibility, like/report rules, moderator actions) — **NOT EXECUTED**: no Supabase CLI/Docker/psql/pgTAP available in this environment (verified). Server-side verification therefore remains outstanding; Community stays disabled for real students.
+- **R2 (Academic registration):** provisional A/L students no longer receive default subjects — `buildState` in `js/auth-pages.js` no longer falls back to `defaultSubjects()`, `enterApp` skips `ensureDefaultSubjects` for `completed`/`subjects_pending` registrations, onboarding provisional strips untouched default subjects. Browser-verified: provisional review shows “Not decided yet (provisional)”, draft has no password, and a `subjects_pending` profile keeps 0 subjects across reload. Final register submit still not executed against live Supabase.
+- **R3 (Data integrity):** deletion tombstones in the state document (`state.tombstones`, recorded by task/note/card/exam/mistake/unit/topic delete handlers and saved-resource removal; union-merged with later-deletion-wins and applied in `mergeCloudStates`), and `savedResources` union-by-key merge (later `savedAt` wins; removal tombstone beats stale copies, re-save beats older tombstone). Backward compatible: legacy states without either field merge unchanged (tested). Residual: pre-fix clients don't write tombstones, so cross-version resurrection remains possible until all clients update; server version/CAS still future work.
+- **Tests:** upgrade 11/11 (incl. tombstone non-resurrection, saved-resource cross-device merge, legacy compat), core 33/33, cloud-read safety 13/13, tutor 1000/1000, syntax pass. Browser: provisional flow, task deletion tombstone persisted across reload, subjects_pending guard — 0 console errors.
+- **Not pushed/merged/deployed; no migration applied anywhere.**
