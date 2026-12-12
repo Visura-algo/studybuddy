@@ -31,6 +31,10 @@
   const SB_CFG = window.SB_CONFIG || {};
   const SB_RECOVERY = location.hash.includes('type=recovery'); // capture before supabase-js parses/clears the URL
   let cloud = null, cloudUser = null, cloudTimer = null, suppressCloud = false;
+  /* Phase C0: cloud writes stay blocked until the initial read conclusively
+     resolves ('data' or confirmed 'empty'); 'error' = degraded, never empty. */
+  let cloudSyncState = { ready: false, verifiedEmpty: false, degraded: false };
+  let cloudSessionSeq = 0; // bumped on login/logout; stale async responses are discarded
   try {
     if (SB_CFG.supabaseUrl && SB_CFG.supabaseAnonKey && window.supabase) {
       cloud = window.supabase.createClient(SB_CFG.supabaseUrl, SB_CFG.supabaseAnonKey);
@@ -49,8 +53,16 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCloudSave(); });
   window.addEventListener('pagehide', () => flushCloudSave());
   let baseSyncedAt = null, pushRetries = 0;
-  async function pushCloudState() {
+  async function doPushCloudState() {
     if (!cloud || !cloudUser || !state) return;
+    if (!C.canPushCloud(cloudSyncState)) {
+      /* Initial cloud read inconclusive: pushing now could overwrite unseen
+         cloud progress with stale local state. Local saves already happened
+         synchronously in save(); retry resolution runs in the background. */
+      const el = $('#syncStatus');
+      if (el) el.textContent = '⚠ Waiting for a safe cloud check before syncing — progress is saved on this device meanwhile.';
+      return;
+    }
     try {
       // Conflict check: if the server row changed since we loaded it (another
       // device/session saved meanwhile), merge per-collection instead of
@@ -85,12 +97,47 @@
       }
     }
   }
+  /* Single-flight (Phase C0): save/debounce/flush/retry can never run two
+     pushes concurrently against interleaved snapshots. */
+  const pushCloudState = C.singleFlight(doPushCloudState);
+  /* Tri-state fetch (Phase C0): 'data' | confirmed 'empty' | inconclusive 'error'.
+     maybeSingle: data=null + error=null means genuinely no row. A row without
+     state, any PostgREST error, or an exception is inconclusive — never 'empty'. */
   async function fetchCloudState(user) {
     try {
       const { data, error } = await cloud.from('study_state').select('updated_at,state').eq('user_id', user.id).maybeSingle();
-      if (!error && data && data.state) return data; // {updated_at, state}
-    } catch (e) { /* fall back to local cache */ }
-    return null;
+      if (error) return { status: 'error', error };
+      if (data && data.state) return { status: 'data', row: data };
+      if (data) return { status: 'error', error: new Error('Malformed cloud state row') };
+      return { status: 'empty' };
+    } catch (e) { return { status: 'error', error: e }; }
+  }
+  function setSyncStatusDegraded() {
+    const el = $('#syncStatus');
+    if (el) el.textContent = '⚠ Could not verify cloud data yet — syncing paused, progress saved on this device. Retrying…';
+  }
+  /* After a degraded (inconclusive) initial read: keep retrying the read only —
+     never push — until it conclusively resolves, then merge and unblock. */
+  function scheduleInitialCloudRetry(token) {
+    setTimeout(async () => {
+      if (C.isStaleCloudResponse(token, { seq: cloudSessionSeq, userId: cloudUser && cloudUser.id }) || !cloudUser || !state) return;
+      const res = await fetchCloudState(cloudUser);
+      if (C.isStaleCloudResponse(token, { seq: cloudSessionSeq, userId: cloudUser && cloudUser.id })) return;
+      if (res.status === 'error') { setSyncStatusDegraded(); scheduleInitialCloudRetry(token); return; }
+      const resolved = C.resolveInitialCloudState({
+        fetchStatus: res.status,
+        remoteState: res.row ? res.row.state : null,
+        remoteUpdatedAt: res.row ? res.row.updated_at : null,
+        localState: state, blankState: state
+      });
+      state = resolved.initial;
+      baseSyncedAt = resolved.baseSyncedAt;
+      cloudSyncState = { ready: resolved.ready, verifiedEmpty: resolved.verifiedEmpty, degraded: resolved.degraded };
+      C.ensureLearningState(state); // merged state may predate learning fields (mirrors enterApp)
+      suppressCloud = true; save(); suppressCloud = false;
+      toast('☁️ Cloud check complete — syncing resumed safely.');
+      pushCloudState();
+    }, 5000);
   }
   async function fetchProfileStatus(userId) {
     try { const { data } = await cloud.from('profiles').select('status').eq('id', userId).maybeSingle(); return data && data.status; } catch (e) { return null; }
@@ -125,18 +172,26 @@
       setTimeout(() => toast('🚫 This account is suspended. Please contact support.'), 300);
       return false;
     }
+    const token = { seq: ++cloudSessionSeq, userId: user.id };
     cloudUser = user;
+    cloudSyncState = { ready: false, verifiedEmpty: false, degraded: false }; // blocked until conclusive read
     const email = user.email;
     const name = (user.user_metadata && user.user_metadata.full_name) || fallbackName || email.split('@')[0];
-    const remoteRow = await fetchCloudState(user);
-    const remote = remoteRow ? remoteRow.state : null;
-    baseSyncedAt = remoteRow ? remoteRow.updated_at : null;
-    const localCached = loadState(email);
-    const initial = remote
-      ? (localCached ? C.mergeCloudStates(localCached, remote) : remote)
-      : (localCached || C.blankState({ name, email }));
+    const res = await fetchCloudState(user);
+    if (C.isStaleCloudResponse(token, { seq: cloudSessionSeq, userId: cloudUser && cloudUser.id })) return false; // account switched/logged out mid-request: discard
+    const resolved = C.resolveInitialCloudState({
+      fetchStatus: res.status,
+      remoteState: res.row ? res.row.state : null,
+      remoteUpdatedAt: res.row ? res.row.updated_at : null,
+      localState: loadState(email),
+      blankState: C.blankState({ name, email })
+    });
+    baseSyncedAt = resolved.baseSyncedAt;
+    cloudSyncState = { ready: resolved.ready, verifiedEmpty: resolved.verifiedEmpty, degraded: resolved.degraded };
+    const initial = resolved.initial;
     initial.user = { name: (initial.user && initial.user.name && initial.user.name !== 'Student') ? initial.user.name : name, email };
     enterApp(email, initial);
+    if (cloudSyncState.degraded) { setSyncStatusDegraded(); scheduleInitialCloudRetry(token); }
     syncServerXp().then(() => { if (state) { save(); if (['dashboard', 'daily', 'pet'].includes(view)) renderView(); } });
     loadServerDaily().then(() => syncPendingDaily());
     syncProfile(user);
@@ -417,7 +472,7 @@
   }
   async function logout() {
     try { const b = sbBridge(); if (b) await b.clearSnapshot(); } catch (e) {} // widgets must not show the previous student
-    if (cloud && cloudUser) { try { await flushCloudSave(); } catch (e) {} cloud.auth.signOut().catch(() => {}); cloudUser = null; }
+    if (cloud && cloudUser) { try { await flushCloudSave(); } catch (e) {} cloudSessionSeq++; cloudSyncState = { ready: false, verifiedEmpty: false, degraded: false }; cloud.auth.signOut().catch(() => {}); cloudUser = null; }
     localStorage.removeItem(SES_KEY);
     state = null; chat = []; quiz = null;
     $('#app').classList.add('hidden'); $('#authScreen').classList.remove('hidden');

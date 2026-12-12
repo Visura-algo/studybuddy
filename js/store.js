@@ -1134,6 +1134,42 @@
     return out;
   }
 
+  /* ---------------- Cloud-read safety (Phase C0) ----------------
+     Tri-state initial fetch: 'data' (record exists) | 'empty' (confirmed no
+     record) | 'error' (inconclusive: network/timeout/auth/permission/server/
+     malformed). An error must NEVER be treated as empty: cloud writes stay
+     blocked (ready:false) until a conclusive read resolves the account. */
+  function resolveInitialCloudState(opts) {
+    const o = opts || {};
+    if (o.fetchStatus === 'data' && o.remoteState) {
+      return {
+        initial: o.localState ? mergeCloudStates(o.localState, o.remoteState) : o.remoteState,
+        baseSyncedAt: o.remoteUpdatedAt || null, ready: true, verifiedEmpty: false, degraded: false
+      };
+    }
+    if (o.fetchStatus === 'empty') {
+      return { initial: o.localState || o.blankState, baseSyncedAt: null, ready: true, verifiedEmpty: true, degraded: false };
+    }
+    return { initial: o.localState || o.blankState, baseSyncedAt: null, ready: false, verifiedEmpty: false, degraded: true };
+  }
+  const canPushCloud = sync => !!(sync && sync.ready);
+  /* A captured response is stale if the account session changed since it was requested. */
+  function isStaleCloudResponse(captured, current) {
+    return !captured || !current || captured.seq !== current.seq || captured.userId !== current.userId;
+  }
+  /* Single-flight: concurrent calls share the in-flight promise; no parallel executions. */
+  function singleFlight(fn) {
+    let inFlight = null;
+    return function () {
+      if (inFlight) return inFlight;
+      const args = arguments;
+      inFlight = (async () => fn.apply(null, args))();
+      const clear = () => { inFlight = null; };
+      inFlight.then(clear, clear);
+      return inFlight;
+    };
+  }
+
   /* ---------------- Export / import ---------------- */
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
@@ -1150,5 +1186,6 @@
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates };
+           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
+           resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight };
 });
