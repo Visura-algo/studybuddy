@@ -48,7 +48,7 @@
       version: 1,
       user: user || null,
       settings: { theme: 'cosmic', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' }, widgetHideQuestions: true },
-      profile: { level: '', subjects: [], complete: false },
+      profile: { level: '', grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjects: [], subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started', complete: false },
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       dailyChallenges: {}, revisionProgress: {}, revisionHistory: [],
@@ -592,7 +592,63 @@
     if (!state.achievements || typeof state.achievements !== 'object') state.achievements = {};
     if (!('pet' in state)) state.pet = null;
     if (!state.officialProgress || typeof state.officialProgress !== 'object') state.officialProgress = {};
+    /* Academic profile defaults (additive; existing profiles keep their values). */
+    if (!state.profile || typeof state.profile !== 'object') state.profile = { level: '', subjects: [], complete: false };
+    const profDefaults = { grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started' };
+    Object.keys(profDefaults).forEach(k => { if (!(k in state.profile)) state.profile[k] = profDefaults[k]; });
+    if (!Array.isArray(state.profile.subjects)) state.profile.subjects = [];
     return state;
+  }
+
+  /* ---------------- Academic rules (Phase C/D) ----------------
+     Verified: O/L grades 9-11; A/L grades 12-13; A/L = exactly three distinct
+     ordered main subjects, General English / Common General Test separate.
+     Official per-stream combination matrix (Circular 2016/13 Annex 01) is NOT
+     encoded here — unverified rules must never be presented as official. */
+  function normalizeLevel(level) {
+    const v = String(level || '').trim().toUpperCase().replace(/\s/g, '');
+    if (v === 'OL' || v === 'O/L' || v === 'ORDINARYLEVEL') return 'O/L';
+    if (v === 'AL' || v === 'A/L' || v === 'ADVANCEDLEVEL') return 'A/L';
+    return '';
+  }
+  function gradesForLevel(level) {
+    const l = normalizeLevel(level);
+    if (l === 'O/L') return [9, 10, 11];
+    if (l === 'A/L') return [12, 13];
+    return [9, 10, 11, 12, 13]; // level undecided: offer all, validated on selection
+  }
+  function isValidGradeForLevel(level, grade) {
+    const l = normalizeLevel(level);
+    const g = parseInt(grade, 10);
+    if (!l || isNaN(g)) return false;
+    return gradesForLevel(l).includes(g);
+  }
+  /* sel: array of catalogue ids in order. Provisional (undecided) is handled by
+     the caller via profile.subjectsPending, not as a valid final selection. */
+  function validateMainSubjectSelection(sel, level) {
+    const errors = [];
+    const ids = Array.isArray(sel) ? sel.map(x => String(x || '').trim()) : [];
+    if (normalizeLevel(level) !== 'A/L') return { ok: true, errors };
+    if (ids.length !== 3 || ids.some(x => !x)) errors.push('exactly-three');
+    if (new Set(ids).size !== ids.length) errors.push('distinct');
+    if (ids.includes('general-english') || ids.includes('common-general-test')) errors.push('general-not-main');
+    return { ok: errors.length === 0, errors };
+  }
+  /* Archive a personal subject: progress/syllabus/records are preserved, the
+     subject is deselected + flagged archived (never deleted). */
+  function archiveSubject(state, subjectId) {
+    if (!state || !Array.isArray(state.subjects)) return false;
+    const s = state.subjects.find(x => x.id === subjectId);
+    if (!s) return false;
+    s.deselected = true; s.archived = true;
+    return true;
+  }
+  function restoreSubject(state, subjectId) {
+    if (!state || !Array.isArray(state.subjects)) return false;
+    const s = state.subjects.find(x => x.id === subjectId);
+    if (!s) return false;
+    delete s.deselected; delete s.archived;
+    return true;
   }
   function xpForLevel(level) {
     level = Math.max(1, Math.floor(level || 1));
@@ -1187,5 +1243,6 @@
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
-           resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight };
+           resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
+           normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject };
 });
