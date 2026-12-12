@@ -52,7 +52,7 @@
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       dailyChallenges: {}, revisionProgress: {}, revisionHistory: [],
-      xp: { total: 0, transactions: [] }, achievements: {}, pet: null,
+      xp: { total: 0, transactions: [] }, achievements: {}, pet: null, savedResources: [],
       lastSyncedAt: null
     };
   }
@@ -592,6 +592,7 @@
     if (!state.achievements || typeof state.achievements !== 'object') state.achievements = {};
     if (!('pet' in state)) state.pet = null;
     if (!state.officialProgress || typeof state.officialProgress !== 'object') state.officialProgress = {};
+    if (!Array.isArray(state.savedResources)) state.savedResources = [];
     /* Academic profile defaults (additive; existing profiles keep their values). */
     if (!state.profile || typeof state.profile !== 'object') state.profile = { level: '', subjects: [], complete: false };
     const profDefaults = { grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started' };
@@ -1226,6 +1227,20 @@
     };
   }
 
+  /* Saved library resources (Phase: Library). Stored inside the existing
+     state document, so they persist locally and sync via study_state like
+     everything else. Item: {key:'textbook:<id>'|'document:<id>', kind, id,
+     title, subject, file, sourceUrl, savedAt}. */
+  function toggleSavedResource(state, item) {
+    if (!state || !item || !item.key) return false;
+    if (!Array.isArray(state.savedResources)) state.savedResources = [];
+    const i = state.savedResources.findIndex(x => x.key === item.key);
+    if (i >= 0) { state.savedResources.splice(i, 1); return false; }
+    state.savedResources.push(Object.assign({}, item));
+    return true;
+  }
+  const isSavedResource = (state, key) => !!(state && Array.isArray(state.savedResources) && state.savedResources.some(x => x.key === key));
+
   /* ---------------- Export / import ---------------- */
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
@@ -1244,5 +1259,6 @@
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
-           normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject };
+           normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject,
+           toggleSavedResource, isSavedResource };
 });

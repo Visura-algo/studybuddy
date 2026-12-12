@@ -223,6 +223,7 @@
       { view: 'study', focus: '', icon: 'book-open', fb: '📚', key: 'areaStudy' },
       { view: 'planner', focus: '', icon: 'calendar', fb: '🗓️', key: 'areaPlanner', badge: 'overdue' },
       { view: 'revisionHub', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'areaRevision', badge: 'revision' },
+      { view: 'library', focus: '', icon: 'library', fb: '📚', key: 'navLibrary' },
       { view: 'papers', focus: '', icon: 'file-text', fb: '📄', key: 'navPapers' },
       { view: 'community', focus: '', icon: 'users', fb: '👥', key: 'navCommunity' },
       { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'askAi' },
@@ -230,10 +231,10 @@
   ];
   const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
   /* Which area highlights while a sub-view is open (routes themselves unchanged). */
-  const VIEW_AREA = { curriculum: 'study', syllabus: 'study', syllabusLibrary: 'study', textbooks: 'study', notes: 'study',
+  const VIEW_AREA = { curriculum: 'study', syllabus: 'study', syllabusLibrary: 'study', notes: 'study',
     tasks: 'planner', exams: 'planner', focus: 'planner',
     revision: 'revisionHub', daily: 'revisionHub', mistakes: 'revisionHub',
-    analytics: 'progress', achievements: 'progress', pet: 'progress', settings: 'progress', papers: 'papers', community: 'community' };
+    analytics: 'progress', achievements: 'progress', pet: 'progress', settings: 'progress', papers: 'papers', community: 'community', library: 'library', saved: 'library', textbooks: 'library' };
   const t = k => window.sbT(k, state ? state.settings.lang : 'en');
   const subj = id => (state.subjects.find(s => s.id === id) || {}).name || '—';
   const subjColor = id => (state.subjects.find(s => s.id === id) || {}).color || '#7c6cff';
@@ -700,7 +701,7 @@
     $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.map(itemHtml).join('')).join('');
     /* Mobile: 4 primary slots + More sheet (Paper Hub, Community, AI Tutor,
        Progress, Profile & Settings) — five slots total, per spec §4.2. */
-    const moreViews = ['papers', 'community', 'tutor', 'progress'];
+    const moreViews = ['library', 'papers', 'community', 'tutor', 'progress'];
     const moreActive = moreViews.includes(view) || VIEW_AREA[view] === 'progress' && view === 'settings';
     $('#mobileNav').innerHTML = NAV_ITEMS.slice(0, 4).map(itemHtml).join('')
       + `<button type="button" class="nav-link ${moreActive ? 'active' : ''}" data-action="more-toggle" aria-haspopup="true"><span class="nav-ico"><i data-lucide="menu">⋯</i></span><span class="nav-label">${esc(t('more'))}</span></button>`;
@@ -737,6 +738,8 @@
     if (view === 'planner') titleKey = 'areaPlanner';
     if (view === 'revisionHub') titleKey = 'areaRevision';
     if (view === 'progress') titleKey = 'areaProgress';
+    if (view === 'library') titleKey = 'navLibrary';
+    if (view === 'saved') titleKey = 'librarySaved';
     if (view === 'papers') titleKey = 'navPapers';
     if (view === 'community') titleKey = 'navCommunity';
     $('#viewTitle').textContent = view === 'dashboard'
@@ -777,7 +780,7 @@
   }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements, study: vStudyHub, planner: vPlannerHub, revisionHub: vRevisionHub, progress: vProgressHub, papers: vPapers, community: vCommunity };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements, study: vStudyHub, planner: vPlannerHub, revisionHub: vRevisionHub, progress: vProgressHub, papers: vPapers, community: vCommunity, library: vLibrary, saved: vSaved };
     root.innerHTML = (renders[view] || vDashboard)();
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     if (view === 'curriculum') loadHubDocs();
@@ -1065,8 +1068,8 @@
     let paperFilter = { q: '', level: '', lang: '', kind: '' };
     function paperItems() {
       const books = (window.SB_Textbooks && SB_Textbooks.books) || [];
-      const docs = syllabusDocs().map(d => ({ kind: 'Official syllabus', title: d.standard || d.subject, subject: d.subject, levelKey: d.levelKey || '', level: d.level || '', lang: d.language || '', year: ((d.version || '').match(/\d{4}/) || [''])[0], source: d.sourceName || 'National Institute of Education (NIE), Sri Lanka', sourceUrl: d.sourceUrl || '', file: d.file || '', pages: d.pages || 0, verified: d.lastVerified || '' }));
-      const tb = books.map(b => ({ kind: b.kind || 'Resource book', title: b.title, subject: b.subject, levelKey: b.level || '', level: b.levelLabel || b.level || '', lang: b.language || '', year: String(b.year || ''), source: b.publisher || b.author || '', sourceUrl: b.sourceUrl || '', file: b.file || '', pages: b.pages || 0, verified: '' }));
+      const docs = syllabusDocs().map(d => ({ id: d.id, kind: 'Official syllabus', title: d.standard || d.subject, subject: d.subject, levelKey: d.levelKey || '', level: d.level || '', lang: d.language || '', year: ((d.version || '').match(/\d{4}/) || [''])[0], source: d.sourceName || 'National Institute of Education (NIE), Sri Lanka', sourceUrl: d.sourceUrl || '', file: d.file || '', pages: d.pages || 0, verified: d.lastVerified || '' }));
+      const tb = books.map(b => ({ id: b.id, kind: b.kind || 'Resource book', title: b.title, subject: b.subject, levelKey: b.level || '', level: b.levelLabel || b.level || '', lang: b.language || '', year: String(b.year || ''), source: b.publisher || b.author || '', sourceUrl: b.sourceUrl || '', file: b.file || '', pages: b.pages || 0, verified: '' }));
       // Default to the student's level once (profile-aware, never mixes catalogues silently).
       return [...docs, ...tb];
     }
@@ -1102,6 +1105,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${d.file ? `<a class="btn btn-primary btn-sm" href="${esc(d.file)}" target="_blank" rel="noopener">Open document</a>` : ''}
           ${d.sourceUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>` : ''}
+          ${d.id ? saveBtnHtml('document:' + d.id, 'document', d.id, d.title, d.subject, d.file, d.sourceUrl) : ''}
         </div></div>`).join('')}</div>`
         : `<section class="panel"><p class="empty">🔍 ${esc(t('papersEmpty'))}<br><a href="https://doenets.lk" target="_blank" rel="noopener">${esc(t('papersDoeLink'))} ↗</a></p></section>`}
       <section class="panel">
@@ -1194,6 +1198,42 @@
             <label>${esc(t('communityVisibility'))}<select name="visibility"><option value="public">Public</option><option value="private">Private</option></select></label>
             <button class="btn btn-primary" type="submit">+ ${esc(t('communityCreate'))}</button>
           </form></section>`;
+    }
+
+    /* ---------- Library: three simple doors to existing functionality ---------- */
+    const saveBtnHtml = (key, kind, rid, title, subject, file, sourceUrl) => {
+      const saved = C.isSavedResource(state, key);
+      return `<button type="button" class="btn ${saved ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="save-resource" data-key="${esc(key)}" data-kind="${esc(kind)}" data-rid="${esc(rid)}" data-title="${esc(title)}" data-subject="${esc(subject || '')}" data-file="${esc(file || '')}" data-source="${esc(sourceUrl || '')}">${saved ? '🔖 ' + esc(t('saved')) : '🔖 ' + esc(t('saveResource'))}</button>`;
+    };
+    function vLibrary() {
+      const savedCount = (state.savedResources || []).length;
+      const card = (view, focus, icon, fb, titleKey, subKey, badge) => `<button type="button" class="hub-link library-card" data-nav="${view}" data-focus="${focus || ''}">
+        <span class="q-ico"><i data-lucide="${icon}">${fb}</i></span>
+        <span class="grow"><b>${esc(t(titleKey))}</b><small>${esc(t(subKey))}</small></span>
+        ${badge != null ? `<span class="count" style="position:static">${badge}</span>` : ''}<span class="ov-chev">›</span></button>`;
+      return `<section class="panel library-head"><h3>📚 ${esc(t('navLibrary'))}</h3><p class="sub" style="margin-bottom:0">${esc(t('librarySub'))}</p></section>
+      <div class="library-cards">
+        ${card('textbooks', '', 'book-open', '📖', 'textbookLibrary', 'libraryTextbooksSub')}
+        ${card('notes', 'list', 'notebook-text', '📝', 'libraryMaterials', 'libraryMaterialsSub')}
+        ${card('saved', '', 'bookmark', '🔖', 'librarySaved', 'librarySavedSub', savedCount || null)}
+      </div>`;
+    }
+    function vSaved() {
+      const items = state.savedResources || [];
+      if (!items.length) return `<section class="panel"><h3>🔖 ${esc(t('librarySaved'))}</h3>
+        <p class="empty">${esc(t('savedEmpty'))}</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" data-nav="textbooks">📖 ${esc(t('textbookLibrary'))}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-nav="papers">📄 ${esc(t('navPapers'))}</button>
+        </div></section>`;
+      return `<section class="panel"><h3>🔖 ${esc(t('librarySaved'))}</h3><p class="sub">${items.length} ${esc(t('savedCountLabel'))}</p></section>
+      ${items.slice().reverse().map(it => `<div class="item">
+        <span class="q-ico" style="font-size:1.3rem">${it.kind === 'textbook' ? '📖' : '📄'}</span>
+        <div class="grow"><span class="title">${esc(it.title)}</span><small>${esc(it.subject || '')}${it.subject ? ' · ' : ''}${esc(it.kind === 'textbook' ? t('textbookLibrary') : t('navPapers'))}</small></div>
+        ${it.file ? `<a class="btn btn-primary btn-sm" href="${esc(it.file)}" target="_blank" rel="noopener">Open</a>` : ''}
+        ${it.sourceUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''}
+        <button type="button" class="icon-btn" data-action="save-resource" data-key="${esc(it.key)}" data-kind="${esc(it.kind)}" data-rid="${esc(it.id)}" data-title="${esc(it.title)}" data-subject="${esc(it.subject || '')}" data-file="${esc(it.file || '')}" data-source="${esc(it.sourceUrl || '')}">${esc(t('removeSaved'))}</button>
+      </div>`).join('')}`;
     }
 
     function vDashboard() {
@@ -1336,6 +1376,7 @@
       <button type="button" data-nav="study"><i data-lucide="book-open">📚</i>${esc(t('areaStudy'))}</button>
       <button type="button" data-nav="planner"><i data-lucide="calendar">🗓️</i>${esc(t('areaPlanner'))}</button>
       <button type="button" data-nav="revisionHub"><i data-lucide="refresh-ccw">🔁</i>${esc(t('areaRevision'))}</button>
+      <button type="button" data-nav="library"><i data-lucide="library">📚</i>${esc(t('navLibrary'))}</button>
       <button type="button" data-nav="papers"><i data-lucide="file-text">📄</i>${esc(t('navPapers'))}</button>
       <button type="button" data-nav="community"><i data-lucide="users">👥</i>${esc(t('navCommunity'))}</button>
       <button type="button" data-nav="tutor"><i data-lucide="bot">🤖</i>${esc(t('askAi'))}</button>
@@ -2124,7 +2165,8 @@
           <div class="syl-actions">
             ${book.status === 'available'
               ? `<button type="button" class="btn btn-primary btn-sm" data-action="tb-open" data-id="${esc(book.id)}">Read Online</button>
-                 <a class="btn btn-ghost btn-sm" href="${esc(book.file)}" download>⬇ Download</a>`
+                 <a class="btn btn-ghost btn-sm" href="${esc(book.file)}" download>⬇ Download</a>
+                 ${saveBtnHtml('textbook:' + book.id, 'textbook', book.id, book.title, book.subject, book.file, book.sourceUrl)}`
               : '<span class="micro" style="margin:0">Textbook not yet available.</span>'}
             <a class="btn btn-ghost btn-sm" href="${esc(book.sourceUrl)}" target="_blank" rel="noopener">Details / source ↗</a>
           </div>
@@ -2575,6 +2617,13 @@
     const act = el.dataset.action, id = el.dataset.id;
 
     if (act === 'more-toggle') { const ms = $('#moreSheet'); if (ms) ms.classList.toggle('hidden'); return; }
+    else if (act === 'save-resource') {
+      const item = { key: el.dataset.key, kind: el.dataset.kind, id: el.dataset.rid, title: el.dataset.title, subject: el.dataset.subject, file: el.dataset.file, sourceUrl: el.dataset.source, savedAt: new Date().toISOString() };
+      const nowSaved = C.toggleSavedResource(state, item);
+      save(); renderNav(); renderView();
+      toast(nowSaved ? '🔖 Saved to My Library' : 'Removed from saved resources');
+      return;
+    }
     else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; renderView(); return; }
     else if (act.startsWith('comm-')) {
       const c = commLoad(); const me = state.user.name;

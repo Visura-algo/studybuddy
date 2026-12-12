@@ -110,4 +110,17 @@ check('catalogue: O/L and A/L never mix in subjectsFor', () => {
   assert.ok(CAT.byId['general-english'] && CAT.byId['common-general-test']);
 });
 
+check('saved resources: toggle saves/removes, defaults exist on blank+legacy states', () => {
+  const s = C.blankState({ name: 'S', email: 's@x.y' });
+  assert.deepStrictEqual(s.savedResources, []);
+  const item = { key: 'textbook:b1', kind: 'textbook', id: 'b1', title: 'Physics Book', subject: 'Physics', file: 'x.pdf', sourceUrl: '' };
+  assert.strictEqual(C.toggleSavedResource(s, item), true);
+  assert.strictEqual(C.isSavedResource(s, 'textbook:b1'), true);
+  assert.strictEqual(C.toggleSavedResource(s, item), false);
+  assert.strictEqual(s.savedResources.length, 0);
+  const legacy = C.blankState({ name: 'L', email: 'l@x.y' }); delete legacy.savedResources;
+  C.ensureLearningState(legacy);
+  assert.deepStrictEqual(legacy.savedResources, []);
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);
