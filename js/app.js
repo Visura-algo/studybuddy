@@ -229,7 +229,11 @@
       { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'askAi' },
       { view: 'progress', focus: '', icon: 'trending-up', fb: '📊', key: 'areaProgress' } ] }
   ];
-  const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
+  /* Community is DISABLED in production builds until the server migration is
+     applied to a test project and its RLS pgTAP suite passes (pre-release audit
+     P0-2). This is a hard gate, not just hidden nav: showView also redirects. */
+  const COMMUNITY_ENABLED = false;
+  const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items).filter(it => COMMUNITY_ENABLED || it.view !== 'community');
   /* Which area highlights while a sub-view is open (routes themselves unchanged). */
   const VIEW_AREA = { curriculum: 'study', syllabus: 'study', syllabusLibrary: 'study', notes: 'study',
     tasks: 'planner', exams: 'planner', focus: 'planner',
@@ -704,10 +708,10 @@
       const count = it.badge === 'revision' ? (b.revision + b.mistakes) : it.badge === 'overdue' ? b.overdue : 0;
       return `<button type="button" class="nav-link ${active ? 'active' : ''}" data-nav="${it.view}" data-focus="${it.focus || ''}" title="${esc(t(it.key))}" aria-current="${active ? 'page' : 'false'}"><span class="nav-ico"><i data-lucide="${it.icon}">${it.fb || ''}</i></span><span class="nav-label">${esc(t(it.key))}</span>${count ? `<span class="count">${count}</span>` : ''}</button>`;
     };
-    $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.map(itemHtml).join('')).join('');
+    $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.filter(it => COMMUNITY_ENABLED || it.view !== 'community').map(itemHtml).join('')).join('');
     /* Mobile: 4 primary slots + More sheet (Paper Hub, Community, AI Tutor,
        Progress, Profile & Settings) — five slots total, per spec §4.2. */
-    const moreViews = ['library', 'papers', 'community', 'tutor', 'progress'];
+    const moreViews = (COMMUNITY_ENABLED ? ['library', 'papers', 'community', 'tutor', 'progress'] : ['library', 'papers', 'tutor', 'progress']);
     const moreActive = moreViews.includes(view) || VIEW_AREA[view] === 'progress' && view === 'settings';
     $('#mobileNav').innerHTML = NAV_ITEMS.slice(0, 4).map(itemHtml).join('')
       + `<button type="button" class="nav-link ${moreActive ? 'active' : ''}" data-action="more-toggle" aria-haspopup="true"><span class="nav-ico"><i data-lucide="menu">⋯</i></span><span class="nav-label">${esc(t('more'))}</span></button>`;
@@ -772,6 +776,7 @@
     if (p) p.classList.add('hidden');
   }
   function showView(v, focus) {
+    if (v === 'community' && !COMMUNITY_ENABLED) v = 'dashboard'; // hard gate: Community disabled in production
     view = v; flipped = false;
     if (v !== 'syllabusLibrary') openDocId = null;
     if (v !== 'textbooks') openBookId = null;
@@ -1384,7 +1389,7 @@
       <button type="button" data-nav="revisionHub"><i data-lucide="refresh-ccw">🔁</i>${esc(t('areaRevision'))}</button>
       <button type="button" data-nav="library"><i data-lucide="library">📚</i>${esc(t('navLibrary'))}</button>
       <button type="button" data-nav="papers"><i data-lucide="file-text">📄</i>${esc(t('navPapers'))}</button>
-      <button type="button" data-nav="community"><i data-lucide="users">👥</i>${esc(t('navCommunity'))}</button>
+      ${COMMUNITY_ENABLED ? `<button type="button" data-nav="community"><i data-lucide="users">👥</i>${esc(t('navCommunity'))}</button>` : ''}
       <button type="button" data-nav="tutor"><i data-lucide="bot">🤖</i>${esc(t('askAi'))}</button>
       <button type="button" data-nav="progress"><i data-lucide="trending-up">📊</i>${esc(t('areaProgress'))}</button>
     </nav>
