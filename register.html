@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cosmic">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      var pref = localStorage.getItem('sb_theme_pref');
+      if (pref === 'light' || pref === 'dark' || pref === 'cosmic') document.documentElement.dataset.theme = pref;
+      else if (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+      else if (pref !== 'system') document.documentElement.dataset.theme = 'cosmic';
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Create account — StudyBuddy</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="cosmicCanvas" aria-hidden="true"></canvas>
+  <div class="auth-page-wrap">
+    <div class="auth-card glass auth-page-card" style="width:min(560px,100%)">
+      <div class="brand"><img class="brand-logo" src="logo.svg" alt="StudyBuddy logo" width="36" height="36" /><span>StudyBuddy<small class="brand-tag">Learn Better. Go Further.</small></span></div>
+      <h2 style="margin-top:16px" data-i18n="registerTitle">Create your StudyBuddy account</h2>
+      <p class="auth-tag">Takes about a minute. Your place is saved as you go.</p>
+      <form id="registerForm" novalidate>
+        <div class="stepper" aria-label="Registration progress">
+          <span class="step active" data-step="1">Account</span>
+          <span class="step" data-step="2">About you</span>
+          <span class="step" data-step="3">Studies</span>
+          <span class="step" data-step="4">Subjects</span>
+          <span class="step" data-step="5">Review</span>
+        </div>
+
+        <section class="reg-step" data-step="1">
+          <label><span data-i18n="email">Email</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="email" /></label>
+          <label style="margin-top:12px"><span data-i18n="password">Password</span>
+            <span class="pwd-wrap"><input type="password" id="regPassword" name="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" />
+            <button type="button" class="pwd-toggle" data-target="regPassword">Show</button></span></label>
+          <label style="margin-top:12px">Confirm password
+            <span class="pwd-wrap"><input type="password" id="regPasswordConfirm" name="passwordConfirm" placeholder="Repeat your password" required autocomplete="new-password" />
+            <button type="button" class="pwd-toggle" data-target="regPasswordConfirm">Show</button></span></label>
+          <p class="micro">Use at least 8 characters. Never reuse a password you use elsewhere.</p>
+          <label style="flex-direction:row;align-items:flex-start;gap:8px;margin-top:10px"><input type="checkbox" class="check" name="terms" required /> <span>I understand StudyBuddy stores my study data on this device and, for cloud accounts, syncs it securely to my account. I will not share my password.</span></label>
+        </section>
+
+        <section class="reg-step hidden" data-step="2">
+          <div class="reg-grid">
+            <label>First name<input type="text" name="firstName" required autocomplete="given-name" /></label>
+            <label>Last name<input type="text" name="lastName" required autocomplete="family-name" /></label>
+          </div>
+          <label style="margin-top:12px">Display name<input type="text" name="displayName" placeholder="Shown in groups (defaults to your name)" autocomplete="nickname" /></label>
+          <p class="micro">We only ask for what StudyBuddy needs — no date of birth or phone number.</p>
+        </section>
+
+        <section class="reg-step hidden" data-step="3">
+          <label>School name (free text, private by default)<input type="text" name="school" placeholder="e.g. Ananda College, Colombo" /></label>
+          <div class="reg-grid" style="margin-top:12px">
+            <label>Education level
+              <select name="level" required>
+                <option value="">—</option><option value="O/L">O/L</option><option value="A/L">A/L</option>
+              </select></label>
+            <label>Grade<select name="grade" required><option value="">—</option></select></label>
+            <label>Examination year<select name="examYear"><option value="">—</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select></label>
+            <label>Examination medium
+              <select name="medium"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+          </div>
+          <label style="margin-top:12px">Interface language
+            <select name="uiLang"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+          <p class="micro">Examination medium is the language of your papers — interface language is how StudyBuddy looks.</p>
+        </section>
+
+        <section class="reg-step hidden" data-step="4">
+          <div id="alStreamWrap" style="display:none;margin-bottom:12px">
+            <label>Stream (A/L)<select name="stream"><option value="">—</option><option value="physical">Physical Science</option><option value="biological">Biological Science</option><option value="commerce">Commerce</option><option value="arts">Arts</option><option value="technology">Technology</option><option value="common">Common (undecided)</option></select></label>
+          </div>
+          <div id="step4Subjects"></div>
+        </section>
+
+        <section class="reg-step hidden" data-step="5">
+          <div id="reviewList"></div>
+          <p class="micro">Check everything looks right — use Back to edit any step. After creating your account you may need to confirm your email before logging in.</p>
+          <div id="regSuccess" class="hidden" style="color:var(--good);font-weight:700;margin-top:10px">✅ Account created — please check your email to confirm, then <a href="login.html">log in</a>. Your details are saved on this device.</div>
+        </section>
+
+        <p class="form-error" id="regError" role="alert"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" class="btn btn-ghost" data-step-back style="flex:1">← Back</button>
+          <button type="button" class="btn btn-primary" data-step-next style="flex:2">Continue →</button>
+          <button type="submit" class="btn btn-primary hidden" id="createAccountBtn" style="flex:2">Create account</button>
+        </div>
+      </form>
+      <p class="micro center">Already have an account? <a href="login.html">Log in</a> · Existing accounts keep working — nothing here overwrites your saved progress.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/curriculum-data.js"></script>
+  <script src="js/cosmic.js"></script>
+  <script src="js/auth-pages.js"></script>
+  <script>
+    // Step 5 owns the submit button; steps 1-4 use Continue.
+    (function () {
+      var form = document.getElementById('registerForm'); if (!form) return;
+      var nextBtn = form.querySelector('[data-step-next]');
+      var createBtn = document.getElementById('createAccountBtn');
+      var obs = new MutationObserver(function () {
+        var step5 = !form.querySelector('.reg-step[data-step="5"]').classList.contains('hidden');
+        if (nextBtn) nextBtn.classList.toggle('hidden', step5);
+        if (createBtn) createBtn.classList.toggle('hidden', !step5);
+      });
+      form.querySelectorAll('.reg-step').forEach(function (s) { obs.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+    })();
+  </script>
+</body>
+</html>
