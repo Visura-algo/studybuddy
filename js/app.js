@@ -951,8 +951,7 @@
       return hubPage(
         hubCard('revision', '', 'refresh-ccw', '🔁', 'flashcards', b.revision + ' ' + t('cardsDue'))
         + hubCard('daily', '', 'zap', '⚡', 'dailyRevision', '')
-        + hubCard('mistakes', '', 'flag', '⚠️', 'mistakes', b.mistakes + ' ' + t('openMistakes'))
-        + hubCard('exams', '', 'clipboard-list', '📝', 'exams', ''));
+        + hubCard('mistakes', '', 'flag', '⚠️', 'mistakes', b.mistakes + ' ' + t('openMistakes')));
     }
     function vProgressHub() {
       const earned = Object.keys(state.achievements || {}).length;
@@ -1153,7 +1152,6 @@
           <button type="button" class="icon-btn" data-nav="tasks" data-focus="calendar">${esc(t('viewAll'))} →</button>
         </div>
         ${upcomingDeadlines.length ? upcomingDeadlines.map(deadlineRow).join('') : `<p class="empty">🎉 ${esc(t('noTasks'))}</p>`}
-        ${exams.length ? '<p class="sub" style="margin-top:10px">🎓 ' + exams.map(e => esc(e.title) + ' · ' + esc(e.date)).join(' · ') + '</p>' : ''}
       </div>
       <div class="panel panel-subjects">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">

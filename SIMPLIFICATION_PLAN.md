@@ -53,7 +53,13 @@ badge checks in the DOM. No deploy, no commit/push.
 
 ---
 
-# Implementation report (2026-12-12, working tree only — NOT committed/deployed)
+# Implementation report — HISTORICAL record of the first implementation (2026-12-12)
+
+> The sections below describe the first implementation pass as it stood on
+> 2026-12-12, when the work was **working-tree only — not yet committed or pushed**.
+> Those status statements are historical and no longer current. For the current
+> state of the pushed review branch, see **Current status** at the end of this file
+> (and the review-fix notes that follow it).
 
 ## Changed files (4 modified + this plan/report; nothing else)
 | File | Change |
@@ -76,7 +82,9 @@ Untouched (pre-existing untracked ATLAS_* / audit files were already there befor
   subjects, pet, achievements, quote — all preserved).
 - **Study hub:** My Syllabus, Curriculum Hub, Syllabus Library, Textbooks, Study Lab, Resource Library.
 - **Planner hub:** My Tasks, Calendar, Exams, Focus Centre.
-- **Revision hub:** Flashcards, Daily Revision, Mistake Bank, Exams.
+- **Revision hub:** Flashcards, Daily Revision, Mistake Bank. (Review fix: Exams had a
+  duplicate card here; it now lives only in Planner — exam *dates* belong with
+  scheduling. The `exams` route itself is unchanged and still linked from Planner.)
 - **Progress hub:** Analytics, Achievements, Pet Companion, Settings.
 
 ## Tests actually performed
@@ -113,5 +121,41 @@ Untouched (pre-existing untracked ATLAS_* / audit files were already there befor
 - Existing test suite covers store logic, not DOM rendering — DOM coverage is the
   browser pass above.
 
-## Status
+## Status — HISTORICAL (2026-12-12, first implementation)
 Working-tree changes only. **Not committed, not pushed, not deployed** — awaiting owner approval.
+
+---
+
+# Current status (review branch, pushed)
+
+- **Branch:** `simplification-review-clean` on `origin` (github.com/Visura-algo/studybuddy),
+  created directly from `origin/main` (`08b62c2`) — no merge into `main`, no deploy.
+- **Commits on the branch:** `ebad996` (cherry-pick of `6462f89`, the original
+  simplification commit, byte-identical content) plus a small review-fix commit on top
+  (its SHA is in the push/commit report for that commit; a commit cannot contain its own SHA).
+- The earlier `simplification-review` branch (`6462f89`, based on local `main` `b0f1e90`)
+  still exists untouched.
+- Database/Supabase configuration, themes, routes, student data and storage behaviour
+  are unchanged by the simplification and by the review fix.
+
+## Review fixes (on `simplification-review-clean`)
+1. This file: historical status statements labelled above; current status recorded here.
+2. Duplicate Exams destination removed — Exams card deleted from the **Revision** hub;
+   kept in **Planner** (with next-exam date). The `exams` view/route is unchanged.
+3. Duplicate upcoming-exam listing removed from the dashboard — kept once in the
+   primary **Today** panel; removed from the secondary Upcoming Deadlines panel
+   inside "Study activity, subjects & more".
+
+## Review-fix verification (actually performed)
+- `node --check js/app.js` / `js/i18n.js` — pass.
+- `node tests/core.test.js` — **33/33**; `node tests/tutor-coverage.js` — **1000/1000**.
+- i18n key parity: si and ta each miss **0** of the 209 English keys.
+- Browser (local server, demo account, zero console errors):
+  - Route sweep of all 17 pre-existing views — all render, correct area highlighted.
+  - Hubs: Planner = tasks/tasks/exams/focus; Revision = revision/daily/mistakes (no Exams).
+  - Dashboard HTML contains the upcoming exam title exactly **once** (Today panel);
+    deadlines panel no longer lists it.
+  - 390px mobile iframe: sidebar hidden, bottom nav shows the same 6 areas and fits
+    (scrollWidth == clientWidth = 375px), simplified Home renders.
+- Not verified: real Supabase/cloud login and physical Android device (not performed;
+  those code paths are untouched). si/ta strings not visually QA'd on-device.
