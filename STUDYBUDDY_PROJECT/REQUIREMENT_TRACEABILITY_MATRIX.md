@@ -1,0 +1,30 @@
+# StudyBuddy — Requirement Traceability Matrix (Upgrade, local implementation)
+
+Branch: `studybuddy-upgrade` (local only — not pushed). Base: `phase-c-layout-auth` @ `c5fe018`.
+Result key: Pass = implemented + executed test evidence · Partial = implemented, limited evidence ·
+Blocked = external dependency · Deferred = later phase.
+
+| ID | Requirement | Phase | Source | Implementation | Test | Result | Evidence |
+|---|---|---|---|---|---|---|---|
+| DATA-01 | Inconclusive cloud read never treated as empty; writes blocked | C0 | Master §7.1 | `resolveInitialCloudState`, `canPushCloud`, tri-state fetch (`js/store.js`, `js/app.js`) | `tests/cloud-read-safety.test.js` #1–12 | Pass (logic harness) | 13/13 + 33/33 + 1000/1000 runs, 2026-12-12 |
+| DATA-02 | Single-flight pushes; stale account responses discarded | C0 | Master §7.1, Phase A #5/#7 | `singleFlight`, session token (`js/app.js`) | cloud-read-safety #7/#8 + single-flight test | Pass (logic harness) | same run |
+| AUTH-01 | Separate login page with show/hide, forgot flow, safe errors | C1 | Master §7.4 | `login.html`, `js/auth-pages.js` | Browser: login page loads, form/toggle/forgot present | Pass (page load; no live sign-in attempted) | Browser run 2026-12-12, 0 console errors |
+| AUTH-02 | Five-step registration, resumable draft, password never persisted | C1 | Master §7.5–7.6 | `register.html`, `js/auth-pages.js` (draft = sessionStorage-free localStorage `sb_register_draft_v1`, passwords excluded) | Browser: step1 short-password rejected; steps 1→5 progression; draft contains no password | Pass (client-side; final submit NOT executed against live Supabase) | Browser run; review screen listed A/L Grade 13, Physics·Chemistry·Biology |
+| AUTH-03 | New passwords ≥8 chars | C1 | Master §4/§7.5 | Register step-1 validation | Browser invalid-password case | Pass | Error shown, stayed on step 1 |
+| AUTH-04 | Existing cloud + local accounts preserved; no silent merge/overwrite | C1 | Master §4/§7.3 | Same keys (`sb_accounts_v1`, `sb_state_v1_<email>`, `sb_session_v1`); register writes state only for the *new* account email; app.html auth unchanged as fallback | Code inspection + demo browser run | Partial (cloud-account migration UX not live-tested) | Diff review |
+| ACAD-01 | O/L grades 9–11 only; A/L grades 12–13 only | C1/D | Master §4/§8 | `gradesForLevel/isValidGradeForLevel` (store), onboarding+settings+register selects, DB CHECK in migration 20261216 (not applied) | `tests/upgrade.test.js` grade rules; browser grade list = ["",12,13] for A/L | Pass (client+logic; DB constraint unapplied) | test output |
+| ACAD-02 | A/L exactly 3 distinct ordered mains; GE/CGT separate; provisional allowed | C1/D | Master §8.5 | `validateMainSubjectSelection`; 3 ordered selects in onboarding + register step 4; GE/CGT toggles | Upgrade tests + browser (3 selects, 63 options each) | Pass (client+logic) | test + browser output |
+| ACAD-03 | O/L/A/L catalogues never mix in pickers | D | Master §8.1 | `SB_Curriculum.subjectsFor(level, stream)` (existing) used by onboarding/register | Upgrade test `subjectsFor` isolation | Pass | test output |
+| ACAD-04 | Subject/level changes archive, never delete progress | D | Master §8.3 | `archiveSubject/restoreSubject`; `subject-del` now archives; settings level-change archives other-level subjects | Upgrade test archive preserves counts | Pass (logic+browser code path) | test output |
+| NAV-01 | Desktop 8 areas; mobile 5 slots + More sheet; one parent per feature | C1 | Master §4 | `NAV_GROUPS` (8), `VIEW_AREA`, `#moreSheet` (`app.html`) | Browser desktop nav list; 390px + 320px iframe (More opens, items correct, fits) | Pass | browser output |
+| PAPER-01 | Paper Hub: search/filters over verified official documents, link-out only | E | Master §9 | `vPapers` over `syllabusDocs()` + `SB_Textbooks` (repo NIE-verified metadata) | Browser: 70 cards unfiltered, 3 for “Physics”; DoE/NIE/Wiki external links | Partial — hub is official syllabi/textbooks; **no verified past-paper dataset exists in repo** (see report) | browser output |
+| PAPER-02 | No invented links; no unlicensed hosting; rights tracked | E | Master §9.4 | Only repo `sourceUrl` values (nie.lk, test-asserted) + 3 verified homepages (doenets.lk, nie.lk, pastpapers.wiki) | Upgrade paper-data test | Pass | test output |
+| COMM-01 | Groups discover/join/leave/create; posts/comments/likes; private request flow | F | Master §10 | `vCommunity` local-first mirror (`sb_community_v1_<email>`), migration SQL for server tables | Browser: joined seeded public group, posted, seed post visible | Partial — local mirror only until migration applied (documented in UI) | browser output |
+| COMM-02 | Privacy: no DMs/emails/directories/anonymous posts; report + mute + mod removal | F | Master §10.3/10.6 | Report/block actions, owner-mod queues in UI; RLS policies + helper fns in migration 20261216 (not applied) | Browser join/post; code review for report/block paths | Partial (server enforcement unapplied) | browser + diff |
+| LANG-01 | en/si/ta parity; Tamil font; no hardcoded new strings | C1/F | Master §7.8/Phase F | New keys in all 3 locales; Noto Sans Tamil added | Upgrade parity test (0 missing) | Pass (parity); visual si/ta QA not performed | test output |
+| PERF-01 | Responsive at 320/390/tablet/desktop without overflow | C1 | Master §15.1 | Existing breakpoints + More sheet CSS | Browser iframe 320/390 (nav fits, scrollWidth==clientWidth); desktop full nav | Partial (768/1024/1280 not individually probed this pass) | browser output |
+| REL-01 | No push/merge/deploy/production migration | — | Master §5 | Local commits only on `studybuddy-upgrade` | `git ls-remote` unchanged (main 08b62c2) | Pass | git verification at delivery |
+
+Status summary: no requirement marked complete on code alone where a test column says otherwise;
+live Supabase behaviour (sign-in, sign-up submit, community RLS) remains **unverified** until the
+migration is applied to a test project by the owner (separate approval required).
