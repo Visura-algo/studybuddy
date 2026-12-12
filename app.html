@@ -25,7 +25,7 @@
   <link rel="preload" as="image" href="assets/images/welcome-desk.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -88,6 +88,7 @@
       </form>
 
       <button class="btn btn-ghost btn-block" id="demoBtn" type="button">🚀 Explore demo account</button>
+      <p class="micro center"><a href="login.html">Open the new login page</a> · <a href="register.html">Create account (guided, 5 steps)</a></p>
       <p class="micro center" data-i18n-auth>Your account syncs securely — log in on any device with the same email and password.</p>
     </div>
   </div>
@@ -156,6 +157,7 @@
       <button type="button" class="notif-row" data-action="profile-logout"><span>🚪</span><span class="grow"><b id="profileLogoutLabel">Log out</b></span></button>
     </div>
 
+    <div id="moreSheet" class="more-sheet hidden" role="menu" aria-label="More"></div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"></nav>
   </div>
 

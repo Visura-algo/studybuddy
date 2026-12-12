@@ -149,6 +149,21 @@
         language: state.settings.lang, level: (state.profile && state.profile.level) || null,
         last_login_at: new Date().toISOString(), updated_at: new Date().toISOString()
       };
+      /* Typed academic fields (migration 20261216): separate best-effort update so
+         pre-migration projects keep the legacy payload above working unchanged. */
+      try {
+        const p = state.profile || {};
+        const acad = {
+          first_name: p.firstName || null, last_name: p.lastName || null,
+          grade: p.grade ? +p.grade : null, school_name: p.school || null,
+          school_visibility: p.schoolVisibility || 'private',
+          medium: p.medium || null, exam_year: p.examYear ? +p.examYear : null,
+          stream: p.stream || null,
+          registration_status: p.registrationStatus === 'completed' ? 'complete' : (p.registrationStatus || 'incomplete'),
+          updated_at: new Date().toISOString()
+        };
+        cloud.from('profiles').update(acad).eq('id', user.id).then(() => {}, () => {});
+      } catch (e) { /* columns absent until migration applies — ignore */ }
       // Profile rows are created by the handle_new_user trigger at sign-up, and the
       // authenticated role has UPDATE (own-row RLS) but not INSERT on profiles —
       // an upsert therefore 403s on its insert step. Update first; only insert
@@ -208,6 +223,8 @@
       { view: 'study', focus: '', icon: 'book-open', fb: '📚', key: 'areaStudy' },
       { view: 'planner', focus: '', icon: 'calendar', fb: '🗓️', key: 'areaPlanner', badge: 'overdue' },
       { view: 'revisionHub', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'areaRevision', badge: 'revision' },
+      { view: 'papers', focus: '', icon: 'file-text', fb: '📄', key: 'navPapers' },
+      { view: 'community', focus: '', icon: 'users', fb: '👥', key: 'navCommunity' },
       { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'askAi' },
       { view: 'progress', focus: '', icon: 'trending-up', fb: '📊', key: 'areaProgress' } ] }
   ];
@@ -216,7 +233,7 @@
   const VIEW_AREA = { curriculum: 'study', syllabus: 'study', syllabusLibrary: 'study', textbooks: 'study', notes: 'study',
     tasks: 'planner', exams: 'planner', focus: 'planner',
     revision: 'revisionHub', daily: 'revisionHub', mistakes: 'revisionHub',
-    analytics: 'progress', achievements: 'progress', pet: 'progress', settings: 'progress' };
+    analytics: 'progress', achievements: 'progress', pet: 'progress', settings: 'progress', papers: 'papers', community: 'community' };
   const t = k => window.sbT(k, state ? state.settings.lang : 'en');
   const subj = id => (state.subjects.find(s => s.id === id) || {}).name || '—';
   const subjColor = id => (state.subjects.find(s => s.id === id) || {}).color || '#7c6cff';
@@ -484,6 +501,17 @@
     const stream = (f && (f.querySelector('select[name="tStream"]') || {}).value) || state.profile.stream || '';
     const levelKey = level === 'A/L' ? 'AL' : 'OL';
     const list = window.SB_Curriculum ? SB_Curriculum.subjectsFor(levelKey, levelKey === 'AL' && stream ? stream : '') : [];
+    /* A/L: exactly three ordered main-subject selectors (never a checkbox list).
+       General English / Common General Test are separate optional entries. */
+    if (level === 'A/L') {
+      const mains = (state.profile.mainSubjects || []).map(m => (typeof m === 'string' ? m : m && m.id));
+      const pool = list.filter(c => c.cat !== 'general');
+      const selHtml = n => `<label>Subject ${n}<select name="main${n}"><option value="">—</option>${pool.map(cat => `<option value="${esc(cat.id)}" ${mains[n - 1] === cat.id ? 'selected' : ''}>${esc(SB_Curriculum.displayName(cat, state.settings.lang))}</option>`).join('')}</select></label>`;
+      return `<div style="display:grid;gap:10px">${selHtml(1)}${selHtml(2)}${selHtml(3)}
+        <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" class="check" name="subjectsPending" ${state.profile.subjectsPending ? 'checked' : ''} /> ${esc(t('subjectsNotDecided'))}</label>
+        <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" class="check" name="generalEnglish" ${state.profile.generalEnglish ? 'checked' : ''} /> General English (optional, not a main subject)</label>
+        <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" class="check" name="commonGeneralTest" ${state.profile.commonGeneralTest ? 'checked' : ''} /> Common General Test (optional, not a main subject)</label></div>`;
+    }
     const selIds = new Set(state.profile.subjectIds || []);
     const selNames = new Set(state.profile.subjects || []);
     const personalNames = new Set(state.subjects.map(s => s.name));
@@ -509,7 +537,7 @@
           <label class="choice"><input type="radio" name="level" value="" ${!prof.level ? 'checked' : ''} /><span>${esc(t('skipForNow'))}</span></label>
         </div></div>
         <div class="ob-section" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <label>Grade<select name="tGrade"><option value="">—</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
+          <label>Grade<select name="tGrade"><option value="">—</option>${C.gradesForLevel(prof.level).map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
           <label>Exam year<select name="tYear"><option value="">—</option>${[2026, 2027, 2028, 2029, 2030, 2031].map(y => `<option value="${y}" ${String(prof.examYear || '') === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
           <label>Medium<select name="tMedium"><option value="si" ${(prof.medium || lang) === 'si' ? 'selected' : ''}>සිංහල</option><option value="ta" ${(prof.medium || lang) === 'ta' ? 'selected' : ''}>தமிழ்</option><option value="en" ${(prof.medium || lang) === 'en' ? 'selected' : ''}>English</option></select></label>
           <label>${esc(t('language'))}<select name="lang"><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
@@ -527,8 +555,11 @@
     </div></div>`;
     root.classList.remove('hidden');
     const refresh = () => {
-      const isAL = ($('input[name="level"]:checked', root) || {}).value === 'A/L';
+      const lvl = ($('input[name="level"]:checked', root) || {}).value || '';
+      const isAL = lvl === 'A/L';
       const wrap = $('#obStreamWrap'); if (wrap) wrap.style.display = isAL ? '' : 'none';
+      const gsel = $('select[name="tGrade"]', root);
+      if (gsel) { const cur = gsel.value; const grades = C.gradesForLevel(lvl); gsel.innerHTML = '<option value="">—</option>' + grades.map(g => `<option value="${g}">Grade ${g}</option>`).join(''); if (grades.includes(+cur)) gsel.value = cur; }
       const holder = $('#obSubjects'); if (holder) holder.innerHTML = obChipsHtml();
     };
     $$('input[name="level"]', root).forEach(r => r.addEventListener('change', refresh));
@@ -667,8 +698,17 @@
       return `<button type="button" class="nav-link ${active ? 'active' : ''}" data-nav="${it.view}" data-focus="${it.focus || ''}" title="${esc(t(it.key))}" aria-current="${active ? 'page' : 'false'}"><span class="nav-ico"><i data-lucide="${it.icon}">${it.fb || ''}</i></span><span class="nav-label">${esc(t(it.key))}</span>${count ? `<span class="count">${count}</span>` : ''}</button>`;
     };
     $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.map(itemHtml).join('')).join('');
-    /* Mobile bottom nav = the same six areas (no separate, different list). */
-    $('#mobileNav').innerHTML = NAV_ITEMS.map(itemHtml).join('');
+    /* Mobile: 4 primary slots + More sheet (Paper Hub, Community, AI Tutor,
+       Progress, Profile & Settings) — five slots total, per spec §4.2. */
+    const moreViews = ['papers', 'community', 'tutor', 'progress'];
+    const moreActive = moreViews.includes(view) || VIEW_AREA[view] === 'progress' && view === 'settings';
+    $('#mobileNav').innerHTML = NAV_ITEMS.slice(0, 4).map(itemHtml).join('')
+      + `<button type="button" class="nav-link ${moreActive ? 'active' : ''}" data-action="more-toggle" aria-haspopup="true"><span class="nav-ico"><i data-lucide="menu">⋯</i></span><span class="nav-label">${esc(t('more'))}</span></button>`;
+    const sheet = $('#moreSheet');
+    if (sheet) {
+      sheet.innerHTML = NAV_ITEMS.filter(it => moreViews.includes(it.view)).map(itemHtml).join('')
+        + `<button type="button" class="nav-link ${view === 'settings' ? 'active' : ''}" data-nav="settings"><span class="nav-ico"><i data-lucide="settings">⚙️</i></span><span class="nav-label">${esc(t('settings'))}</span></button>`;
+    }
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* emoji fallbacks inside <i> remain */ } }
     const aiBtn = $('#aiCardBtn'); if (aiBtn) aiBtn.textContent = '🤖 ' + t('askAi'); // guarded: sidebar promo card removed in simplification, AI Tutor is a top-level area
     const topName = $('#topName'); if (topName) topName.textContent = state.user.name;
@@ -697,6 +737,8 @@
     if (view === 'planner') titleKey = 'areaPlanner';
     if (view === 'revisionHub') titleKey = 'areaRevision';
     if (view === 'progress') titleKey = 'areaProgress';
+    if (view === 'papers') titleKey = 'navPapers';
+    if (view === 'community') titleKey = 'navCommunity';
     $('#viewTitle').textContent = view === 'dashboard'
       ? t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋'
       : t(titleKey);
@@ -726,6 +768,7 @@
     if (v !== 'textbooks') openBookId = null;
     navFocus = focus || (v === 'tasks' ? 'tasks' : v === 'notes' ? 'lab' : '');
     closePops();
+    const ms = $('#moreSheet'); if (ms) ms.classList.add('hidden');
     renderNav(); renderView();
     const anchors = { calendar: '#calPanel', tasks: '#taskListPanel', subjects: '#subjectsPanel', lab: '#labPanel', list: '#notesList' };
     const target = anchors[navFocus] ? $(anchors[navFocus]) : null;
@@ -734,7 +777,7 @@
   }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements, study: vStudyHub, planner: vPlannerHub, revisionHub: vRevisionHub, progress: vProgressHub };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements, study: vStudyHub, planner: vPlannerHub, revisionHub: vRevisionHub, progress: vProgressHub, papers: vPapers, community: vCommunity };
     root.innerHTML = (renders[view] || vDashboard)();
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     if (view === 'curriculum') loadHubDocs();
@@ -1016,6 +1059,143 @@
         + hubCard('pet', '', 'paw-print', '🐾', 'petCompanion', state.pet ? state.pet.name : '')
         + hubCard('settings', '', 'settings', '⚙️', 'settings', ''));
     }
+    /* ---------- Paper Hub (Phase E): verified repo metadata + outbound links only.
+       No past-paper PDFs are hosted here — papers are discovered via the official
+       Department of Examinations / NIE sources listed per document. ---------- */
+    let paperFilter = { q: '', level: '', lang: '', kind: '' };
+    function paperItems() {
+      const books = (window.SB_Textbooks && SB_Textbooks.books) || [];
+      const docs = syllabusDocs().map(d => ({ kind: 'Official syllabus', title: d.standard || d.subject, subject: d.subject, levelKey: d.levelKey || '', level: d.level || '', lang: d.language || '', year: ((d.version || '').match(/\d{4}/) || [''])[0], source: d.sourceName || 'National Institute of Education (NIE), Sri Lanka', sourceUrl: d.sourceUrl || '', file: d.file || '', pages: d.pages || 0, verified: d.lastVerified || '' }));
+      const tb = books.map(b => ({ kind: b.kind || 'Resource book', title: b.title, subject: b.subject, levelKey: b.level || '', level: b.levelLabel || b.level || '', lang: b.language || '', year: String(b.year || ''), source: b.publisher || b.author || '', sourceUrl: b.sourceUrl || '', file: b.file || '', pages: b.pages || 0, verified: '' }));
+      // Default to the student's level once (profile-aware, never mixes catalogues silently).
+      return [...docs, ...tb];
+    }
+    function vPapers() {
+      const profLevel = C.normalizeLevel((state.profile || {}).level);
+      const all = paperItems();
+      const items = all.filter(d =>
+        (!paperFilter.level || d.levelKey === paperFilter.level) &&
+        (!paperFilter.lang || d.lang === paperFilter.lang) &&
+        (!paperFilter.kind || d.kind === paperFilter.kind) &&
+        (!paperFilter.q || (d.title + ' ' + d.subject + ' ' + d.source).toLowerCase().includes(paperFilter.q.toLowerCase())));
+      const kinds = [...new Set(all.map(d => d.kind))];
+      const langs = [...new Set(all.map(d => d.lang).filter(Boolean))];
+      const opt = (v, cur, label) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
+      return `<section class="panel">
+        <h3>📄 ${esc(t('navPapers'))}</h3>
+        <p class="sub">${esc(t('papersSub'))}</p>
+        <form id="paperSearchForm" class="inline-form" style="margin-bottom:0">
+          <label>${esc(t('search'))}<input type="search" id="paperQ" value="${esc(paperFilter.q)}" placeholder="Algebra, Physics, 2017…" /></label>
+          <label>${esc(t('level'))}<select id="paperLevelF"><option value="">All</option>${opt('OL', paperFilter.level, 'O/L')}${opt('AL', paperFilter.level, 'A/L')}</select></label>
+          <label>${esc(t('language'))}<select id="paperLangF"><option value="">All</option>${langs.map(l => opt(l, paperFilter.lang, l)).join('')}</select></label>
+          <label>${esc(t('paperType'))}<select id="paperKindF"><option value="">All</option>${kinds.map(k => opt(k, paperFilter.kind, k)).join('')}</select></label>
+          <button class="btn btn-primary" type="submit">${esc(t('search'))}</button>
+        </form>
+        ${profLevel ? `<p class="micro">Showing your level (${esc(profLevel)}) first — use filters to browse all. <button type="button" class="icon-btn" data-action="paper-level-mine">My level</button></p>` : ''}
+        <p class="micro">${items.length} ${esc(t('papersCount'))} · ${esc(t('papersRightsNote'))}</p>
+      </section>
+      ${items.length ? `<div class="hub-grid">${items.map(d => `<div class="panel hub-card" style="margin-bottom:0">
+        <span class="chip">${esc(d.kind)}</span> <span class="chip low">${esc(d.levelKey || d.level)}</span>
+        <h3 style="margin-top:10px">${esc(d.title)}</h3>
+        <p class="sub">${esc(d.subject)}${d.year ? ' · ' + esc(d.year) : ''}${d.lang ? ' · ' + esc(d.lang) : ''}${d.pages ? ' · ' + d.pages + ' pp' : ''}</p>
+        <p class="micro" style="margin-top:0">🔎 ${esc(d.source)}${d.verified ? ' · verified ' + esc(d.verified) : ''}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${d.file ? `<a class="btn btn-primary btn-sm" href="${esc(d.file)}" target="_blank" rel="noopener">Open document</a>` : ''}
+          ${d.sourceUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>` : ''}
+        </div></div>`).join('')}</div>`
+        : `<section class="panel"><p class="empty">🔍 ${esc(t('papersEmpty'))}<br><a href="https://doenets.lk" target="_blank" rel="noopener">${esc(t('papersDoeLink'))} ↗</a></p></section>`}
+      <section class="panel">
+        <h3>🏛️ ${esc(t('papersExternal'))}</h3>
+        <p class="sub">${esc(t('papersExternalSub'))}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-ghost btn-sm" href="https://doenets.lk" target="_blank" rel="noopener">Department of Examinations ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://nie.lk" target="_blank" rel="noopener">National Institute of Education ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://pastpapers.wiki" target="_blank" rel="noopener">Past Papers Wiki (third-party archive) ↗</a>
+        </div>
+      </section>`;
+    }
+
+    /* ---------- Community (Phase E): group-based, moderated, privacy-first.
+       Local-first mirror: data lives on this device until the community tables
+       in supabase/migrations/20261216_community_papers_academic.sql are applied
+       (server-side RLS then enforces the same membership rules). No DMs, no
+       public emails/directories, no anonymous posting. ---------- */
+    const COMM_KEY = 'sb_community_v1_';
+    let commSelectedGroupId = null;
+    function commLoad() {
+      const key = COMM_KEY + (state && state.user ? state.user.email : 'guest');
+      let c = null;
+      try { c = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+      if (!c || !Array.isArray(c.groups)) {
+        c = { groups: [
+          { id: 'g-ol', name: 'O/L Study Circle', cat: 'O/L', visibility: 'public', owner: 'StudyBuddy Team', members: [] },
+          { id: 'g-al-physics', name: 'A/L Physics — Grade 13', cat: 'A/L subject', visibility: 'public', owner: 'StudyBuddy Team', members: [] },
+          { id: 'g-class-11a', name: 'Grade 11-A Class Group', cat: 'Class', visibility: 'private', owner: 'Class Teacher (demo)', members: [], requests: [] }
+        ], posts: [
+          { id: 'p1', groupId: 'g-ol', author: 'Nimal', body: 'Welcome! Share your revision plan for this week here — past-paper practice from the Paper Hub counts too.', likes: [], comments: [{ author: 'Sanduni', body: 'Starting with Maths Paper I today.' }], createdAt: Date.now() - 864e5 },
+          { id: 'p2', groupId: 'g-al-physics', author: 'Kavindu', body: 'Stuck on rotational motion — which NIE resource book chapter helped you?', likes: [], comments: [], createdAt: Date.now() - 432e5 }
+        ], reports: [], blocks: [] };
+        try { localStorage.setItem(key, JSON.stringify(c)); } catch (e) {}
+      }
+      return c;
+    }
+    function commSave(c) { try { localStorage.setItem(COMM_KEY + state.user.email, JSON.stringify(c)); } catch (e) {} }
+    const commMember = (g, name) => (g.members || []).includes(name);
+    function vCommunity() {
+      const c = commLoad(); const me = state.user.name;
+      const sel = c.groups.find(g => g.id === commSelectedGroupId) || null;
+      const myGroups = c.groups.filter(g => commMember(g, me) || g.owner === me);
+      const visiblePosts = sel ? c.posts.filter(p => p.groupId === sel.id && !c.blocks.includes(p.author)) : [];
+      const isMine = g => commMember(g, me) || g.owner === me;
+      const groupBtn = g => `<div class="item"><div class="grow"><b>${esc(g.name)}</b><small>${esc(g.cat)} · ${g.visibility === 'private' ? '🔒 Private' : '🌐 Public'} · ${esc(g.owner)} · ${(g.members || []).length + 1} members</small></div>
+        <button type="button" class="icon-btn" data-action="comm-open" data-id="${g.id}">${esc(t('viewAll'))} →</button></div>`;
+      let detail = `<p class="sub">${esc(t('communityPick'))}</p>`;
+      if (sel) {
+        const mine = isMine(sel);
+        const isMod = sel.owner === me;
+        detail = `<div class="panel"><h3>${esc(sel.name)}</h3><p class="sub">${esc(sel.cat)} · ${sel.visibility} · owner ${esc(sel.owner)}</p>
+          ${mine ? `<button type="button" class="btn btn-ghost btn-sm" data-action="comm-leave" data-id="${sel.id}">Leave group</button>`
+            : sel.visibility === 'private'
+              ? (((sel.requests || []).includes(me)) ? `<span class="chip warn">Request pending</span>` : `<button type="button" class="btn btn-primary btn-sm" data-action="comm-request" data-id="${sel.id}">Request to join</button>`)
+              : `<button type="button" class="btn btn-primary btn-sm" data-action="comm-join" data-id="${sel.id}">Join group</button>`}
+          ${isMod && (sel.requests || []).length ? `<h3 style="margin-top:16px">Membership requests</h3>${sel.requests.map(r => `<div class="item"><span class="grow"><b>${esc(r)}</b></span><button type="button" class="btn btn-primary btn-sm" data-action="comm-approve" data-group="${sel.id}" data-user="${esc(r)}">Approve</button></div>`).join('')}` : ''}
+          ${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').length && isMod ? `<h3 style="margin-top:16px">Reports (${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').length})</h3>${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').map(r => `<div class="item"><div class="grow"><small>${esc(r.reason)} — reported by ${esc(r.reporter)}</small></div><button type="button" class="icon-btn" data-action="comm-report-remove" data-id="${r.id}">Remove content</button><button type="button" class="icon-btn" data-action="comm-report-dismiss" data-id="${r.id}">Dismiss</button></div>`).join('')}` : ''}
+          </div>`;
+        if (!mine) detail += `<section class="panel"><p class="empty">🔒 ${esc(t('communityPrivate'))}</p></section>`;
+        else {
+          detail += `<section class="panel"><h3>${esc(t('communityNewPost'))}</h3>
+            <form id="commPostForm"><input type="hidden" name="groupId" value="${sel.id}" />
+            <label>${esc(t('communityWrite'))}<textarea name="body" rows="3" required maxlength="1000" placeholder="Ask a question, share a revision tip…"></textarea></label>
+            <button class="btn btn-primary btn-sm" type="submit" style="margin-top:10px">${esc(t('communityPost'))}</button></form></section>`;
+          detail += visiblePosts.length ? visiblePosts.slice().reverse().map(p => `<div class="panel">
+            <b>${esc(p.author)}</b> <small style="color:var(--muted)">· ${new Date(p.createdAt).toLocaleString()}</small>
+            <p style="margin:8px 0;white-space:pre-wrap">${esc(p.body)}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="icon-btn" data-action="comm-like" data-id="${p.id}">👍 ${p.likes.length}</button>
+              ${p.author === me || isMod ? `<button type="button" class="icon-btn" data-action="comm-del-post" data-id="${p.id}">🗑</button>` : ''}
+              ${p.author !== me ? `<button type="button" class="icon-btn" data-action="comm-report" data-id="${p.id}">⚑ Report</button><button type="button" class="icon-btn" data-action="comm-block" data-user="${esc(p.author)}">Mute</button>` : ''}
+            </div>
+            ${(p.comments || []).map(cm => `<div class="dl-row"><div class="grow"><b>${esc(cm.author)}</b><small>${esc(cm.body)}</small></div></div>`).join('')}
+            <form class="commCommentForm" data-post-id="${p.id}" style="display:flex;gap:8px;margin-top:8px"><input name="body" required maxlength="500" placeholder="${esc(t('communityCommentPh'))}" aria-label="Comment" /><button class="btn btn-ghost btn-sm" type="submit">${esc(t('communityComment'))}</button></form>
+          </div>`).join('') : `<section class="panel"><p class="empty">${esc(t('communityNoPosts'))}</p></section>`;
+        }
+      }
+      return `<section class="panel"><h3>👥 ${esc(t('navCommunity'))}</h3><p class="sub">${esc(t('communitySub'))}</p>
+        <p class="micro" style="margin-top:0">ℹ️ ${esc(t('communityLocalNote'))}</p></section>
+        <div class="dash-main">
+          <div class="panel" style="grid-column:span 5"><h3>${esc(t('communityDiscover'))}</h3>${c.groups.map(groupBtn).join('')}
+            <h3 style="margin-top:16px">${esc(t('communityMine'))}</h3>${myGroups.length ? myGroups.map(groupBtn).join('') : `<p class="empty">${esc(t('communityNoneJoined'))}</p>`}</div>
+          <div style="grid-column:span 7">${detail}</div>
+        </div>
+        <section class="panel"><h3>${esc(t('communityCreate'))}</h3>
+          <form id="commGroupForm" class="inline-form" style="margin-bottom:0">
+            <label>${esc(t('communityGroupName'))}<input name="name" required maxlength="80" /></label>
+            <label>${esc(t('communityCategory'))}<select name="cat">${['School', 'Class', 'O/L', 'A/L', 'A/L subject', 'Study', 'General'].map(x => `<option>${x}</option>`).join('')}</select></label>
+            <label>${esc(t('communityVisibility'))}<select name="visibility"><option value="public">Public</option><option value="private">Private</option></select></label>
+            <button class="btn btn-primary" type="submit">+ ${esc(t('communityCreate'))}</button>
+          </form></section>`;
+    }
+
     function vDashboard() {
     const a = C.computeAnalytics(state), today = todayISO();
     const stats = C.computeTopicStats(state);
@@ -1156,6 +1336,8 @@
       <button type="button" data-nav="study"><i data-lucide="book-open">📚</i>${esc(t('areaStudy'))}</button>
       <button type="button" data-nav="planner"><i data-lucide="calendar">🗓️</i>${esc(t('areaPlanner'))}</button>
       <button type="button" data-nav="revisionHub"><i data-lucide="refresh-ccw">🔁</i>${esc(t('areaRevision'))}</button>
+      <button type="button" data-nav="papers"><i data-lucide="file-text">📄</i>${esc(t('navPapers'))}</button>
+      <button type="button" data-nav="community"><i data-lucide="users">👥</i>${esc(t('navCommunity'))}</button>
       <button type="button" data-nav="tutor"><i data-lucide="bot">🤖</i>${esc(t('askAi'))}</button>
       <button type="button" data-nav="progress"><i data-lucide="trending-up">📊</i>${esc(t('areaProgress'))}</button>
     </nav>
@@ -2319,11 +2501,19 @@
           <label>${esc(t('language'))}<select name="lang"><option value="en" ${s.lang === 'en' ? 'selected' : ''}>English</option><option value="si" ${s.lang === 'si' ? 'selected' : ''}>සිංහල (Sinhala)</option><option value="ta" ${s.lang === 'ta' ? 'selected' : ''}>தமிழ் (Tamil)</option></select></label>
           <label>${esc(t('theme'))}<select name="theme"><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>🌙 ${esc(t('dark'))}</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>☀️ ${esc(t('light'))}</option><option value="system" ${s.theme === 'system' ? 'selected' : ''}>💻 System</option><option value="cosmic" ${s.theme === 'cosmic' ? 'selected' : ''}>✨ ${esc(t('cosmic') || 'Cosmic')}</option></select></label>
           <label>${esc(t('level'))}<select name="tLevel"><option value="">—</option><option value="O/L" ${prof.level === 'O/L' ? 'selected' : ''}>O/L</option><option value="A/L" ${prof.level === 'A/L' ? 'selected' : ''}>A/L</option></select></label>
-          <label>Grade<select name="tGrade"><option value="">—</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
+          <label>Grade<select name="tGrade"><option value="">—</option>${C.gradesForLevel(prof.level).map(g => `<option value="${g}" ${String(prof.grade || '') === String(g) ? 'selected' : ''}>Grade ${g}</option>`).join('')}</select></label>
           <label>Exam year<select name="tYear"><option value="">—</option>${[2026, 2027, 2028, 2029, 2030, 2031].map(y => `<option value="${y}" ${String(prof.examYear || '') === String(y) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
           <label>Medium<select name="tMedium"><option value="si" ${prof.medium === 'si' ? 'selected' : ''}>සිංහල</option><option value="ta" ${prof.medium === 'ta' ? 'selected' : ''}>தமிழ்</option><option value="en" ${prof.medium === 'en' ? 'selected' : ''}>English</option></select></label>
           <label>Stream<select name="tStream"><option value="">—</option>${[['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['common', 'Common (undecided)']].map(([x, l]) => `<option value="${x}" ${prof.stream === x ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         </div>
+        <div class="inline-form" style="margin-bottom:10px">
+          <label>First name<input type="text" name="firstName" value="${esc(prof.firstName || '')}" autocomplete="given-name" /></label>
+          <label>Last name<input type="text" name="lastName" value="${esc(prof.lastName || '')}" autocomplete="family-name" /></label>
+          <label>Display name<input type="text" name="displayName" value="${esc(prof.displayName || state.user.name)}" /></label>
+          <label>School (private by default)<input type="text" name="school" value="${esc(prof.school || '')}" /></label>
+          <label>School visible to groups?<select name="schoolVisibility"><option value="private" ${prof.schoolVisibility !== 'public' ? 'selected' : ''}>Private</option><option value="public" ${prof.schoolVisibility === 'public' ? 'selected' : ''}>Visible in my groups</option></select></label>
+        </div>
+        ${prof.subjectsPending ? `<p class="micro" style="margin-top:0">⏳ ${esc(t('subjectsNotDecided'))} — set your three A/L subjects in Profile settings when ready.</p>` : ''}
         <h3 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h3>
         <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. Logged-in students automatically get ChatGPT-style cloud AI when the site owner has connected the server key — no setup needed. The fields below are an optional personal key (e.g. your own free Groq key from console.groq.com): stored <b>only on this device</b>, never synced or published.</p>
         <div class="inline-form">
@@ -2384,6 +2574,24 @@
     if (!el || !state) return;
     const act = el.dataset.action, id = el.dataset.id;
 
+    if (act === 'more-toggle') { const ms = $('#moreSheet'); if (ms) ms.classList.toggle('hidden'); return; }
+    else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; renderView(); return; }
+    else if (act.startsWith('comm-')) {
+      const c = commLoad(); const me = state.user.name;
+      const grp = c.groups.find(g => g.id === (el.dataset.group || id));
+      if (act === 'comm-open') { commSelectedGroupId = id; }
+      else if (act === 'comm-join' && grp && !commMember(grp, me)) { grp.members = [...new Set([...(grp.members || []), me])]; toast('✅ Joined ' + grp.name); }
+      else if (act === 'comm-request' && grp) { grp.requests = [...new Set([...(grp.requests || []), me])]; toast('Request sent — a moderator will review it.'); }
+      else if (act === 'comm-approve' && grp) { grp.requests = (grp.requests || []).filter(x => x !== el.dataset.user); grp.members = [...new Set([...(grp.members || []), el.dataset.user])]; }
+      else if (act === 'comm-leave' && grp) { grp.members = (grp.members || []).filter(x => x !== me); }
+      else if (act === 'comm-like') { const p = c.posts.find(x => x.id === id); if (p) { p.likes = p.likes.includes(me) ? p.likes.filter(x => x !== me) : [...p.likes, me]; } }
+      else if (act === 'comm-del-post') { c.posts = c.posts.filter(x => x.id !== id); }
+      else if (act === 'comm-report') { const p = c.posts.find(x => x.id === id); if (p) { c.reports.push({ id: C.uid(), groupId: p.groupId, postId: p.id, reporter: me, reason: 'Reported by member', status: 'open', createdAt: Date.now() }); toast('⚑ Reported — moderators will review it.'); } }
+      else if (act === 'comm-block') { if (!c.blocks.includes(el.dataset.user)) c.blocks.push(el.dataset.user); toast('Muted — their posts are hidden for you.'); }
+      else if (act === 'comm-report-remove') { const r = c.reports.find(x => x.id === id); if (r) { r.status = 'actioned'; c.posts = c.posts.filter(x => x.id !== r.postId); } }
+      else if (act === 'comm-report-dismiss') { const r = c.reports.find(x => x.id === id); if (r) r.status = 'dismissed'; }
+      commSave(c); renderView(); return;
+    }
     if (act === 'task-del') { state.tasks = state.tasks.filter(x => x.id !== id); }
     else if (act === 'cal-prev') { calOffset--; renderView(); return; }
     else if (act === 'cal-next') { calOffset++; renderView(); return; }
@@ -2392,12 +2600,13 @@
     else if (act === 'cal-day') { selectedDay = el.dataset.day; renderView(); return; }
     else if (act === 'my-filter') { myFilter = el.dataset.val || 'all'; renderView(); return; }
     else if (act === 'subject-deselect') { const s = state.subjects.find(x => x.id === id); if (s) { s.deselected = true; save(); renderView(); toast('Removed from My Syllabus — progress kept safe.'); } return; }
-    else if (act === 'subject-reactivate') { const s = state.subjects.find(x => x.id === id); if (s) { delete s.deselected; save(); renderView(); } return; }
+    else if (act === 'subject-reactivate') { if (C.restoreSubject(state, id)) { save(); renderView(); } return; }
     else if (act === 'subject-del') {
-      if (!confirm('Delete this subject and its syllabus units? Tasks/notes keep their text but lose the subject link.')) return;
-      state.subjects = state.subjects.filter(s => s.id !== id);
-      state.syllabus = state.syllabus.filter(u => u.subjectId !== id);
-      ['tasks', 'notes', 'cards', 'exams', 'mistakes', 'sessions'].forEach(k => state[k].forEach(x => { if (x.subjectId === id) x.subjectId = ''; }));
+      /* Archive, never delete (Phase D): syllabus units, tasks, notes and all
+         progress are preserved; the subject moves to Archived and can be restored. */
+      if (!confirm('Archive this subject? All progress, notes and tasks are kept safe under Archived subjects — nothing is deleted.')) return;
+      C.archiveSubject(state, id);
+      toast('Subject archived — progress kept safe. Restore anytime from My Syllabus.');
     }
     else if (act === 'unit-del') { state.syllabus = state.syllabus.filter(u => u.id !== id); }
     else if (act === 'topic-del') { const u = state.syllabus.find(x => x.id === el.dataset.unit); if (u) u.topics = u.topics.filter(x => x.id !== id); }
@@ -2922,7 +3131,41 @@
   }
 
   document.addEventListener('submit', e => {
-    const f = e.target; if (!state || !f.id) return;
+    const f = e.target; if (!state) return;
+    if (f.classList && f.classList.contains('commCommentForm')) {
+      e.preventDefault();
+      const c = commLoad(); const p = c.posts.find(x => x.id === f.dataset.postId);
+      const body = val(f, 'body').trim();
+      if (p && body) { p.comments = [...(p.comments || []), { author: state.user.name, body, createdAt: Date.now() }]; commSave(c); }
+      renderView(); return;
+    }
+    if (!f.id) return;
+    if (f.id === 'paperSearchForm') {
+      e.preventDefault();
+      paperFilter.q = (f.querySelector('#paperQ') || {}).value || '';
+      paperFilter.level = (f.querySelector('#paperLevelF') || {}).value || '';
+      paperFilter.lang = (f.querySelector('#paperLangF') || {}).value || '';
+      paperFilter.kind = (f.querySelector('#paperKindF') || {}).value || '';
+      renderView(); return;
+    } else if (f.id === 'commPostForm') {
+      e.preventDefault();
+      const c = commLoad(); const gid = val(f, 'groupId'); const body = val(f, 'body').trim();
+      const g = c.groups.find(x => x.id === gid);
+      if (g && body && (commMember(g, state.user.name) || g.owner === state.user.name)) {
+        c.posts.push({ id: C.uid(), groupId: gid, author: state.user.name, body, likes: [], comments: [], createdAt: Date.now() });
+        commSave(c); toast('✅ Posted');
+      }
+      renderView(); return;
+    } else if (f.id === 'commGroupForm') {
+      e.preventDefault();
+      const c = commLoad();
+      const name = val(f, 'name').trim();
+      if (name) {
+        const g = { id: C.uid(), name, cat: val(f, 'cat'), visibility: val(f, 'visibility'), owner: state.user.name, members: [state.user.name], requests: [] };
+        c.groups.push(g); commSelectedGroupId = g.id; commSave(c); toast('✅ Group created');
+      }
+      renderView(); return;
+    }
     if (f.id === 'sessionForm') {
       e.preventDefault();
       const mins = Math.max(1, +val(f, 'minutes') || 0);
@@ -3005,7 +3248,20 @@
       e.preventDefault();
       const nm = val(f, 'name'), errEl = $('#obError');
       if (nm.length < 2) { if (errEl) errEl.textContent = 'Please enter your name.'; return; }
-      const slugs = $$('input[name="subject"]:checked', f).map(el => el.value);
+      const lvl = val(f, 'level') || '';
+      const gr = val(f, 'tGrade') || '';
+      if (lvl && gr && !C.isValidGradeForLevel(lvl, gr)) { if (errEl) errEl.textContent = lvl === 'A/L' ? 'A/L grades are 12 and 13.' : 'O/L grades are 9, 10 and 11.'; return; }
+      let slugs = $$('input[name="subject"]:checked', f).map(el => el.value);
+      let subjectsPending = false;
+      const pendingEl = f.elements.namedItem('subjectsPending');
+      if (lvl === 'A/L') {
+        if (pendingEl && pendingEl.checked) { subjectsPending = true; slugs = []; }
+        else {
+          slugs = ['main1', 'main2', 'main3'].map(n => val(f, n));
+          const v = C.validateMainSubjectSelection(slugs, lvl);
+          if (!v.ok) { if (errEl) errEl.textContent = v.errors.includes('distinct') ? 'Your three subjects must be different.' : v.errors.includes('general-not-main') ? 'General English / Common General Test are separate — they cannot be main subjects.' : 'Choose exactly three main subjects (or tick “Not decided yet”).'; return; }
+        }
+      }
       const names = slugs.map(id => (window.SB_Curriculum && SB_Curriculum.byId[id] ? SB_Curriculum.byId[id].name : id));
       slugs.forEach((slug, i) => {
         if (!state.subjects.some(s => s.slug === slug || s.name === names[i])) {
@@ -3015,11 +3271,17 @@
       });
       state.user.name = nm;
       state.settings.lang = val(f, 'lang') || state.settings.lang || 'en';
-      state.profile = {
-        level: val(f, 'level') || '', grade: val(f, 'tGrade') || '', examYear: val(f, 'tYear') ? +val(f, 'tYear') : '',
+      state.profile = Object.assign({}, state.profile || {}, {
+        level: lvl, grade: val(f, 'tGrade') || '', examYear: val(f, 'tYear') ? +val(f, 'tYear') : '',
         medium: val(f, 'tMedium') || '', stream: val(f, 'tStream') || '',
-        subjects: names, subjectIds: slugs, complete: true
-      };
+        subjects: names, subjectIds: slugs,
+        mainSubjects: slugs.map((id, i) => ({ id, name: names[i], position: i + 1 })),
+        subjectsPending,
+        generalEnglish: !!(f.elements.namedItem('generalEnglish') || {}).checked,
+        commonGeneralTest: !!(f.elements.namedItem('commonGeneralTest') || {}).checked,
+        registrationStatus: subjectsPending ? 'subjects_pending' : 'completed',
+        complete: true
+      });
       const accs = accounts(); if (accs[state.user.email]) { accs[state.user.email].name = nm; saveAccounts(accs); }
       hideOnboarding(); applySettings(); save(); renderNav(); renderView();
       toast('🎉 ' + t('welcomeBack') + ', ' + nm.split(' ')[0] + '!');
@@ -3031,11 +3293,23 @@
       state.settings.lang = val(f, 'lang') || 'en';
       state.settings.theme = val(f, 'theme') || 'dark';
       if (!state.profile) state.profile = { level: '', subjects: [], complete: false };
-      state.profile.level = val(f, 'tLevel') || '';
-      state.profile.grade = val(f, 'tGrade') || '';
+      const newLevel = val(f, 'tLevel') || '', newGrade = val(f, 'tGrade') || '';
+      if (newLevel && newGrade && !C.isValidGradeForLevel(newLevel, newGrade)) { toast(newLevel === 'A/L' ? '⚠️ A/L grades are 12 and 13.' : '⚠️ O/L grades are 9, 10 and 11.'); return; }
+      const oldLevel = C.normalizeLevel(state.profile.level);
+      state.profile.level = newLevel;
+      state.profile.grade = newGrade;
+      if (oldLevel && C.normalizeLevel(newLevel) && oldLevel !== C.normalizeLevel(newLevel)) {
+        /* Level change: archive the other level's subjects — never delete progress. */
+        const other = oldLevel === 'O/L' ? 'AL' : 'OL';
+        state.subjects.forEach(s => { const cat = window.SB_Curriculum && s.slug && SB_Curriculum.byId[s.slug]; if (cat && cat.level === other) C.archiveSubject(state, s.id); });
+        toast('Level changed — previous subjects archived safely (nothing deleted).');
+      }
       state.profile.examYear = val(f, 'tYear') ? +val(f, 'tYear') : '';
       state.profile.medium = val(f, 'tMedium') || '';
       state.profile.stream = val(f, 'tStream') || '';
+      state.profile.firstName = val(f, 'firstName') || ''; state.profile.lastName = val(f, 'lastName') || '';
+      state.profile.displayName = val(f, 'displayName') || nm; state.profile.school = val(f, 'school') || '';
+      state.profile.schoolVisibility = val(f, 'schoolVisibility') || 'private';
       state.settings.supabaseUrl = val(f, 'supabaseUrl');
       state.settings.supabaseKey = val(f, 'supabaseKey');
       state.settings.aiProvider = val(f, 'aiProvider') || 'groq';

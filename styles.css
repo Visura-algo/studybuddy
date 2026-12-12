@@ -593,3 +593,18 @@ details.chap summary::-webkit-details-marker{display:none}
   .area-row button{padding:10px 14px}
   .next-stats{gap:6px 14px}
 }
+
+/* Upgrade (Phase C1): More sheet, standalone auth pages, stepper */
+.more-sheet{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:70;background:color-mix(in srgb,var(--bg2) 96%,transparent);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
+.more-sheet .nav-link{min-height:48px}
+.auth-page-wrap{min-height:100dvh;display:grid;place-items:center;padding:20px;position:relative;z-index:1}
+.auth-page-card{width:min(480px,100%)}
+.stepper{display:flex;gap:6px;margin:0 0 20px;flex-wrap:wrap}
+.stepper .step{flex:1;text-align:center;font-size:.72rem;font-weight:800;padding:8px 4px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--border);min-width:64px}
+.stepper .step.active{background:var(--grad);color:#fff;border-color:transparent}
+.stepper .step.done{color:var(--good);border-color:var(--good)}
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.reg-grid{grid-template-columns:1fr}}
+.pwd-wrap{position:relative}
+.pwd-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font-weight:700;padding:8px;min-height:40px}
+.paper-card{min-width:0}
