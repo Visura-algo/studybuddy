@@ -144,30 +144,24 @@
     return true;
   }
 
-      const NAV_GROUPS = [
+      /* Simplification (2026-12): six top-level areas. Study/Planner/Revision/
+     Progress are hub views linking to the existing views below — every old
+     route stays reachable and unchanged; hubs only reorganize discovery. */
+  const NAV_GROUPS = [
     { label: 'navMain', items: [
-      { view: 'dashboard', focus: '', icon: 'home', fb: '🏠', key: 'dashboard' },
-      { view: 'curriculum', focus: '', icon: 'map', fb: '🧭', key: 'curriculumHub' },
-      { view: 'syllabus', focus: '', icon: 'graduation-cap', fb: '📚', key: 'mySyllabus' },
-      { view: 'syllabusLibrary', focus: '', icon: 'landmark', fb: '🏛️', key: 'syllabusLibrary' },
-      { view: 'textbooks', focus: '', icon: 'book-open', fb: '📖', key: 'textbookLibrary' },
-      { view: 'daily', focus: '', icon: 'zap', fb: '⚡', key: 'dailyRevision' } ] },
-    { label: 'navMore', items: [
-      { view: 'tasks', focus: 'tasks', icon: 'list-checks', fb: '✅', key: 'myTasks' },
-      { view: 'tasks', focus: 'calendar', icon: 'calendar', fb: '📅', key: 'calendar' },
-      { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'tutor' },
-      { view: 'notes', focus: 'lab', icon: 'flask-conical', fb: '🧪', key: 'studyLab' },
-      { view: 'revision', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'revision' },
-      { view: 'pet', focus: '', icon: 'paw-print', fb: '🐾', key: 'petCompanion' },
-      { view: 'achievements', focus: '', icon: 'trophy', fb: '🏆', key: 'achievements' },
-      { view: 'exams', focus: '', icon: 'clipboard-list', fb: '📝', key: 'exams' },
-      { view: 'mistakes', focus: '', icon: 'flag', fb: '⚠️', key: 'mistakes' },
-      { view: 'notes', focus: 'list', icon: 'library', fb: '🗂️', key: 'resourceLibrary' },
-      { view: 'focus', focus: '', icon: 'target', fb: '🎯', key: 'focusCentre' },
-      { view: 'analytics', focus: '', icon: 'trending-up', fb: '📊', key: 'analytics' },
-      { view: 'settings', focus: '', icon: 'settings', fb: '⚙️', key: 'settings' } ] }
+      { view: 'dashboard', focus: '', icon: 'home', fb: '🏠', key: 'home' },
+      { view: 'study', focus: '', icon: 'book-open', fb: '📚', key: 'areaStudy' },
+      { view: 'planner', focus: '', icon: 'calendar', fb: '🗓️', key: 'areaPlanner', badge: 'overdue' },
+      { view: 'revisionHub', focus: '', icon: 'refresh-ccw', fb: '🔁', key: 'areaRevision', badge: 'revision' },
+      { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'askAi' },
+      { view: 'progress', focus: '', icon: 'trending-up', fb: '📊', key: 'areaProgress' } ] }
   ];
   const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items);
+  /* Which area highlights while a sub-view is open (routes themselves unchanged). */
+  const VIEW_AREA = { curriculum: 'study', syllabus: 'study', syllabusLibrary: 'study', textbooks: 'study', notes: 'study',
+    tasks: 'planner', exams: 'planner', focus: 'planner',
+    revision: 'revisionHub', daily: 'revisionHub', mistakes: 'revisionHub',
+    analytics: 'progress', achievements: 'progress', pet: 'progress', settings: 'progress' };
   const t = k => window.sbT(k, state ? state.settings.lang : 'en');
   const subj = id => (state.subjects.find(s => s.id === id) || {}).name || '—';
   const subjColor = id => (state.subjects.find(s => s.id === id) || {}).color || '#7c6cff';
@@ -613,22 +607,15 @@
     function renderNav() {
     const b = badges();
     const itemHtml = it => {
-      const active = it.view === view && (it.focus || '') === (navFocus || '');
-      const count = it.view === 'revision' ? b.revision : it.view === 'mistakes' ? b.mistakes : (it.key === 'myTasks' ? b.overdue : 0);
+      const active = it.view === view || VIEW_AREA[view] === it.view;
+      const count = it.badge === 'revision' ? (b.revision + b.mistakes) : it.badge === 'overdue' ? b.overdue : 0;
       return `<button type="button" class="nav-link ${active ? 'active' : ''}" data-nav="${it.view}" data-focus="${it.focus || ''}" title="${esc(t(it.key))}" aria-current="${active ? 'page' : 'false'}"><span class="nav-ico"><i data-lucide="${it.icon}">${it.fb || ''}</i></span><span class="nav-label">${esc(t(it.key))}</span>${count ? `<span class="count">${count}</span>` : ''}</button>`;
     };
     $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.map(itemHtml).join('')).join('');
-    const mobileItems = [
-      { view: 'dashboard', focus: '', icon: 'home', fb: '🏠', key: 'home' },
-      { view: 'curriculum', focus: '', icon: 'map', fb: '🧭', key: 'curriculumHub' },
-      { view: 'syllabus', focus: '', icon: 'graduation-cap', fb: '📚', key: 'mySyllabus' },
-      { view: 'syllabusLibrary', focus: '', icon: 'landmark', fb: '🏛️', key: 'syllabusLibrary' },
-      { view: 'daily', focus: '', icon: 'zap', fb: '⚡', key: 'dailyRevision' },
-      { view: 'pet', focus: '', icon: 'paw-print', fb: '🐾', key: 'petCompanion' }
-    ];
-    $('#mobileNav').innerHTML = mobileItems.map(itemHtml).join('');
+    /* Mobile bottom nav = the same six areas (no separate, different list). */
+    $('#mobileNav').innerHTML = NAV_ITEMS.map(itemHtml).join('');
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* emoji fallbacks inside <i> remain */ } }
-    const aiBtn = $('#aiCardBtn'); if (aiBtn) aiBtn.textContent = '🤖 ' + t('askAi');
+    const aiBtn = $('#aiCardBtn'); if (aiBtn) aiBtn.textContent = '🤖 ' + t('askAi'); // guarded: sidebar promo card removed in simplification, AI Tutor is a top-level area
     const topName = $('#topName'); if (topName) topName.textContent = state.user.name;
     const topSub = $('#topSub');
     if (topSub) { const p = state.profile || {}; topSub.textContent = [p.level, p.stream ? (p.stream[0].toUpperCase() + p.stream.slice(1)) : ''].filter(Boolean).join(' · ') || 'Student'; }
@@ -651,10 +638,14 @@
     if (view === 'pet') titleKey = 'petCompanion';
     if (view === 'textbooks') titleKey = 'textbookLibrary';
     if (view === 'achievements') titleKey = 'achievements';
+    if (view === 'study') titleKey = 'areaStudy';
+    if (view === 'planner') titleKey = 'areaPlanner';
+    if (view === 'revisionHub') titleKey = 'areaRevision';
+    if (view === 'progress') titleKey = 'areaProgress';
     $('#viewTitle').textContent = view === 'dashboard'
       ? t('welcomeBack') + ', ' + state.user.name.split(' ')[0] + ' 👋'
       : t(titleKey);
-    $('#viewSub').textContent = { dashboard: new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), tutor: t('tutorHint'), notes: 'Notes + AI tools: summarise text and auto-make flashcards.', revision: t('revisionDue'), focus: t('focusSub') }[view] || '';
+    $('#viewSub').textContent = { dashboard: new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), tutor: t('tutorHint'), notes: 'Notes + AI tools: summarise text and auto-make flashcards.', revision: t('revisionDue'), focus: t('focusSub'), study: t('areaStudySub'), planner: t('areaPlannerSub'), revisionHub: t('areaRevisionSub'), progress: t('areaProgressSub') }[view] || '';
   }
   function applySettings() {
     const pref = state.settings.theme || 'cosmic'; // Atlas: Cosmic is the default for accounts without a saved preference; explicit choices are never overwritten
@@ -688,7 +679,7 @@
   }
   function renderView() {
     const root = $('#viewRoot');
-    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements };
+    const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements, study: vStudyHub, planner: vPlannerHub, revisionHub: vRevisionHub, progress: vProgressHub };
     root.innerHTML = (renders[view] || vDashboard)();
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     if (view === 'curriculum') loadHubDocs();
@@ -933,6 +924,44 @@
     </div>`;
   }
 
+    /* ---------- Area hubs (simplification): links to existing views only ---------- */
+    const hubCard = (view, focus, icon, fb, key, sub) => `<button type="button" class="hub-link" data-nav="${view}" data-focus="${focus || ''}"><span class="q-ico"><i data-lucide="${icon}">${fb}</i></span><span class="grow"><b>${esc(t(key))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="ov-chev">›</span></button>`;
+    const hubPage = cards => `<div class="hub-links">${cards}</div>`;
+    function vStudyHub() {
+      const pct = C.computeTopicStats(state).pct;
+      return hubPage(
+        hubCard('syllabus', '', 'graduation-cap', '📚', 'mySyllabus', pct + '% · ' + t('overallProgress'))
+        + hubCard('curriculum', 'subjects', 'map', '🧭', 'curriculumHub', t('mySubjects'))
+        + hubCard('syllabusLibrary', '', 'landmark', '🏛️', 'syllabusLibrary', '')
+        + hubCard('textbooks', '', 'book-open', '📖', 'textbookLibrary', '')
+        + hubCard('notes', 'lab', 'flask-conical', '🧪', 'studyLab', '')
+        + hubCard('notes', 'list', 'library', '🗂️', 'resourceLibrary', ''));
+    }
+    function vPlannerHub() {
+      const b = badges();
+      const nextExam = [...state.exams].filter(e => e.date >= todayISO()).sort((x, y) => x.date.localeCompare(y.date))[0];
+      return hubPage(
+        hubCard('tasks', 'tasks', 'list-checks', '✅', 'myTasks', b.overdue ? b.overdue + ' ' + t('overdue') : t('todayTasks'))
+        + hubCard('tasks', 'calendar', 'calendar', '📅', 'calendar', '')
+        + hubCard('exams', '', 'clipboard-list', '📝', 'exams', nextExam ? nextExam.title + ' · ' + nextExam.date : '')
+        + hubCard('focus', '', 'target', '🎯', 'focusCentre', ''));
+    }
+    function vRevisionHub() {
+      const b = badges();
+      return hubPage(
+        hubCard('revision', '', 'refresh-ccw', '🔁', 'flashcards', b.revision + ' ' + t('cardsDue'))
+        + hubCard('daily', '', 'zap', '⚡', 'dailyRevision', '')
+        + hubCard('mistakes', '', 'flag', '⚠️', 'mistakes', b.mistakes + ' ' + t('openMistakes'))
+        + hubCard('exams', '', 'clipboard-list', '📝', 'exams', ''));
+    }
+    function vProgressHub() {
+      const earned = Object.keys(state.achievements || {}).length;
+      return hubPage(
+        hubCard('analytics', '', 'trending-up', '📊', 'analytics', '')
+        + hubCard('achievements', '', 'trophy', '🏆', 'achievements', earned ? String(earned) : '')
+        + hubCard('pet', '', 'paw-print', '🐾', 'petCompanion', state.pet ? state.pet.name : '')
+        + hubCard('settings', '', 'settings', '⚙️', 'settings', ''));
+    }
     function vDashboard() {
     const a = C.computeAnalytics(state), today = todayISO();
     const stats = C.computeTopicStats(state);
@@ -1045,32 +1074,38 @@
         <button type="button" class="btn btn-ghost btn-sm" data-nav="daily">⚡ Daily Revision</button>
       </div>
     </section>`;
+    /* Next up (simplification): ONE primary action, from existing state only.
+       Priority: due/overdue task > flashcards due > current topic > daily challenge > syllabus. */
+    let nextUp;
+    if (todays[0]) nextUp = { eyebrow: todays[0].due < today ? t('overdue') : t('todayTasks'), title: todays[0].title, sub: subj(todays[0].subjectId) + (todays[0].due ? ' · ' + todays[0].due : ''), btn: `<button type="button" class="btn btn-primary" data-nav="tasks" data-focus="tasks">${esc(t('todayTasks'))} →</button>` };
+    else if (a.dueCards > 0) nextUp = { eyebrow: t('nextUp'), title: a.dueCards + ' ' + t('cardsDue'), sub: t('revisionDue'), btn: `<button type="button" class="btn btn-primary" data-nav="revision">${esc(t('flashcards'))} →</button>` };
+    else if (focusPick) nextUp = { eyebrow: t('nextUp'), title: focusPick.topic.title, sub: subj(focusPick.unit.subjectId) + ' · ' + focusPick.unit.title, btn: `<button type="button" class="btn btn-primary" data-action="dash-continue" data-subject-id="${focusPick.unit.subjectId}" data-slug="${focusSlug}">${esc(t('continueLearning'))} →</button>` };
+    else if (dailyPeek && answeredCount < 3) nextUp = { eyebrow: t('nextUp'), title: t('dailyRevision'), sub: answeredCount + '/3', btn: `<button type="button" class="btn btn-primary" data-nav="daily">⚡ ${esc(t('dailyRevision'))} →</button>` };
+    else nextUp = { eyebrow: t('nextUp'), title: t('mySyllabus'), sub: t('keepGoing'), btn: `<button type="button" class="btn btn-primary" data-nav="syllabus">${esc(t('continueLearning'))} →</button>` };
     return `
-    <section class="hero-panel glass welcome-band">
-      <div>
-        <h2>${esc(t(greetKey))}, ${esc(state.user.name.split(' ')[0])}! 👋</h2>
-        <p class="sub">Keep going! ${esc(t('motivationText'))}</p>
-      </div>
-      <div class="date-chip"><span>📅 ${esc(new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))}</span><small>${esc(t('productiveDay'))}</small></div>
+    <section class="panel next-up">
+      <p class="next-eyebrow">${esc(t(greetKey))}, ${esc(state.user.name.split(' ')[0])} 👋 · ${esc(nextUp.eyebrow)}</p>
+      <h2>${esc(nextUp.title)}</h2>
+      <p class="sub">${esc(nextUp.sub)}</p>
+      <div class="hero-actions">${nextUp.btn}<button type="button" class="btn btn-ghost" data-nav="planner">${esc(t('areaPlanner'))} →</button></div>
+      <p class="next-stats"><span><b>${stats.pct}%</b> ${esc(t('overallProgress'))}</span><span><b>${a.streak}</b> ${esc(t('streakLabel'))}</span><span><b>${Math.round(a.totalHours * 10) / 10}h</b> ${esc(t('hoursStudied'))}</span><span><b>${state.xp.total} XP</b> · Lv ${xpLvl}</span></p>
     </section>
-    <div class="cards-row ov-row">
-      <button type="button" class="ov-card" data-nav="curriculum">
-        <span class="ov-ring">${ringSvg(stats.pct, 74, 9, 'var(--brand2)')}<span class="ov-ring-val">${stats.pct}%</span></span>
-        <span class="ov-main"><b>${esc(t('overallProgress'))}</b><small class="up">${pctThisWeek ? '↑ +' + pctThisWeek + '% ' + esc(t('thisWeek')) : esc(t('keepGoing'))}</small></span><span class="ov-chev">›</span>
-      </button>
-      <button type="button" class="ov-card" data-nav="curriculum">
-        <span class="ov-ico green"><i data-lucide="check">✓</i></span>
-        <span class="ov-main"><b class="ov-num">${stats.completed}</b><small>${esc(t('topicsCompleted'))}</small><small class="up">+${topicsThisWeek} ${esc(t('thisWeek'))}</small></span><span class="ov-chev">›</span>
-      </button>
-      <button type="button" class="ov-card" data-nav="analytics">
-        <span class="ov-ico blue"><i data-lucide="timer">⏱</i></span>
-        <span class="ov-main"><b class="ov-num">${Math.round(a.totalHours * 10) / 10}h</b><small>${esc(t('hoursStudied'))}</small><small class="up">+${Math.round(minsThisWeek / 60 * 10) / 10}h ${esc(t('thisWeek'))}</small></span><span class="ov-chev">›</span>
-      </button>
-      <button type="button" class="ov-card" data-nav="focus">
-        <span class="ov-ico orange"><i data-lucide="flame">🔥</i></span>
-        <span class="ov-main"><b class="ov-num">${a.streak} ${a.streak === 1 ? 'Day' : 'Days'}</b><small>${esc(t('streakLabel'))}</small><small class="up">${a.streak ? esc(t('keepGoing')) : esc(t('startFocus'))}</small></span><span class="ov-chev">›</span>
-      </button>
-    </div>
+    <section class="panel today-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">🗓️ ${esc(t('todayHeading'))}</h3>
+        <button type="button" class="icon-btn" data-nav="tasks" data-focus="tasks">${esc(t('myTasks'))} →</button>
+      </div>
+      ${todays.length ? todays.slice(0, 4).map(taskItem).join('') : `<p class="empty">${esc(t('nothingDue'))}</p><div style="text-align:center"><button type="button" class="btn btn-ghost btn-sm" data-nav="tasks" data-focus="tasks">${esc(t('addTask'))} →</button></div>`}
+      ${exams.length ? '<p class="sub" style="margin-top:10px">🎓 ' + exams.map(e => esc(e.title) + ' · ' + esc(e.date)).join(' · ') + '</p>' : ''}
+    </section>
+    <nav class="area-row" aria-label="Areas">
+      <button type="button" data-nav="study"><i data-lucide="book-open">📚</i>${esc(t('areaStudy'))}</button>
+      <button type="button" data-nav="planner"><i data-lucide="calendar">🗓️</i>${esc(t('areaPlanner'))}</button>
+      <button type="button" data-nav="revisionHub"><i data-lucide="refresh-ccw">🔁</i>${esc(t('areaRevision'))}</button>
+      <button type="button" data-nav="tutor"><i data-lucide="bot">🤖</i>${esc(t('askAi'))}</button>
+      <button type="button" data-nav="progress"><i data-lucide="trending-up">📊</i>${esc(t('areaProgress'))}</button>
+    </nav>
+    <details class="dash-more"><summary>${esc(t('moreDetails'))}</summary>
     ${learningHtml}
     <div class="dash-main">
       <div class="panel panel-overview">
@@ -1172,7 +1207,7 @@
         <button type="button" class="btn btn-ghost btn-sm" data-nav="pet">View all →</button>
       </div>
       <div class="panel motivation quote-panel" aria-label="Daily motivational quote">${quoteCardHTML(dailyQuote)}</div>
-    </div>`;
+    </div></details>`;
   }
   /* ---------- Syllabus Library (official NIE PDFs, js/syllabus-data.js) ---------- */
   const syllabusDocs = () => {
