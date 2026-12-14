@@ -491,7 +491,14 @@
     localStorage.setItem(SES_KEY, email);
     $('#authScreen').classList.add('hidden');
     $('#app').classList.remove('hidden');
+    const initialHash = location.hash; // capture BEFORE first pushState rewrites it
     applySettings(); renderNav(); showView('dashboard'); save();
+    /* Deep link: #<view>/<focus?> restores the section (e.g. shared or widget links). */
+    try {
+      const parts = initialHash.replace(/^#/, '').split('/');
+      const known = ['study', 'planner', 'revisionHub', 'library', 'papers', 'tutor', 'progress', 'saved', 'curriculum', 'syllabus', 'syllabusLibrary', 'textbooks', 'tasks', 'notes', 'revision', 'daily', 'mistakes', 'exams', 'focus', 'analytics', 'achievements', 'pet', 'settings'];
+      if (parts[0] && known.includes(parts[0])) showView(parts[0], parts[1] || '');
+    } catch (e) { /* no hash deep link */ }
     sbConsumeNativeIntents(); // Android widget taps / deep links (no-op on web)
     checkReminders();
     if (!window.__sbRemindTimer) window.__sbRemindTimer = setInterval(checkReminders, 60000);
@@ -775,7 +782,7 @@
     if (n) n.classList.add('hidden');
     if (p) p.classList.add('hidden');
   }
-  function showView(v, focus) {
+  function showView(v, focus, opts) {
     if (v === 'community' && !COMMUNITY_ENABLED) v = 'dashboard'; // hard gate: Community disabled in production
     view = v; flipped = false;
     if (v !== 'syllabusLibrary') openDocId = null;
@@ -784,11 +791,30 @@
     closePops();
     const ms = $('#moreSheet'); if (ms) ms.classList.add('hidden');
     renderNav(); renderView();
+    /* Browser history (Phase: completion): back/forward restores the section.
+       Pushes carry {sb, sbF}; initial load replaces so Back never loops. */
+    if (!(opts && opts.fromPop) && window.history && history.pushState) {
+      try {
+        const hash = v === 'dashboard' ? '' : '#' + v + (navFocus ? '/' + navFocus : '');
+        if ((history.state && history.state.sb === v && (history.state.sbF || '') === navFocus && !hash) || (location.hash === hash && history.state && history.state.sb === v)) {
+          history.replaceState({ sb: v, sbF: navFocus }, '', location.pathname + location.search + hash);
+        } else {
+          history.pushState({ sb: v, sbF: navFocus }, '', location.pathname + location.search + hash);
+        }
+      } catch (e) { /* sandboxed iframes may block pushState — navigation still works */ }
+    }
     const anchors = { calendar: '#calPanel', tasks: '#taskListPanel', subjects: '#subjectsPanel', lab: '#labPanel', list: '#notesList' };
     const target = anchors[navFocus] ? $(anchors[navFocus]) : null;
     if (target) { try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo({ top: 0 }); } }
     else window.scrollTo({ top: 0 });
   }
+  /* Back/forward: restore the section recorded by pushState (or dashboard for the initial entry). */
+  window.addEventListener('popstate', e => {
+    if (!state) return;
+    const s = e.state;
+    if (s && s.sb) showView(s.sb, s.sbF || '', { fromPop: true });
+    else showView('dashboard', '', { fromPop: true });
+  });
   function renderView() {
     const root = $('#viewRoot');
     const renders = { dashboard: vDashboard, tasks: vTasks, syllabus: vSyllabus, notes: vNotes, tutor: vTutor, exams: vExams, mistakes: vMistakes, revision: vRevision, analytics: vAnalytics, settings: vSettings, focus: vFocus, curriculum: vCurriculum, syllabusLibrary: vSyllabusLibrary, daily: vDaily, pet: vPet, textbooks: vTextbooks, achievements: vAchievements, study: vStudyHub, planner: vPlannerHub, revisionHub: vRevisionHub, progress: vProgressHub, papers: vPapers, community: vCommunity, library: vLibrary, saved: vSaved };
@@ -3190,8 +3216,18 @@
     toast('⬇ Backup downloaded — keep it safe!');
   }
 
+  /* Esc closes transient panels (completion pass). */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    closePops();
+    const ms = $('#moreSheet'); if (ms) ms.classList.add('hidden');
+  });
+
   document.addEventListener('submit', e => {
     const f = e.target; if (!state) return;
+    /* Double-submit guard: a rapid second submit of the same form is ignored briefly. */
+    if (f.dataset && f.dataset.sbBusy) { e.preventDefault(); return; }
+    if (f.dataset) { f.dataset.sbBusy = '1'; setTimeout(() => { delete f.dataset.sbBusy; }, 1200); }
     if (f.classList && f.classList.contains('commCommentForm')) {
       e.preventDefault();
       const c = commLoad(); const p = c.posts.find(x => x.id === f.dataset.postId);
