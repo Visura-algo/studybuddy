@@ -1,4 +1,4 @@
-# StudyBuddy Netlify deployment config.
+# ArrowStudy Netlify deployment config.
 # The GitHub repo contains a static site with no build step; Netlify publishes
 # the repository root. /app is the canonical app route (rewritten to app.html),
 # and sw.js must never be HTTP-cached so returning visitors always pick up the

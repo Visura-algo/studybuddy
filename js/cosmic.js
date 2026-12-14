@@ -1,4 +1,4 @@
-/* StudyBuddy Cosmic Universe 2.0 — living outer-space background (Canvas 2D).
+/* ArrowStudy Cosmic Universe 2.0 — living outer-space background (Canvas 2D).
    One reusable controller for the whole app shell: starfield/twinkle, drifting
    nebula sprites, distant planets, rotating asteroids, occasional meteors and
    a black-hole event every 600 ACTIVE seconds (visible tab + Cosmic theme),

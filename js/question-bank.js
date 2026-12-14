@@ -1,5 +1,5 @@
-/* StudyBuddy Daily Revision question bank — ORIGINAL questions written for
-   StudyBuddy and validated against the official NIE G.C.E. (A/L) syllabuses
+/* ArrowStudy Daily Revision question bank — ORIGINAL questions written for
+   ArrowStudy and validated against the official NIE G.C.E. (A/L) syllabuses
    (Combined Mathematics & ICT effective 2017; Physics implemented 2017).
    Every entry carries its own answer + explanation and was hand-checked.
    Rules for adding questions: unique id, exactly 4 options, answer = index

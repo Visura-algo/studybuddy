@@ -1,8 +1,8 @@
 {
-  "name": "studybuddy-mobile",
+  "name": "arrowstudy-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "StudyBuddy Android app (Capacitor wrap of the web app + native home-screen widgets). See ../ANDROID_BUILD_GUIDE.md.",
+  "description": "ArrowStudy Android app (Capacitor wrap of the web app + native home-screen widgets). See ../ANDROID_BUILD_GUIDE.md.",
   "scripts": {
     "prepare:www": "node scripts/prepare-www.js",
     "sync": "node scripts/prepare-www.js && cap sync android",

@@ -1,4 +1,4 @@
-/* StudyBuddy curriculum catalogue — subject names/categories/streams.
+/* ArrowStudy curriculum catalogue — subject names/categories/streams.
    Source: owner-supplied initial catalogue (2026-12-10). AUDIT 2026-12-10:
    subject NAMES cross-checked against the official DoE timetables —
    O/L Examination 2025(2026) and A/L Examination 2026 (doenets.lk). All 53

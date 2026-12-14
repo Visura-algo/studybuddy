@@ -1,4 +1,4 @@
-/* StudyBuddy OFFICIAL syllabus structures — extracted from the verified NIE
+/* ArrowStudy OFFICIAL syllabus structures — extracted from the verified NIE
    syllabus PDFs preserved in assets/syllabus/ (Combined Mathematics, Physics,
    ICT — G.C.E. A/L, effective/implemented 2017, English medium).
    Unit/topic names come from those documents' contents, term-wise breakdown

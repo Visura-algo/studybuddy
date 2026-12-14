@@ -1,4 +1,4 @@
-/* StudyBuddy Textbook Library — AUTHORIZED learning materials only.
+/* ArrowStudy Textbook Library — AUTHORIZED learning materials only.
    Every entry below is an official National Institute of Education (NIE)
    publication whose original PDF was downloaded from nie.lk, verified from
    its title/copyright pages, and preserved unmodified in assets/textbooks/.

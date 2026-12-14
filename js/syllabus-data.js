@@ -1,4 +1,4 @@
-/* StudyBuddy Syllabus Library — official document metadata (separate from PDFs).
+/* ArrowStudy Syllabus Library — official document metadata (separate from PDFs).
    To add a subject later: download the ORIGINAL official PDF into
    assets/syllabus/, verify subject/version/language/source, then append one
    entry here. Never add unofficial notes/summaries/past papers, and never

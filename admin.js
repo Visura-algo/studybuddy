@@ -1,4 +1,4 @@
-/* StudyBuddy Admin — role verified server-side via admin_roles + RPCs.
+/* ArrowStudy Admin — role verified server-side via admin_roles + RPCs.
    Students and non-admins only ever see the login / access-denied screens;
    every data query below is additionally gated by Supabase RLS + RPC checks. */
 (function () {
@@ -297,22 +297,22 @@
     $('#deniedLogout').addEventListener('click', doLogout);
     $('#refreshBtn').addEventListener('click', loadAll);
     ['userSearch', 'userStatusFilter', 'userLevelFilter'].forEach(id => $('#' + id).addEventListener('input', renderUsers));
-    $('#exportUsersBtn').addEventListener('click', () => downloadCsv('studybuddy-users.csv', usersCsvRows()));
-    $('#exportUsersBtn2').addEventListener('click', () => downloadCsv('studybuddy-users.csv', usersCsvRows()));
+    $('#exportUsersBtn').addEventListener('click', () => downloadCsv('arrowstudy-users.csv', usersCsvRows()));
+    $('#exportUsersBtn2').addEventListener('click', () => downloadCsv('arrowstudy-users.csv', usersCsvRows()));
     $('#exportAiBtn').addEventListener('click', async () => {
       const { data } = await cloud.from('ai_logs').select('*').order('created_at', { ascending: false }).limit(500);
-      downloadCsv('studybuddy-ai-logs.csv', [['created_at', 'user_id', 'feature', 'model', 'duration_ms', 'success', 'error_category', 'prompt_tokens', 'completion_tokens', 'total_tokens'],
+      downloadCsv('arrowstudy-ai-logs.csv', [['created_at', 'user_id', 'feature', 'model', 'duration_ms', 'success', 'error_category', 'prompt_tokens', 'completion_tokens', 'total_tokens'],
         ...(data || []).map(l => [l.created_at, l.user_id || '', l.feature, l.model || '', l.duration_ms ?? '', l.success, l.error_category || '', l.prompt_tokens ?? '', l.completion_tokens ?? '', l.total_tokens ?? ''])]);
     });
     $('#exportActivityBtn').addEventListener('click', async () => {
       const since = new Date(Date.now() - 30 * 864e5).toISOString();
       const { data } = await cloud.from('user_activity').select('*').gte('created_at', since).order('created_at', { ascending: false }).limit(1000);
-      downloadCsv('studybuddy-activity-30d.csv', [['created_at', 'user_id', 'event_type', 'feature'],
+      downloadCsv('arrowstudy-activity-30d.csv', [['created_at', 'user_id', 'event_type', 'feature'],
         ...(data || []).map(a => [a.created_at, a.user_id, a.event_type, a.feature || ''])]);
     });
     $('#exportAuditBtn').addEventListener('click', async () => {
       const { data } = await cloud.from('admin_audit_log').select('*').order('created_at', { ascending: false }).limit(500);
-      downloadCsv('studybuddy-audit-log.csv', [['created_at', 'actor_id', 'action', 'target_user_id', 'details'],
+      downloadCsv('arrowstudy-audit-log.csv', [['created_at', 'actor_id', 'action', 'target_user_id', 'details'],
         ...(data || []).map(a => [a.created_at, a.actor_id || '', a.action, a.target_user_id || '', JSON.stringify(a.details || {})])]);
     });
     $('#testGroqBtn').addEventListener('click', testGroq);
@@ -330,7 +330,7 @@
           await cloud.rpc('admin_set_role', { target, new_role: role });
           toast(role ? '👑 Role granted: ' + role : 'Role revoked');
         } else if (act === 'user-delete') {
-          if (!confirm('Permanently DELETE this user account and all their StudyBuddy data? This cannot be undone.')) return;
+          if (!confirm('Permanently DELETE this user account and all their ArrowStudy data? This cannot be undone.')) return;
           await cloud.rpc('admin_delete_user', { target });
           toast('🗑 User deleted');
         } else return;

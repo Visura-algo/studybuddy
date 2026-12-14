@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "StudyBuddy — Quick Capture",
-  "short_name": "StudyBuddy",
+  "name": "ArrowStudy — Quick Capture",
+  "short_name": "ArrowStudy",
   "version": "1.0.0",
-  "description": "Capture a note or task to StudyBuddy from any page. Your captures sync into the StudyBuddy web app export flow.",
+  "description": "Capture a note or task to ArrowStudy from any page. Your captures sync into the ArrowStudy web app export flow.",
   "permissions": ["storage", "activeTab"],
-  "action": { "default_popup": "popup.html", "default_title": "StudyBuddy Quick Capture" },
+  "action": { "default_popup": "popup.html", "default_title": "ArrowStudy Quick Capture" },
   "icons": { "128": "../icon.svg" }
 }

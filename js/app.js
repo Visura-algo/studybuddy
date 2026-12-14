@@ -3185,7 +3185,7 @@
   function downloadBackup() {
     const blob = new Blob([C.exportJSON(state)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'studybuddy-backup-' + todayISO() + '.json';
+    a.href = URL.createObjectURL(blob); a.download = 'arrowstudy-backup-' + todayISO() + '.json';
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     toast('⬇ Backup downloaded — keep it safe!');
   }
