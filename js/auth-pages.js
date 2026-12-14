@@ -1,4 +1,4 @@
-/* StudyBuddy standalone auth pages (login.html / register.html) — Phase C1.
+/* ArrowStudy standalone auth pages (login.html / register.html) — Phase C1.
    Uses the same Supabase project (js/config.js, anon key only), the same
    local-storage account keys as app.html (sb_accounts_v1 / sb_session_v1 /
    sb_state_v1_<email>), and the same core helpers (js/store.js).

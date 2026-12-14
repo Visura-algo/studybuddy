@@ -1,4 +1,4 @@
-# 🎓 StudyBuddy — Learn Better. Go Further.
+# 🎓 ArrowStudy — Your direction. Your progress.
 
 Offline-first study platform for students — **English · සිංහල · தமிழ்** — dark & light themes.
 No paid services. Cloud accounts (Supabase) are connected — sign up once, use it on any device.
@@ -48,6 +48,6 @@ npm test                          # 9 core-logic tests (SRS, analytics, quiz, tu
 
 UI smoke-tested end-to-end (demo login, all views, flip/grade, tutor, full quiz) — see `CHANGELOG.md`.
 
-## Project memory (read these to resume anytime — say "Continue StudyBuddy")
+## Project memory (read these to resume anytime — say "Continue ArrowStudy")
 
 `PROJECT_STATUS.md` · `IMPLEMENTATION_PLAN.md` · `DECISIONS.md` · `CHANGELOG.md` · `BLOCKERS.md`

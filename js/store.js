@@ -1,4 +1,4 @@
-/* StudyBuddy core logic — pure, testable, dependency-free.
+/* ArrowStudy core logic — pure, testable, dependency-free.
    UMD: works in the browser (window.StudyCore) and in Node (module.exports) for tests.
    NOTE: hashPassword is a simple local demo hash, NOT real security.
    Real auth must use Supabase Auth (see backend/schema.sql + BLOCKERS.md). */
@@ -370,7 +370,7 @@
       const rest = q.replace(/\b(hi|hello|hey|namaste|vanakkam|ayubowan)\b/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
       if (rest.length <= 2) {
         const name = state && state.user && state.user.name ? ` ${state.user.name}` : '';
-        return `Hello${name}! 👋 I’m your StudyBuddy tutor. Ask me to explain a topic, summarise one of your notes (try: “summarise my photosynthesis note”), or ask for study tips.`;
+        return `Hello${name}! 👋 I’m your ArrowStudy tutor. Ask me to explain a topic, summarise one of your notes (try: “summarise my photosynthesis note”), or ask for study tips.`;
       }
       // greeting + a real question: fall through and answer the question
     }
@@ -1286,7 +1286,7 @@
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
     const parsed = JSON.parse(json);
-    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.subjects)) throw new Error('Invalid StudyBuddy backup file.');
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.subjects)) throw new Error('Invalid ArrowStudy backup file.');
     return Object.assign(blankState(parsed.user), parsed, { version: 1 });
   }
 

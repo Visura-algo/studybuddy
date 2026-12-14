@@ -108,8 +108,8 @@ check('AI tutor: topics, notes search, greeting, fallback', () => {
   // Fallback now lists real topics instead of a dead end
   assert.ok(C.tutorAnswer('quantum zebra flux', s).includes('Chemistry'));
   // Conversations: greeting-only, greeting+question, and follow-ups with context
-  assert.ok(/StudyBuddy tutor/.test(C.tutorAnswer('Ayubowan', s)));
-  assert.ok(/StudyBuddy tutor/.test(C.tutorAnswer('Vanakkam', s)));
+  assert.ok(/ArrowStudy tutor/.test(C.tutorAnswer('Ayubowan', s)));
+  assert.ok(/ArrowStudy tutor/.test(C.tutorAnswer('Vanakkam', s)));
   assert.ok(C.tutorAnswer('Hi, what is photosynthesis?', s).includes('glucose'));
   const fu1 = C.tutorAnswer('Give a simple example of that', s, 'What is photosynthesis?');
   assert.ok(/glucose|oxygen|sunlight/i.test(fu1) && !fu1.startsWith('Here are topics'), fu1.slice(0, 120));
@@ -247,14 +247,14 @@ check('quote library data: expandable, categorized, no invented authors', () => 
   const cats = ['Discipline', 'Consistency', 'Focus', 'Education', 'Success', 'Productivity', 'Personal Growth', 'Determination'];
   const ids = new Set(), counts = {};
   // Only well-documented attributions (plus our own originals) may carry a name.
-  const allowedAuthors = new Set(['StudyBuddy', 'Vincent van Gogh', 'Isaac Newton', 'Nelson Mandela', 'B.B. King', 'Marie Curie', 'Michael Jordan', 'Seneca', 'Jim Ryun', 'Stephen King', 'Muhammad Ali', 'Helen Keller']);
+  const allowedAuthors = new Set(['ArrowStudy', 'Vincent van Gogh', 'Isaac Newton', 'Nelson Mandela', 'B.B. King', 'Marie Curie', 'Michael Jordan', 'Seneca', 'Jim Ryun', 'Stephen King', 'Muhammad Ali', 'Helen Keller']);
   QUOTES.forEach(q => {
     assert.ok(q.id && !ids.has(q.id), 'duplicate/empty id ' + q.id); ids.add(q.id);
     assert.ok(typeof q.text === 'string' && q.text.trim().length >= 10, q.id);
     assert.ok(cats.includes(q.category), q.id + ' category ' + q.category);
     counts[q.category] = (counts[q.category] || 0) + 1;
     assert.ok((q.author || '') === '' || allowedAuthors.has(q.author), q.id + ' unexpected author ' + q.author);
-    if (q.author === 'StudyBuddy') assert.strictEqual(q.source, 'Original', q.id);
+    if (q.author === 'ArrowStudy') assert.strictEqual(q.source, 'Original', q.id);
   });
   cats.forEach(c => assert.ok(counts[c] >= 6, c + ' has only ' + counts[c]));
 });

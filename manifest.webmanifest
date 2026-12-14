@@ -1,13 +1,15 @@
 {
-  "name": "StudyBuddy",
-  "short_name": "StudyBuddy",
-  "description": "Learn smarter, remember longer — tasks, syllabus, AI Study Lab, exams, mistake bank & spaced revision. Works offline.",
+  "name": "ArrowStudy",
+  "short_name": "Arrow",
+  "description": "ArrowStudy — Your direction. Your progress. Tasks, syllabus, AI Study Lab, exams, mistake bank & spaced revision. Works offline.",
   "start_url": "./app.html",
   "scope": ".",
   "display": "standalone",
   "background_color": "#070812",
   "theme_color": "#070812",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/brand/arrowstudy-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/brand/arrowstudy-symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

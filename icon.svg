@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="StudyBuddy logo">
-  <defs>
-    <linearGradient id="sb-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7C3AED"/>
-      <stop offset="1" stop-color="#A78BFA"/>
-    </linearGradient>
-  </defs>
-  <!-- graduation board -->
-  <polygon points="32,8 62,23 32,38 2,23" fill="url(#sb-grad)"/>
-  <!-- cap band -->
-  <path d="M19 30.5 V41 c0 6.5 26 6.5 26 0 V30.5 L32 37 Z" fill="#5B21B6"/>
-  <!-- tassel -->
-  <line x1="55" y1="25" x2="55" y2="40" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"/>
-  <circle cx="55" cy="44" r="3.6" fill="#F472B6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ArrowStudy app icon">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050B18"/><stop offset="1" stop-color="#142B4D"/></linearGradient></defs>
+<rect x="2" y="2" width="124" height="124" rx="26" fill="url(#bgGrad)"/>
+<g transform="translate(18 41) scale(0.48)"><defs><linearGradient id="symGradg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient><filter id="glowg1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#glowg1)">
+<ellipse cx="96" cy="48" rx="84" ry="29" transform="rotate(-11 96 48)" fill="none" stroke="#9B7CFF" stroke-width="2.4" opacity="0.85"/>
+<g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M14 35 L25 48 L14 61"/><path d="M27 35 L38 48 L27 61"/><path d="M40 35 L51 48 L40 61"/>
+<path d="M18 48 H150"/>
+</g>
+<polygon points="146,31 176,48 146,65" fill="url(#symGradg1)"/>
+<polygon points="150,14 180,27 150,40 120,27" fill="url(#symGradg1)"/>
+<path d="M138 31 v7 c0 4.6 5.4 8 12 8 s12 -3.4 12 -8 v-7 l-12 6 z" fill="url(#symGradg1)"/>
+<path d="M180 27 v10" stroke="#9B7CFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<ellipse cx="180" cy="41" rx="2.3" ry="3.6" fill="#9B7CFF"/>
+</g></g>
 </svg>

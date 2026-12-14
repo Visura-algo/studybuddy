@@ -1,4 +1,4 @@
-/* StudyBuddy UI — vanilla JS, local-first (localStorage). All data stays on device
+/* ArrowStudy UI — vanilla JS, local-first (localStorage). All data stays on device
    until Supabase cloud sync is connected (see BLOCKERS.md / backend/). */
 (function () {
   'use strict';
@@ -538,7 +538,7 @@
     const prof = state.profile, lang = state.settings.lang || 'en';
     root.innerHTML = `
     <div class="overlay"><div class="dialog-card glass" role="dialog" aria-modal="true" aria-labelledby="obTitle">
-      <div class="brand" style="margin-bottom:14px"><img class="brand-logo" src="logo.svg" alt="" width="34" height="34" /><span>StudyBuddy</span></div>
+      <div class="brand" style="margin-bottom:14px"><img class="brand-logo" src="logo.svg" alt="" width="34" height="34" /><span>ArrowStudy</span></div>
       <h2 id="obTitle">${esc(t('onboardingTitle'))}</h2><p class="sub">${esc(t('onboardingSub'))}</p>
       <form id="onboardingForm">
         <div class="ob-section"><label>${esc(t('name'))}<input type="text" name="name" value="${esc(state.user.name)}" required autocomplete="name" /></label></div>
@@ -658,14 +658,14 @@
         if (!data.session) { err.textContent = 'Account created — please check your email to confirm, then log in.'; return; }
         err.textContent = '';
         await enterCloudApp(data.user, name);
-        toast(`Welcome to StudyBuddy, ${name}! 🎓 Your account now works on every device.`);
+        toast(`Welcome to ArrowStudy, ${name}! 🎓 Your account now works on every device.`);
         return;
       }
       const accs = accounts();
       if (accs[email]) return err.textContent = 'An account with this email already exists. Please log in.';
       accs[email] = { name, passHash: C.hashPassword(pass) }; saveAccounts(accs);
       enterApp(email, C.blankState({ name, email }));
-      toast(`Welcome to StudyBuddy, ${name}! 🎓 Add a subject in Syllabus Tracker to begin.`);
+      toast(`Welcome to ArrowStudy, ${name}! 🎓 Add a subject in Syllabus Tracker to begin.`);
     });
     $('#demoBtn').addEventListener('click', () => {
       cloudUser = null; // demo mode is local-only, never pushed to cloud
@@ -1143,8 +1143,8 @@
       try { c = JSON.parse(localStorage.getItem(key)); } catch (e) {}
       if (!c || !Array.isArray(c.groups)) {
         c = { groups: [
-          { id: 'g-ol', name: 'O/L Study Circle', cat: 'O/L', visibility: 'public', owner: 'StudyBuddy Team', members: [] },
-          { id: 'g-al-physics', name: 'A/L Physics — Grade 13', cat: 'A/L subject', visibility: 'public', owner: 'StudyBuddy Team', members: [] },
+          { id: 'g-ol', name: 'O/L Study Circle', cat: 'O/L', visibility: 'public', owner: 'ArrowStudy Team', members: [] },
+          { id: 'g-al-physics', name: 'A/L Physics — Grade 13', cat: 'A/L subject', visibility: 'public', owner: 'ArrowStudy Team', members: [] },
           { id: 'g-class-11a', name: 'Grade 11-A Class Group', cat: 'Class', visibility: 'private', owner: 'Class Teacher (demo)', members: [], requests: [] }
         ], posts: [
           { id: 'p1', groupId: 'g-ol', author: 'Nimal', body: 'Welcome! Share your revision plan for this week here — past-paper practice from the Paper Hub counts too.', likes: [], comments: [{ author: 'Sanduni', body: 'Starting with Maths Paper I today.' }], createdAt: Date.now() - 864e5 },
@@ -2583,7 +2583,7 @@
           <label>${esc(t('remindTime'))}<input type="time" name="remindTime" value="${esc(rem.time || '08:00')}" /></label>
         </div>
         <h3 style="margin-top:8px">📱 Home-screen widgets (Android app)</h3>
-        <p class="sub" style="margin-top:6px">In the Android app you can add StudyBuddy Tasks, Daily Revision and Cosmic Progress widgets to your home screen. They show the same data as here — no separate account. Question previews stay hidden on widgets unless you turn this off.</p>
+        <p class="sub" style="margin-top:6px">In the Android app you can add ArrowStudy Tasks, Daily Revision and Cosmic Progress widgets to your home screen. They show the same data as here — no separate account. Question previews stay hidden on widgets unless you turn this off.</p>
         <div class="inline-form">
           <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="widgetHideQuestions" ${s.widgetHideQuestions === false ? '' : 'checked'} /> 🔒 Hide Daily Revision previews on home-screen widgets</label>
           <button type="button" class="btn btn-ghost" data-action="sb-notify">🔔 Allow gentle reminders</button>
@@ -2723,7 +2723,7 @@
     else if (act === 'sb-notify') {
       const b = sbBridge();
       if (!b) { toast('🔔 Gentle reminders work in the Android app — download it from the Download page.'); return; }
-      b.requestNotifications().then(r => toast(r && r.granted ? '🔔 Reminders allowed — at most one gentle nudge a day.' : '🔔 Permission not granted yet — you can allow it in Android Settings › Apps › StudyBuddy.')).catch(() => {});
+      b.requestNotifications().then(r => toast(r && r.granted ? '🔔 Reminders allowed — at most one gentle nudge a day.' : '🔔 Permission not granted yet — you can allow it in Android Settings › Apps › ArrowStudy.')).catch(() => {});
       return;
     }
     else if (act === 'notif-toggle') {
@@ -2936,7 +2936,7 @@
       const seed = C.seedDemo(); seed.user = state.user; seed.settings = state.settings; state = seed; labResult = '';
     }
     else if (act === 'reset-all') {
-      if (!confirm('Delete ALL your StudyBuddy data on this device? This cannot be undone.')) return;
+      if (!confirm('Delete ALL your ArrowStudy data on this device? This cannot be undone.')) return;
       const keep = state.settings, user = state.user;
       state = C.blankState(user); state.settings = keep; editingNoteId = null; quiz = null; labResult = '';
       toast('All data reset. Fresh start! 🌱');
@@ -3046,7 +3046,7 @@
     const prof = state.profile && state.profile.complete
       ? ` Student profile: level ${state.profile.level || ''}, grade ${state.profile.grade || ''}, exam year ${state.profile.examYear || ''}, medium ${state.profile.medium || ''}, stream ${state.profile.stream || ''}, subjects ${(state.profile.subjects || []).join(', ')}.`
       : '';
-    const system = 'You are StudyBuddy Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L and A/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language.' + prof + ' ' + context;
+    const system = 'You are ArrowStudy Tutor, a friendly school tutor in Sri Lanka for Mathematics, Biology, Physics, Chemistry and ICT (O/L and A/L level). Explain clearly in simple English with one short example, and end with a quick practice question. If the student writes in Sinhala or Tamil, reply in that language.' + prof + ' ' + context;
     const history = chat.slice(-6).map(m => ({ role: m.role === 'bot' ? 'assistant' : 'user', content: m.text }));
     return [{ role: 'system', content: system }, ...history, { role: 'user', content: q }];
   }
@@ -3145,7 +3145,7 @@
     if (hits.length) {
       const msg = '⏰ ' + t('reminders') + ': ' + hits.slice(0, 2).map(x => x.title).join(', ') + (hits.length > 2 ? ' (+' + (hits.length - 2) + ')' : '');
       let notified = false;
-      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('StudyBuddy — ' + t('upcomingDeadlines'), { body: msg }); notified = true; } catch (e) {} }
+      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('ArrowStudy — ' + t('upcomingDeadlines'), { body: msg }); notified = true; } catch (e) {} }
       if (!notified) toast(msg);
     }
   }
