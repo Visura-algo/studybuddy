@@ -1,7 +1,7 @@
 # 🎓 ArrowStudy — Your direction. Your progress.
 
 Offline-first study platform for students — **English · සිංහල · தமிழ்** — dark & light themes.
-No paid services. Cloud accounts (Supabase) are connected — sign up once, use it on any device.
+No paid services are required for the core app. Supabase cloud accounts and sync are configured, with local/demo fallback.
 
 🌐 **Live website: https://visura-algo.github.io/studybuddy/** (GitHub Pages, canonical)
 
@@ -10,43 +10,45 @@ No paid services. Cloud accounts (Supabase) are connected — sign up once, use 
 ```bash
 cd studybuddy
 npm start            # = python -m http.server 8000
-# open http://localhost:8000 → click "🚀 Explore demo account" to see everything instantly
+# open http://localhost:8000 → click "🚀 Explore demo account" to see the demo
 ```
 
-Or just open `index.html` directly in a browser (works too; service-worker offline needs http).
+Or open `index.html` directly in a browser (service-worker offline support requires http(s)).
 
 ## What's inside
 
 | Module | Where | Status |
 |---|---|---|
-| Dashboard (due today, streak, log study session) | Web app | ✅ working, tested |
-| Calendar & Tasks (month view, priorities, filters) | Web app | ✅ working |
-| Syllabus Tracker (subjects → units → topics, progress %) | Web app | ✅ working |
-| AI Study Lab (notes CRUD, text → summary, text → flashcards) | Web app | ✅ working (on-device) |
-| AI Tutor (built-in lessons + searches *your* notes) | Web app | ✅ working (local; cloud LLM is a plug-in upgrade) |
-| Exam Centre (countdowns + auto-quiz from flashcards) | Web app | ✅ working |
-| Mistake Bank (wrong quiz answers land here automatically) | Web app | ✅ working |
-| Revision Centre (spaced repetition: Again/Good/Easy) | Web app | ✅ working |
-| Analytics (weekly minutes, by-subject, streaks, quiz history) | Web app | ✅ working |
-| Languages EN/SI/TA + dark/light themes | Web app + Settings | ✅ working |
-| Offline-first PWA (installable, service worker) | `manifest.webmanifest`, `sw.js` | ✅ working over http(s) |
-| Browser extension Quick Capture (Chrome/Edge/Firefox MV3) | `extension/` | ✅ captures locally; 1-click sync pending cloud |
-| Backend (Supabase Postgres + RLS schema) | `backend/` | 📋 prepared, needs your free Supabase project URL/key |
-| Android/iOS native apps | `mobile/` (Capacitor config + PWA) | 📱 PWA installable today; native builds pending SDKs |
+| Dashboard (due today, streak, log study session) | Web app | ✅ implemented; automated and browser checks recorded in CHANGELOG |
+| Calendar & Tasks (month view, priorities, filters) | Web app | ✅ implemented; CRUD and persistence checked |
+| Syllabus Tracker (subjects → units → topics, progress %) | Web app | ✅ implemented; browser checks recorded in CHANGELOG |
+| AI Study Lab (notes, summaries, flashcards) | Web app | ✅ local study tools implemented |
+| AI Tutor | Web app | ✅ built-in lessons; optional user-supplied cloud AI provider |
+| Exam Centre, Mistake Bank and Revision Centre | Web app | ✅ implemented; see CHANGELOG for test coverage |
+| Analytics | Web app | ✅ implemented; see CHANGELOG for test coverage |
+| Languages EN/SI/TA + themes | Web app + Settings | ✅ implemented |
+| Offline-first PWA | `manifest.webmanifest`, `sw.js` | ✅ installable over http(s); offline behavior depends on cached assets |
+| Browser extension Quick Capture | `extension/` | ⚠️ local capture implemented; cloud sync is not verified as complete |
+| Supabase backend | `js/config.js`, `backend/` | ⚠️ project and client integration configured; live auth/RLS verification remains outstanding |
+| Native Android/iOS apps | `mobile/` | ⚠️ native builds/device behavior not verified; web PWA is the current focus |
 
-## Accounts & privacy
+## Accounts, sync & privacy
 
-Accounts are **local to your browser** (demo-grade hash — see `DECISIONS.md`).
-Nothing is uploaded anywhere. Use **Settings → Export backup (JSON)** to move
-or back up your data; **Import** restores it on any device.
+The web app is configured to use **Supabase Auth and per-user cloud state sync**. A local/demo fallback is also present for offline or demo use. The browser client contains a Supabase **anon** key; this is a public client key, not a service-role secret. Database access must remain protected by Row Level Security (RLS).
+
+Live production sign-up/sign-in and database RLS isolation should be treated as **not independently verified** until tested against a safe test project/account. Do not put service-role keys or other secrets in browser files.
+
+Use **Settings → Export backup (JSON)** to back up data; Import restores a backup.
 
 ## Tests
 
 ```bash
-npm test                          # 9 core-logic tests (SRS, analytics, quiz, tutor, seed, import/export)
+npm test
 ```
 
-UI smoke-tested end-to-end (demo login, all views, flip/grade, tutor, full quiz) — see `CHANGELOG.md`.
+The current script runs `tests/core.test.js` and `tests/tutor-coverage.js`. Check the command output for the actual pass counts; historical counts are recorded in `CHANGELOG.md` and may change as tests evolve.
+
+UI/browser verification and its limitations are recorded in `CHANGELOG.md` and the ArrowStudy audit/report documents. A passing automated suite does not by itself verify live Supabase auth, production RLS isolation, extension sync, or native-device behavior.
 
 ## Project memory (read these to resume anytime — say "Continue ArrowStudy")
 
