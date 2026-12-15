@@ -53,6 +53,10 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCloudSave(); });
   window.addEventListener('pagehide', () => flushCloudSave());
   let baseSyncedAt = null, pushRetries = 0;
+  /* Scalability: signature of the last successfully pushed document. Identical
+     re-saves (frequent: every render path calls save()) skip the network entirely —
+     no write, no overwrite risk, conflict check still runs on real changes. */
+  let lastPushSig = '';
   async function doPushCloudState() {
     if (!cloud || !cloudUser || !state) return;
     if (!C.canPushCloud(cloudSyncState)) {
@@ -64,6 +68,12 @@
       return;
     }
     try {
+      const sigOf = st => {
+        const clean = C.sanitizeForCloud(st); delete clean.lastSyncedAt;
+        const json = JSON.stringify(clean);
+        return json.length + ':' + C.hashPassword(json);
+      };
+      if (lastPushSig && sigOf(state) === lastPushSig) return; // unchanged since last confirmed push
       // Conflict check: if the server row changed since we loaded it (another
       // device/session saved meanwhile), merge per-collection instead of
       // blindly overwriting with this session's stale whole document.
@@ -75,12 +85,15 @@
         state = C.mergeCloudStates(state, (fullRow && fullRow.state) || {});
         C.ensureLearningState(state);
         suppressCloud = true; save(); suppressCloud = false;
+        if (sigOf(state) === lastPushSig) { baseSyncedAt = row.updated_at; return; } // merge converged to what we already pushed
       }
+      const payload = C.sanitizeForCloud(state);
       const nowIso = new Date().toISOString();
       const { error } = await cloud.from('study_state').upsert(
-        { user_id: cloudUser.id, state: C.sanitizeForCloud(state), updated_at: nowIso },
+        { user_id: cloudUser.id, state: payload, updated_at: nowIso },
         { onConflict: 'user_id' });
       if (error) throw error;
+      lastPushSig = sigOf(state);
       baseSyncedAt = nowIso; pushRetries = 0;
       suppressCloud = true; state.lastSyncedAt = nowIso; save(); suppressCloud = false;
       const el = $('#syncStatus');
@@ -208,6 +221,7 @@
     const token = { seq: ++cloudSessionSeq, userId: user.id };
     cloudUser = user;
     cloudSyncState = { ready: false, verifiedEmpty: false, degraded: false }; // blocked until conclusive read
+    lastPushSig = ''; // new account session: never skip its first real push
     const email = user.email;
     const name = (user.user_metadata && user.user_metadata.full_name) || fallbackName || email.split('@')[0];
     const res = await fetchCloudState(user);
@@ -410,14 +424,22 @@
       }
     } catch (e) { /* offline: local mirror stays until next sign-in sync */ }
   }
-  async function loadServerDaily() {
+  /* Request dedupe (scalability): concurrent callers share one in-flight RPC;
+     results are reused for 5s unless the caller forces a refresh (post-answer). */
+  let serverDailyInflight = null, serverDailyAt = 0;
+  async function loadServerDaily(force) {
     if (!cloud || !cloudUser) return null;
-    try {
-      const { data, error } = await cloud.rpc('sb_get_daily_challenge', { p_date: C.localDateKey(new Date()) });
-      if (error) throw error;
-      serverDailyCh = data;
-      return data;
-    } catch (e) { return null; }
+    if (!force && serverDailyCh && Date.now() - serverDailyAt < 5000) return serverDailyCh;
+    if (serverDailyInflight) return serverDailyInflight;
+    serverDailyInflight = (async () => {
+      try {
+        const { data, error } = await cloud.rpc('sb_get_daily_challenge', { p_date: C.localDateKey(new Date()) });
+        if (error) throw error;
+        serverDailyCh = data; serverDailyAt = Date.now();
+        return data;
+      } catch (e) { return null; }
+    })();
+    try { return await serverDailyInflight; } finally { serverDailyInflight = null; }
   }
   function mirrorServerChallenge(srv) {
     if (!srv || !srv.date) return null;
@@ -2915,7 +2937,7 @@
         return p ? p.slots.find(s => s.subject === subjName) : null;
       };
       if (cloud && cloudUser) {
-        const srv0 = await loadServerDaily();
+        const srv0 = await loadServerDaily(true);
         if (srv0) mirrorServerChallenge(srv0);
         // 1) Record locally first (SRS progress/history), without minting XP.
         res = C.answerDailyQuestion(state, bankNow, dateKey, subjName, choiceIdx, !!(peekNow() && peekNow().hintShown), { skipXp: true });
@@ -2928,7 +2950,7 @@
           const { data, error } = await cloud.rpc('sb_submit_daily_answer', { p_date: dateKey, p_subject: subjName, p_choice: choiceIdx, p_hint: !!(peekNow() && peekNow().hintShown) });
           if (error) throw error;
           serverData = data;
-          const srv = await loadServerDaily();
+          const srv = await loadServerDaily(true);
           if (srv) mirrorServerChallenge(srv);
           const slotAfter = peekNow();
           if (slotAfter) slotAfter.pendingSync = false;
