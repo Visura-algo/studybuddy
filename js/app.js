@@ -840,6 +840,15 @@
     root.innerHTML = (renders[view] || vDashboard)();
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     if (view === 'curriculum') loadHubDocs();
+    /* Paper catalogue (2 MB) loads lazily the first time Paper Hub opens. */
+    if (view === 'papers' && !window.SB_PapersIndex && !window.__sbPapersLoading) {
+      window.__sbPapersLoading = true;
+      const s = document.createElement('script');
+      s.src = 'js/papers-data.js';
+      s.onload = () => { window.__sbPapersLoading = false; if (view === 'papers') renderView(); };
+      s.onerror = () => { window.__sbPapersLoading = false; };
+      document.head.appendChild(s);
+    }
   }
   const barsHtml = data => `<div class="bars">${data.map(d => `<div class="col"><small>${d.minutes ? d.minutes + 'm' : ''}</small><div class="bar" style="height:${Math.max(3, data._max ? d.minutes / data._max * 100 : 0)}%"></div><small>${esc(d.label || d.date.slice(5))}</small></div>`).join('')}</div>`;
   const taskItem = tk => {
@@ -1121,7 +1130,7 @@
     /* ---------- Paper Hub: past papers, wikis and paper archives only.
        Syllabuses live exclusively in the Syllabus Library; textbooks remain in
        the Textbook Library. Paper Hub links out to the original paper providers. ---------- */
-    let paperFilter = { q: '', level: '', kind: '' };
+    let paperFilter = { q: '', level: '', stream: '', subject: '', year: '', medium: '', type: '', component: '', sort: 'newest' };
     let revOnly = false; // Revision Flashcards filter (show generated cards only)
     function paperItems() {
       return [
@@ -1139,9 +1148,9 @@
           id: 'past-papers-wiki',
           kind: 'Past Papers Wiki',
           title: 'Past Papers WiKi',
-          description: 'Browse G.C.E. O/L and A/L past papers and marking schemes, plus Grade 1–13 term-test papers and Grade 5 Scholarship resources.',
-          coverage: 'O/L · A/L · Grade 5 · Term tests',
-          levels: ['OL', 'AL', 'G5', 'TERM'],
+          description: 'Browse G.C.E. O/L and A/L past papers and marking schemes, plus school term-test papers.',
+          coverage: 'O/L · A/L · Term tests',
+          levels: ['OL', 'AL', 'TERM'],
           mediums: 'Sinhala · Tamil · English',
           sourceUrl: 'https://pastpapers.wiki/', marking: true,
         },
@@ -1149,9 +1158,9 @@
           id: 'paperpotha',
           kind: 'Past-paper archive',
           title: 'PaperPotha.lk',
-          description: 'A searchable library of O/L, A/L and Grade 5 Scholarship past papers, with marking schemes where available.',
-          coverage: 'O/L · A/L · Grade 5',
-          levels: ['OL', 'AL', 'G5'],
+          description: 'A searchable library of O/L and A/L past papers, with marking schemes where available.',
+          coverage: 'O/L · A/L',
+          levels: ['OL', 'AL'],
           mediums: 'Sinhala · Tamil · English',
           sourceUrl: 'https://paperpotha.lk/', marking: true,
           sourceLabel: 'Independent past-paper archive'
@@ -1170,14 +1179,39 @@
       ];
     }
     function vPapers() {
-      const all = paperItems();
-      const items = all.filter(d =>
-        (!paperFilter.level || d.levels.includes(paperFilter.level)) &&
-        (!paperFilter.kind || d.kind === paperFilter.kind) &&
-        (!paperFilter.q || [d.title, d.description, d.coverage, d.kind, d.mediums].join(' ').toLowerCase().includes(paperFilter.q.toLowerCase())));
-      const kinds = [...new Set(all.map(d => d.kind))];
-      const opt = (v, cur, label) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
-      const cards = items.map(d => `<article class="panel hub-card" style="margin-bottom:0">
+      const records = (typeof window !== 'undefined' && Array.isArray(window.SB_PapersIndex)) ? window.SB_PapersIndex : null;
+      const PS = window.SBPaperSearch;
+      const opt = (v, cur, label) => `<option value="${esc(v)}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(label)}</option>`;
+      const providers = paperItems();
+      if (!records || !PS) {
+        return `<section class="panel"><h2>📄 ${esc(t('navPapers'))}</h2>
+          <p class="empty">${esc(t('papersLoadError'))}</p>
+          <div style="text-align:center"><button type="button" class="btn btn-primary btn-sm" onclick="location.reload()">${esc(t('retry'))}</button></div></section>`;
+      }
+      const lang = state.settings.lang;
+      const subjName = r => (lang === 'si' && r.subjectSi) ? r.subjectSi : (lang === 'ta' && r.subjectTa) ? r.subjectTa : r.subject;
+      const facet = f => PS.facetOptions(records, paperFilter, f);
+      const sel = (facetName, cur, allLabel) => `<option value="">${esc(allLabel)}</option>` + facet(facetName).map(o => opt(o.value, cur, o.value + ' (' + o.count + ')')).join('');
+      const results = PS.searchPapers(records, paperFilter);
+      const chips = PS.activeChips(paperFilter).filter(c => c.key !== 'q');
+      const cardHtml = r => `<article class="panel hub-card" style="margin-bottom:0">
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <span class="chip low">${esc(r.level === 'AL' ? 'A/L' : 'O/L')}</span>
+          <span class="chip">${esc(r.year)} · ${esc(r.medium)}</span>
+          <span class="chip">${esc(r.type)}${PS.componentOf(r) !== 'Other' ? ' · ' + esc(PS.componentOf(r)) : ''}</span>
+        </div>
+        <h2 style="margin-top:12px">${esc(r.level === 'AL' ? 'A/L' : 'O/L')} · ${esc(subjName(r))}</h2>
+        <p class="sub">${esc(r.year)} · ${esc(r.medium)} medium${r.stream ? ' · ' + esc(r.stream) : ''}${r.syllabusVariant ? ' · ' + esc(r.syllabusVariant) + ' syllabus' : ''}</p>
+        <p class="micro" style="margin-top:0">🔎 ${esc(r.sourceLabel || r.source)} · External website</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${r.isDirectFile
+            ? `<a class="btn btn-primary btn-sm" href="${esc(r.paperUrl)}" target="_blank" rel="noopener noreferrer">📄 ${esc(t('openPaper'))} ↗</a>`
+            : `<a class="btn btn-primary btn-sm" href="${esc(r.pageUrl)}" target="_blank" rel="noopener noreferrer">🌐 ${esc(t('browseArchive'))} ↗</a>`}
+          ${r.markingUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(r.markingUrl)}" target="_blank" rel="noopener noreferrer">📝 ${esc(t('openMarking'))} ↗</a>` : `<span class="chip">${esc(t('markingUnavailable'))}</span>`}
+          ${saveBtnHtml('document:' + r.id, 'document', r.id, r.title, r.subject, r.paperUrl, r.pageUrl)}
+        </div>
+      </article>`;
+      const providerCards = providers.map(d => `<article class="panel hub-card" style="margin-bottom:0">
         <div style="display:flex;gap:7px;flex-wrap:wrap">
           <span class="chip ${d.kind === 'Official source' ? 'low' : ''}">${esc(d.kind)}</span>
           <span class="chip">${esc(d.coverage)}</span>
@@ -1201,33 +1235,31 @@
       </section>
       <section class="panel">
         <form id="paperSearchForm" class="inline-form" style="margin-bottom:0">
-          <label>${esc(t('search'))}<input type="search" id="paperQ" value="${esc(paperFilter.q)}" placeholder="Physics, 2024, marking scheme…" /></label>
-          <label>${esc(t('level'))}<select id="paperLevelF">
-            <option value="">All levels</option>
-            ${opt('OL', paperFilter.level, 'O/L')}
-            ${opt('AL', paperFilter.level, 'A/L')}
-            ${opt('G5', paperFilter.level, 'Grade 5 Scholarship')}
-            ${opt('TERM', paperFilter.level, 'School term tests')}
-          </select></label>
-          <label>${esc(t('paperType'))}<select id="paperKindF">
-            <option value="">All resources</option>
-            ${kinds.map(k => opt(k, paperFilter.kind, k)).join('')}
-          </select></label>
-          <button class="btn btn-primary" type="submit">${esc(t('search'))}</button>
+          <label>${esc(t('searchLibrary'))}<input type="search" id="paperQ" value="${esc(paperFilter.q)}" placeholder="2024 A/L Physics English · Chemistry Paper II · marking scheme…" /></label>
+          <button class="btn btn-primary" type="submit">🔎 ${esc(t('searchLibrary'))}</button>
+          <button type="button" class="btn btn-ghost" data-action="paper-web">🌐 ${esc(t('searchWeb'))}</button>
         </form>
-        <p class="micro">${items.length} ${esc(t('papersCount'))}. ${esc(t('papersRightsNote'))}</p>
+        <p class="micro" style="margin-top:8px;margin-bottom:0">${esc(t('searchWebNote'))}</p>
+        <div class="inline-form" style="margin-top:14px;margin-bottom:0">
+          <label>${esc(t('level'))}<select data-paper-filter="level"><option value="">All</option>${opt('AL', paperFilter.level, 'A/L')}${opt('OL', paperFilter.level, 'O/L')}</select></label>
+          <label>${esc(t('stream'))}<select data-paper-filter="stream">${sel('stream', paperFilter.stream, 'All streams')}</select></label>
+          <label>${esc(t('subject'))}<select data-paper-filter="subject">${sel('subject', paperFilter.subject, 'All subjects')}</select></label>
+          <label>${esc(t('year'))}<select data-paper-filter="year">${sel('year', paperFilter.year, 'All years')}</select></label>
+          <label>${esc(t('medium'))}<select data-paper-filter="medium"><option value="">All</option>${opt('Sinhala', paperFilter.medium, 'Sinhala')}${opt('English', paperFilter.medium, 'English')}${opt('Tamil', paperFilter.medium, 'Tamil')}</select></label>
+          <label>${esc(t('paperType'))}<select data-paper-filter="type">${sel('type', paperFilter.type, 'All types')}</select></label>
+          <label>${esc(t('component'))}<select data-paper-filter="component"><option value="">All</option>${opt('Paper I', paperFilter.component, 'Paper I')}${opt('Paper II', paperFilter.component, 'Paper II')}${opt('Other', paperFilter.component, 'Other')}</select></label>
+          <label>${esc(t('sortBy'))}<select data-paper-filter="sort">${opt('newest', paperFilter.sort, t('sortNewest'))}${opt('oldest', paperFilter.sort, t('sortOldest'))}${opt('subject', paperFilter.sort, t('sortSubject'))}${opt('recent', paperFilter.sort, t('sortRecent'))}</select></label>
+        </div>
+        ${chips.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${chips.map(c => `<button type="button" class="chip" data-action="paper-chip" data-filter="${esc(c.key)}" title="${esc(t('removeFilter'))}">${esc(c.label)}: ${esc(c.value)} ✕</button>`).join('')}<button type="button" class="btn btn-ghost btn-sm" data-action="paper-clear">${esc(t('clearFilters'))}</button></div>` : ''}
+        <p class="micro">${results.length} ${esc(t('papersCount'))}. ${esc(t('papersRightsNote'))}</p>
       </section>
-      ${items.length
-        ? `<div class="hub-grid">${cards}</div>`
+      ${results.length
+        ? `<div class="hub-grid">${results.slice(0, 60).map(cardHtml).join('')}</div>${results.length > 60 ? `<p class="micro" style="text-align:center">Showing 60 of ${results.length} — refine your search or filters.</p>` : ''}`
         : `<section class="panel"><p class="empty">🔍 ${esc(t('papersEmpty'))}</p></section>`}
       <section class="panel">
-        <h2>📚 What you can find</h2>
-        <div class="hub-grid">
-          <div class="item"><div class="grow"><b>Past question papers</b><p class="micro">Previous O/L and A/L examination papers.</p></div></div>
-          <div class="item"><div class="grow"><b>Marking schemes</b><p class="micro">Use available marking schemes to review your answers.</p></div></div>
-          <div class="item"><div class="grow"><b>Prototype questions</b><p class="micro">Official prototype questions and evaluation materials where published.</p></div></div>
-          <div class="item"><div class="grow"><b>Term-test papers</b><p class="micro">School term-test collections where available.</p></div></div>
-        </div>
+        <h2>📚 ${esc(t('paperArchives'))}</h2>
+        <p class="sub">${esc(t('paperArchivesSub'))}</p>
+        <div class="hub-grid">${providerCards}</div>
         <p class="micro" style="margin-bottom:0">Paper files are opened on their respective provider websites. ArrowStudy does not claim ownership of third-party papers.</p>
       </section>`;
     }
@@ -2807,6 +2839,15 @@
       if (C.restoreSubject(state, id)) { save(); renderNav(); renderView(); refreshSubjectPanel(); }
       return;
     }
+    else if (act === 'paper-clear') { paperFilter = { q: '', level: '', stream: '', subject: '', year: '', medium: '', type: '', component: '', sort: 'newest' }; renderView(); return; }
+    else if (act === 'paper-chip') { const k = el.dataset.filter; if (k in paperFilter) paperFilter[k] = k === 'sort' ? 'newest' : ''; renderView(); return; }
+    else if (act === 'paper-web') {
+      const input = document.querySelector('#paperQ');
+      const q = input ? input.value.trim() : '';
+      if (!q) { toast(t('searchWebEmpty')); return; }
+      window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener');
+      return;
+    }
     else if (act === 'rev-filter-toggle') { revOnly = !revOnly; renderView(); return; }
     else if (act === 'rev-review-now') { const c = state.cards.find(x => x.id === id); if (c) { c.dueAt = new Date().toISOString(); save(); renderView(); window.scrollTo({ top: 0 }); } return; }
     else if (act === 'card-edit') {
@@ -3156,6 +3197,8 @@
     if (e.target.id === 'tbfSubject') { tbSubjectF = e.target.value; renderView(); return; }
     if (e.target.id === 'tbfGrade') { tbGradeF = e.target.value; renderView(); return; }
     if (e.target.id === 'tbfLang') { tbLangF = e.target.value; renderView(); return; }
+    const paperF = e.target.dataset && e.target.dataset.paperFilter;
+    if (paperF && paperF in paperFilter) { paperFilter[paperF] = e.target.value; renderView(); return; }
     const hubStatusEl = e.target.closest ? e.target.closest('[data-change-topic-status]') : null;
     if (hubStatusEl) {
       const u = state.syllabus.find(x => x.id === hubStatusEl.dataset.unit);
@@ -3408,8 +3451,6 @@
     if (f.id === 'paperSearchForm') {
       e.preventDefault();
       paperFilter.q = (f.querySelector('#paperQ') || {}).value || '';
-      paperFilter.level = (f.querySelector('#paperLevelF') || {}).value || '';
-      paperFilter.kind = (f.querySelector('#paperKindF') || {}).value || '';
       renderView(); return;
     } else if (f.id === 'commPostForm') {
       e.preventDefault();

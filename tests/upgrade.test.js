@@ -304,4 +304,39 @@ check('paper hub: every paper resource carries marking-scheme access', () => {
   assert.ok(src.includes("t('markingNote')"), 'marking note rendered');
 });
 
+check('paper search: spec examples, combined filters, facets, sorting, entire-web independence', () => {
+  const PS = require('../js/paper-search.js');
+  const R = [
+    { id: '1', level: 'AL', subject: 'Physics', subjectSi: 'භෞතික විද්‍යාව', year: 2024, medium: 'English', type: 'National past paper', component: 'Paper II', stream: 'Physical Science', title: '2024 Physics English', source: 'PaperVault', paperUrl: 'https://x/p.pdf', markingUrl: 'https://x/m.pdf' },
+    { id: '2', level: 'AL', subject: 'Combined Mathematics', subjectSi: 'සංයුක්ත ගණිතය', year: 2020, medium: 'Sinhala', type: 'National past paper', component: 'Paper I', stream: 'Physical Science', title: '2020 Combined Mathematics Sinhala', source: 'PaperVault', paperUrl: 'https://x/p2.pdf', markingUrl: '' },
+    { id: '3', level: 'OL', subject: 'Science', year: 2019, medium: 'Tamil', type: 'National past paper', component: 'Paper I', stream: '', title: '2019 Science Tamil', source: 'Past Papers Lanka', paperUrl: 'https://y/p.pdf', markingUrl: 'https://y/m.pdf' },
+    { id: '4', level: 'AL', subject: 'Accounting', year: 2022, medium: 'English', type: 'National past paper', component: 'Complete paper', stream: 'Commerce', title: '2022 Accounting English', source: 'Past Papers Lanka', paperUrl: 'https://y/a.pdf', markingUrl: '' },
+    { id: '5', level: 'AL', subject: 'General English', year: 2021, medium: 'English', type: 'National past paper', component: 'Paper I', stream: '', title: '2021 General English', source: 'PaperVault', paperUrl: 'https://x/g.pdf', markingUrl: 'https://x/gm.pdf' }
+  ];
+  const ids = list => list.map(r => r.id).join(',');
+  assert.strictEqual(ids(PS.searchPapers(R, { q: '2024 A/L Physics English' })), '1');
+  assert.strictEqual(ids(PS.searchPapers(R, { q: 'Combined Maths 2020 Sinhala' })), '2'); // maths alias
+  assert.strictEqual(ids(PS.searchPapers(R, { q: 'O/L Science 2019 Tamil' })), '3');
+  assert.strictEqual(ids(PS.searchPapers(R, { q: 'A/L Accounting 2022' })), '4');
+  assert.strictEqual(ids(PS.searchPapers(R, { q: 'General English 2021' })), '5');
+  assert.strictEqual(ids(PS.searchPapers(R, { q: 'Chemistry Paper II' })), ''); // absent subject: empty, no fake hits
+  // marking-scheme query matches only records with marking URLs via haystack term
+  assert.ok(PS.searchPapers(R, { q: 'marking scheme' }).every(r => r.markingUrl));
+  // combined filters
+  assert.strictEqual(ids(PS.searchPapers(R, { level: 'AL', medium: 'English', year: '2024' })), '1');
+  assert.strictEqual(ids(PS.searchPapers(R, { level: 'OL', subject: 'Science', medium: 'Tamil' })), '3');
+  assert.strictEqual(ids(PS.searchPapers(R, { component: 'Paper II' })), '1');
+  assert.strictEqual(ids(PS.searchPapers(R, { stream: 'Commerce' })), '4');
+  // facets reflect other filters (no impossible options)
+  const years = PS.facetOptions(R, { level: 'OL' }, 'year').map(o => o.value);
+  assert.deepStrictEqual(years, ['2019']);
+  const subjects = PS.facetOptions(R, { level: 'AL', medium: 'Sinhala' }, 'subject').map(o => o.value);
+  assert.deepStrictEqual(subjects, ['Combined Mathematics']);
+  // sorting
+  assert.strictEqual(PS.searchPapers(R, { sort: 'oldest' })[0].id, '3');
+  assert.strictEqual(PS.searchPapers(R, { sort: 'subject' })[0].subject, 'Accounting');
+  // Grade 5 must not exist as a level anywhere in search results/facets
+  assert.ok(!PS.facetOptions(R, {}, 'level').some(o => o.value === 'G5'));
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);
