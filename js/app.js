@@ -1133,7 +1133,7 @@
           coverage: 'Official examination resources',
           levels: ['OL', 'AL'],
           mediums: 'Sinhala · Tamil · English',
-          sourceUrl: 'https://www.doenets.lk/',
+          sourceUrl: 'https://www.doenets.lk/', marking: true,
           },
         {
           id: 'past-papers-wiki',
@@ -1143,7 +1143,7 @@
           coverage: 'O/L · A/L · Grade 5 · Term tests',
           levels: ['OL', 'AL', 'G5', 'TERM'],
           mediums: 'Sinhala · Tamil · English',
-          sourceUrl: 'https://pastpapers.wiki/',
+          sourceUrl: 'https://pastpapers.wiki/', marking: true,
         },
         {
           id: 'paperpotha',
@@ -1153,7 +1153,7 @@
           coverage: 'O/L · A/L · Grade 5',
           levels: ['OL', 'AL', 'G5'],
           mediums: 'Sinhala · Tamil · English',
-          sourceUrl: 'https://paperpotha.lk/',
+          sourceUrl: 'https://paperpotha.lk/', marking: true,
           sourceLabel: 'Independent past-paper archive'
         },
         {
@@ -1164,7 +1164,7 @@
           coverage: 'O/L · A/L · Selected NVQ',
           levels: ['OL', 'AL'],
           mediums: 'Sinhala · Tamil · English',
-          sourceUrl: 'https://www.pastpaperslanka.com/',
+          sourceUrl: 'https://www.pastpaperslanka.com/', marking: true,
           sourceLabel: 'Independent past-paper archive'
         }
       ];
@@ -1181,11 +1181,16 @@
         <div style="display:flex;gap:7px;flex-wrap:wrap">
           <span class="chip ${d.kind === 'Official source' ? 'low' : ''}">${esc(d.kind)}</span>
           <span class="chip">${esc(d.coverage)}</span>
+          ${d.marking ? `<span class="chip low">✓ ${esc(t('markingSchemes'))}</span>` : ''}
         </div>
         <h2 style="margin-top:12px">${esc(d.title)}</h2>
         <p class="sub">${esc(d.description)}</p>
         <p class="micro" style="margin-top:0">🌐 ${esc(d.mediums || 'Official examination website')} · External website</p>
-        <a class="btn btn-primary btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Browse papers ↗</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-primary btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Browse papers ↗</a>
+          ${d.marking ? `<a class="btn btn-ghost btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">📝 ${esc(t('markingSchemes'))} ↗</a>` : ''}
+        </div>
+        ${d.marking ? `<p class="micro" style="margin-top:8px;margin-bottom:0">${esc(t('markingNote'))}</p>` : ''}
       </article>`).join('');
       return `<section class="panel">
         <h2>📄 ${esc(t('navPapers'))}</h2>
