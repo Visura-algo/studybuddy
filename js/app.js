@@ -1103,6 +1103,7 @@
        No past-paper PDFs are hosted here — papers are discovered via the official
        Department of Examinations / NIE sources listed per document. ---------- */
     let paperFilter = { q: '', level: '', lang: '', kind: '' };
+    let revOnly = false; // Revision Flashcards filter (show generated cards only)
     function paperItems() {
       const books = (window.SB_Textbooks && SB_Textbooks.books) || [];
       const docs = syllabusDocs().map(d => ({ id: d.id, kind: 'Official syllabus', title: d.standard || d.subject, subject: d.subject, levelKey: d.levelKey || '', level: d.level || '', lang: d.language || '', year: ((d.version || '').match(/\d{4}/) || [''])[0], source: d.sourceName || 'National Institute of Education (NIE), Sri Lanka', sourceUrl: d.sourceUrl || '', file: d.file || '', pages: d.pages || 0, verified: d.lastVerified || '' }));
@@ -2460,6 +2461,7 @@
 
   function vRevision() {
     const due = state.cards.filter(c => C.isDue(c)).sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+    const revCards = state.cards.filter(c => c.source === 'revision');
     const weakTopics = topicWeakList();
     const card = due[0];
     return `
@@ -2478,6 +2480,16 @@
         : `<p class="micro center">👆 Tap the card to ${esc(t('flip'))}</p>`}`
       : `<p class="empty">${esc(t('noCards'))}</p>`}
     </div>
+    <div class="panel"><h3>🃏 ${esc(t('revisionFlashcards'))} (${revCards.length})</h3>
+      <p class="sub">${esc(t('revisionFlashcardsSub'))}</p>
+      <button type="button" class="icon-btn" data-action="rev-filter-toggle" style="margin-bottom:12px">${revOnly ? '🃏 ' + esc(t('showAllCards')) : '🃏 ' + esc(t('revOnlyFilter'))}</button>
+      ${(revOnly ? revCards : revCards.slice(0, 10)).length ? (revOnly ? revCards : revCards.slice(0, 10)).map(c => `<div class="item">
+        <div class="grow"><b>${esc(c.front)}</b><small>${esc(c.back)}</small>${c.note ? `<small>📝 ${esc(c.note)}</small>` : ''}<small><span class="pill-dot" style="background:${subjColor(c.subjectId)}"></span>${esc(subj(c.subjectId))}${c.topic ? ' · ' + esc(c.topic) : ''} · ${esc(t('prevResult'))}: ${c.lastResult === 'correct' ? '✓ ' + esc(t('correct')) : '✗ ' + esc(t('wrong'))} · ${esc(t('nextReview'))}: ${C.isDue(c) ? esc(t('dueNow')) : esc(String(c.dueAt || '').slice(0, 10))}</small></div>
+        <button type="button" class="btn btn-primary btn-sm" data-action="rev-review-now" data-id="${c.id}">${esc(t('reviewNow'))}</button>
+        <button type="button" class="icon-btn" data-action="card-edit" data-id="${c.id}" aria-label="Edit">✏️</button>
+        <button type="button" class="icon-btn" data-action="card-del" data-id="${c.id}" aria-label="Delete">🗑</button>
+      </div>`).join('') : `<p class="empty">${esc(t('noRevCards'))}</p>`}
+    </div>
     <div class="panel"><h3>🃏 ${esc(t('addCard'))}</h3>
       <form id="cardForm" class="inline-form">
         <label>${esc(t('cardFront'))}<input type="text" name="front" required /></label>
@@ -2485,7 +2497,7 @@
         <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions('')}</select></label>
         <button class="btn btn-primary" type="submit">+ ${esc(t('addCard'))}</button>
       </form>
-      ${state.cards.length ? state.cards.map(c => `<div class="item"><div class="grow"><b>${esc(c.front)}</b><small>${esc(c.back)} · ${esc(subj(c.subjectId))}</small></div><span class="chip">${C.isDue(c) ? '🔴 due' : '📅 ' + esc(String(c.dueAt).slice(0, 10))}</span><span class="chip">×${c.reps || 0}</span><button type="button" class="icon-btn" data-action="card-del" data-id="${c.id}">🗑</button></div>`).join('') : '<p class="empty">No flashcards yet.</p>'}
+      ${state.cards.length ? state.cards.map(c => `<div class="item"><div class="grow"><b>${esc(c.front)}</b><small>${esc(c.back)} · ${esc(subj(c.subjectId))}${c.source === 'revision' ? ' · 🃏 ' + esc(t('revisionFlashcards')) : ''}</small>${c.note ? `<small>📝 ${esc(c.note)}</small>` : ''}</div><span class="chip">${C.isDue(c) ? '🔴 due' : '📅 ' + esc(String(c.dueAt).slice(0, 10))}</span><span class="chip">×${c.reps || 0}</span><button type="button" class="icon-btn" data-action="card-edit" data-id="${c.id}" aria-label="Edit">✏️</button><button type="button" class="icon-btn" data-action="card-del" data-id="${c.id}">🗑</button></div>`).join('') : '<p class="empty">No flashcards yet.</p>'}
     </div>`;
   }
 
@@ -2662,6 +2674,18 @@
       return;
     }
     else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; renderView(); return; }
+    else if (act === 'rev-filter-toggle') { revOnly = !revOnly; renderView(); return; }
+    else if (act === 'rev-review-now') { const c = state.cards.find(x => x.id === id); if (c) { c.dueAt = new Date().toISOString(); save(); renderView(); window.scrollTo({ top: 0 }); } return; }
+    else if (act === 'card-edit') {
+      const c = state.cards.find(x => x.id === id);
+      if (c) {
+        const f = prompt('Front (question):', c.front); if (f === null) return;
+        const b = prompt('Back (answer):', c.back); if (b === null) return;
+        const n = prompt('Short note (optional):', c.note || ''); if (n === null) return;
+        if (f.trim() && b.trim()) { c.front = f.trim(); c.back = b.trim(); c.note = n.trim(); save(); renderView(); toast('✅ Flashcard updated'); }
+      }
+      return;
+    }
     else if (act.startsWith('comm-')) {
       const c = commLoad(); const me = state.user.name;
       const grp = c.groups.find(g => g.id === (el.dataset.group || id));
@@ -2850,10 +2874,20 @@
       if (alreadyDone) { dailyReaction = ''; }
       else if (isCorrect) dailyReaction = petName ? `${petFace} ${petName} cheers: +${xpGot} XP! 🎉` : `Correct! +${xpGot} XP 🎉`;
       else dailyReaction = petName ? `${petFace} ${petName} says: good try — review it once, you have got this. 💪` : 'Not quite — check the explanation and keep going. 💪';
+      /* Automatic revision flashcard: create/update from the just-answered question. */
+      let revFlashMsg = '';
+      if (!alreadyDone && res && !res.error) {
+        const slotF = peekNow();
+        const q = slotF && bankNow.find(x => x.id === slotF.questionId);
+        if (q) {
+          const made = C.ensureRevisionFlashcard(state, { questionId: q.id, front: q.text, back: q.options[q.answer], explanation: q.explanation, subjectName: subjName, topicTitle: (slotF && slotF.topicTitle) || q.topic, correct: !!isCorrect, dateKey });
+          if (made) revFlashMsg = made.created ? ' 🃏 ' + t('addedFlashcard') : ' 🃏 ' + t('flashcardUpdated');
+        }
+      }
       save();
       renderView();
       if (!alreadyDone) {
-        let msg = isCorrect ? `✓ Correct! +${xpGot} XP` : 'Not quite — no XP lost, review scheduled.';
+        let msg = (isCorrect ? `✓ Correct! +${xpGot} XP` : 'Not quite — no XP lost, review scheduled.') + revFlashMsg;
         if (bonusGot) msg += ' Daily bonus +15 XP 🎉';
         if (cloud && cloudUser && !serverData) msg += ' (saved offline — XP syncs when you reconnect)';
         if (C.levelForXp(state.xp.total) > prevLevel0) msg += ` Level ${C.levelForXp(state.xp.total)} reached!`;

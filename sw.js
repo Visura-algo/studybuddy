@@ -1,7 +1,7 @@
 /* ArrowStudy service worker — offline-first app shell cache (bump CACHE on releases).
    Page navigations are network-first (so a new deploy shows up immediately),
    falling back to the cache when offline. Static assets are cache-first. */
-const CACHE = 'arrowstudy-v35';
+const CACHE = 'arrowstudy-v36';
 const ASSETS = ['./', './index.html', './app.html', './login.html', './register.html', './styles.css', './manifest.webmanifest', './icon.svg', './logo.svg',
   './js/config.js', './js/quotes-data.js', './js/store.js', './js/i18n.js', './js/curriculum-data.js', './js/syllabus-data.js', './js/syllabus-docs-generated.js', './js/official-syllabus-generated.js', './js/question-bank.js', './js/official-syllabus-data.js', './js/textbook-data.js', './js/cosmic.js', './js/app.js', './js/auth-pages.js',
   './assets/images/hero-library.jpg', './assets/images/welcome-desk.jpg', './assets/images/quote-landscape.jpg'];
