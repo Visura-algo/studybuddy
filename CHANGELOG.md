@@ -1,5 +1,12 @@
 # ArrowStudy — Changelog
 
+## Unreleased — 2026-12-16 (PR #4 verification fixes, local/banch only)
+- Fixed unstaged FAB markup/CSS omitted from the personalized-daily commit; added historical
+  assignment import RPC to migration 20261217 and best-effort frontend assignment/import hooks
+  (no-op until migration applied); expanded pgTAP suite to 11 assertions (not executed — no
+  Supabase test environment available). SW v38.
+
+
 ## Unreleased — 2026-12-16 (personalized subjects, smart daily revision, subject FAB)
 - Permanent no-repeat daily engine with assignment ledger, fair subject rotation and question
   exhaustion states; floating subject-management shortcut (archive/restore, history preserved);

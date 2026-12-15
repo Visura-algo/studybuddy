@@ -60,3 +60,37 @@ begin
 end $$;
 revoke all on function public.sb_record_daily_answer(text, boolean) from public;
 grant execute on function public.sb_record_daily_answer(text, boolean) to authenticated;
+
+-- Historical reconciliation: import a client's existing assignment ledger
+-- (state.questionAssignments accumulated in study_state before this table existed)
+-- so pre-migration assignments are permanently excluded server-side too.
+-- Idempotent: conflicting rows are skipped. Invalid rows are skipped, never fatal.
+-- Returns the number of newly inserted rows.
+create or replace function public.sb_import_daily_assignments(p_rows jsonb)
+returns int language plpgsql security definer set search_path = '' as $$
+declare
+  v_uid uuid := (select auth.uid());
+  v_inserted int := 0;
+  v_row jsonb;
+begin
+  if v_uid is null then raise exception 'authentication required' using errcode = '42501'; end if;
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' then raise exception 'rows array required' using errcode = '22023'; end if;
+  if jsonb_array_length(p_rows) > 5000 then raise exception 'too many rows' using errcode = '22023'; end if;
+  for v_row in select value from jsonb_array_elements(p_rows) loop
+    if coalesce(btrim(v_row->>'question_id'), '') = '' then continue; end if;
+    insert into public.daily_question_assignments (user_id, question_id, subject, set_date, answered_at, correct)
+    values (
+      v_uid,
+      btrim(v_row->>'question_id'),
+      coalesce(nullif(btrim(v_row->>'subject'), ''), 'unknown'),
+      coalesce(nullif(v_row->>'date', '')::date, current_date),
+      nullif(v_row->>'answered_at', '')::timestamptz,
+      case when v_row ? 'correct' then (v_row->>'correct')::boolean else null end
+    )
+    on conflict (user_id, question_id) do nothing;
+    if found then v_inserted := v_inserted + 1; end if;
+  end loop;
+  return v_inserted;
+end $$;
+revoke all on function public.sb_import_daily_assignments(jsonb) from public;
+grant execute on function public.sb_import_daily_assignments(jsonb) to authenticated;

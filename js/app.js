@@ -103,6 +103,24 @@
   /* Tri-state fetch (Phase C0): 'data' | confirmed 'empty' | inconclusive 'error'.
      maybeSingle: data=null + error=null means genuinely no row. A row without
      state, any PostgREST error, or an exception is inconclusive — never 'empty'. */
+  /* DB assignment backstop (migration 20261217): best-effort only. When the
+     migration is not applied the RPC errors and is swallowed — the local
+     ledger (synced in study_state) remains authoritative. Never blocks C0 gate. */
+  function cloudAssignDailyQuestion(slot, dateKey) {
+    if (!cloud || !cloudUser || !slot || !slot.questionId || !C.canPushCloud(cloudSyncState)) return;
+    cloud.rpc('sb_assign_daily_question', { p_date: dateKey, p_subject: slot.subject, p_question_id: slot.questionId }).then(() => {}, () => {});
+  }
+  function cloudImportAssignments() {
+    if (!cloud || !cloudUser || !state || !C.canPushCloud(cloudSyncState)) return;
+    if (!Array.isArray(state.questionAssignments) || !state.questionAssignments.length) return;
+    const rows = state.questionAssignments.slice(0, 5000).map(a => ({ question_id: a.questionId, subject: a.subject || '', date: a.date || a.setId || '', correct: a.correct, answered_at: a.answeredAt || '' }));
+    const sigKey = 'sb_daily_import_' + cloudUser.id;
+    const sig = rows.length + ':' + rows[0].question_id + ':' + rows[rows.length - 1].question_id;
+    try { if (localStorage.getItem(sigKey) === sig) return; } catch (e) {}
+    cloud.rpc('sb_import_daily_assignments', { p_rows: rows }).then(({ error }) => {
+      if (!error) { try { localStorage.setItem(sigKey, sig); } catch (e) {} }
+    }, () => {});
+  }
   async function fetchCloudState(user) {
     try {
       const { data, error } = await cloud.from('study_state').select('updated_at,state').eq('user_id', user.id).maybeSingle();
@@ -207,6 +225,7 @@
     initial.user = { name: (initial.user && initial.user.name && initial.user.name !== 'Student') ? initial.user.name : name, email };
     enterApp(email, initial);
     if (cloudSyncState.degraded) { setSyncStatusDegraded(); scheduleInitialCloudRetry(token); }
+    else cloudImportAssignments(); // reconcile historical local assignments into the DB table (idempotent)
     syncServerXp().then(() => { if (state) { save(); if (['dashboard', 'daily', 'pet'].includes(view)) renderView(); } });
     loadServerDaily().then(() => syncPendingDaily());
     syncProfile(user);
@@ -2940,6 +2959,8 @@
         if (q) {
           const made = C.ensureRevisionFlashcard(state, { questionId: q.id, front: q.text, back: q.options[q.answer], explanation: q.explanation, subjectName: subjName, topicTitle: (slotF && slotF.topicTitle) || q.topic, correct: !!isCorrect, dateKey });
           if (made) revFlashMsg = made.created ? ' 🃏 ' + t('addedFlashcard') : ' 🃏 ' + t('flashcardUpdated');
+          cloudAssignDailyQuestion(slotF, dateKey);
+          cloudImportAssignments();
         }
       }
       save();

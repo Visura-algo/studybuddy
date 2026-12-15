@@ -43,6 +43,25 @@ Evidence below was re-executed this pass; nothing is marked passed without a run
   restore), core 33/33, tutor 1000/1000, C0 13/13. Browser: FAB remove→archive kept data→restore;
   daily set identical after reload with assignments recorded. Live cloud/RLS/device: NOT VERIFIED.
 
+## Final verification mission — PR #4 backend audit (2026-12-16, branch updated, NOT merged)
+- **Defect found & fixed:** the personalized-daily commit `b5cad42` omitted the FAB markup/CSS
+  (`app.html` subjectFab/subjectPanel + `styles.css` rules were left unstaged; JS was null-safe so
+  nothing crashed, but the shortcut was absent). Now staged/committed with the verification fixes;
+  browser-verified present and functional.
+- **Migration audit (`20261217_daily_assignments.sql`):** schema/PK uniqueness/RLS/grants/RPC
+  auth+idempotency reviewed sound. Added `sb_import_daily_assignments(jsonb)` (idempotent historical
+  reconciliation of the client ledger, invalid rows skipped) — critical so pre-migration assignments
+  are not forgotten server-side. Frontend hooks added best-effort (assignment RPC on daily answer,
+  ledger import on conclusive login) — fully swallowed when the migration is absent, C0 gate respected.
+- **pgTAP suite expanded to 11 assertions** (duplicate-insert 23505, empty-id 22023, import
+  idempotency, answer-without-assignment, per-user uniqueness scope) in
+  `supabase/tests/daily_assignment_test.sql` — **NOT EXECUTED**: no Supabase CLI, Docker, or psql
+  exists in this environment and no staging credentials are configured (checked: no
+  supabase/docker/psql binaries, no SUPABASE_*/DATABASE_URL env vars, no supabase/config.toml,
+  no access-token file, no .env). Server-side no-repeat, concurrency and multi-device behaviour
+  therefore remain **BLOCKED/NOT VERIFIED**; local engine + second-tab stability are verified.
+- Tests: core 33/33, tutor 1000/1000, C0 13/13, upgrade 16/16. SW v38.
+
 ## Current state (verified 2026-12-16)
 - Branch/HEAD: `studybuddy-upgrade` @ `66f3c7a…` == remote `main` (deployed). Tracked tree clean;
   untracked historical audit folders preserved untouched.
