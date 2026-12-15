@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" role="img" aria-label="ArrowStudy">
-<g transform="translate(6 4) scale(1.42)"><defs>
-<linearGradient id="aGradg2" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5B6B82"/><stop offset="0.45" stop-color="#334155"/><stop offset="1" stop-color="#64748B"/></linearGradient>
-<linearGradient id="arrGradg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1769D2"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
-</defs>
-<path d="M64 6 L98 84 H81 L71 60 H49 L39 84 H22 Z M64 34 L69.5 48 H58.5 Z" fill="url(#aGradg2)" fill-rule="evenodd"/>
-<path d="M4 78 C38 66 74 48 104 30" fill="none" stroke="url(#arrGradg2)" stroke-width="7" stroke-linecap="round"/>
-<polygon points="102,16 124,22 108,40" fill="url(#arrGradg2)"/></g>
-<text x="196" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="600" letter-spacing="-0.5" fill="#172033">arrow<tspan fill="#2E9BE6">study</tspan></text>
-<g stroke="#64748B" stroke-width="1.6"><path d="M200 104 H244"/><path d="M452 104 H496"/></g>
-<text x="252" y="109" font-family="Inter, Arial, sans-serif" font-size="13.5" letter-spacing="3.2" fill="#64748B">LEARN BETTER. GO FURTHER.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" role="img" aria-label="ArrowStudy"><image href="../png/arrowstudy-logo-light.png" width="1672" height="941"/></svg>
