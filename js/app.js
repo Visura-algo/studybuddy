@@ -244,7 +244,7 @@
   const subjColor = id => (state.subjects.find(s => s.id === id) || {}).color || '#7c6cff';
   const subjectOptions = (sel, allLabel) =>
     (allLabel ? `<option value="">${esc(allLabel)}</option>` : '') +
-    state.subjects.map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+    state.subjects.filter(s => !s.deselected).map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
 
   /* ---------- persistence ---------- */
   const accounts = () => { try { return JSON.parse(localStorage.getItem(ACC_KEY)) || {}; } catch { return {}; } };
@@ -1274,6 +1274,28 @@
       </div>`).join('')}`;
     }
 
+    /* Floating subject panel: respects level/stream; removal archives (never deletes). */
+    function refreshSubjectPanel() {
+      const panel = $('#subjectPanel'); if (!panel || !state) return;
+      const prof = state.profile || {};
+      const level = C.normalizeLevel(prof.level);
+      const active = state.subjects.filter(s => !s.deselected);
+      const archived = state.subjects.filter(s => s.deselected);
+      let pool = [];
+      if (window.SB_Curriculum) {
+        pool = SB_Curriculum.subjectsFor(level === 'A/L' ? 'AL' : 'OL', level === 'A/L' ? (prof.stream || '') : '')
+          .filter(c => c.cat !== 'general' && !state.subjects.some(s => s.slug === c.id && !s.deselected));
+      }
+      panel.innerHTML = `<h3>📚 ${esc(t('fabSubjects'))}</h3>
+        <p class="sub" style="margin-bottom:10px">${esc(level ? level + (prof.stream ? ' · ' + prof.stream : '') : t('fabNoLevel'))}</p>
+        <b>${esc(t('mySubjects'))}</b>
+        ${active.length ? active.map(s => `<div class="item"><span class="pill-dot" style="background:${esc(s.color || '#7c6cff')}"></span><div class="grow"><b>${esc(s.name)}</b></div><button type="button" class="icon-btn" data-action="fab-remove" data-id="${s.id}">${esc(t('fabRemove'))}</button></div>`).join('') : `<p class="empty">${esc(t('fabNone'))}</p>`}
+        ${archived.length ? `<b style="display:block;margin-top:10px">${esc(t('archivedSubjects'))}</b>${archived.map(s => `<div class="item"><div class="grow"><b>${esc(s.name)}</b></div><button type="button" class="icon-btn" data-action="fab-restore" data-id="${s.id}">${esc(t('fabRestore'))}</button></div>`).join('')}` : ''}
+        <b style="display:block;margin-top:10px">${esc(t('fabAdd'))}</b>
+        ${pool.length ? pool.slice(0, 30).map(c => `<div class="item"><span class="pill-dot" style="background:${esc(c.color || '#7c6cff')}"></span><div class="grow"><b>${esc(SB_Curriculum.displayName(c, state.settings.lang))}</b></div><button type="button" class="btn btn-primary btn-sm" data-action="fab-add" data-slug="${esc(c.id)}">＋ ${esc(t('fabAdd'))}</button></div>`).join('') : `<p class="empty">${esc(t('noSubjectsAvailable'))}</p>`}`;
+      if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
+    }
+
     function vDashboard() {
     const a = C.computeAnalytics(state), today = todayISO();
     const stats = C.computeTopicStats(state);
@@ -1332,10 +1354,12 @@
     const petStageLabel = petStageNow === 'adult' ? 'Fully Grown' : petStageNow === 'growing' ? 'Growing' : 'Baby';
     const nextSkillDef = C.SKILL_DEFS.find(s => s.unlockLevel > xpLvl);
     const earnedAch = C.ACHIEVEMENT_DEFS.filter(a => state.achievements[a.id]);
-    const dailyRowsHtml = C.REQUIRED_DAILY_SUBJECTS.map(subjName => {
+    const dailySubjectsToday = dailyPeek ? dailyPeek.slots.map(s => s.subject) : C.dailyEligibleSubjects(state, window.SB_QuestionBank || []).slice(0, 3);
+    const dailyRowsHtml = dailySubjectsToday.map(subjName => {
       const slot = dailyPeek ? dailyPeek.slots.find(s => s.subject === subjName) : null;
       let status = 'Not started', cls = '';
       if (slot && slot.status === 'locked') { status = '🔒 Complete a topic to unlock'; cls = 'warn'; }
+      else if (slot && slot.status === 'exhausted') { status = 'All questions used ✓'; cls = 'warn'; }
       else if (slot && slot.status === 'no-questions') { status = 'No validated questions yet'; cls = 'warn'; }
       else if (slot && slot.answer) { status = slot.answer.correct ? '✓ Done (+' + slot.answer.xp + ' XP)' : '✗ Answered — review scheduled'; cls = slot.answer.correct ? 'low' : 'high'; }
       else if (slot) status = 'Ready';
@@ -1474,7 +1498,7 @@
           <h3 style="margin:0">📚 ${esc(t('yourSubjects'))}</h3>
           <button type="button" class="icon-btn" data-nav="curriculum">${esc(t('viewAll'))} →</button>
         </div>
-        ${state.subjects.length ? `<div class="subj-rings">${state.subjects.map(s => {
+        ${state.subjects.filter(s => !s.deselected).length ? `<div class="subj-rings">${state.subjects.filter(s => !s.deselected).map(s => {
           const p = C.syllabusProgress(state, s.id);
           const tot = state.syllabus.filter(u => u.subjectId === s.id).reduce((n, u) => n + (u.topics || []).length, 0);
           const doneN = state.syllabus.filter(u => u.subjectId === s.id).reduce((n, u) => n + (u.topics || []).filter(x => C.topicStatus(x) === 'completed').length, 0);
@@ -1509,9 +1533,9 @@
       </div>
       <div class="panel panel-dailyrev">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-          <h3 style="margin:0">⚡ Daily Revision</h3><span class="chip">${answeredCount}/3 answered</span>
+          <h3 style="margin:0">⚡ Daily Revision</h3><span class="chip">${answeredCount}/${Math.max(dailySubjectsToday.length, 1)} answered</span>
         </div>
-        <div class="progress" style="margin-bottom:8px"><span style="width:${Math.round(answeredCount / 3 * 100)}%"></span></div>
+        <div class="progress" style="margin-bottom:8px"><span style="width:${Math.round(answeredCount / Math.max(dailySubjectsToday.length, 1) * 100)}%"></span></div>
         ${dailyRowsHtml}
         <button type="button" class="btn btn-primary btn-sm" style="margin-top:10px" data-nav="daily">${answeredCount ? 'Continue challenge →' : "Open today's challenge →"}</button>
       </div>
@@ -1815,6 +1839,8 @@
       if (slot.status === 'locked') return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)} <span class="chip warn">🔒 Locked</span></h3>
         <p class="sub">Complete a topic in this subject to unlock daily revision.</p>
         <button type="button" class="btn btn-ghost btn-sm" data-nav="curriculum">Open Curriculum Hub →</button></div>`;
+      if (slot.status === 'exhausted') return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)} <span class="chip warn">✓ ${esc(t('dailyExhaustedChip'))}</span></h3>
+        <p class="sub">${esc(t('dailyExhausted'))}</p></div>`;
       if (slot.status === 'no-questions' || !slot.questionId) return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)}</h3>
         <p class="sub">You have completed topics here, but our validated question bank has no matching question yet. We only show verified questions — new ones are added over time.</p></div>`;
       const q = bank.find(x => x.id === slot.questionId);
@@ -1852,10 +1878,10 @@
     return `
     <div class="panel photo-band photo-night">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
-        <div><h3 style="margin:0 0 4px">⚡ Daily Revision</h3><p class="sub" style="margin:0">${esc(dateLabel)} · One question each from Combined Mathematics, Physics and ICT — only from topics you have completed.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${answered.length}/3 answered</span><span class="chip low">✓ ${correctN} correct</span><span class="chip warn">+${xpToday} XP today</span></div>
+        <div><h3 style="margin:0 0 4px">⚡ Daily Revision</h3><p class="sub" style="margin:0">${esc(dateLabel)} · ${esc(t('dailyPersonalSub'))}</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${answered.length}/${Math.max(ch.slots.length, 1)} answered</span><span class="chip low">✓ ${correctN} correct</span><span class="chip warn">+${xpToday} XP today</span></div>
       </div>
-      <div class="progress" style="margin-top:12px"><span style="width:${Math.round(answered.length / 3 * 100)}%"></span></div>
+      <div class="progress" style="margin-top:12px"><span style="width:${Math.round(answered.length / Math.max(ch.slots.length, 1) * 100)}%"></span></div>
       ${dailyReaction ? `<p class="micro" style="margin-top:10px">${esc(dailyReaction)}</p>` : ''}
     </div>
     ${ch.slots.map(slotHtml).join('')}
@@ -2674,6 +2700,38 @@
       return;
     }
     else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; renderView(); return; }
+    else if (act === 'subject-panel-toggle') {
+      const p = $('#subjectPanel');
+      if (p) { p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) refreshSubjectPanel(); }
+      return;
+    }
+    else if (act === 'fab-add') {
+      const cat = window.SB_Curriculum && SB_Curriculum.byId[el.dataset.slug];
+      if (cat) {
+        const existing = state.subjects.find(s => s.slug === cat.id);
+        if (existing) C.restoreSubject(state, existing.id);
+        else state.subjects.push({ id: C.uid(), name: cat.name, color: cat.color || '#7c6cff', slug: cat.id });
+        if (!state.profile) state.profile = { level: '', subjects: [], complete: false };
+        state.profile.subjectIds = [...new Set([...(state.profile.subjectIds || []), cat.id])];
+        if (!(state.profile.subjects || []).includes(cat.name)) state.profile.subjects = [...(state.profile.subjects || []), cat.name];
+        state.profile.updatedAt = new Date().toISOString();
+        save(); renderNav(); renderView(); refreshSubjectPanel();
+        toast('✅ ' + cat.name + ' added');
+      }
+      return;
+    }
+    else if (act === 'fab-remove') {
+      const s = state.subjects.find(x => x.id === id);
+      if (s && confirm('Remove ' + s.name + '? It will be archived — all progress, notes and flashcards stay safe and can be restored.')) {
+        C.archiveSubject(state, id); state.profile.updatedAt = new Date().toISOString();
+        save(); renderNav(); renderView(); refreshSubjectPanel();
+      }
+      return;
+    }
+    else if (act === 'fab-restore') {
+      if (C.restoreSubject(state, id)) { save(); renderNav(); renderView(); refreshSubjectPanel(); }
+      return;
+    }
     else if (act === 'rev-filter-toggle') { revOnly = !revOnly; renderView(); return; }
     else if (act === 'rev-review-now') { const c = state.cards.find(x => x.id === id); if (c) { c.dueAt = new Date().toISOString(); save(); renderView(); window.scrollTo({ top: 0 }); } return; }
     else if (act === 'card-edit') {
@@ -3392,6 +3450,7 @@
           if (!v.ok) { if (errEl) errEl.textContent = v.errors.includes('distinct') ? 'Your three subjects must be different.' : v.errors.includes('general-not-main') ? 'General English / Common General Test are separate — they cannot be main subjects.' : 'Choose exactly three main subjects (or tick “Not decided yet”).'; return; }
         }
       }
+      if (lvl === 'O/L' && !slugs.length) { if (errEl) errEl.textContent = t('chooseAtLeastOne'); return; }
       const names = slugs.map(id => (window.SB_Curriculum && SB_Curriculum.byId[id] ? SB_Curriculum.byId[id].name : id));
       slugs.forEach((slug, i) => {
         if (!state.subjects.some(s => s.slug === slug || s.name === names[i])) {
@@ -3416,6 +3475,8 @@
         generalEnglish: !!(f.elements.namedItem('generalEnglish') || {}).checked,
         commonGeneralTest: !!(f.elements.namedItem('commonGeneralTest') || {}).checked,
         registrationStatus: subjectsPending ? 'subjects_pending' : 'completed',
+        createdAt: (state.profile && state.profile.createdAt) || new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
         complete: true
       });
       const accs = accounts(); if (accs[state.user.email]) { accs[state.user.email].name = nm; saveAccounts(accs); }
@@ -3446,6 +3507,7 @@
       state.profile.firstName = val(f, 'firstName') || ''; state.profile.lastName = val(f, 'lastName') || '';
       state.profile.displayName = val(f, 'displayName') || nm; state.profile.school = val(f, 'school') || '';
       state.profile.schoolVisibility = val(f, 'schoolVisibility') || 'private';
+      state.profile.updatedAt = new Date().toISOString();
       state.settings.supabaseUrl = val(f, 'supabaseUrl');
       state.settings.supabaseKey = val(f, 'supabaseKey');
       state.settings.aiProvider = val(f, 'aiProvider') || 'groq';

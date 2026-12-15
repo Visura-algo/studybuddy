@@ -25,6 +25,24 @@ Evidence below was re-executed this pass; nothing is marked passed without a run
 - Not tested live: cloud daily-answer path against Supabase (logic identical locally; server RPC
   untouched). No push/deploy performed for this change.
 
+## Personalized Learning + Smart Daily Revision + FAB (2026-12-16, local branch — PR pending)
+- **Permanent no-repeat daily engine** (`js/store.js`): every assigned question is recorded in
+  `state.questionAssignments` (plus all historical slots/history counted); generation excludes
+  used ids **and** normalised fingerprints, reserves picks within the set, rotates fairly across
+  the student's active bank-backed subjects (max 3/day), and reports `exhausted` instead of ever
+  repeating. Sets are stable per local day. Server-side backstop created as repo migration
+  `20261217_daily_assignments.sql` (unique(user_id,question_id) + atomic RPCs) with a pgTAP suite
+  at `supabase/tests/daily_assignment_test.sql` — **neither applied nor executed** (no test DB).
+- **Floating subject shortcut:** circular ➕📚 button (bottom-right, clear of mobile nav) opens a
+  subject panel: current subjects, archived/restore, add catalogue subjects filtered by the
+  student's level/stream; removal archives via confirm and preserves all history; applies instantly.
+- **Filtering:** subject dropdowns/dashboard rings/daily generation now exclude archived subjects.
+- **Onboarding/settings:** O/L requires ≥1 subject; profile createdAt/updatedAt timestamps;
+  register page O/L min-1 enforced. SW v37.
+- **Tests:** upgrade **16/16** (new: 6-day no-repeat + stability + ledger, exhaustion + deselect/
+  restore), core 33/33, tutor 1000/1000, C0 13/13. Browser: FAB remove→archive kept data→restore;
+  daily set identical after reload with assignments recorded. Live cloud/RLS/device: NOT VERIFIED.
+
 ## Current state (verified 2026-12-16)
 - Branch/HEAD: `studybuddy-upgrade` @ `66f3c7a…` == remote `main` (deployed). Tracked tree clean;
   untracked historical audit folders preserved untouched.

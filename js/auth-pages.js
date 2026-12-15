@@ -168,6 +168,7 @@
           if (!v.ok) return fail(v.errors.includes('distinct') ? 'Your three subjects must be different.' : 'Choose exactly three main subjects, or tick “Not decided yet”.');
         }
       } else if (!d.level) return fail('Go back and choose O/L or A/L first.');
+      else if (!d.subjectIds.length) return fail('Choose at least one subject.');
     }
     return true;
   }
