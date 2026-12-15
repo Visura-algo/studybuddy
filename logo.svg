@@ -1,15 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 96" role="img" aria-label="ArrowStudy symbol">
-<defs><linearGradient id="symGradg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient><filter id="glowg1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g filter="url(#glowg1)">
-<ellipse cx="96" cy="48" rx="84" ry="29" transform="rotate(-11 96 48)" fill="none" stroke="#9B7CFF" stroke-width="2.4" opacity="0.85"/>
-<g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M14 35 L25 48 L14 61"/><path d="M27 35 L38 48 L27 61"/><path d="M40 35 L51 48 L40 61"/>
-<path d="M18 48 H150"/>
-</g>
-<polygon points="146,31 176,48 146,65" fill="url(#symGradg1)"/>
-<polygon points="150,14 180,27 150,40 120,27" fill="url(#symGradg1)"/>
-<path d="M138 31 v7 c0 4.6 5.4 8 12 8 s12 -3.4 12 -8 v-7 l-12 6 z" fill="url(#symGradg1)"/>
-<path d="M180 27 v10" stroke="#9B7CFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<ellipse cx="180" cy="41" rx="2.3" ry="3.6" fill="#9B7CFF"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" role="img" aria-label="ArrowStudy symbol">
+<defs>
+<linearGradient id="aGradg1" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F2F6FB"/><stop offset="0.45" stop-color="#9FB2C8"/><stop offset="1" stop-color="#DCE6F2"/></linearGradient>
+<linearGradient id="arrGradg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1769D2"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+</defs>
+<path d="M64 6 L98 84 H81 L71 60 H49 L39 84 H22 Z M64 34 L69.5 48 H58.5 Z" fill="url(#aGradg1)" fill-rule="evenodd"/>
+<path d="M4 78 C38 66 74 48 104 30" fill="none" stroke="url(#arrGradg1)" stroke-width="7" stroke-linecap="round"/>
+<polygon points="102,16 124,22 108,40" fill="url(#arrGradg1)"/>
 </svg>
