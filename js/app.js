@@ -903,7 +903,7 @@
           : `<div style="margin:12px 0 6px"><div class="progress"><span style="width:0%"></span></div><small style="color:var(--muted)">No topics tracked yet — open the syllabus to start.</small></div>`;
       return `<article class="panel hub-card" style="margin:0">
         <div class="hub-ico" style="--sc:${esc(cat.color || '#7c6cff')}"><i data-lucide="${esc(cat.icon || 'book-open')}">${esc(cat.fb || '📚')}</i></div>
-        <h3>${esc(SB_Curriculum.displayName(cat, lang))}</h3>
+        <h2>${esc(SB_Curriculum.displayName(cat, lang))}</h2>
         <p class="sub">${esc(catLabel)}${cat.group === 'religion' ? ' · Religion (choose one)' : ''}</p>
         <span class="chip" data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>
         ${personal
@@ -954,7 +954,7 @@
       return `<details class="chap" ${ui === 0 ? 'open' : ''}><summary><b>${esc(u.title)}</b> <span class="chip">${us.completed}/${us.total} · ${upct}%</span></summary>${topicHtml}</details>`;
     }).join('');
     return `<div class="official-box">
-      <h3 style="margin-top:6px">📘 Official syllabus — ${esc(struct.name)} <span class="chip low">${summary.pct}%</span></h3>
+      <h2 style="margin-top:6px">📘 Official syllabus — ${esc(struct.name)} <span class="chip low">${summary.pct}%</span></h2>
       <p class="sub">${esc(SB_OfficialSyllabus.source)} · ${esc(SB_OfficialSyllabus.version)}. Tap ☐ → ◐ → ☑ (or click again to cycle). Topics you mark Completed become eligible for Daily Revision.</p>
       <div class="progress" style="margin:8px 0"><span style="width:${summary.pct}%"></span></div>
       <p class="micro" style="margin:0 0 10px">✓ ${summary.completed} items completed (${topicDoneCount} topics) · ◐ ${summary.inProgress} in progress · ${summary.remaining} remaining of ${summary.total} items</p>
@@ -975,7 +975,7 @@
     const statusOpts = ['not-started', 'learning', 'completed', 'needs-revision'];
     const statusLabel = s => s === 'completed' ? t('completedStatus') : s === 'learning' ? t('statusLearning') : s === 'needs-revision' ? t('statusNeedsRevision') : t('statusNotStarted');
     return `<div class="panel" id="hubDetail">
-      <h3>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h3>
+      <h2>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h2>
       <p class="sub">${(window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects && SB_OfficialSyllabus.subjects[cat.id])
         ? `📄 Official syllabus (2017) — National Institute of Education`
         : `<span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>`}${prog.hasOfficial
@@ -1037,7 +1037,7 @@
     <div class="panel glass-strong photo-band photo-books">
       <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
         <div>
-          <h3>🧭 ${esc(t('curriculumHub'))}</h3>
+          <h2>🧭 ${esc(t('curriculumHub'))}</h2>
           <p class="sub" style="margin:2px 0 10px">Explore your syllabus, organize your learning and track your progress.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px" role="group" aria-label="Examination level">
             <button type="button" class="preset ${hubLevel === 'OL' ? 'active' : ''}" data-action="hub-level" data-level="OL">GCE Ordinary Level (O/L)</button>
@@ -1142,7 +1142,7 @@
       const langs = [...new Set(all.map(d => d.lang).filter(Boolean))];
       const opt = (v, cur, label) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
       return `<section class="panel">
-        <h3>📄 ${esc(t('navPapers'))}</h3>
+        <h2>📄 ${esc(t('navPapers'))}</h2>
         <p class="sub">${esc(t('papersSub'))}</p>
         <form id="paperSearchForm" class="inline-form" style="margin-bottom:0">
           <label>${esc(t('search'))}<input type="search" id="paperQ" value="${esc(paperFilter.q)}" placeholder="Algebra, Physics, 2017…" /></label>
@@ -1156,7 +1156,7 @@
       </section>
       ${items.length ? `<div class="hub-grid">${items.map(d => `<div class="panel hub-card" style="margin-bottom:0">
         <span class="chip">${esc(d.kind)}</span> <span class="chip low">${esc(d.levelKey || d.level)}</span>
-        <h3 style="margin-top:10px">${esc(d.title)}</h3>
+        <h2 style="margin-top:10px">${esc(d.title)}</h2>
         <p class="sub">${esc(d.subject)}${d.year ? ' · ' + esc(d.year) : ''}${d.lang ? ' · ' + esc(d.lang) : ''}${d.pages ? ' · ' + d.pages + ' pp' : ''}</p>
         <p class="micro" style="margin-top:0">🔎 ${esc(d.source)}${d.verified ? ' · verified ' + esc(d.verified) : ''}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1166,7 +1166,7 @@
         </div></div>`).join('')}</div>`
         : `<section class="panel"><p class="empty">🔍 ${esc(t('papersEmpty'))}<br><a href="https://doenets.lk" target="_blank" rel="noopener">${esc(t('papersDoeLink'))} ↗</a></p></section>`}
       <section class="panel">
-        <h3>🏛️ ${esc(t('papersExternal'))}</h3>
+        <h2>🏛️ ${esc(t('papersExternal'))}</h2>
         <p class="sub">${esc(t('papersExternalSub'))}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-ghost btn-sm" href="https://doenets.lk" target="_blank" rel="noopener">Department of Examinations ↗</a>
@@ -1214,17 +1214,17 @@
       if (sel) {
         const mine = isMine(sel);
         const isMod = sel.owner === me;
-        detail = `<div class="panel"><h3>${esc(sel.name)}</h3><p class="sub">${esc(sel.cat)} · ${sel.visibility} · owner ${esc(sel.owner)}</p>
+        detail = `<div class="panel"><h2>${esc(sel.name)}</h2><p class="sub">${esc(sel.cat)} · ${sel.visibility} · owner ${esc(sel.owner)}</p>
           ${mine ? `<button type="button" class="btn btn-ghost btn-sm" data-action="comm-leave" data-id="${sel.id}">Leave group</button>`
             : sel.visibility === 'private'
               ? (((sel.requests || []).includes(me)) ? `<span class="chip warn">Request pending</span>` : `<button type="button" class="btn btn-primary btn-sm" data-action="comm-request" data-id="${sel.id}">Request to join</button>`)
               : `<button type="button" class="btn btn-primary btn-sm" data-action="comm-join" data-id="${sel.id}">Join group</button>`}
-          ${isMod && (sel.requests || []).length ? `<h3 style="margin-top:16px">Membership requests</h3>${sel.requests.map(r => `<div class="item"><span class="grow"><b>${esc(r)}</b></span><button type="button" class="btn btn-primary btn-sm" data-action="comm-approve" data-group="${sel.id}" data-user="${esc(r)}">Approve</button></div>`).join('')}` : ''}
-          ${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').length && isMod ? `<h3 style="margin-top:16px">Reports (${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').length})</h3>${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').map(r => `<div class="item"><div class="grow"><small>${esc(r.reason)} — reported by ${esc(r.reporter)}</small></div><button type="button" class="icon-btn" data-action="comm-report-remove" data-id="${r.id}">Remove content</button><button type="button" class="icon-btn" data-action="comm-report-dismiss" data-id="${r.id}">Dismiss</button></div>`).join('')}` : ''}
+          ${isMod && (sel.requests || []).length ? `<h2 style="margin-top:16px">Membership requests</h2>${sel.requests.map(r => `<div class="item"><span class="grow"><b>${esc(r)}</b></span><button type="button" class="btn btn-primary btn-sm" data-action="comm-approve" data-group="${sel.id}" data-user="${esc(r)}">Approve</button></div>`).join('')}` : ''}
+          ${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').length && isMod ? `<h2 style="margin-top:16px">Reports (${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').length})</h2>${c.reports.filter(r => r.groupId === sel.id && r.status === 'open').map(r => `<div class="item"><div class="grow"><small>${esc(r.reason)} — reported by ${esc(r.reporter)}</small></div><button type="button" class="icon-btn" data-action="comm-report-remove" data-id="${r.id}">Remove content</button><button type="button" class="icon-btn" data-action="comm-report-dismiss" data-id="${r.id}">Dismiss</button></div>`).join('')}` : ''}
           </div>`;
         if (!mine) detail += `<section class="panel"><p class="empty">🔒 ${esc(t('communityPrivate'))}</p></section>`;
         else {
-          detail += `<section class="panel"><h3>${esc(t('communityNewPost'))}</h3>
+          detail += `<section class="panel"><h2>${esc(t('communityNewPost'))}</h2>
             <form id="commPostForm"><input type="hidden" name="groupId" value="${sel.id}" />
             <label>${esc(t('communityWrite'))}<textarea name="body" rows="3" required maxlength="1000" placeholder="Ask a question, share a revision tip…"></textarea></label>
             <button class="btn btn-primary btn-sm" type="submit" style="margin-top:10px">${esc(t('communityPost'))}</button></form></section>`;
@@ -1241,14 +1241,14 @@
           </div>`).join('') : `<section class="panel"><p class="empty">${esc(t('communityNoPosts'))}</p></section>`;
         }
       }
-      return `<section class="panel"><h3>👥 ${esc(t('navCommunity'))}</h3><p class="sub">${esc(t('communitySub'))}</p>
+      return `<section class="panel"><h2>👥 ${esc(t('navCommunity'))}</h2><p class="sub">${esc(t('communitySub'))}</p>
         <p class="micro" style="margin-top:0">ℹ️ ${esc(t('communityLocalNote'))}</p></section>
         <div class="dash-main">
-          <div class="panel" style="grid-column:span 5"><h3>${esc(t('communityDiscover'))}</h3>${c.groups.map(groupBtn).join('')}
-            <h3 style="margin-top:16px">${esc(t('communityMine'))}</h3>${myGroups.length ? myGroups.map(groupBtn).join('') : `<p class="empty">${esc(t('communityNoneJoined'))}</p>`}</div>
+          <div class="panel" style="grid-column:span 5"><h2>${esc(t('communityDiscover'))}</h2>${c.groups.map(groupBtn).join('')}
+            <h2 style="margin-top:16px">${esc(t('communityMine'))}</h2>${myGroups.length ? myGroups.map(groupBtn).join('') : `<p class="empty">${esc(t('communityNoneJoined'))}</p>`}</div>
           <div style="grid-column:span 7">${detail}</div>
         </div>
-        <section class="panel"><h3>${esc(t('communityCreate'))}</h3>
+        <section class="panel"><h2>${esc(t('communityCreate'))}</h2>
           <form id="commGroupForm" class="inline-form" style="margin-bottom:0">
             <label>${esc(t('communityGroupName'))}<input name="name" required maxlength="80" /></label>
             <label>${esc(t('communityCategory'))}<select name="cat">${['School', 'Class', 'O/L', 'A/L', 'A/L subject', 'Study', 'General'].map(x => `<option>${x}</option>`).join('')}</select></label>
@@ -1268,7 +1268,7 @@
         <span class="q-ico"><i data-lucide="${icon}">${fb}</i></span>
         <span class="grow"><b>${esc(t(titleKey))}</b><small>${esc(t(subKey))}</small></span>
         ${badge != null ? `<span class="count" style="position:static">${badge}</span>` : ''}<span class="ov-chev">›</span></button>`;
-      return `<section class="panel library-head"><h3>📚 ${esc(t('navLibrary'))}</h3><p class="sub" style="margin-bottom:0">${esc(t('librarySub'))}</p></section>
+      return `<section class="panel library-head"><h2>📚 ${esc(t('navLibrary'))}</h2><p class="sub" style="margin-bottom:0">${esc(t('librarySub'))}</p></section>
       <div class="library-cards">
         ${card('textbooks', '', 'book-open', '📖', 'textbookLibrary', 'libraryTextbooksSub')}
         ${card('notes', 'list', 'notebook-text', '📝', 'libraryMaterials', 'libraryMaterialsSub')}
@@ -1277,13 +1277,13 @@
     }
     function vSaved() {
       const items = state.savedResources || [];
-      if (!items.length) return `<section class="panel"><h3>🔖 ${esc(t('librarySaved'))}</h3>
+      if (!items.length) return `<section class="panel"><h2>🔖 ${esc(t('librarySaved'))}</h2>
         <p class="empty">${esc(t('savedEmpty'))}</p>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
           <button type="button" class="btn btn-primary btn-sm" data-nav="textbooks">📖 ${esc(t('textbookLibrary'))}</button>
           <button type="button" class="btn btn-ghost btn-sm" data-nav="papers">📄 ${esc(t('navPapers'))}</button>
         </div></section>`;
-      return `<section class="panel"><h3>🔖 ${esc(t('librarySaved'))}</h3><p class="sub">${items.length} ${esc(t('savedCountLabel'))}</p></section>
+      return `<section class="panel"><h2>🔖 ${esc(t('librarySaved'))}</h2><p class="sub">${items.length} ${esc(t('savedCountLabel'))}</p></section>
       ${items.slice().reverse().map(it => `<div class="item">
         <span class="q-ico" style="font-size:1.3rem">${it.kind === 'textbook' ? '📖' : '📄'}</span>
         <div class="grow"><span class="title">${esc(it.title)}</span><small>${esc(it.subject || '')}${it.subject ? ' · ' : ''}${esc(it.kind === 'textbook' ? t('textbookLibrary') : t('navPapers'))}</small></div>
@@ -1305,7 +1305,7 @@
         pool = SB_Curriculum.subjectsFor(level === 'A/L' ? 'AL' : 'OL', level === 'A/L' ? (prof.stream || '') : '')
           .filter(c => c.cat !== 'general' && !state.subjects.some(s => s.slug === c.id && !s.deselected));
       }
-      panel.innerHTML = `<h3>📚 ${esc(t('fabSubjects'))}</h3>
+      panel.innerHTML = `<h2>📚 ${esc(t('fabSubjects'))}</h2>
         <p class="sub" style="margin-bottom:10px">${esc(level ? level + (prof.stream ? ' · ' + prof.stream : '') : t('fabNoLevel'))}</p>
         <b>${esc(t('mySubjects'))}</b>
         ${active.length ? active.map(s => `<div class="item"><span class="pill-dot" style="background:${esc(s.color || '#7c6cff')}"></span><div class="grow"><b>${esc(s.name)}</b></div><button type="button" class="icon-btn" data-action="fab-remove" data-id="${s.id}">${esc(t('fabRemove'))}</button></div>`).join('') : `<p class="empty">${esc(t('fabNone'))}</p>`}
@@ -1416,7 +1416,7 @@
     }
     const learningHtml = `<section class="panel panel-learning">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-        <h3 style="margin:0">📈 My Learning Progress</h3>
+        <h2 style="margin:0">📈 My Learning Progress</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${esc((state.profile && state.profile.level) || 'Level not set')}</span><span class="chip low">✓ ${learnComp} completed</span><span class="chip warn">◐ ${learnInp} in progress</span><span class="chip">${learnRem} remaining</span></div>
       </div>
       <div class="progress" style="margin:12px 0 6px"><span style="width:${learnPct}%"></span></div>
@@ -1447,7 +1447,7 @@
     </section>
     <section class="panel today-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h3 style="margin:0">🗓️ ${esc(t('todayHeading'))}</h3>
+        <h2 style="margin:0">🗓️ ${esc(t('todayHeading'))}</h2>
         <button type="button" class="icon-btn" data-nav="tasks" data-focus="tasks">${esc(t('myTasks'))} →</button>
       </div>
       ${todays.length ? todays.slice(0, 4).map(taskItem).join('') : `<p class="empty">${esc(t('nothingDue'))}</p><div style="text-align:center"><button type="button" class="btn btn-ghost btn-sm" data-nav="tasks" data-focus="tasks">${esc(t('addTask'))} →</button></div>`}
@@ -1468,7 +1468,7 @@
     <div class="dash-main">
       <div class="panel panel-overview">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          <h3>📊 ${esc(t('studyOverview'))}</h3>
+          <h2>📊 ${esc(t('studyOverview'))}</h2>
           <select id="ovPeriod" aria-label="Period" style="width:auto">
             <option value="this" ${ovPeriod === 'this' ? 'selected' : ''}>${esc(t('thisWeek'))}</option>
             <option value="last" ${ovPeriod === 'last' ? 'selected' : ''}>Last week</option>
@@ -1492,7 +1492,7 @@
         </form>
       </div>
       <div class="panel panel-focus">
-        <h3>🎯 ${esc(t('todaysFocus'))}</h3>
+        <h2>🎯 ${esc(t('todaysFocus'))}</h2>
         ${focusPick ? `
           <div class="focus-pick">
             <span class="ov-ico" style="background:${esc(subjColor(focusPick.unit.subjectId))}22;color:${esc(subjColor(focusPick.unit.subjectId))}"><i data-lucide="atom">⚛️</i></span>
@@ -1507,14 +1507,14 @@
       </div>
       <div class="panel panel-deadlines">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h3 style="margin:0">🗓️ ${esc(t('upcomingDeadlines'))}</h3>
+          <h2 style="margin:0">🗓️ ${esc(t('upcomingDeadlines'))}</h2>
           <button type="button" class="icon-btn" data-nav="tasks" data-focus="calendar">${esc(t('viewAll'))} →</button>
         </div>
         ${upcomingDeadlines.length ? upcomingDeadlines.map(deadlineRow).join('') : `<p class="empty">🎉 ${esc(t('noTasks'))}</p>`}
       </div>
       <div class="panel panel-subjects">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-          <h3 style="margin:0">📚 ${esc(t('yourSubjects'))}</h3>
+          <h2 style="margin:0">📚 ${esc(t('yourSubjects'))}</h2>
           <button type="button" class="icon-btn" data-nav="curriculum">${esc(t('viewAll'))} →</button>
         </div>
         ${state.subjects.filter(s => !s.deselected).length ? `<div class="subj-rings">${state.subjects.filter(s => !s.deselected).map(s => {
@@ -1528,7 +1528,7 @@
         }).join('')}</div>` : '<p class="empty">No subjects yet — add some in the Curriculum Hub.</p>'}
       </div>
       <div class="panel panel-tools">
-        <h3>⚡ ${esc(t('quickActions'))}</h3>
+        <h2>⚡ ${esc(t('quickActions'))}</h2>
         <div class="quick-tools">
           <button type="button" class="qt-btn qt-desktop" data-nav="curriculum"><i data-lucide="map">🧭</i>${esc(t('curriculumHub'))}</button>
           <button type="button" class="qt-btn" data-nav="tasks" data-focus="tasks"><i data-lucide="list-checks">✅</i>${esc(t('addTask'))}</button>
@@ -1540,7 +1540,7 @@
       </div>
       <div class="panel panel-pet">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-          <h3 style="margin:0">🐾 Pet Companion</h3>
+          <h2 style="margin:0">🐾 Pet Companion</h2>
           ${state.pet ? `<span class="chip low">${esc(petStageLabel)}</span>` : ''}
         </div>
         ${state.pet ? `<div class="pet-widget"><span class="pet-widget-emoji">${PET_FB[state.pet.type] || '🐾'}</span>
@@ -1552,14 +1552,14 @@
       </div>
       <div class="panel panel-dailyrev">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-          <h3 style="margin:0">⚡ Daily Revision</h3><span class="chip">${answeredCount}/${Math.max(dailySubjectsToday.length, 1)} answered</span>
+          <h2 style="margin:0">⚡ Daily Revision</h2><span class="chip">${answeredCount}/${Math.max(dailySubjectsToday.length, 1)} answered</span>
         </div>
         <div class="progress" style="margin-bottom:8px"><span style="width:${Math.round(answeredCount / Math.max(dailySubjectsToday.length, 1) * 100)}%"></span></div>
         ${dailyRowsHtml}
         <button type="button" class="btn btn-primary btn-sm" style="margin-top:10px" data-nav="daily">${answeredCount ? 'Continue challenge →' : "Open today's challenge →"}</button>
       </div>
       <div class="panel panel-ach">
-        <h3 style="margin-top:0">🏆 Achievements</h3>
+        <h2 style="margin-top:0">🏆 Achievements</h2>
         ${earnedAch.length ? earnedAch.slice(-3).reverse().map(a => `<div class="dl-row"><span>🏅</span><div class="grow"><b>${esc(a.name)}</b><small>${esc(state.achievements[a.id].date || '')}</small></div></div>`).join('') : '<p class="sub">Answer daily questions to earn your first achievement.</p>'}
         <button type="button" class="btn btn-ghost btn-sm" data-nav="pet">View all →</button>
       </div>
@@ -1602,7 +1602,7 @@
       <div class="doc-toolbar">
         <div>
           <button type="button" class="btn btn-ghost btn-sm" data-action="lib-back">← ${esc(t('syllabusLibrary'))}</button>
-          <h3 style="margin-top:12px">📄 ${esc(doc.subject)}</h3>
+          <h2 style="margin-top:12px">📄 ${esc(doc.subject)}</h2>
           <p class="sub" style="margin:4px 0 0">${esc(doc.level)} · ${esc(doc.version)} · ${esc(doc.language)}${doc.pages ? ' · ' + doc.pages + ' pages' : ''}</p>
         </div>
         <div class="syl-actions">
@@ -1792,7 +1792,7 @@
     return `
     <section class="panel photo-band photo-lib">
       <span class="eyebrow" style="color:var(--brand2);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800">Official documents</span>
-      <h3 style="margin:8px 0 6px">🏛️ ${esc(t('syllabusLibrary'))}</h3>
+      <h2 style="margin:8px 0 6px">🏛️ ${esc(t('syllabusLibrary'))}</h2>
       <p class="sub" style="max-width:620px;margin-bottom:12px">Access official examination syllabuses and learning documents. Original PDFs from the National Institute of Education (NIE), preserved unmodified — no notes, summaries or past papers.</p>
       <div style="display:flex;gap:9px;flex-wrap:wrap">
         <span class="chip">✓ ${docs.filter(d => d.status === 'available').length} official PDFs</span>
@@ -1815,7 +1815,7 @@
             <span class="chip ${avail ? 'low' : 'high'}" data-doc-status="${esc(doc.id)}">${avail ? 'Available' : 'Unavailable'}</span>
           </div>
           <div class="syl-card-body">
-            <h3 style="margin-bottom:4px">${esc(doc.subject)}</h3>
+            <h2 style="margin-bottom:4px">${esc(doc.subject)}</h2>
             <p class="sub" style="margin-bottom:0">${esc(doc.level)}${doc.standard ? ' · ' + esc(doc.standard) : ''}</p>
             <dl class="syl-meta">
               <div><dt>Version</dt><dd>${esc(doc.version)}</dd></div>
@@ -1855,15 +1855,15 @@
     const dateLabel = new Date().toLocaleDateString(state.settings.lang === 'si' ? 'si-LK' : state.settings.lang === 'ta' ? 'ta-LK' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const slotHtml = slot => {
       const icon = DAILY_SUBJECT_ICONS[slot.subject] || '📚';
-      if (slot.status === 'locked') return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)} <span class="chip warn">🔒 Locked</span></h3>
+      if (slot.status === 'locked') return `<div class="panel daily-card"><h2>${icon} ${esc(slot.subject)} <span class="chip warn">🔒 Locked</span></h2>
         <p class="sub">Complete a topic in this subject to unlock daily revision.</p>
         <button type="button" class="btn btn-ghost btn-sm" data-nav="curriculum">Open Curriculum Hub →</button></div>`;
-      if (slot.status === 'exhausted') return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)} <span class="chip warn">✓ ${esc(t('dailyExhaustedChip'))}</span></h3>
+      if (slot.status === 'exhausted') return `<div class="panel daily-card"><h2>${icon} ${esc(slot.subject)} <span class="chip warn">✓ ${esc(t('dailyExhaustedChip'))}</span></h2>
         <p class="sub">${esc(t('dailyExhausted'))}</p></div>`;
-      if (slot.status === 'no-questions' || !slot.questionId) return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)}</h3>
+      if (slot.status === 'no-questions' || !slot.questionId) return `<div class="panel daily-card"><h2>${icon} ${esc(slot.subject)}</h2>
         <p class="sub">You have completed topics here, but our validated question bank has no matching question yet. We only show verified questions — new ones are added over time.</p></div>`;
       const q = bank.find(x => x.id === slot.questionId);
-      if (!q) return `<div class="panel daily-card"><h3>${icon} ${esc(slot.subject)}</h3><p class="empty">Question unavailable.</p></div>`;
+      if (!q) return `<div class="panel daily-card"><h2>${icon} ${esc(slot.subject)}</h2><p class="empty">Question unavailable.</p></div>`;
       const prog = state.revisionProgress[slot.topicKey];
       const opts = q.options.map((op, i) => {
         if (slot.answer) {
@@ -1880,7 +1880,7 @@
           ? `<p class="micro" style="text-align:left">💡 Hint: ${esc(q.hint)} <span style="color:var(--muted)">(correct after a hint earns +7 XP)</span></p>`
           : `<button type="button" class="btn btn-ghost btn-sm" data-action="daily-hint" data-subject="${esc(slot.subject)}">💡 Show hint (+7 XP if correct)</button>`);
       return `<div class="panel daily-card">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">${icon} ${esc(slot.subject)}</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">${icon} ${esc(slot.subject)}</h2>
         <span class="chip low">${esc(slot.topicTitle || q.topic)}</span><span class="chip">Difficulty ${q.difficulty}/3</span>${q.type === 'numerical' ? '<span class="chip warn">Numerical</span>' : ''}</div>
         <p class="daily-qtext">${esc(q.text)}</p>
         <div class="daily-opts">${opts}</div>
@@ -1897,20 +1897,20 @@
     return `
     <div class="panel photo-band photo-night">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
-        <div><h3 style="margin:0 0 4px">⚡ Daily Revision</h3><p class="sub" style="margin:0">${esc(dateLabel)} · ${esc(t('dailyPersonalSub'))}</p></div>
+        <div><h2 style="margin:0 0 4px">⚡ Daily Revision</h2><p class="sub" style="margin:0">${esc(dateLabel)} · ${esc(t('dailyPersonalSub'))}</p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${answered.length}/${Math.max(ch.slots.length, 1)} answered</span><span class="chip low">✓ ${correctN} correct</span><span class="chip warn">+${xpToday} XP today</span></div>
       </div>
       <div class="progress" style="margin-top:12px"><span style="width:${Math.round(answered.length / Math.max(ch.slots.length, 1) * 100)}%"></span></div>
       ${dailyReaction ? `<p class="micro" style="margin-top:10px">${esc(dailyReaction)}</p>` : ''}
     </div>
     ${ch.slots.map(slotHtml).join('')}
-    <div class="panel"><h3>🎁 Bonus rewards</h3>
+    <div class="panel"><h2>🎁 Bonus rewards</h2>
       <div class="dl-row"><div class="grow"><b>Weekly goal (+25 XP)</b><small>Finish the daily challenge on 5 different days this week (Mon–Sun): ${weekCompletedDays}/5 days</small></div>
       <button type="button" class="btn ${weeklyClaimed || weekCompletedDays < 5 ? 'btn-ghost' : 'btn-primary'} btn-sm" data-action="claim-weekly" ${weeklyClaimed ? 'disabled' : ''}>${weeklyClaimed ? 'Claimed ✓' : 'Claim +25 XP'}</button></div>
       <div class="dl-row"><div class="grow"><b>Syllabus milestone (+30 XP)</b><small>${nextMilestoneId ? 'Complete ' + C.MILESTONES[nextMilestoneId] + ' topics in total — you have ' + completedTopicCount + ' so far.' : 'All milestones claimed. Amazing work!'}</small></div>
       ${nextMilestoneId ? `<button type="button" class="btn ${completedTopicCount >= C.MILESTONES[nextMilestoneId] ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="claim-milestone" data-id="${esc(nextMilestoneId)}">Claim +30 XP</button>` : ''}</div>
     </div>
-    ${allDone ? `<div class="panel"><h3>🎉 Challenge complete!</h3><p class="sub">You answered ${answered.length} question(s) and earned ${xpToday} XP today${ch.bonusAwarded ? ' (including the +15 completion bonus)' : ''}. Missed days never erase progress — tomorrow brings a fresh challenge.</p></div>` : ''}`;
+    ${allDone ? `<div class="panel"><h2>🎉 Challenge complete!</h2><p class="sub">You answered ${answered.length} question(s) and earned ${xpToday} XP today${ch.bonusAwarded ? ' (including the +15 completion bonus)' : ''}. Missed days never erase progress — tomorrow brings a fresh challenge.</p></div>` : ''}`;
   }
 
   /* ---------- Pet Companion (lazy 3D with emoji fallback) ---------- */
@@ -2120,7 +2120,7 @@
     C.ensureLearningState(state);
     const lvl = C.levelForXp(state.xp.total);
     if (!state.pet) {
-      return `<div class="panel"><h3>🐾 Choose your pet</h3>
+      return `<div class="panel"><h2>🐾 Choose your pet</h2>
         <p class="sub">Pick a study buddy. It grows as you earn XP from daily revision — it never gets sick, hungry or upset with you, and missing a day never hurts it.</p>
         <label style="max-width:320px">Name your pet<input type="text" id="petNameInput" maxlength="24" placeholder="e.g. Mochi" /></label>
         <div class="pet-grid" style="margin-top:14px">${C.PET_TYPES.map(tp => `<div class="panel pet-pick" style="margin:0;text-align:center">
@@ -2137,10 +2137,10 @@
     const xpSpan = Math.max(1, C.xpForLevel(lvl + 1) - C.xpForLevel(lvl));
     const nextSkillDef = C.SKILL_DEFS.find(s => s.unlockLevel > lvl);
     return `
-    ${evolved ? `<div class="panel"><h3>✨ ${esc(pet.name)} has evolved!</h3><p class="sub" style="margin:0">Your pet is now ${esc(stageLabel)} (Level ${lvl}). No XP was lost — evolution is pure celebration.</p></div>` : ''}
+    ${evolved ? `<div class="panel"><h2>✨ ${esc(pet.name)} has evolved!</h2><p class="sub" style="margin:0">Your pet is now ${esc(stageLabel)} (Level ${lvl}). No XP was lost — evolution is pure celebration.</p></div>` : ''}
     <div class="panel">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
-        <div><h3 style="margin:0 0 4px">${esc(pet.name)} <span class="chip low">${esc(PET_NAMES[pet.type] || pet.type)}</span> <span class="chip">${esc(stageLabel)}</span></h3>
+        <div><h2 style="margin:0 0 4px">${esc(pet.name)} <span class="chip low">${esc(PET_NAMES[pet.type] || pet.type)}</span> <span class="chip">${esc(stageLabel)}</span></h2>
         <p class="sub" style="margin:0">Level ${lvl} · ${state.xp.total} XP ${nextSkillDef ? '· Next unlock: ' + esc(nextSkillDef.name) + ' at Lv ' + nextSkillDef.unlockLevel : '· All skills unlocked!'}</p></div>
         <div class="syl-actions"><input type="text" id="petRenameInput" maxlength="24" value="${esc(pet.name)}" aria-label="Pet name" style="width:160px" />
         <button type="button" class="btn btn-ghost btn-sm" data-action="pet-rename">Rename</button></div>
@@ -2148,7 +2148,7 @@
       <div class="pet3d" id="pet3d" aria-label="3D preview of ${esc(pet.name)}"><div class="pet-fallback">${PET_FB[pet.type] || '🐾'}</div></div>
       <div class="progress" style="margin:10px 0 4px"><span style="width:${Math.round(xpCur / xpSpan * 100)}%"></span></div>
       <small style="color:var(--muted)">${xpCur} / ${xpSpan} XP to Level ${lvl + 1}</small>
-      <h3 style="margin:18px 0 8px">Skills & animations</h3>
+      <h2 style="margin:18px 0 8px">Skills & animations</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${C.SKILL_DEFS.map(s => {
         const un = lvl >= s.unlockLevel;
         return `<button type="button" class="btn ${un ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="pet-anim" data-anim="${s.id}" ${un ? '' : 'disabled'} title="${un ? esc(s.name) : 'Unlocks at Level ' + s.unlockLevel}">${un ? '▶' : '🔒'} ${esc(s.name)}${un ? '' : ' · Lv ' + s.unlockLevel}</button>`;
@@ -2158,7 +2158,7 @@
         <button type="button" class="btn btn-ghost btn-sm" data-action="pet-accessory" data-acc="scarf" ${lvl >= 4 ? '' : 'disabled'}>🧣 Scarf ${pet.accessories && pet.accessories.scarf ? '(on)' : '(off)'}${lvl >= 4 ? '' : ' · Lv 4'}</button>
       </div>
     </div>
-    <div class="panel"><h3>👒 Outfits</h3>
+    <div class="panel"><h2>👒 Outfits</h2>
       <div class="pet-grid">${C.OUTFIT_DEFS.map(o => {
         const un = C.outfitUnlocked(state, o.id);
         const cur = pet.outfit === o.id;
@@ -2178,7 +2178,7 @@
       <div class="doc-toolbar">
         <div>
           <button type="button" class="btn btn-ghost btn-sm" data-action="tb-back">← ${esc(t('textbookLibrary'))}</button>
-          <h3 style="margin-top:12px">📖 ${esc(book.title)}</h3>
+          <h2 style="margin-top:12px">📖 ${esc(book.title)}</h2>
           <p class="sub" style="margin:4px 0 0">${esc(book.subject)} · ${esc(book.levelLabel)} · ${esc(book.grade)} · ${esc(book.language)}${book.pages ? ' · ' + book.pages + ' pages' : ''}</p>
         </div>
         <div class="syl-actions">
@@ -2220,7 +2220,7 @@
     return `
     <section class="panel photo-band photo-reading">
       <span class="eyebrow" style="color:var(--brand2);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800">Learning materials</span>
-      <h3 style="margin:8px 0 6px">📖 ${esc(t('textbookLibrary'))}</h3>
+      <h2 style="margin:8px 0 6px">📖 ${esc(t('textbookLibrary'))}</h2>
       <p class="sub" style="max-width:620px;margin-bottom:0">Find educational books and learning materials for your subjects.</p>
     </section>
     <div class="panel">
@@ -2237,7 +2237,7 @@
           <span class="tb-cover-fb">${esc(book.fb || '📖')}</span><span class="chip ${book.status === 'available' ? 'low' : 'high'}">${book.status === 'available' ? 'Available' : 'Not yet available'}</span>
         </div>
         <div class="syl-card-body">
-          <h3 style="margin-bottom:4px">${esc(book.title)}</h3>
+          <h2 style="margin-bottom:4px">${esc(book.title)}</h2>
           <p class="sub" style="margin-bottom:0">${esc(book.kind)} · ${esc(book.pages || '')}${book.pages ? ' pages' : ''}</p>
           <dl class="syl-meta">
             <div><dt>Subject</dt><dd>${esc(book.subject)}</dd></div>
@@ -2259,7 +2259,7 @@
     <p class="micro" style="margin-top:10px">All books here are official National Institute of Education publications, preserved unmodified. Textbooks are learning material — syllabuses (in the Syllabus Library) describe what to learn.</p>`;
   }
   function achievementsPanelHtml() {
-    return `<div class="panel"><h3>🏆 ${esc(t('achievements'))}</h3>
+    return `<div class="panel"><h2>🏆 ${esc(t('achievements'))}</h2>
       <div class="pet-grid">${C.ACHIEVEMENT_DEFS.map(a => {
         const got = state.achievements[a.id];
         return `<div class="panel pet-outfit" style="margin:0"><b>${got ? '🏅' : '🔒'} ${esc(a.name)}</b>
@@ -2270,7 +2270,7 @@
   function vAchievements() {
     C.ensureLearningState(state);
     const lvl = C.levelForXp(state.xp.total);
-    return `<div class="panel photo-band photo-night"><h3 style="margin-top:0">🏆 ${esc(t('achievements'))}</h3>
+    return `<div class="panel photo-band photo-night"><h2 style="margin-top:0">🏆 ${esc(t('achievements'))}</h2>
       <p class="sub" style="margin-bottom:8px">Badges you earn from real study activity — daily revision, streaks and growing with your pet. Missing a day never takes anything away.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip low">Level ${lvl}</span><span class="chip warn">${state.xp.total} XP</span><span class="chip">${Object.keys(state.achievements).length}/${C.ACHIEVEMENT_DEFS.length} earned</span></div></div>
     ${achievementsPanelHtml()}
@@ -2297,7 +2297,7 @@
     if (selectedDay) list = list.filter(x => x.due === selectedDay);
     list.sort((a, b) => (a.done - b.done) || String(a.due || '9999').localeCompare(String(b.due || '9999')));
     return `
-    <div class="panel" id="taskFormPanel"><h3>📅 ${esc(t('tasks'))}</h3><p class="sub">${editing ? '✏️ ' + esc(t('edit')) : esc(t('addTask'))} · ${esc(t('subject'))}:</p>
+    <div class="panel" id="taskFormPanel"><h2>📅 ${esc(t('tasks'))}</h2><p class="sub">${editing ? '✏️ ' + esc(t('edit')) : esc(t('addTask'))} · ${esc(t('subject'))}:</p>
       <form id="taskForm" class="inline-form">
         <input type="hidden" name="editId" value="${editing ? editing.id : ''}" />
         <label>${esc(t('taskTitle'))}<input type="text" name="title" required placeholder="Finish worksheet…" value="${editing ? esc(editing.title) : ''}" /></label>
@@ -2316,7 +2316,7 @@
         <div class="cal-grid">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('')}${cells}</div>
         <button type="button" class="btn btn-ghost btn-sm" data-action="cal-today" style="margin-top:12px">${esc(t('todayTasks'))}</button>
         ${selectedDay ? `<button type="button" class="btn btn-ghost btn-sm" data-action="cal-clear">✕ ${esc(selectedDay)}</button>` : ''}</div>
-      <div class="panel" id="taskListPanel"><h3>${selectedDay ? esc(selectedDay) : '📌 ' + esc(t('all'))}</h3><p class="sub">${list.filter(x => !x.done).length} open</p>
+      <div class="panel" id="taskListPanel"><h2>${selectedDay ? esc(selectedDay) : '📌 ' + esc(t('all'))}</h2><p class="sub">${list.filter(x => !x.done).length} open</p>
         ${list.length ? list.map(taskItem).join('') : `<p class="empty">${esc(t('noTasks'))}</p>`}</div>
     </div>`;
   }
@@ -2339,7 +2339,7 @@
       const comp = allTopics.filter(x => C.topicStatus(x) === 'completed').length;
       const inp = allTopics.filter(x => C.topicStatus(x) === 'learning').length;
       const rem = Math.max(0, allTopics.length - comp - inp);
-      return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h3><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</h3>
+      return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</h2>
         <span><span class="chip">${p.pct}% ${esc(t('progress'))}</span> <span class="chip low">✓ ${comp}</span> <span class="chip warn">◐ ${inp}</span> <span class="chip">${rem} left</span> <button type="button" class="icon-btn" data-action="subject-deselect" data-id="${s.id}" title="Remove from My Syllabus (progress is kept)">− Remove</button> <button type="button" class="icon-btn" data-action="subject-del" data-id="${s.id}">🗑 ${esc(t('delete'))}</button></span></div>
         <div class="progress" style="margin:12px 0 18px"><span style="width:${p.pct}%"></span></div>
         ${units.length ? units.map(u => {
@@ -2351,7 +2351,7 @@
       </div>`;
     }).join('') || '<div class="panel"><p class="empty">No subjects in My Syllabus yet — add one above, or pick subjects in the Curriculum Hub.</p></div>';
     const deselected = state.subjects.filter(s => s.deselected);
-    const deHtml = deselected.length ? `<div class="panel"><h3>Removed from My Syllabus</h3><p class="sub">Your progress on these is preserved — add a subject back anytime.</p>${deselected.map(s => `<div class="item"><span class="pill-dot" style="background:${esc(s.color)}"></span><span class="grow">${esc(s.name)}</span><button type="button" class="btn btn-ghost btn-sm" data-action="subject-reactivate" data-id="${s.id}">Add back</button></div>`).join('')}</div>` : '';
+    const deHtml = deselected.length ? `<div class="panel"><h2>Removed from My Syllabus</h2><p class="sub">Your progress on these is preserved — add a subject back anytime.</p>${deselected.map(s => `<div class="item"><span class="pill-dot" style="background:${esc(s.color)}"></span><span class="grow">${esc(s.name)}</span><button type="button" class="btn btn-ghost btn-sm" data-action="subject-reactivate" data-id="${s.id}">Add back</button></div>`).join('')}</div>` : '';
     return html + deHtml;
   }
   function vSyllabus() {
@@ -2359,13 +2359,13 @@
     let lastStudiedTopic = null;
     state.syllabus.forEach(u => (u.topics || []).forEach(tp => { if (tp.lastStudied && (!lastStudiedTopic || tp.lastStudied > lastStudiedTopic.tp.lastStudied)) lastStudiedTopic = { tp, u }; }));
     return `
-    <div class="panel" id="subjectsPanel"><h3>📚 ${esc(t('mySyllabus'))}</h3><p class="sub">Only your selected subjects live here. Removing a subject keeps all its progress safe.</p>
+    <div class="panel" id="subjectsPanel"><h2>📚 ${esc(t('mySyllabus'))}</h2><p class="sub">Only your selected subjects live here. Removing a subject keeps all its progress safe.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
         <label style="flex:1 1 220px;margin:0">🔍 <input type="search" id="mySearch" value="${esc(mySearchQ)}" placeholder="Search topics…" aria-label="Search topics" /></label>
         ${[['all', 'All'], ['completed', '☑ Completed'], ['inprogress', '◐ In Progress'], ['remaining', '☐ Remaining']].map(([v, l]) => `<button type="button" class="chip ${myFilter === v ? 'warn' : ''}" data-action="my-filter" data-val="${v}" style="cursor:pointer;border:1px solid var(--border)">${l}</button>`).join('')}
       </div>
       ${lastStudiedTopic ? `<p class="micro" style="margin-top:0">▶ Continue from: <b>${esc(lastStudiedTopic.u.title)} — ${esc(lastStudiedTopic.tp.title)}</b> <span>(${esc(lastStudiedTopic.tp.lastStudied)})</span></p>` : ''}
-      <h3 style="font-size:1rem;margin-top:0">🎨 ${esc(t('addSubject'))}</h3>
+      <h2 style="font-size:1rem;margin-top:0">🎨 ${esc(t('addSubject'))}</h2>
       <form id="subjectForm" class="inline-form">
         <label>${esc(t('subjectName'))}<input type="text" name="name" required placeholder="History" /></label>
         <label style="max-width:110px">Color<input type="color" name="color" value="#22d3ee" /></label>
@@ -2389,7 +2389,7 @@
     if (!list.length) return `<p class="empty">${q ? 'No notes match “' + esc(noteQuery) + '”.' : 'No notes yet — write your first one above!'}</p>`;
     return `<div class="grid-2">${list.map(n => `
       <article class="panel note-card" style="margin:0">
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>${n.pinned ? '📌 ' : ''}${esc(n.title)}</h3>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2>${n.pinned ? '📌 ' : ''}${esc(n.title)}</h2>
         <span><span class="tag"><span class="pill-dot" style="background:${subjColor(n.subjectId)}"></span>${esc(subj(n.subjectId))}</span></span></div>
         <p>${esc(n.body.length > 320 ? n.body.slice(0, 320) + '…' : n.body)}</p>
         <div>${(n.tags || '').split(',').map(x => x.trim()).filter(Boolean).map(x => `<span class="tag">#${esc(x)}</span>`).join('')}</div>
@@ -2403,7 +2403,7 @@
   function vNotes() {
     const editing = state.notes.find(n => n.id === editingNoteId);
     return `
-    <div class="panel" id="labPanel"><h3>🧪 AI Study Lab — ${esc(t('makeCards'))} / ${esc(t('summarise'))}</h3>
+    <div class="panel" id="labPanel"><h2>🧪 AI Study Lab — ${esc(t('makeCards'))} / ${esc(t('summarise'))}</h2>
       <p class="sub">Paste any textbook text. “${esc(t('summarise'))}” picks the key sentences; “${esc(t('makeCards'))}” turns “X is Y” sentences into flashcards automatically.</p>
       <form id="labForm">
         <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions('')}</select></label>
@@ -2414,7 +2414,7 @@
         </div></form>
       ${labResult ? `<div class="item" style="margin-top:16px"><div class="grow">${labResult}</div></div>` : ''}
     </div>
-    <div class="panel"><h3>${editing ? '✏️ ' + esc(t('edit')) : '📝 ' + esc(t('newNote'))}</h3>
+    <div class="panel"><h2>${editing ? '✏️ ' + esc(t('edit')) : '📝 ' + esc(t('newNote'))}</h2>
       <form id="noteForm" class="inline-form">
         <input type="hidden" name="editId" value="${editing ? editing.id : ''}" />
         <label>${esc(t('noteTitle'))}<input type="text" name="title" required value="${editing ? esc(editing.title) : ''}" placeholder="Photosynthesis" /></label>
@@ -2431,7 +2431,7 @@
 
   function vTutor() {
     return `
-    <div class="panel"><h3>🤖 ${esc(t('tutor'))}</h3><p class="sub">${esc(t('tutorHint'))}</p>
+    <div class="panel"><h2>🤖 ${esc(t('tutor'))}</h2><p class="sub">${esc(t('tutorHint'))}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
         ${['Explain photosynthesis', 'Summarise my quadratic note', 'How do I remember things better?', 'Explain Newton’s laws', 'Help me calm my exam nerves'].map(q => `<button type="button" class="btn btn-ghost btn-sm" data-action="tutor-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
       </div>
@@ -2451,7 +2451,7 @@
     let quizHtml = '';
     if (quiz && quiz.questions.length) {
       const q = quiz.questions[quiz.idx];
-      quizHtml = `<div class="panel"><h3>📝 ${esc(t('question'))} ${quiz.idx + 1}/${quiz.questions.length}</h3>
+      quizHtml = `<div class="panel"><h2>📝 ${esc(t('question'))} ${quiz.idx + 1}/${quiz.questions.length}</h2>
         <p style="font-size:1.08rem;margin:12px 0 16px">${esc(q.question)}</p>
         ${q.options.map((op, i) => `<button type="button" class="quiz-opt ${quiz.picked !== null ? (i === q.answer ? 'right' : i === quiz.picked ? 'wrong' : '') : ''}" data-action="quiz-answer" data-idx="${i}" ${quiz.picked !== null ? 'disabled' : ''}>${String.fromCharCode(65 + i)}. ${esc(op)}</button>`).join('')}
         ${quiz.picked !== null ? `<p>${quiz.picked === q.answer ? '✅ ' + esc(t('correct')) : '❌ ' + esc(t('wrong')) + ' — ' + esc(q.correct)}</p>
@@ -2459,13 +2459,13 @@
         <button type="button" class="btn btn-ghost btn-sm" data-action="quiz-quit" style="margin-left:8px">${esc(t('cancel'))}</button></div>`;
     }
     return `${quizHtml}
-    <div class="panel"><h3>🏁 ${esc(t('startQuiz'))}</h3><p class="sub">Quizzes are auto-built from your flashcards. Wrong answers are saved to the Mistake Bank.</p>
+    <div class="panel"><h2>🏁 ${esc(t('startQuiz'))}</h2><p class="sub">Quizzes are auto-built from your flashcards. Wrong answers are saved to the Mistake Bank.</p>
       <form id="quizStartForm" class="inline-form">
         <label>${esc(t('subject'))}<select name="subjectId"><option value="">${esc(t('all'))}</option>${subjectOptions('')}</select></label>
         <label>${esc(t('quizCount'))}<input type="number" name="count" min="1" max="20" value="5" /></label>
         <button class="btn btn-primary" type="submit">▶ ${esc(t('startQuiz'))}</button>
       </form></div>
-    <div class="panel"><h3>📝 ${esc(t('exams'))}</h3><p class="sub">${esc(t('addExam'))}</p>
+    <div class="panel"><h2>📝 ${esc(t('exams'))}</h2><p class="sub">${esc(t('addExam'))}</p>
       <form id="examForm" class="inline-form">
         <label>${esc(t('examTitle'))}<input type="text" name="title" required placeholder="Maths Term Test" /></label>
         <label>${esc(t('subject'))}<select name="subjectId">${subjectOptions('')}</select></label>
@@ -2484,7 +2484,7 @@
       <div class="stat-card"><small>🎯 ${esc(t('openMistakes'))}</small><span class="big">${open}</span></div>
       <div class="stat-card"><small>✅ Reviewed</small><span class="big">${state.mistakes.length - open}</span></div>
     </div>
-    <div class="panel"><h3>🎯 ${esc(t('addMistake'))}</h3><p class="sub">Every mistake you log here becomes a revision priority.</p>
+    <div class="panel"><h2>🎯 ${esc(t('addMistake'))}</h2><p class="sub">Every mistake you log here becomes a revision priority.</p>
       <form id="mistakeForm" class="inline-form">
         <label>${esc(t('mistakeQ'))}<input type="text" name="question" required /></label>
         <label>${esc(t('correctA'))}<input type="text" name="correct" required /></label>
@@ -2510,11 +2510,11 @@
     const weakTopics = topicWeakList();
     const card = due[0];
     return `
-    <div class="panel photo-band photo-night"><h3>🔁 ${esc(t('revision'))}</h3><p class="sub" style="margin-bottom:0">${due.length} ${esc(t('cardsDue'))} · ${esc(t('weakTopics'))}: ${weakTopics.length}</p></div>
-    ${weakTopics.length ? `<div class="panel"><h3>⚠️ ${esc(t('weakTopics'))} (${weakTopics.length})</h3><p class="sub">${esc(t('statusNeedsRevision'))} · ${esc(t('difficult'))}</p>
+    <div class="panel photo-band photo-night"><h2>🔁 ${esc(t('revision'))}</h2><p class="sub" style="margin-bottom:0">${due.length} ${esc(t('cardsDue'))} · ${esc(t('weakTopics'))}: ${weakTopics.length}</p></div>
+    ${weakTopics.length ? `<div class="panel"><h2>⚠️ ${esc(t('weakTopics'))} (${weakTopics.length})</h2><p class="sub">${esc(t('statusNeedsRevision'))} · ${esc(t('difficult'))}</p>
       ${weakTopics.slice(0, 6).map(w => `<div class="item"><div class="grow"><b>${esc(w.title)}</b><small>${esc(w.subject)} · ${esc(w.status)}</small></div><button type="button" class="btn btn-primary btn-sm" data-action="topic-revised" data-unit="${w.unitId}" data-topic="${w.topicId}">Mark revised</button></div>`).join('')}
     </div>` : ''}
-    <div class="panel"><h3>🔁 ${esc(t('revisionDue'))} (${due.length})</h3>
+    <div class="panel"><h2>🔁 ${esc(t('revisionDue'))} (${due.length})</h2>
       ${card ? `<p class="sub"><span class="pill-dot" style="background:${subjColor(card.subjectId)}"></span>${esc(subj(card.subjectId))} · ${flipped ? 'answer shown' : esc(t('flip'))}</p>
         <div class="flashstage"><div class="flashcard ${flipped ? 'back' : ''}" data-action="card-flip" role="button" tabindex="0">${esc(flipped ? card.back : card.front)}</div></div>
         ${flipped ? `<div class="grade-row">
@@ -2525,7 +2525,7 @@
         : `<p class="micro center">👆 Tap the card to ${esc(t('flip'))}</p>`}`
       : `<p class="empty">${esc(t('noCards'))}</p>`}
     </div>
-    <div class="panel"><h3>🃏 ${esc(t('revisionFlashcards'))} (${revCards.length})</h3>
+    <div class="panel"><h2>🃏 ${esc(t('revisionFlashcards'))} (${revCards.length})</h2>
       <p class="sub">${esc(t('revisionFlashcardsSub'))}</p>
       <button type="button" class="icon-btn" data-action="rev-filter-toggle" style="margin-bottom:12px">${revOnly ? '🃏 ' + esc(t('showAllCards')) : '🃏 ' + esc(t('revOnlyFilter'))}</button>
       ${(revOnly ? revCards : revCards.slice(0, 10)).length ? (revOnly ? revCards : revCards.slice(0, 10)).map(c => `<div class="item">
@@ -2535,7 +2535,7 @@
         <button type="button" class="icon-btn" data-action="card-del" data-id="${c.id}" aria-label="Delete">🗑</button>
       </div>`).join('') : `<p class="empty">${esc(t('noRevCards'))}</p>`}
     </div>
-    <div class="panel"><h3>🃏 ${esc(t('addCard'))}</h3>
+    <div class="panel"><h2>🃏 ${esc(t('addCard'))}</h2>
       <form id="cardForm" class="inline-form">
         <label>${esc(t('cardFront'))}<input type="text" name="front" required /></label>
         <label>${esc(t('cardBack'))}<input type="text" name="back" required /></label>
@@ -2560,17 +2560,17 @@
       <div class="stat-card"><small>🃏 ${esc(t('cardsDue'))}</small><span class="big">${a.dueCards}</span></div>
     </div>
     <div class="grid-2">
-      <div class="panel"><h3>📊 ${esc(t('weekly'))}</h3>${barsHtml(a.last7)}</div>
-      <div class="panel"><h3>🎨 ${esc(t('bySubject'))}</h3>
+      <div class="panel"><h2>📊 ${esc(t('weekly'))}</h2>${barsHtml(a.last7)}</div>
+      <div class="panel"><h2>🎨 ${esc(t('bySubject'))}</h2>
         ${state.subjects.length ? `<div class="hbars">${state.subjects.map(s => { const v = a.bySubject[s.id] || { minutes: 0 }; return `<div class="hbar-row"><span><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</span><div class="progress"><span style="width:${Math.round(v.minutes / maxSubj * 100)}%"></span></div><span>${v.minutes}m</span></div>`; }).join('')}</div>` : '<p class="empty">Add subjects and log sessions to see analytics.</p>'}
-        <h3 style="margin-top:22px">📚 ${esc(t('progress'))}</h3>
+        <h2 style="margin-top:22px">📚 ${esc(t('progress'))}</h2>
         ${state.subjects.map(s => { const p = C.syllabusProgress(state, s.id); return `<div class="hbar-row"><span>${esc(s.name)}</span><div class="progress"><span style="width:${p.pct}%"></span></div><span>${p.pct}%</span></div>`; }).join('') || '<p class="sub">No syllabus yet.</p>'}
       </div>
     </div>
-    <div class="panel"><h3>⚠️ ${esc(t('weakTopics'))}</h3><p class="sub">${esc(t('statusNeedsRevision'))}: ${C.computeTopicStats(state).needsRevision} · difficult: ${C.computeTopicStats(state).difficult} · ${esc(t('statusLearning'))}: ${C.computeTopicStats(state).learning}</p>
+    <div class="panel"><h2>⚠️ ${esc(t('weakTopics'))}</h2><p class="sub">${esc(t('statusNeedsRevision'))}: ${C.computeTopicStats(state).needsRevision} · difficult: ${C.computeTopicStats(state).difficult} · ${esc(t('statusLearning'))}: ${C.computeTopicStats(state).learning}</p>
       ${topicWeakList().length ? topicWeakList().slice(0, 6).map(w => `<div class="item"><div class="grow"><b>${esc(w.title)}</b><small>${esc(w.subject)} · ${esc(w.status)}</small></div></div>`).join('') : '<p class="empty">No weak topics yet 🎉</p>'}
     </div>
-    <div class="panel"><h3>📝 Quiz history</h3>
+    <div class="panel"><h2>📝 Quiz history</h2>
       ${state.quizResults.length ? [...state.quizResults].reverse().slice(0, 8).map(r => `<div class="item"><div class="grow"><b>${r.score}/${r.total}</b> correct<small>${esc(String(r.date).slice(0, 10))} · ${esc(subj(r.subjectId))}</small></div><span class="chip">${r.total ? Math.round(r.score / r.total * 100) : 0}%</span></div>`).join('') : '<p class="empty">No quizzes yet — start one in Exam Centre.</p>'}
     </div>`;
   }
@@ -2619,7 +2619,7 @@
       <div class="stat-card"><small>🔥 ${esc(t('studyStreak'))}</small><span class="big">${a.streak}</span><span class="sub-note">days</span></div>
       <div class="stat-card"><small>📊 ${esc(t('totalStudy'))}</small><span class="big">${a.totalHours} ${esc(t('hours'))}</span><span class="sub-note">${state.sessions.length} sessions</span></div>
     </div>
-    <div class="panel"><h3>🕘 ${esc(t('recentMaterials'))}</h3><p class="sub">${esc(t('logSession'))}</p>
+    <div class="panel"><h2>🕘 ${esc(t('recentMaterials'))}</h2><p class="sub">${esc(t('logSession'))}</p>
       ${recent.length ? recent.map(s => `<div class="item"><span class="pill-dot" style="background:${subjColor(s.subjectId)}"></span><div class="grow"><b>${esc(s.topic || 'Study session')}</b><small>${esc(s.date)} · ${esc(subj(s.subjectId))}</small></div><span class="chip">${s.minutes}m</span></div>`).join('') : '<p class="empty">No sessions yet — finish a focus timer above.</p>'}
     </div>`;
   }
@@ -2629,7 +2629,7 @@
     const prof = state.profile || { level: '', subjects: [], complete: false };
     const rem = s.reminders || { enabled: false, lead: '1day', time: '08:00' };
     return `
-    <div class="panel"><h3>👤 ${esc(t('profile'))}</h3>
+    <div class="panel"><h2>👤 ${esc(t('profile'))}</h2>
       <form id="settingsForm">
         <div class="inline-form" style="margin-bottom:10px">
           <label>${esc(t('name'))}<input type="text" name="name" value="${esc(state.user.name)}" required /></label>
@@ -2650,7 +2650,7 @@
           <label>School visible to groups?<select name="schoolVisibility"><option value="private" ${prof.schoolVisibility !== 'public' ? 'selected' : ''}>Private</option><option value="public" ${prof.schoolVisibility === 'public' ? 'selected' : ''}>Visible in my groups</option></select></label>
         </div>
         ${prof.subjectsPending ? `<p class="micro" style="margin-top:0">⏳ ${esc(t('subjectsNotDecided'))} — set your three A/L subjects in Profile settings when ready.</p>` : ''}
-        <h3 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h3>
+        <h2 style="margin-top:8px">🤖 AI Tutor — optional cloud AI</h2>
         <p class="sub" style="margin-top:6px">The built-in tutor already answers Maths, Biology, Physics, Chemistry &amp; ICT topics offline. Logged-in students automatically get ChatGPT-style cloud AI when the site owner has connected the server key — no setup needed. The fields below are an optional personal key (e.g. your own free Groq key from console.groq.com): stored <b>only on this device</b>, never synced or published.</p>
         <div class="inline-form">
           <label>Provider<select name="aiProvider">${Object.entries(AI_PRESETS).map(([k, p]) => `<option value="${k}" ${s.aiProvider === k ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>
@@ -2658,20 +2658,20 @@
           <label>API key<input type="password" name="aiApiKey" value="${esc(s.aiApiKey || '')}" placeholder="gsk_… / sk-…" autocomplete="off" /></label>
           <label>Base URL (custom only)<input type="url" name="aiBaseUrl" value="${esc(s.aiBaseUrl || '')}" placeholder="https://api.groq.com/openai/v1" /></label>
         </div>
-        <h3 style="margin-top:8px">🔔 ${esc(t('reminders'))}</h3>
+        <h2 style="margin-top:8px">🔔 ${esc(t('reminders'))}</h2>
         <p class="sub" style="margin-top:6px">${esc(t('reminders'))} · ${esc(t('deadlineNone'))} ✓ · 🕘 ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone || '')}</p>
         <div class="inline-form">
           <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="remindEnabled" ${rem.enabled ? 'checked' : ''} /> ${esc(t('enableReminders'))}</label>
           <label>${esc(t('remindLead'))}<select name="remindLead"><option value="1day" ${rem.lead === '1day' ? 'selected' : ''}>${esc(t('dayBefore'))}</option><option value="onday" ${rem.lead === 'onday' ? 'selected' : ''}>${esc(t('onDay'))}</option><option value="custom" ${rem.lead === 'custom' ? 'selected' : ''}>${esc(t('customTime'))}</option></select></label>
           <label>${esc(t('remindTime'))}<input type="time" name="remindTime" value="${esc(rem.time || '08:00')}" /></label>
         </div>
-        <h3 style="margin-top:8px">📱 Home-screen widgets (Android app)</h3>
+        <h2 style="margin-top:8px">📱 Home-screen widgets (Android app)</h2>
         <p class="sub" style="margin-top:6px">In the Android app you can add ArrowStudy Tasks, Daily Revision and Cosmic Progress widgets to your home screen. They show the same data as here — no separate account. Question previews stay hidden on widgets unless you turn this off.</p>
         <div class="inline-form">
           <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="widgetHideQuestions" ${s.widgetHideQuestions === false ? '' : 'checked'} /> 🔒 Hide Daily Revision previews on home-screen widgets</label>
           <button type="button" class="btn btn-ghost" data-action="sb-notify">🔔 Allow gentle reminders</button>
         </div>
-        <h3 style="margin-top:8px">☁️ ${esc(t('backup'))}</h3>
+        <h2 style="margin-top:8px">☁️ ${esc(t('backup'))}</h2>
         <p class="sub" style="margin-top:6px">${esc(t('supabaseNote'))}</p>
         <div class="inline-form">
           <label>Supabase URL<input type="url" name="supabaseUrl" value="${esc(s.supabaseUrl)}" placeholder="https://xyz.supabase.co" /></label>
@@ -2687,7 +2687,7 @@
         <a class="btn btn-ghost" href="admin.html">🛡️ Admin dashboard</a>
       </div>
     </div>
-    <div class="panel"><h3>🐞 Report a bug (beta)</h3>
+    <div class="panel"><h2>🐞 Report a bug (beta)</h2>
       <p class="sub">Tell us what went wrong and what you expected. Your current page and any recent error log are attached automatically — no study data is included. Signed-in reports go straight to the team; demo/offline reports are saved on this device.</p>
       <form id="bugForm">
         <label>What happened?<textarea name="message" rows="4" required minlength="4" placeholder="e.g. When I mark a topic Completed, the percentage does not change…"></textarea></label>
@@ -2695,7 +2695,7 @@
         <a class="btn btn-ghost" href="BETA_GUIDE.md" target="_blank" rel="noopener" style="margin-left:8px">📖 Beta guide</a>
       </form>
     </div>
-    <div class="panel" style="border-color:rgba(251,113,133,.45)"><h3>⚠️ ${esc(t('dangerZone'))}</h3>
+    <div class="panel" style="border-color:rgba(251,113,133,.45)"><h2>⚠️ ${esc(t('dangerZone'))}</h2>
       <p class="sub">${esc(t('resetAll'))} — this cannot be undone. Export a backup first!</p>
       <button type="button" class="btn btn-danger" data-action="reset-all">🗑 ${esc(t('resetAll'))}</button>
     </div>`;
