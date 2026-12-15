@@ -1134,8 +1134,7 @@
           levels: ['OL', 'AL'],
           mediums: 'Sinhala · Tamil · English',
           sourceUrl: 'https://www.doenets.lk/',
-          sourceLabel: 'Official Department of Examinations'
-        },
+          },
         {
           id: 'past-papers-wiki',
           kind: 'Past Papers Wiki',
@@ -1145,7 +1144,6 @@
           levels: ['OL', 'AL', 'G5', 'TERM'],
           mediums: 'Sinhala · Tamil · English',
           sourceUrl: 'https://pastpapers.wiki/',
-          sourceLabel: 'Independent past-paper archive'
         },
         {
           id: 'paperpotha',
@@ -1172,7 +1170,6 @@
       ];
     }
     function vPapers() {
-      const profLevel = C.normalizeLevel((state.profile || {}).level);
       const all = paperItems();
       const items = all.filter(d =>
         (!paperFilter.level || d.levels.includes(paperFilter.level)) &&
@@ -1187,7 +1184,7 @@
         </div>
         <h2 style="margin-top:12px">${esc(d.title)}</h2>
         <p class="sub">${esc(d.description)}</p>
-        <p class="micro" style="margin-top:0">🌐 ${esc(d.mediums)} · External website</p>
+        <p class="micro" style="margin-top:0">🌐 ${esc(d.mediums || 'Official examination website')} · External website</p>
         <a class="btn btn-primary btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Browse papers ↗</a>
       </article>`).join('');
       return `<section class="panel">
@@ -1223,7 +1220,7 @@
         <div class="hub-grid">
           <div class="item"><div class="grow"><b>Past question papers</b><p class="micro">Previous O/L and A/L examination papers.</p></div></div>
           <div class="item"><div class="grow"><b>Marking schemes</b><p class="micro">Use available marking schemes to review your answers.</p></div></div>
-          <div class="item"><div class="grow"><b>Model and prototype papers</b><p class="micro">Additional practice papers where providers list them.</p></div></div>
+          <div class="item"><div class="grow"><b>Prototype questions</b><p class="micro">Official prototype questions and evaluation materials where published.</p></div></div>
           <div class="item"><div class="grow"><b>Term-test papers</b><p class="micro">School term-test collections where available.</p></div></div>
         </div>
         <p class="micro" style="margin-bottom:0">Paper files are opened on their respective provider websites. ArrowStudy does not claim ownership of third-party papers.</p>
