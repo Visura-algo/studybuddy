@@ -173,4 +173,63 @@ check('R3 legacy compatibility: states without tombstones/savedResources merge u
   assert.deepStrictEqual(a.tombstones, {});
 });
 
+check('revision flashcard: auto-created with correct answer, short note, SRS fields', () => {
+  const s = C.blankState({ name: 'R', email: 'r@x.y' });
+  const now = new Date('2026-12-14T10:00:00.000Z');
+  const made = C.ensureRevisionFlashcard(s, {
+    questionId: 'q-deriv', front: 'What is the derivative of x²?', back: '2x',
+    explanation: 'Apply the power rule: bring the exponent down and subtract one from the exponent. That is the whole method.',
+    subjectName: 'Combined Mathematics', topicTitle: 'Differentiation', correct: true,
+    dateKey: '2026-12-14', nowISO: now.toISOString()
+  });
+  assert.strictEqual(made.created, true);
+  const c = made.card;
+  assert.strictEqual(c.front.includes('x²'), true); // notation preserved verbatim
+  assert.strictEqual(c.back, '2x');
+  assert.ok(c.note.includes('power rule'));
+  assert.strictEqual(c.source, 'revision');
+  assert.strictEqual(c.revisionQuestionId, 'q-deriv');
+  assert.strictEqual(c.topic, 'Differentiation');
+  assert.strictEqual(c.lastResult, 'correct');
+  assert.strictEqual(c.revisionDate, '2026-12-14');
+  assert.strictEqual(c.dueAt.slice(0, 10), '2026-12-15'); // correct → +1 day schedule
+  assert.strictEqual(s.cards.length, 1);
+});
+
+check('revision flashcard: repeats dedupe by questionId, history preserved; incorrect gets priority', () => {
+  const s = C.blankState({ name: 'R', email: 'r@x.y' });
+  const info = { questionId: 'q1', front: 'Roots of x² − 5x + 6 = 0?', back: '2 and 3', explanation: 'Factorise: (x − 2)(x − 3) = 0.', subjectName: 'Combined Mathematics', topicTitle: 'Quadratic functions', dateKey: '2026-12-14', nowISO: '2026-12-14T10:00:00.000Z' };
+  const first = C.ensureRevisionFlashcard(s, Object.assign({}, info, { correct: true }));
+  first.card.reps = 4; first.card.ease = 260; first.card.dueAt = '2026-12-20T00:00:00.000Z';
+  const again = C.ensureRevisionFlashcard(s, Object.assign({}, info, { correct: true, dateKey: '2026-12-15', nowISO: '2026-12-15T10:00:00.000Z' }));
+  assert.strictEqual(again.created, false);
+  assert.strictEqual(s.cards.length, 1);
+  assert.strictEqual(again.card.reps, 4); // history NOT reset on correct re-answer
+  assert.strictEqual(again.card.dueAt, '2026-12-20T00:00:00.000Z'); // schedule preserved
+  assert.strictEqual(again.card.lastRevised, '2026-12-15');
+  const wrong = C.ensureRevisionFlashcard(s, Object.assign({}, info, { correct: false, dateKey: '2026-12-16', nowISO: '2026-12-16T09:00:00.000Z' }));
+  assert.strictEqual(wrong.created, false);
+  assert.strictEqual(s.cards.length, 1);
+  assert.strictEqual(wrong.card.lastResult, 'incorrect');
+  assert.strictEqual(wrong.card.dueAt, '2026-12-16T09:00:00.000Z'); // due now = highest priority
+  assert.strictEqual(wrong.card.reps, 4); // still preserved
+  // dedupe also by normalised front text when questionId differs/missing
+  const dup = C.ensureRevisionFlashcard(s, { questionId: '', front: '  Roots of x² − 5x + 6 = 0? ', back: '2 and 3', explanation: '', subjectName: 'Combined Mathematics', correct: true, dateKey: '2026-12-17', nowISO: '2026-12-17T10:00:00.000Z' });
+  assert.strictEqual(dup.created, false);
+  assert.strictEqual(s.cards.length, 1);
+});
+
+check('revision flashcard: incorrect first answer is due immediately; short note truncated', () => {
+  const s = C.blankState({ name: 'R', email: 'r@x.y' });
+  const longExpl = ('Important concept follows here. ').repeat(30);
+  const m = C.ensureRevisionFlashcard(s, { questionId: 'q9', front: 'SI unit of force?', back: 'Newton (N)', explanation: longExpl, subjectName: 'Physics', correct: false, dateKey: '2026-12-14', nowISO: '2026-12-14T08:00:00.000Z' });
+  assert.strictEqual(m.created, true);
+  assert.strictEqual(m.card.dueAt, '2026-12-14T08:00:00.000Z');
+  assert.strictEqual(m.card.lapses, 1);
+  assert.ok(m.card.note.length <= 240);
+  assert.strictEqual(C.shortNoteFromExplanation(''), '');
+  // 'Combined Mathematics' falls back to the personal 'Mathematics' subject by partial name
+  assert.strictEqual(C.resolveSubjectIdForRevision(s, 'Combined Mathematics'), s.subjects.find(x => x.name === 'Mathematics').id);
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);

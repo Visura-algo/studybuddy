@@ -1282,6 +1282,66 @@
   }
   const isSavedResource = (state, key) => !!(state && Array.isArray(state.savedResources) && state.savedResources.some(x => x.key === key));
 
+  /* ---------------- Automatic revision -> flashcard (Phase: Revision Flashcards) ---------------- */
+  function shortNoteFromExplanation(expl) {
+    if (!expl) return '';
+    const s = String(expl).trim().replace(/\s+/g, ' ');
+    const sentences = s.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const take = (sentences.length ? sentences.slice(0, 2).join(' ') : s);
+    return take.length > 240 ? take.slice(0, 237).trimEnd() + '…' : take;
+  }
+  function resolveSubjectIdForRevision(state, subjectName) {
+    if (!state || !subjectName) return '';
+    const subs = state.subjects || [];
+    const byName = subs.find(s => String(s.name || '').toLowerCase() === String(subjectName).toLowerCase());
+    if (byName) return byName.id;
+    const slugMap = { 'combined mathematics': 'combined-mathematics', 'physics': 'physics', 'ict': 'ict-al' };
+    const slug = slugMap[String(subjectName).toLowerCase()];
+    if (slug) { const bySlug = subs.find(s => s.slug === slug); if (bySlug) return bySlug.id; }
+    const partial = subs.find(s => String(subjectName).toLowerCase().includes(String(s.name || '').toLowerCase()) && s.name);
+    return partial ? partial.id : '';
+  }
+  /* Create-or-update the flashcard generated from a completed revision question.
+     Dedupe key: revisionQuestionId, falling back to normalised front text.
+     Existing SRS history (reps/ease/schedule) is preserved on update; an
+     incorrect answer additionally drops the card to due-now with lapses+1. */
+  function ensureRevisionFlashcard(state, info) {
+    if (!state || !info) return null;
+    if (!Array.isArray(state.cards)) state.cards = [];
+    const front = String(info.front || '').trim();
+    const back = String(info.back || '').trim();
+    if (!front || !back) return null;
+    const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const nowISO = info.nowISO || new Date().toISOString();
+    const dateKey = info.dateKey || String(nowISO).slice(0, 10);
+    const correct = !!info.correct;
+    const note = shortNoteFromExplanation(info.explanation || info.note || '');
+    let card = (info.questionId && state.cards.find(c => c.revisionQuestionId === info.questionId))
+      || state.cards.find(c => c.source === 'revision' && norm(c.front) === norm(front));
+    if (card) {
+      card.back = back;
+      if (note) card.note = note;
+      if (info.topicTitle && !card.topic) card.topic = info.topicTitle;
+      if (!card.revisionDate) card.revisionDate = dateKey;
+      if (info.questionId && !card.revisionQuestionId) card.revisionQuestionId = info.questionId;
+      card.lastResult = correct ? 'correct' : 'incorrect';
+      card.lastRevised = dateKey;
+      if (!correct) { card.dueAt = nowISO; card.lapses = (card.lapses || 0) + 1; card.interval = 0; }
+      return { card, created: false };
+    }
+    card = {
+      id: uid(), front, back, note,
+      subjectId: info.subjectId || resolveSubjectIdForRevision(state, info.subjectName),
+      topic: info.topicTitle || '', source: 'revision',
+      revisionQuestionId: info.questionId || '', revisionSubject: info.subjectName || '',
+      lastResult: correct ? 'correct' : 'incorrect', lastRevised: dateKey, revisionDate: dateKey,
+      reps: 0, lapses: correct ? 0 : 1, interval: 0, ease: 250,
+      dueAt: correct ? addDaysISO(new Date(nowISO), 1) : nowISO
+    };
+    state.cards.push(card);
+    return { card, created: true };
+  }
+
   /* ---------------- Export / import ---------------- */
   const exportJSON = state => JSON.stringify(state, null, 2);
   function importJSON(json) {
@@ -1301,5 +1361,6 @@
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject,
-           toggleSavedResource, isSavedResource, recordTombstone };
+           toggleSavedResource, isSavedResource, recordTombstone,
+           shortNoteFromExplanation, resolveSubjectIdForRevision, ensureRevisionFlashcard };
 });

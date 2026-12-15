@@ -1,4 +1,24 @@
-# StudyX — Changelog
+# ArrowStudy — Changelog
+
+## Unreleased — 2026-12-16 (automatic revision-to-flashcard, local only)
+- Daily Revision answers now auto-create/update a linked flashcard (question → front, correct
+  answer → back, bank explanation → short note) with subject/topic linking, dedupe by question id,
+  incorrect-answer priority (due now, lapses+1), correct-answer SRS preservation. New
+  "Revision Flashcards" panel + filter in Revision Centre; en/si/ta strings; SW v36.
+  Tests: upgrade 14/14, core 33/33, tutor 1000/1000, C0 13/13; browser E2E verified
+  (create on answer, toast, persistence after reload). Not pushed/deployed.
+
+
+## Unreleased — 2026-12-16 (final release-readiness pass)
+- Re-verified current build independently: syntax checks pass; core 33/33, tutor 1000/1000,
+  cloud-read safety 13/13, upgrade 11/11. Browser: all 24 routes render; task create/edit/delete
+  (tombstone recorded), note create/delete, topic tracking, flashcard flip+grade, offline AI Tutor
+  answer, theme + si/ta language switching, persistence across reload, back/forward + deep links,
+  SW `arrowstudy-v35` active, manifest OK, 320px/1024px no overflow, 0 console errors.
+- No release-blocking defects found; no code changes made in this pass. Community remains
+  hard-disabled pending test-project RLS verification (pgTAP suite written, not executed).
+
+
 
 ## Unreleased — 2026-12-09 (scope + cloud accounts)
 - Bugfix found by browser QA: task/note forms silently did nothing in real browsers because a hidden
