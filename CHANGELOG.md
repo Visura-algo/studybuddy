@@ -1,5 +1,20 @@
 # ArrowStudy — Changelog
 
+## Unreleased — 2026-12-16 (PR #4 verification fixes, local/banch only)
+- Fixed unstaged FAB markup/CSS omitted from the personalized-daily commit; added historical
+  assignment import RPC to migration 20261217 and best-effort frontend assignment/import hooks
+  (no-op until migration applied); expanded pgTAP suite to 11 assertions (not executed — no
+  Supabase test environment available). SW v38.
+
+
+## Unreleased — 2026-12-16 (personalized subjects, smart daily revision, subject FAB)
+- Permanent no-repeat daily engine with assignment ledger, fair subject rotation and question
+  exhaustion states; floating subject-management shortcut (archive/restore, history preserved);
+  active-subject filtering across dropdowns/dashboard/daily; onboarding timestamps + O/L ≥1 subject.
+  Repo-only migration 20261217 + pgTAP suite (not applied/executed). Tests: upgrade 16/16,
+  core 33/33, tutor 1000/1000, C0 13/13; browser FAB + daily stability verified.
+
+
 ## Unreleased — 2026-12-16 (automatic revision-to-flashcard, local only)
 - Daily Revision answers now auto-create/update a linked flashcard (question → front, correct
   answer → back, bank explanation → short note) with subject/topic linking, dedupe by question id,

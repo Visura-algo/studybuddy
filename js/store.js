@@ -52,7 +52,7 @@
       subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       dailyChallenges: {}, revisionProgress: {}, revisionHistory: [],
-      xp: { total: 0, transactions: [] }, achievements: {}, pet: null, savedResources: [], tombstones: {},
+      xp: { total: 0, transactions: [] }, achievements: {}, pet: null, savedResources: [], tombstones: {}, questionAssignments: [],
       lastSyncedAt: null
     };
   }
@@ -594,6 +594,7 @@
     if (!state.officialProgress || typeof state.officialProgress !== 'object') state.officialProgress = {};
     if (!Array.isArray(state.savedResources)) state.savedResources = [];
     if (!state.tombstones || typeof state.tombstones !== 'object') state.tombstones = {};
+    if (!Array.isArray(state.questionAssignments)) state.questionAssignments = [];
     /* Academic profile defaults (additive; existing profiles keep their values). */
     if (!state.profile || typeof state.profile !== 'object') state.profile = { level: '', subjects: [], complete: false };
     const profDefaults = { grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started' };
@@ -689,7 +690,7 @@
   }
   function completedTopicsFor(state, required, structure) {
     const out = [];
-    (state.subjects || []).filter(s => subjectMatchesRequired(s.name, required)).forEach(s => {
+    (state.subjects || []).filter(s => !s.deselected && subjectMatchesRequired(s.name, required)).forEach(s => {
       (state.syllabus || []).filter(u => u.subjectId === s.id).forEach(u => {
         (u.topics || []).forEach(t => {
           if (topicStatus(t) === 'completed') out.push({
@@ -757,11 +758,51 @@
     if (prevKeys && prevKeys.has(topic.key)) score -= 6;
     return score;
   }
-  function pickDailyQuestion(state, bank, required, dateKey, prevKeys) {
+  /* Permanent assignment history (Phase: Smart Daily Revision). A question is
+     used forever once assigned — sourced from the assignments ledger, every
+     past daily slot, and revision history, so pre-upgrade assignments count too. */
+  function questionFingerprint(q) {
+    if (!q) return '';
+    const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const ans = Array.isArray(q.options) ? String(q.options[q.answer] || '') : '';
+    return norm(q.text) + '||' + norm(ans);
+  }
+  function usedQuestionIds(state) {
+    const used = new Set();
+    (state.questionAssignments || []).forEach(a => { if (a && a.questionId) used.add(a.questionId); });
+    Object.values(state.dailyChallenges || {}).forEach(ch => (ch.slots || []).forEach(s => { if (s && s.questionId) used.add(s.questionId); }));
+    (state.revisionHistory || []).forEach(h => { if (h && h.questionId) used.add(h.questionId); });
+    return used;
+  }
+  function dailyEligibleSubjects(state, bank) {
+    const bankSubjects = [...new Set((bank || []).map(q => q.subject).filter(Boolean))];
+    const active = (state.subjects || []).filter(s => !s.deselected);
+    const eligible = bankSubjects.filter(required => active.some(s => subjectMatchesRequired(s.name, required)));
+    const counts = {};
+    (state.questionAssignments || []).forEach(a => { if (a && a.subject) counts[a.subject] = (counts[a.subject] || 0) + 1; });
+    Object.values(state.dailyChallenges || {}).forEach(ch => (ch.slots || []).forEach(s => { if (s && s.questionId && !counts[s.subject]) counts[s.subject] = (counts[s.subject] || 0) + 1; }));
+    const reqOrder = s => { const i = REQUIRED_DAILY_SUBJECTS.indexOf(s); return i < 0 ? 99 : i; };
+    return eligible.sort((a, b) => ((counts[a] || 0) - (counts[b] || 0)) || (reqOrder(a) - reqOrder(b)) || a.localeCompare(b));
+  }
+  function recordQuestionAssignments(state, challenge) {
+    if (!Array.isArray(state.questionAssignments)) state.questionAssignments = [];
+    (challenge.slots || []).forEach(slot => {
+      if (!slot.questionId) return;
+      if (!state.questionAssignments.some(a => a.questionId === slot.questionId)) {
+        state.questionAssignments.push({ questionId: slot.questionId, subject: slot.subject, date: challenge.date, setId: challenge.date, status: slot.answer ? 'answered' : 'assigned', correct: slot.answer ? !!slot.answer.correct : null, answeredAt: slot.answer ? (slot.answer.answeredAt || null) : null });
+      }
+    });
+  }
+  function pickDailyQuestion(state, bank, required, dateKey, prevKeys, usedIds, usedPrints) {
     const topics = completedTopicsFor(state, required);
     if (!topics.length) return { status: 'locked', topics };
+    const used = usedIds || usedQuestionIds(state);
+    const prints = usedPrints || new Set([...used].map(id => { const q = (bank || []).find(x => x.id === id); return q ? questionFingerprint(q) : ''; }).filter(Boolean));
+    const subjectQs = (bank || []).filter(q => q.subject === required);
+    const fresh = subjectQs.filter(q => !used.has(q.id) && !prints.has(questionFingerprint(q)));
+    if (subjectQs.length && !fresh.length) return { status: 'exhausted', topics };
     let best = null;
-    (bank || []).filter(q => q.subject === required).forEach(q => {
+    fresh.forEach(q => {
       const matched = topics.filter(t => questionMatchesTopic(q, t));
       if (!matched.length) return;
       matched.sort((a, b) => topicPriority(state, b, dateKey, prevKeys) - topicPriority(state, a, dateKey, prevKeys));
@@ -776,16 +817,27 @@
     ensureLearningState(state);
     const date = dateKey || localDateKey(new Date());
     const existing = state.dailyChallenges[date];
-    if (existing && Array.isArray(existing.slots) && existing.slots.length === REQUIRED_DAILY_SUBJECTS.length) return existing;
+    /* Stable set: an existing set for this local day is returned as-is, forever.
+       (Legacy sets created under the fixed-3 rule are respected too.) */
+    if (existing && Array.isArray(existing.slots) && existing.slots.length) { recordQuestionAssignments(state, existing); return existing; }
     const prev = state.dailyChallenges[addLocalDays(date, -1)];
     const prevKeys = new Set(((prev && prev.slots) || []).map(s => s.topicKey).filter(Boolean));
-    const slots = REQUIRED_DAILY_SUBJECTS.map(required => {
-      const pick = pickDailyQuestion(state, bank, required, date, prevKeys);
+    const used = usedQuestionIds(state);
+    const prints = new Set([...used].map(id => { const q = (bank || []).find(x => x.id === id); return q ? questionFingerprint(q) : ''; }).filter(Boolean));
+    /* Personalized + fair: eligible subjects (active selection ∩ bank), rotated by
+       fewest assignments; still a maximum of 3 slots/day. Never reuses a question:
+       already-assigned ids/fingerprints are excluded, and ids are reserved in
+       `used` as slots are picked so two slots can never take the same question. */
+    const subjects = dailyEligibleSubjects(state, bank).slice(0, 3);
+    const slots = subjects.map(required => {
+      const pick = pickDailyQuestion(state, bank, required, date, prevKeys, used, prints);
       if (pick.status !== 'ready') return { subject: required, questionId: null, topicKey: null, topicTitle: null, status: pick.status, answer: null };
+      used.add(pick.question.id); prints.add(questionFingerprint(pick.question));
       return { subject: required, questionId: pick.question.id, topicKey: pick.topic.key, topicTitle: pick.topic.topicTitle, status: 'ready', answer: null };
     });
     const challenge = { date, slots, bonusAwarded: false, createdAt: new Date().toISOString() };
     state.dailyChallenges[date] = challenge;
+    recordQuestionAssignments(state, challenge);
     return challenge;
   }
   function peekDailyChallenge(state, dateKey) {
@@ -821,6 +873,10 @@
     if (!state.revisionHistory.some(h => h.id === histId)) {
       state.revisionHistory.push({ id: histId, date, subject: required, topicKey: slot.topicKey, topicTitle: slot.topicTitle, questionId: question.id, correct, hintUsed: !!hintUsed, xp });
     }
+    recordQuestionAssignments(state, challenge);
+    (state.questionAssignments || []).forEach(a => {
+      if (a.questionId === question.id) { a.status = 'answered'; a.correct = correct; a.answeredAt = slot.answer.answeredAt; }
+    });
     // Completion bonus (idempotent): all answered slots done -> +15 once.
     let bonus = 0;
     const answerable = challenge.slots.filter(s => s.questionId);
@@ -1362,5 +1418,6 @@
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject,
            toggleSavedResource, isSavedResource, recordTombstone,
-           shortNoteFromExplanation, resolveSubjectIdForRevision, ensureRevisionFlashcard };
+           shortNoteFromExplanation, resolveSubjectIdForRevision, ensureRevisionFlashcard,
+           questionFingerprint, usedQuestionIds, dailyEligibleSubjects, recordQuestionAssignments };
 });

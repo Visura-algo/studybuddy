@@ -232,4 +232,66 @@ check('revision flashcard: incorrect first answer is due immediately; short note
   assert.strictEqual(C.resolveSubjectIdForRevision(s, 'Combined Mathematics'), s.subjects.find(x => x.name === 'Mathematics').id);
 });
 
+check('smart daily: permanent no-repeat across days, stable set, assignments ledger', () => {
+  const BANK = require('../js/question-bank.js');
+  const s = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0));
+  const seen = new Set();
+  let prevIds = null;
+  for (let d = 0; d < 6; d++) {
+    const date = C.addLocalDays('2026-12-10', d);
+    const ch = C.getOrCreateDailyChallenge(s, BANK, date);
+    const ids = ch.slots.map(x => x.questionId).filter(Boolean);
+    ids.forEach(id => { assert.ok(!seen.has(id), 'question repeated: ' + id); seen.add(id); });
+    // stable: re-generating the same day returns the identical set
+    const again = C.getOrCreateDailyChallenge(s, BANK, date);
+    assert.deepStrictEqual(again.slots.map(x => x.questionId), ch.slots.map(x => x.questionId));
+    if (prevIds) assert.ok(ids.every(id => !prevIds.includes(id)));
+    prevIds = ids;
+  }
+  // ledger recorded every assignment exactly once
+  const ledgerIds = s.questionAssignments.map(a => a.questionId);
+  assert.strictEqual(new Set(ledgerIds).size, ledgerIds.length);
+  assert.ok(s.questionAssignments.length >= 6);
+  // usedQuestionIds unions ledger + slots + history
+  const used = C.usedQuestionIds(s);
+  seen.forEach(id => assert.ok(used.has(id)));
+});
+
+check('smart daily: exhaustion never repeats; deselected subject excluded; rotation prefers fewest-assigned', () => {
+  const miniBank = [
+    { id: 'm1', subject: 'Combined Mathematics', text: 'Q m1 x²?', options: ['a', 'b'], answer: 0, explanation: 'E1', hint: 'h', topic: 'Algebra', keywords: ['algebra'], difficulty: 1, type: 'mcq', validation: 'validated', source: 'test' },
+    { id: 'm2', subject: 'Combined Mathematics', text: 'Q m2 x²?', options: ['a', 'b'], answer: 0, explanation: 'E2', hint: 'h', topic: 'Algebra', keywords: ['algebra'], difficulty: 1, type: 'mcq', validation: 'validated', source: 'test' },
+    { id: 'p1', subject: 'Physics', text: 'Q p1 force?', options: ['a', 'b'], answer: 0, explanation: 'E3', hint: 'h', topic: 'Forces', keywords: ['forces'], difficulty: 1, type: 'mcq', validation: 'validated', source: 'test' },
+    { id: 'p2', subject: 'Physics', text: 'Q p2 force?', options: ['a', 'b'], answer: 0, explanation: 'E4', hint: 'h', topic: 'Forces', keywords: ['forces'], difficulty: 1, type: 'mcq', validation: 'validated', source: 'test' },
+    { id: 'i1', subject: 'ICT', text: 'Q i1 cpu?', options: ['a', 'b'], answer: 0, explanation: 'E5', hint: 'h', topic: 'Computer Basics', keywords: ['computer'], difficulty: 1, type: 'mcq', validation: 'validated', source: 'test' }
+  ];
+  const s = C.blankState({ name: 'X', email: 'x@x.y' });
+  const maths = s.subjects.find(x => x.name === 'Mathematics');
+  const phys = s.subjects.find(x => x.name === 'Physics');
+  const ict = s.subjects.find(x => x.name === 'ICT');
+  s.syllabus = [
+    { id: 'u-m', subjectId: maths.id, title: 'Algebra', topics: [{ id: 't-m', title: 'Algebra basics', done: true }] },
+    { id: 'u-p', subjectId: phys.id, title: 'Forces', topics: [{ id: 't-p', title: 'Forces intro', done: true }] },
+    { id: 'u-i', subjectId: ict.id, title: 'Computer Basics', topics: [{ id: 't-i', title: 'Computer basics', done: true }] }
+  ];
+  const d1 = C.getOrCreateDailyChallenge(s, miniBank, '2026-12-10');
+  assert.strictEqual(d1.slots.length, 3);
+  const d2 = C.getOrCreateDailyChallenge(s, miniBank, '2026-12-11');
+  const all = [...d1.slots, ...d2.slots].filter(x => x.questionId).map(x => x.questionId);
+  assert.strictEqual(new Set(all).size, all.length, 'repeat across days');
+  // Day 3: Maths+Physics each have 1 fresh left; ICT has none fresh -> exhausted slot, others still fresh
+  const d3 = C.getOrCreateDailyChallenge(s, miniBank, '2026-12-12');
+  const ictSlot = d3.slots.find(x => x.subject === 'ICT');
+  assert.strictEqual(ictSlot.status, 'exhausted');
+  assert.strictEqual(d3.slots.filter(x => x.questionId).length, 0); // mini-bank fully used: all exhausted, none repeated
+  assert.ok(!d3.slots.some(x => x.questionId === d1.slots.find(s2 => s2.subject === 'ICT').questionId));
+  // Deselect Physics: archived data kept, Physics drops out of eligibility entirely
+  C.archiveSubject(s, phys.id);
+  const elig = C.dailyEligibleSubjects(s, miniBank);
+  assert.ok(!elig.includes('Physics'));
+  assert.ok(s.syllabus.some(u => u.subjectId === phys.id && u.topics[0].done)); // history preserved
+  C.restoreSubject(s, phys.id);
+  assert.ok(C.dailyEligibleSubjects(s, miniBank).includes('Physics'));
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);

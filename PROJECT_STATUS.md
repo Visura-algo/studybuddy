@@ -25,6 +25,43 @@ Evidence below was re-executed this pass; nothing is marked passed without a run
 - Not tested live: cloud daily-answer path against Supabase (logic identical locally; server RPC
   untouched). No push/deploy performed for this change.
 
+## Personalized Learning + Smart Daily Revision + FAB (2026-12-16, local branch — PR pending)
+- **Permanent no-repeat daily engine** (`js/store.js`): every assigned question is recorded in
+  `state.questionAssignments` (plus all historical slots/history counted); generation excludes
+  used ids **and** normalised fingerprints, reserves picks within the set, rotates fairly across
+  the student's active bank-backed subjects (max 3/day), and reports `exhausted` instead of ever
+  repeating. Sets are stable per local day. Server-side backstop created as repo migration
+  `20261217_daily_assignments.sql` (unique(user_id,question_id) + atomic RPCs) with a pgTAP suite
+  at `supabase/tests/daily_assignment_test.sql` — **neither applied nor executed** (no test DB).
+- **Floating subject shortcut:** circular ➕📚 button (bottom-right, clear of mobile nav) opens a
+  subject panel: current subjects, archived/restore, add catalogue subjects filtered by the
+  student's level/stream; removal archives via confirm and preserves all history; applies instantly.
+- **Filtering:** subject dropdowns/dashboard rings/daily generation now exclude archived subjects.
+- **Onboarding/settings:** O/L requires ≥1 subject; profile createdAt/updatedAt timestamps;
+  register page O/L min-1 enforced. SW v37.
+- **Tests:** upgrade **16/16** (new: 6-day no-repeat + stability + ledger, exhaustion + deselect/
+  restore), core 33/33, tutor 1000/1000, C0 13/13. Browser: FAB remove→archive kept data→restore;
+  daily set identical after reload with assignments recorded. Live cloud/RLS/device: NOT VERIFIED.
+
+## Final verification mission — PR #4 backend audit (2026-12-16, branch updated, NOT merged)
+- **Defect found & fixed:** the personalized-daily commit `b5cad42` omitted the FAB markup/CSS
+  (`app.html` subjectFab/subjectPanel + `styles.css` rules were left unstaged; JS was null-safe so
+  nothing crashed, but the shortcut was absent). Now staged/committed with the verification fixes;
+  browser-verified present and functional.
+- **Migration audit (`20261217_daily_assignments.sql`):** schema/PK uniqueness/RLS/grants/RPC
+  auth+idempotency reviewed sound. Added `sb_import_daily_assignments(jsonb)` (idempotent historical
+  reconciliation of the client ledger, invalid rows skipped) — critical so pre-migration assignments
+  are not forgotten server-side. Frontend hooks added best-effort (assignment RPC on daily answer,
+  ledger import on conclusive login) — fully swallowed when the migration is absent, C0 gate respected.
+- **pgTAP suite expanded to 11 assertions** (duplicate-insert 23505, empty-id 22023, import
+  idempotency, answer-without-assignment, per-user uniqueness scope) in
+  `supabase/tests/daily_assignment_test.sql` — **NOT EXECUTED**: no Supabase CLI, Docker, or psql
+  exists in this environment and no staging credentials are configured (checked: no
+  supabase/docker/psql binaries, no SUPABASE_*/DATABASE_URL env vars, no supabase/config.toml,
+  no access-token file, no .env). Server-side no-repeat, concurrency and multi-device behaviour
+  therefore remain **BLOCKED/NOT VERIFIED**; local engine + second-tab stability are verified.
+- Tests: core 33/33, tutor 1000/1000, C0 13/13, upgrade 16/16. SW v38.
+
 ## Current state (verified 2026-12-16)
 - Branch/HEAD: `studybuddy-upgrade` @ `66f3c7a…` == remote `main` (deployed). Tracked tree clean;
   untracked historical audit folders preserved untouched.
