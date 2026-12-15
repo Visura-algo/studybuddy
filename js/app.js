@@ -1118,61 +1118,112 @@
         + hubCard('pet', '', 'paw-print', '🐾', 'petCompanion', state.pet ? state.pet.name : '')
         + hubCard('settings', '', 'settings', '⚙️', 'settings', ''));
     }
-    /* ---------- Paper Hub (Phase E): verified repo metadata + outbound links only.
-       No past-paper PDFs are hosted here — papers are discovered via the official
-       Department of Examinations / NIE sources listed per document. ---------- */
-    let paperFilter = { q: '', level: '', lang: '', kind: '' };
+    /* ---------- Paper Hub: past papers, wikis and paper archives only.
+       Syllabuses live exclusively in the Syllabus Library; textbooks remain in
+       the Textbook Library. Paper Hub links out to the original paper providers. ---------- */
+    let paperFilter = { q: '', level: '', kind: '' };
     let revOnly = false; // Revision Flashcards filter (show generated cards only)
     function paperItems() {
-      const books = (window.SB_Textbooks && SB_Textbooks.books) || [];
-      const docs = syllabusDocs().map(d => ({ id: d.id, kind: 'Official syllabus', title: d.standard || d.subject, subject: d.subject, levelKey: d.levelKey || '', level: d.level || '', lang: d.language || '', year: ((d.version || '').match(/\d{4}/) || [''])[0], source: d.sourceName || 'National Institute of Education (NIE), Sri Lanka', sourceUrl: d.sourceUrl || '', file: d.file || '', pages: d.pages || 0, verified: d.lastVerified || '' }));
-      const tb = books.map(b => ({ id: b.id, kind: b.kind || 'Resource book', title: b.title, subject: b.subject, levelKey: b.level || '', level: b.levelLabel || b.level || '', lang: b.language || '', year: String(b.year || ''), source: b.publisher || b.author || '', sourceUrl: b.sourceUrl || '', file: b.file || '', pages: b.pages || 0, verified: '' }));
-      // Default to the student's level once (profile-aware, never mixes catalogues silently).
-      return [...docs, ...tb];
+      return [
+        {
+          id: 'doe-past-papers',
+          kind: 'Official source',
+          title: 'Department of Examinations — Sri Lanka',
+          description: 'The official examination authority: find past papers, prototype questions, marking schemes and evaluation reports.',
+          coverage: 'Official examination resources',
+          levels: ['OL', 'AL'],
+          mediums: 'Sinhala · Tamil · English',
+          sourceUrl: 'https://www.doenets.lk/',
+          },
+        {
+          id: 'past-papers-wiki',
+          kind: 'Past Papers Wiki',
+          title: 'Past Papers WiKi',
+          description: 'Browse G.C.E. O/L and A/L past papers and marking schemes, plus Grade 1–13 term-test papers and Grade 5 Scholarship resources.',
+          coverage: 'O/L · A/L · Grade 5 · Term tests',
+          levels: ['OL', 'AL', 'G5', 'TERM'],
+          mediums: 'Sinhala · Tamil · English',
+          sourceUrl: 'https://pastpapers.wiki/',
+        },
+        {
+          id: 'paperpotha',
+          kind: 'Past-paper archive',
+          title: 'PaperPotha.lk',
+          description: 'A searchable library of O/L, A/L and Grade 5 Scholarship past papers, with marking schemes where available.',
+          coverage: 'O/L · A/L · Grade 5',
+          levels: ['OL', 'AL', 'G5'],
+          mediums: 'Sinhala · Tamil · English',
+          sourceUrl: 'https://paperpotha.lk/',
+          sourceLabel: 'Independent past-paper archive'
+        },
+        {
+          id: 'past-papers-lanka',
+          kind: 'Past-paper archive',
+          title: 'Past Papers Lanka',
+          description: 'Browse O/L and A/L papers by subject, year and medium, with marking schemes where available; selected NVQ papers are also listed.',
+          coverage: 'O/L · A/L · Selected NVQ',
+          levels: ['OL', 'AL'],
+          mediums: 'Sinhala · Tamil · English',
+          sourceUrl: 'https://www.pastpaperslanka.com/',
+          sourceLabel: 'Independent past-paper archive'
+        }
+      ];
     }
     function vPapers() {
-      const profLevel = C.normalizeLevel((state.profile || {}).level);
       const all = paperItems();
       const items = all.filter(d =>
-        (!paperFilter.level || d.levelKey === paperFilter.level) &&
-        (!paperFilter.lang || d.lang === paperFilter.lang) &&
+        (!paperFilter.level || d.levels.includes(paperFilter.level)) &&
         (!paperFilter.kind || d.kind === paperFilter.kind) &&
-        (!paperFilter.q || (d.title + ' ' + d.subject + ' ' + d.source).toLowerCase().includes(paperFilter.q.toLowerCase())));
+        (!paperFilter.q || [d.title, d.description, d.coverage, d.kind, d.mediums].join(' ').toLowerCase().includes(paperFilter.q.toLowerCase())));
       const kinds = [...new Set(all.map(d => d.kind))];
-      const langs = [...new Set(all.map(d => d.lang).filter(Boolean))];
       const opt = (v, cur, label) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
+      const cards = items.map(d => `<article class="panel hub-card" style="margin-bottom:0">
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <span class="chip ${d.kind === 'Official source' ? 'low' : ''}">${esc(d.kind)}</span>
+          <span class="chip">${esc(d.coverage)}</span>
+        </div>
+        <h2 style="margin-top:12px">${esc(d.title)}</h2>
+        <p class="sub">${esc(d.description)}</p>
+        <p class="micro" style="margin-top:0">🌐 ${esc(d.mediums || 'Official examination website')} · External website</p>
+        <a class="btn btn-primary btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">Browse papers ↗</a>
+      </article>`).join('');
       return `<section class="panel">
         <h2>📄 ${esc(t('navPapers'))}</h2>
         <p class="sub">${esc(t('papersSub'))}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabusLibrary">🏛️ ${esc(t('syllabusLibrary'))}</button>
+        </div>
+      </section>
+      <section class="panel">
         <form id="paperSearchForm" class="inline-form" style="margin-bottom:0">
-          <label>${esc(t('search'))}<input type="search" id="paperQ" value="${esc(paperFilter.q)}" placeholder="Algebra, Physics, 2017…" /></label>
-          <label>${esc(t('level'))}<select id="paperLevelF"><option value="">All</option>${opt('OL', paperFilter.level, 'O/L')}${opt('AL', paperFilter.level, 'A/L')}</select></label>
-          <label>${esc(t('language'))}<select id="paperLangF"><option value="">All</option>${langs.map(l => opt(l, paperFilter.lang, l)).join('')}</select></label>
-          <label>${esc(t('paperType'))}<select id="paperKindF"><option value="">All</option>${kinds.map(k => opt(k, paperFilter.kind, k)).join('')}</select></label>
+          <label>${esc(t('search'))}<input type="search" id="paperQ" value="${esc(paperFilter.q)}" placeholder="Physics, 2024, marking scheme…" /></label>
+          <label>${esc(t('level'))}<select id="paperLevelF">
+            <option value="">All levels</option>
+            ${opt('OL', paperFilter.level, 'O/L')}
+            ${opt('AL', paperFilter.level, 'A/L')}
+            ${opt('G5', paperFilter.level, 'Grade 5 Scholarship')}
+            ${opt('TERM', paperFilter.level, 'School term tests')}
+          </select></label>
+          <label>${esc(t('paperType'))}<select id="paperKindF">
+            <option value="">All resources</option>
+            ${kinds.map(k => opt(k, paperFilter.kind, k)).join('')}
+          </select></label>
           <button class="btn btn-primary" type="submit">${esc(t('search'))}</button>
         </form>
-        ${profLevel ? `<p class="micro">Showing your level (${esc(profLevel)}) first — use filters to browse all. <button type="button" class="icon-btn" data-action="paper-level-mine">My level</button></p>` : ''}
-        <p class="micro">${items.length} ${esc(t('papersCount'))} · ${esc(t('papersRightsNote'))}</p>
+        <p class="micro">${items.length} ${esc(t('papersCount'))}. ${esc(t('papersRightsNote'))}</p>
       </section>
-      ${items.length ? `<div class="hub-grid">${items.map(d => `<div class="panel hub-card" style="margin-bottom:0">
-        <span class="chip">${esc(d.kind)}</span> <span class="chip low">${esc(d.levelKey || d.level)}</span>
-        <h2 style="margin-top:10px">${esc(d.title)}</h2>
-        <p class="sub">${esc(d.subject)}${d.year ? ' · ' + esc(d.year) : ''}${d.lang ? ' · ' + esc(d.lang) : ''}${d.pages ? ' · ' + d.pages + ' pp' : ''}</p>
-        <p class="micro" style="margin-top:0">🔎 ${esc(d.source)}${d.verified ? ' · verified ' + esc(d.verified) : ''}</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          ${d.file ? `<a class="btn btn-primary btn-sm" href="${esc(d.file)}" target="_blank" rel="noopener">Open document</a>` : ''}
-          ${d.sourceUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>` : ''}
-          ${d.id ? saveBtnHtml('document:' + d.id, 'document', d.id, d.title, d.subject, d.file, d.sourceUrl) : ''}
-        </div></div>`).join('')}</div>`
-        : `<section class="panel"><p class="empty">🔍 ${esc(t('papersEmpty'))}<br><a href="https://doenets.lk" target="_blank" rel="noopener">${esc(t('papersDoeLink'))} ↗</a></p></section>`}
+      ${items.length
+        ? `<div class="hub-grid">${cards}</div>`
+        : `<section class="panel"><p class="empty">🔍 ${esc(t('papersEmpty'))}</p></section>`}
       <section class="panel">
-        <h2>🏛️ ${esc(t('papersExternal'))}</h2>
-        <p class="sub">${esc(t('papersExternalSub'))}</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-ghost btn-sm" href="https://doenets.lk" target="_blank" rel="noopener">Department of Examinations ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://nie.lk" target="_blank" rel="noopener">National Institute of Education ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://pastpapers.wiki" target="_blank" rel="noopener">Past Papers Wiki (third-party archive) ↗</a>
+        <h2>📚 What you can find</h2>
+        <div class="hub-grid">
+          <div class="item"><div class="grow"><b>Past question papers</b><p class="micro">Previous O/L and A/L examination papers.</p></div></div>
+          <div class="item"><div class="grow"><b>Marking schemes</b><p class="micro">Use available marking schemes to review your answers.</p></div></div>
+          <div class="item"><div class="grow"><b>Prototype questions</b><p class="micro">Official prototype questions and evaluation materials where published.</p></div></div>
+          <div class="item"><div class="grow"><b>Term-test papers</b><p class="micro">School term-test collections where available.</p></div></div>
         </div>
+        <p class="micro" style="margin-bottom:0">Paper files are opened on their respective provider websites. ArrowStudy does not claim ownership of third-party papers.</p>
       </section>`;
     }
 
@@ -3353,7 +3404,6 @@
       e.preventDefault();
       paperFilter.q = (f.querySelector('#paperQ') || {}).value || '';
       paperFilter.level = (f.querySelector('#paperLevelF') || {}).value || '';
-      paperFilter.lang = (f.querySelector('#paperLangF') || {}).value || '';
       paperFilter.kind = (f.querySelector('#paperKindF') || {}).value || '';
       renderView(); return;
     } else if (f.id === 'commPostForm') {
