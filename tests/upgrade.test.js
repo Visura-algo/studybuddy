@@ -294,4 +294,14 @@ check('smart daily: exhaustion never repeats; deselected subject excluded; rotat
   assert.ok(C.dailyEligibleSubjects(s, miniBank).includes('Physics'));
 });
 
+check('paper hub: every paper resource carries marking-scheme access', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'js/app.js'), 'utf8');
+  const ids = ['doe-past-papers', 'past-papers-wiki', 'paperpotha', 'past-papers-lanka'];
+  ids.forEach(id => assert.ok(src.includes("id: '" + id + "'"), id + ' present'));
+  const markingCount = (src.match(/marking: true/g) || []).length;
+  assert.strictEqual(markingCount, 4, 'all 4 paper resources flagged marking:true, got ' + markingCount);
+  assert.ok(src.includes("t('markingSchemes')"), 'marking chip/button uses i18n key');
+  assert.ok(src.includes("t('markingNote')"), 'marking note rendered');
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);
