@@ -2452,6 +2452,28 @@
         </div>
       </article>`).join('')}</div>`
       : '<div class="panel"><p class="empty">Textbook not yet available.</p><p class="sub">No authorized textbook matches these filters yet. New NIE publications are added here only after verification.</p></div>'}
+    ${(() => {
+      const normName = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+      const covLevel = (tbLevelF === 'OL' || tbLevelF === 'AL') ? tbLevelF : null;
+      const covCats = window.SB_Curriculum ? SB_Curriculum.ALL.filter(s => !covLevel || s.level === covLevel) : [];
+      const bookGrades = b => (String(b.grade || '').match(/1[0-9]/g) || []).map(Number);
+      const countFor = (cat, g) => books.filter(b => {
+        if (b.level !== cat.level) return false;
+        const nameHit = normName(b.subject) === normName(cat.name)
+          || (cat.id === 'ict-al' && normName(b.subject) === 'information and communication technology')
+          || (cat.id === 'ict' && normName(b.subject) === 'information and communication technology');
+        return nameHit && bookGrades(b).includes(g);
+      }).length;
+      if (!covCats.length) return '';
+      return `<div class="panel">
+        <h3 style="margin:0 0 4px">📚 ${esc(t('textbookCoverage'))}</h3>
+        <p class="micro" style="margin:0 0 10px">Every registered subject stays visible; grades without a verified NIE book are honestly marked “${esc(t('notYetAvailable'))}”.</p>
+        <div class="tb-cov-grid">${covCats.map(cat => {
+          const cells = (cat.grades || (cat.level === 'OL' ? [9, 10, 11] : [12, 13])).map(g => { const n = countFor(cat, g); return n ? `<span class="chip low">G${g}: ${n}</span>` : `<span class="chip">G${g}: ${esc(t('notYetAvailable'))}</span>`; }).join(' ');
+          return `<div class="tb-cov-row"><b>${esc(SB_Curriculum.displayName(cat, state.settings.lang))}</b><span>${cells}</span></div>`;
+        }).join('')}</div>
+      </div>`;
+    })()}
     <p class="micro" style="margin-top:10px">All books here are official National Institute of Education publications, preserved unmodified. Textbooks are learning material — syllabuses (in the Syllabus Library) describe what to learn.</p>`;
   }
   function achievementsPanelHtml() {
