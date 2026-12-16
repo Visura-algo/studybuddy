@@ -16,18 +16,19 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   // id, name, category/grouping, icon (Lucide), fb (emoji fallback), color, optional si/ta names
   const OL = [
-    // Compulsory — religion is one compulsory slot chosen from these
-    { id: 'buddhism', name: 'Buddhism', cat: 'compulsory', group: 'religion', icon: 'sun', fb: '☸️', color: '#f59e0b' },
-    { id: 'saivanery', name: 'Saivanery', cat: 'compulsory', group: 'religion', icon: 'sun', fb: '🛕', color: '#fb923c' },
-    { id: 'catholicism', name: 'Catholicism', cat: 'compulsory', group: 'religion', icon: 'cross', fb: '✝️', color: '#a78bfa' },
-    { id: 'christianity', name: 'Christianity', cat: 'compulsory', group: 'religion', icon: 'cross', fb: '✝️', color: '#38bdf8' },
-    { id: 'islam-ol', name: 'Islam', cat: 'compulsory', group: 'religion', icon: 'moon-star', fb: '☪️', color: '#34d399' },
-    { id: 'sinhala-lang-lit', name: 'Sinhala Language and Literature', cat: 'compulsory', icon: 'book-open', fb: '📖', color: '#f472b6', si: 'සිංහල භාෂාව සහ සාහිත්‍යය' },
-    { id: 'tamil-lang-lit', name: 'Tamil Language and Literature', cat: 'compulsory', icon: 'book-open', fb: '📖', color: '#fb7185', ta: 'தமிழ் மொழியும் இலக்கியமும்' },
-    { id: 'english-lang', name: 'English Language', cat: 'compulsory', icon: 'languages', fb: '🌐', color: '#60a5fa' },
-    { id: 'mathematics', name: 'Mathematics', cat: 'compulsory', icon: 'calculator', fb: '🧮', color: '#7c6cff', si: 'ගණිතය', ta: 'கணிதம்' },
-    { id: 'history', name: 'History', cat: 'compulsory', icon: 'landmark', fb: '🏛️', color: '#f59e0b' },
-    { id: 'science', name: 'Science', cat: 'compulsory', icon: 'flask-conical', fb: '🔬', color: '#22d3ee', si: 'විද්‍යාව', ta: 'அறிவியல்' },
+    // Foundation group — subjects are NEVER auto-selected; the student
+    // chooses exactly what to study (religion = one student-chosen slot).
+    { id: 'buddhism', name: 'Buddhism', cat: 'foundation', group: 'religion', icon: 'sun', fb: '☸️', color: '#f59e0b' },
+    { id: 'saivanery', name: 'Saivanery', cat: 'foundation', group: 'religion', icon: 'sun', fb: '🛕', color: '#fb923c' },
+    { id: 'catholicism', name: 'Catholicism', cat: 'foundation', group: 'religion', icon: 'cross', fb: '✝️', color: '#a78bfa' },
+    { id: 'christianity', name: 'Christianity', cat: 'foundation', group: 'religion', icon: 'cross', fb: '✝️', color: '#38bdf8' },
+    { id: 'islam-ol', name: 'Islam', cat: 'foundation', group: 'religion', icon: 'moon-star', fb: '☪️', color: '#34d399' },
+    { id: 'sinhala-lang-lit', name: 'Sinhala Language and Literature', cat: 'foundation', icon: 'book-open', fb: '📖', color: '#f472b6', si: 'සිංහල භාෂාව සහ සාහිත්‍යය' },
+    { id: 'tamil-lang-lit', name: 'Tamil Language and Literature', cat: 'foundation', icon: 'book-open', fb: '📖', color: '#fb7185', ta: 'தமிழ் மொழியும் இலக்கியமும்' },
+    { id: 'english-lang', name: 'English Language', cat: 'foundation', icon: 'languages', fb: '🌐', color: '#60a5fa' },
+    { id: 'mathematics', name: 'Mathematics', cat: 'foundation', icon: 'calculator', fb: '🧮', color: '#7c6cff', si: 'ගණිතය', ta: 'கணிதம்' },
+    { id: 'history', name: 'History', cat: 'foundation', icon: 'landmark', fb: '🏛️', color: '#f59e0b' },
+    { id: 'science', name: 'Science', cat: 'foundation', icon: 'flask-conical', fb: '🔬', color: '#22d3ee', si: 'විද්‍යාව', ta: 'அறிவியல்' },
     // Category I
     { id: 'business-accounting', name: 'Business and Accounting Studies', cat: 'cat1', icon: 'briefcase', fb: '💼', color: '#34d399' },
     { id: 'geography', name: 'Geography', cat: 'cat1', icon: 'globe', fb: '🌍', color: '#38bdf8' },

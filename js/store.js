@@ -19,28 +19,24 @@
   }
   const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '').trim());
 
-  /* Default subjects every new account starts with (owner request, Session 2). */
-  function defaultSubjects() {
-    return [
-      { id: uid(), name: 'Mathematics', color: '#7c6cff' },
-      { id: uid(), name: 'Biology', color: '#34d399' },
-      { id: uid(), name: 'Physics', color: '#f472b6' },
-      { id: uid(), name: 'Chemistry', color: '#fb923c' },
-      { id: uid(), name: 'ICT', color: '#22d3ee' }
-    ];
-  }
+  /* No subject is ever assigned automatically (platform rule): new accounts
+     start with ZERO subjects; the student picks their own in onboarding /
+     Curriculum Hub. Kept as an export for compatibility — always empty. */
+  function defaultSubjects() { return []; }
 
-  /* Migration for EXISTING accounts created before default subjects existed:
-     add any missing defaults (matched by name) without touching existing ones. */
+  /* Legacy migration: accounts from older versions may carry auto-added
+     default subjects. NEVER add or remove subjects here — instead flag
+     accounts whose subjects were never explicitly confirmed so the UI asks
+     the student to confirm their real selection (all progress untouched). */
   function ensureDefaultSubjects(state) {
     if (!state) return 0;
     if (!Array.isArray(state.subjects)) state.subjects = [];
-    const have = new Set(state.subjects.map(s => String(s.name || '').trim().toLowerCase()));
-    let added = 0;
-    defaultSubjects().forEach(d => {
-      if (!have.has(d.name.toLowerCase())) { state.subjects.push(d); added++; }
-    });
-    return added;
+    if (!state.profile || typeof state.profile !== 'object') state.profile = { level: '', subjects: [], complete: false };
+    const prof = state.profile;
+    const explicit = (Array.isArray(prof.subjects) && prof.subjects.length) || (Array.isArray(prof.subjectIds) && prof.subjectIds.length) || (Array.isArray(prof.mainSubjects) && prof.mainSubjects.length);
+    if (explicit) { prof.subjectsConfirmed = true; prof.needsSubjectConfirmation = false; }
+    else if (state.subjects.length && !prof.subjectsConfirmed) { prof.needsSubjectConfirmation = true; }
+    return 0; // adds nothing, by design
   }
 
   function blankState(user) {
@@ -48,8 +44,8 @@
       version: 1,
       user: user || null,
       settings: { theme: 'cosmic', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' }, widgetHideQuestions: true },
-      profile: { level: '', grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjects: [], subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started', complete: false },
-      subjects: defaultSubjects(), syllabus: [], tasks: [], notes: [], cards: [],
+      profile: { level: '', grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjects: [], subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started', subjectsConfirmed: false, needsSubjectConfirmation: false, complete: false },
+      subjects: [], syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
       dailyChallenges: {}, revisionProgress: {}, revisionHistory: [],
       xp: { total: 0, transactions: [] }, achievements: {}, pet: null, savedResources: [], tombstones: {}, questionAssignments: [],
@@ -71,7 +67,7 @@
       { id: chem, name: 'Chemistry', color: '#fb923c' },
       { id: ict, name: 'ICT', color: '#22d3ee' }
     ];
-    st.profile = { level: 'O/L', subjects: ['Mathematics', 'Biology', 'Physics', 'Chemistry', 'ICT'], complete: true };
+    st.profile = { level: 'O/L', subjects: ['Mathematics', 'Biology', 'Physics', 'Chemistry', 'ICT'], subjectsConfirmed: true, needsSubjectConfirmation: false, complete: true };
     st.syllabus = [
       { id: uid(), subjectId: math, title: 'Algebra', topics: [
         { id: uid(), title: 'Quadratic equations', done: true },
@@ -597,7 +593,7 @@
     if (!Array.isArray(state.questionAssignments)) state.questionAssignments = [];
     /* Academic profile defaults (additive; existing profiles keep their values). */
     if (!state.profile || typeof state.profile !== 'object') state.profile = { level: '', subjects: [], complete: false };
-    const profDefaults = { grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started' };
+    const profDefaults = { grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started', subjectsConfirmed: false, needsSubjectConfirmation: false };
     Object.keys(profDefaults).forEach(k => { if (!(k in state.profile)) state.profile[k] = profDefaults[k]; });
     if (!Array.isArray(state.profile.subjects)) state.profile.subjects = [];
     return state;

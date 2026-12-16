@@ -25,7 +25,7 @@ check('blank state has all collections', () => {
   ['subjects', 'syllabus', 'tasks', 'notes', 'cards', 'exams', 'mistakes', 'sessions'].forEach(k =>
     assert.ok(Array.isArray(s[k]), k));
   assert.strictEqual(s.profile.complete, false);
-  assert.strictEqual(s.subjects.length, 5); // default subjects on new accounts
+  assert.strictEqual(s.subjects.length, 0); // NO subjects are auto-assigned — student chooses their own
 });
 
 check('demo seed: counts, syllabus progress, analytics streak', () => {
@@ -33,8 +33,7 @@ check('demo seed: counts, syllabus progress, analytics streak', () => {
   const s = C.seedDemo(now);
   assert.strictEqual(s.subjects.length, 5);
   assert.deepStrictEqual(s.subjects.map(x => x.name), ['Mathematics', 'Biology', 'Physics', 'Chemistry', 'ICT']);
-  assert.deepStrictEqual(C.blankState({ name: 'New', email: 'n@x.y' }).subjects.map(x => x.name),
-    ['Mathematics', 'Biology', 'Physics', 'Chemistry', 'ICT']);
+  assert.deepStrictEqual(C.blankState({ name: 'New', email: 'n@x.y' }).subjects, []); // zero auto-assignments
   assert.strictEqual(s.cards.length, 6);
   const math = s.subjects.find(x => x.name === 'Mathematics');
   assert.deepStrictEqual(C.syllabusProgress(s, math.id), { done: 2, total: 3, pct: 67 });
@@ -126,17 +125,23 @@ check('export/import round-trip + invalid import rejected', () => {
   assert.throws(() => C.importJSON('not json'));
 });
 
-check('ensureDefaultSubjects migrates older accounts without duplicating', () => {
+check('ensureDefaultSubjects: never auto-assigns; flags legacy unconfirmed selections only', () => {
   const old = C.blankState({ name: 'Old', email: 'o@x.y' }); old.subjects = [];
-  assert.strictEqual(C.ensureDefaultSubjects(old), 5);
-  assert.strictEqual(old.subjects.length, 5);
-  assert.strictEqual(C.ensureDefaultSubjects(old), 0); // idempotent
+  assert.strictEqual(C.ensureDefaultSubjects(old), 0); // adds NOTHING (platform rule)
+  assert.strictEqual(old.subjects.length, 0);
+  assert.ok(!old.profile.needsSubjectConfirmation); // nothing to confirm
   const custom = C.blankState({ name: 'C', email: 'c@x.y' });
   custom.subjects = [{ id: 'keep-me', name: 'Mathematics', color: '#123456' }, { id: 'p1', name: 'physics', color: '#abcdef' }];
-  assert.strictEqual(C.ensureDefaultSubjects(custom), 3); // adds Biology, Chemistry, ICT only
+  assert.strictEqual(C.ensureDefaultSubjects(custom), 0); // preserves, never adds Biology/Chemistry/ICT
+  assert.strictEqual(custom.subjects.length, 2);
   assert.strictEqual(custom.subjects[0].id, 'keep-me');
   assert.strictEqual(custom.subjects[0].color, '#123456'); // existing untouched
   assert.strictEqual(custom.subjects[1].color, '#abcdef');
+  assert.strictEqual(custom.profile.needsSubjectConfirmation, true); // legacy subjects never explicitly chosen -> ask
+  custom.profile.subjects = ['Mathematics', 'Physics'];
+  C.ensureDefaultSubjects(custom);
+  assert.strictEqual(custom.profile.subjectsConfirmed, true);
+  assert.strictEqual(custom.profile.needsSubjectConfirmation, false);
 });
 
 check('task deadlines: optional, statuses, invalid dates never block creation', () => {
@@ -463,9 +468,10 @@ check('catalogue audit: 53 O/L + 64 A/L, stream split, textbook library verified
   const phys = CAT.byId['combined-mathematics'];
   assert.ok(phys.streams.includes('physical') && !phys.streams.includes('biological'));
   assert.ok(CAT.byId['biology'].streams.includes('biological'));
-  // O/L core subjects + A/L common stream
-  const core = CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'compulsory');
-  assert.ok(core.length >= 10, 'core subjects: ' + core.length);
+  // O/L foundation group (organising category only — never auto-selected) + A/L common stream
+  const core = CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation');
+  assert.strictEqual(core.length, 11, 'foundation subjects: ' + core.length);
+  assert.ok(!CAT.ALL.some(s => s.cat === 'compulsory'), 'compulsory category must not exist');
   ['general-english', 'common-general-test'].forEach(id => {
     assert.ok(CAT.byId[id].streams.includes('common'), id + ' must be in Common stream');
     assert.ok(CAT.byId[id].streams.includes('physical') && CAT.byId[id].streams.includes('biological'), id + ' in every science stream');
@@ -550,6 +556,7 @@ check('hub progress fix: official headline shown, personal 0/0 suppressed, both 
   // Reproduces the reported screenshot: Combined Mathematics header 0% with
   // 0/0 personal topics while the official checklist showed 12% / 8 done.
   const s = C.blankState({ name: 'H', email: 'h@x.y' });
+  s.subjects.push({ id: 'personal-cm', name: 'Combined Mathematics', color: '#111111', slug: 'combined-mathematics' }); // explicit student selection
   const personal = s.subjects[0]; // exists, but student added NO personal topics
   const struct = { units: [{ id: 'u1', title: 'Unit 1', topics:
     Array.from({ length: 67 }, (_, i) => ({ id: 't' + i, title: 'Topic ' + i })) }] };

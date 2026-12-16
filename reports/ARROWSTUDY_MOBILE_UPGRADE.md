@@ -80,3 +80,12 @@ en/si/ta key parity for new labels, public hero repair).
 ## Deployment
 Branch `feat/mobile-upgrade` → PR → merge to `main` → GitHub Pages (SW `arrowstudy-v47`).
 Exact SHAs and live verification in the delivery message.
+
+## Addendum (platform-unification release, 2026-12-16)
+- **Mobile background artwork:** `assets/images/mobile-bg.webp` (720×1280, 11,822 bytes) —
+  original procedural cosmic art (deep navy gradient, soft blue/cyan nebula, starfield,
+  darker quiet band behind content; no text or logos), generated locally with PIL (no paid
+  service). Applied only at ≤820px as a `cover` body background under a navy gradient scrim
+  with the theme colour as fallback; desktop hero/background unchanged. Verified at 360px:
+  dashboard/papers audit 0 offenders, artwork visible subtly behind cards, text contrast
+  unaffected. Precached with the app shell (SW `arrowstudy-v48`).
