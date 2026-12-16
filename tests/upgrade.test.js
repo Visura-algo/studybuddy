@@ -221,6 +221,8 @@ check('revision flashcard: repeats dedupe by questionId, history preserved; inco
 
 check('revision flashcard: incorrect first answer is due immediately; short note truncated', () => {
   const s = C.blankState({ name: 'R', email: 'r@x.y' });
+  s.subjects.push({ id: 'subj-math', name: 'Mathematics', color: '#7c6cff' }); // explicit student selection
+  s.subjects.push({ id: 'subj-phys', name: 'Physics', color: '#f472b6' });
   const longExpl = ('Important concept follows here. ').repeat(30);
   const m = C.ensureRevisionFlashcard(s, { questionId: 'q9', front: 'SI unit of force?', back: 'Newton (N)', explanation: longExpl, subjectName: 'Physics', correct: false, dateKey: '2026-12-14', nowISO: '2026-12-14T08:00:00.000Z' });
   assert.strictEqual(m.created, true);
@@ -266,6 +268,7 @@ check('smart daily: exhaustion never repeats; deselected subject excluded; rotat
     { id: 'i1', subject: 'ICT', text: 'Q i1 cpu?', options: ['a', 'b'], answer: 0, explanation: 'E5', hint: 'h', topic: 'Computer Basics', keywords: ['computer'], difficulty: 1, type: 'mcq', validation: 'validated', source: 'test' }
   ];
   const s = C.blankState({ name: 'X', email: 'x@x.y' });
+  s.subjects.push({ id: 'subj-maths', name: 'Mathematics', color: '#7c6cff' }, { id: 'subj-phys', name: 'Physics', color: '#f472b6' }, { id: 'subj-ict', name: 'ICT', color: '#22d3ee' }); // explicit student selection
   const maths = s.subjects.find(x => x.name === 'Mathematics');
   const phys = s.subjects.find(x => x.name === 'Physics');
   const ict = s.subjects.find(x => x.name === 'ICT');
@@ -379,6 +382,43 @@ check('mobile experience: dedicated mobile home, 5-tab bottom nav, responsive CS
   }
   const idx = fs.readFileSync('index.html', 'utf8');
   assert.ok(idx.includes('body .hero::before') && idx.includes('body .hero p.lead'), 'public mobile hero repair missing');
+});
+
+check('platform: zero auto-assigned subjects, legacy confirmation flag, foundation category, mobile bg', () => {
+  const fs = require('fs');
+  const blank = C.blankState({ name: 'N', email: 'n@x.y' });
+  assert.deepStrictEqual(blank.subjects, []); // nothing auto-selected for new accounts
+  assert.deepStrictEqual(C.defaultSubjects(), []);
+  // legacy state carrying old auto-added defaults: migration adds NOTHING and flags confirmation
+  const legacy = C.blankState({ name: 'L', email: 'l@x.y' });
+  legacy.subjects = [{ id: 'a', name: 'Mathematics', color: '#111' }, { id: 'b', name: 'Physics', color: '#222' }];
+  assert.strictEqual(C.ensureDefaultSubjects(legacy), 0);
+  assert.strictEqual(legacy.subjects.length, 2); // preserved, not deleted
+  assert.strictEqual(legacy.profile.needsSubjectConfirmation, true);
+  // explicit selections are confirmed and not flagged
+  const explicit = C.blankState({ name: 'E', email: 'e@x.y' });
+  explicit.subjects = [{ id: 'a', name: 'Physics', color: '#111', slug: 'physics-al' }];
+  explicit.profile.subjects = ['Physics'];
+  C.ensureDefaultSubjects(explicit);
+  assert.strictEqual(explicit.profile.subjectsConfirmed, true);
+  assert.strictEqual(explicit.profile.needsSubjectConfirmation, false);
+  // deselected subjects stay out of daily revision eligibility
+  const bank = [{ id: 'q1', subject: 'Physics' }, { id: 'q2', subject: 'Chemistry' }];
+  const st = C.blankState({ name: 'D', email: 'd@x.y' });
+  st.subjects = [{ id: 'p', name: 'Physics', color: '#111' }, { id: 'c', name: 'Chemistry', color: '#222', deselected: true }];
+  assert.deepStrictEqual(C.dailyEligibleSubjects(st, bank), ['Physics']);
+  // catalogue: foundation group exists, compulsory/core language gone from app code
+  const CAT = require('../js/curriculum-data.js');
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation').length, 11);
+  assert.ok(!CAT.ALL.some(s => s.cat === 'compulsory'));
+  const appJs = fs.readFileSync('js/app.js', 'utf8');
+  assert.ok(!appJs.includes('Core subject'), 'app.js must not present core subjects');
+  assert.ok(appJs.includes("cat: 'compulsory'") === false && appJs.includes('foundationSubjects'), 'foundation filter missing');
+  assert.ok(appJs.includes('data-change-official'), 'official topic checkbox missing');
+  assert.ok(appJs.includes('needsSubjectConfirmation'), 'confirmation banner wiring missing');
+  assert.ok(fs.existsSync('assets/images/mobile-bg.webp') && fs.statSync('assets/images/mobile-bg.webp').size > 4000, 'mobile background asset missing');
+  const css = fs.readFileSync('styles.css', 'utf8');
+  assert.ok(css.includes("url('assets/images/mobile-bg.webp')"), 'mobile background not applied');
 });
 
 console.log(`\nAll ${passed} upgrade tests passed ✅`);

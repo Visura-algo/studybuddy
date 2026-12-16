@@ -499,9 +499,9 @@
   function enterApp(email, freshState) {
     state = freshState || loadState(email) || C.blankState(accounts()[email] ? { name: accounts()[email].name, email } : { name: 'Student', email });
     C.ensureLearningState(state); // defaults incl. profile normalization first (safe for older accounts)
-    /* R2: never re-seed subjects for academically-configured registrations
-       (completed or provisional). Legacy accounts (registrationStatus
-       'not_started') keep the historic default-subject migration. */
+    /* R2: subjects are NEVER auto-assigned. For legacy accounts the migration
+       only flags subjects that were never explicitly confirmed (banner in
+       Curriculum Hub) — it adds/removes nothing. */
     const regStatus = (state.profile && state.profile.registrationStatus) || 'not_started';
     if (regStatus === 'not_started' && !(state.profile && state.profile.subjectsPending)) {
       C.ensureDefaultSubjects(state); // older accounts get any missing default subjects (Maths/Bio/Physics/Chemistry/ICT)
@@ -551,10 +551,10 @@
     }
     const selIds = new Set(state.profile.subjectIds || []);
     const selNames = new Set(state.profile.subjects || []);
-    const personalNames = new Set(state.subjects.map(s => s.name));
-    const fresh = !selIds.size && !selNames.size;
+    /* Nothing is ever pre-selected from existing personal subjects (they may
+       be legacy auto-assigns) — only the student's explicit profile choices. */
     return list.map(cat => {
-      const checked = selIds.has(cat.id) || selNames.has(cat.name) || (fresh && personalNames.has(cat.name));
+      const checked = selIds.has(cat.id) || selNames.has(cat.name);
       return `<label class="chip-choice"><input type="checkbox" name="subject" value="${esc(cat.id)}" ${checked ? 'checked' : ''} /><span><span class="pill-dot" style="background:${esc(cat.color || '#7c6cff')}"></span>${esc(SB_Curriculum.displayName(cat, state.settings.lang))}</span></label>`;
     }).join('') || '<p class="micro">No subjects available for this selection.</p>';
   }
@@ -909,11 +909,12 @@
   function hubCardsHtml() {
     const lang = state.settings.lang;
     return hubFilteredSubjects().map(cat => {
-      const personal = personalSubjectFor(cat);
+      const personalRaw = personalSubjectFor(cat);
+      const personal = personalRaw && !personalRaw.deselected ? personalRaw : null;
       const struct = (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[cat.id] : null;
       const prog = C.subjectProgressSummary(state, cat.id, struct, personal ? personal.id : null);
       const h = prog.headline;
-      const catLabel = cat.level === 'OL' ? (cat.cat === 'compulsory' ? '⭐ Core subject' : t(cat.cat === 'cat1' ? 'catI' : cat.cat === 'cat2' ? 'catII' : 'catIII')) : (cat.cat === 'general' ? 'Common subject' : (cat.streams || []).join(' · '));
+      const catLabel = cat.level === 'OL' ? (cat.cat === 'foundation' ? t('foundationSubject') : t(cat.cat === 'cat1' ? 'catI' : cat.cat === 'cat2' ? 'catII' : 'catIII')) : (cat.cat === 'general' ? 'Common subject' : (cat.streams || []).join(' · '));
       const progLine = prog.hasOfficial
         ? `<div style="margin:12px 0 6px"><div class="progress"><span style="width:${h.pct}%"></span></div><small style="color:var(--muted)"><b>${h.pct}%</b> · ${h.completed}/${h.total} official items completed · ${h.inProgress} in progress · ${h.remaining} remaining${prog.showPersonalFraction ? `<br/>Personal topics: ${prog.personal.completed}/${prog.personal.total} completed` : ''}</small></div>`
         : prog.showPersonalFraction
@@ -965,9 +966,10 @@
         const tStatus = officialDisplayStatus(catId, tKey, struct);
         const subHtml = (tp.subtopics || []).map(s2 => {
           const sKey = tKey + '/' + s2.id;
-          return `<div class="item topic-row sub-row"><div class="grow"><b>${esc(s2.title)}</b></div>${triBtnHtml(catId, sKey, C.officialItemStatus(state, catId, sKey))}</div>`;
+          const sSt = C.officialItemStatus(state, catId, sKey);
+          return `<div class="item topic-row sub-row"><input type="checkbox" class="check" data-change-official="${esc(catId)}|${esc(sKey)}" ${sSt === 'completed' ? 'checked' : ''} aria-label="Mark subtopic completed: ${esc(s2.title)}" /><div class="grow"><b>${esc(s2.title)}</b></div>${triBtnHtml(catId, sKey, sSt)}</div>`;
         }).join('');
-        return `<details class="chap sub-chap"><summary><span class="grow"><b>${esc(tp.title)}</b></span>${triBtnHtml(catId, tKey, tStatus)}</summary>${subHtml || '<p class="sub" style="padding:8px 12px">This topic is tracked as a whole above.</p>'}</details>`;
+        return `<details class="chap sub-chap"><summary><input type="checkbox" class="check" data-change-official="${esc(catId)}|${esc(tKey)}" ${tStatus === 'completed' ? 'checked' : ''} aria-label="Mark topic completed: ${esc(tp.title)}" /><span class="grow"><b>${esc(tp.title)}</b></span>${triBtnHtml(catId, tKey, tStatus)}</summary>${subHtml || '<p class="sub" style="padding:8px 12px">This topic is tracked as a whole above.</p>'}</details>`;
       }).join('');
       return `<details class="chap" ${ui === 0 ? 'open' : ''}><summary><b>${esc(u.title)}</b> <span class="chip">${us.completed}/${us.total} · ${upct}%</span></summary>${topicHtml}</details>`;
     }).join('');
@@ -982,7 +984,8 @@
   function hubDetailHtml() {
     if (!selectedHubSlug) return '';
     const cat = SB_Curriculum.byId[selectedHubSlug];
-    const personal = personalSubjectFor(cat);
+    const personalRaw = personalSubjectFor(cat);
+    const personal = personalRaw && !personalRaw.deselected ? personalRaw : null;
     if (!cat || !personal) return '';
     const units = state.syllabus.filter(u => u.subjectId === personal.id);
     const topics = units.flatMap(u => u.topics || []);
@@ -1008,6 +1011,7 @@
         ${(u.topics || []).map(tp => {
           const st = C.topicStatus(tp);
           return `<div class="item topic-row">
+            <input type="checkbox" class="check" data-change-topic="${tp.id}" data-unit="${u.id}" ${st === 'completed' ? 'checked' : ''} aria-label="Mark topic completed: ${esc(tp.title)}" />
             <div class="grow"><b>${esc(tp.title)}</b>
               <small>${esc(statusLabel(st))}${tp.lastStudied ? ' · studied ' + esc(tp.lastStudied) : ''}</small>
               <input data-change-topic-note data-unit="${u.id}" data-topic="${tp.id}" value="${esc(tp.note || '')}" placeholder="Personal note…" aria-label="Topic note" />
@@ -1027,6 +1031,8 @@
         </details>`;
       }).join('') : '<p class="empty">No chapters yet — add units and topics in the Syllabus tab, or import an official syllabus (admin).</p>'}
       <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabus" data-focus="subjects">Manage in Syllabus →</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="subject-deselect" data-id="${personal.id}" style="margin-left:8px">✕ ${esc(t('removeSubjectBtn'))}</button>
+      <p class="micro" style="margin:8px 0 0">Removing a subject hides it from your active curriculum, dashboard, planner choices and revision. Your notes and completed topics are preserved and return if you add it again.</p>
     </div>`;
   }
   async function loadHubDocs() {
@@ -1049,7 +1055,7 @@
     const a = C.computeAnalytics(state);
     const lang = state.settings.lang;
     const catChips = hubLevel === 'OL'
-      ? [['', 'All'], ['compulsory', '⭐ Core subjects'], ['cat1', t('catI')], ['cat2', t('catII')], ['cat3', t('catIII')]]
+      ? [['', 'All'], ['foundation', t('foundationSubjects')], ['cat1', t('catI')], ['cat2', t('catII')], ['cat3', t('catIII')]]
       : [['', 'All'], ['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['general', lang === 'si' ? 'සාමාන්‍ය' : lang === 'ta' ? 'பொது' : 'General']];
     return `
     <div class="panel glass-strong photo-band photo-books">
@@ -1085,7 +1091,10 @@
           <small style="color:var(--muted)">${esc(t('subjectProgress'))}</small>
         </div>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px" data-action="hub-edit-profile">✏️ ${esc(t('editProfile'))}</button>
+      ${prof.needsSubjectConfirmation ? `<p class="sub" style="margin:10px 0 0">⚠️ ${esc(t('confirmSubjects'))} <button type="button" class="btn btn-primary btn-sm" data-action="hub-edit-profile">${esc(t('editProfile'))}</button></p>` : ''}
+      <p class="micro" style="margin:10px 0 0">${esc(t('yourSubjects'))}: ${(state.subjects || []).filter(s => !s.deselected).length}</p>
+      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px" data-action="hub-edit-profile">✏️ ${esc(t('editProfile'))}</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px;margin-left:8px" data-action="hub-clear-selection" ${(state.subjects || []).some(s => !s.deselected) ? '' : 'disabled'}>${esc(t('clearSelection'))}</button>
       <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px;margin-left:8px" data-nav="syllabusLibrary">🏛️ ${esc(t('syllabusLibrary'))}</button>
     </div>
     ${hubDetailHtml()}
@@ -2983,6 +2992,7 @@
     else if (act === 'cal-day') { selectedDay = el.dataset.day; renderView(); return; }
     else if (act === 'my-filter') { myFilter = el.dataset.val || 'all'; renderView(); return; }
     else if (act === 'subject-deselect') { const s = state.subjects.find(x => x.id === id); if (s) { s.deselected = true; save(); renderView(); toast('Removed from My Syllabus — progress kept safe.'); } return; }
+    else if (act === 'hub-clear-selection') { state.subjects.forEach(s => { s.deselected = true; }); save(); renderView(); toast('Selection cleared — all progress preserved. Add subjects anytime in the Curriculum Hub.'); return; }
     else if (act === 'subject-reactivate') { if (C.restoreSubject(state, id)) { save(); renderView(); } return; }
     else if (act === 'subject-del') {
       /* Archive, never delete (Phase D): syllabus units, tasks, notes and all
@@ -3298,6 +3308,24 @@
     if (e.target.id === 'tbfLang') { tbLangF = e.target.value; renderView(); return; }
     const paperF = e.target.dataset && e.target.dataset.paperFilter;
     if (paperF && paperF in paperFilter) { paperFilter[paperF] = e.target.value; renderView(); return; }
+    const offEl = e.target.closest ? e.target.closest('[data-change-official]') : null;
+    if (offEl) {
+      const [subjectKey, itemKey] = offEl.dataset.changeOfficial.split('|');
+      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[subjectKey] : null;
+      const parts = (itemKey || '').split('/');
+      const unit = struct && (struct.units || []).find(u => u.id === parts[0]);
+      const topic = unit && (unit.topics || []).find(x => x.id === parts[1]);
+      if (unit && topic) {
+        const meta = { topicTitle: topic.title, unitTitle: unit.title };
+        const status = offEl.checked ? 'completed' : 'not-started';
+        C.setOfficialProgress(state, subjectKey, itemKey, status, meta);
+        if (parts.length === 2 && topic.subtopics && topic.subtopics.length) {
+          topic.subtopics.forEach(s2 => C.setOfficialProgress(state, subjectKey, itemKey + '/' + s2.id, status, meta));
+        }
+        save(); renderView();
+      }
+      return;
+    }
     const hubStatusEl = e.target.closest ? e.target.closest('[data-change-topic-status]') : null;
     if (hubStatusEl) {
       const u = state.syllabus.find(x => x.id === hubStatusEl.dataset.unit);
@@ -3674,11 +3702,14 @@
           state.subjects.push({ id: C.uid(), name: names[i], color: (cat && cat.color) || '#7c6cff', slug });
         }
       });
-      if (subjectsPending) {
-        /* R2: provisional means no false selection — drop untouched default
-           subjects (no catalogue slug, no syllabus units); keep anything with data. */
+      /* Legacy auto-assigned subjects (no catalogue slug, no syllabus units,
+         not part of this explicit selection) are deselected — hidden from the
+         active curriculum everywhere, but ALL records are preserved. */
+      {
         const withUnits = new Set((state.syllabus || []).map(u => u.subjectId));
-        state.subjects = state.subjects.filter(s => s.slug || withUnits.has(s.id));
+        state.subjects.forEach(s => {
+          if (!s.slug && !withUnits.has(s.id) && !names.includes(s.name)) s.deselected = true;
+        });
       }
       state.user.name = nm;
       state.settings.lang = val(f, 'lang') || state.settings.lang || 'en';
@@ -3691,6 +3722,7 @@
         generalEnglish: !!(f.elements.namedItem('generalEnglish') || {}).checked,
         commonGeneralTest: !!(f.elements.namedItem('commonGeneralTest') || {}).checked,
         registrationStatus: subjectsPending ? 'subjects_pending' : 'completed',
+        subjectsConfirmed: !subjectsPending, needsSubjectConfirmation: false,
         createdAt: (state.profile && state.profile.createdAt) || new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         complete: true

@@ -11,6 +11,7 @@ function check(name, fn) { return Promise.resolve().then(fn).then(() => { passed
 const user = { name: 'Test', email: 't@example.com' };
 function localStateWith(taskTitle) {
   const s = C.blankState(user);
+  s.subjects = [{ id: 'local-subj', name: 'Mathematics', color: '#7c6cff' }]; // explicit student selection (no auto-assigns)
   s.tasks = [{ id: 'local-task', title: taskTitle, subjectId: '', due: '', priority: 'medium', done: false }];
   return s;
 }
