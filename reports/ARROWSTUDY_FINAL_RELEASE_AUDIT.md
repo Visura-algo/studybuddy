@@ -52,3 +52,20 @@ subjects, unified subject engine checkboxes, mobile background artwork).
 ## Deployment
 Branch `feat/platform-unified` → PR → merge to `main` → GitHub Pages. Commit SHA, build
 status and live-verification results are recorded in the delivery message for this release.
+
+## Addendum — National Curriculum release (2026-12-16, same day)
+- **Registry:** all 117 subjects now carry DoE examination codes (O/L 53/53 verified against
+  DoE timetables; A/L 63/64 against the DoE subject-number list — “History of Sri Lanka” has
+  no standalone code, components are 25A/25B/25C), grade coverage (O/L 9–11, A/L 12–13) and
+  `curriculumVersion: 'current'`. No reform years are claimed (none verified in sources).
+  57 A/L Sinhala/Tamil names filled from the DoE-list mirror where missing.
+  See `ARROWSTUDY_NATIONAL_SUBJECT_REGISTRY.md`.
+- **Coverage (generated, `scripts/coverage-report.js`):** textbooks 6 verified records
+  covering 5 A/L subjects (0 O/L books yet — honestly labelled); syllabus docs 59 covering
+  44 subjects; official topic structures 12 subjects/103 topics; papers 2,419 across 72
+  catalogue subjects (60 with marking schemes). Textbook Library now shows a per-subject,
+  per-grade coverage panel (117 rows, browser-verified) with “Not yet available” where no
+  verified NIE record exists. See the four generated coverage reports.
+- **Tests:** upgrade **22/22** (new national-registry test), core **33/33**, tutor
+  **1000/1000**, cloud-safety **13/13**. No schema/RLS changes; see
+  `ARROWSTUDY_SECURITY_AND_DATA_INTEGRITY.md`.

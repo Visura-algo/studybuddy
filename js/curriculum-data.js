@@ -149,6 +149,27 @@
   ].map(s => ({ ...s, level: 'AL' }));
 
   const ALL = [...OL, ...AL];
+
+  /* National registry enrichment (2026-12-16): Department of Examinations
+     subject numbers — O/L verified against the DoE O/L timetables 2025(2026)
+     and 2026 (doenets.lk); A/L against the DoE subject-number list (codes
+     spot-corroborated in DoE statistics/timetable documents). Grades are by
+     level (O/L 9-11, A/L 12-13). Curriculum version 'current' = the syllabus
+     in force for the 2025/2026 examinations; no reform years are encoded
+     because no verified effective dates were published in sources checked.
+     History of Sri Lanka has no standalone code (25A/25B/25C are the
+     Sri-Lanka-combined history subjects) and stays code:null. */
+  const OL_CODES = {"buddhism":"11","saivanery":"12","catholicism":"14","christianity":"15","islam-ol":"16","sinhala-lang-lit":"21","tamil-lang-lit":"22","english-lang":"31","mathematics":"32","history":"33","science":"34","music-oriental":"40","music-western":"41","music-carnatic":"42","art":"43","dancing-oriental":"44","dancing-bharata":"45","apprec-english-lit":"46","apprec-sinhala-lit":"47","apprec-tamil-lit":"48","apprec-arabic-lit":"49","drama-sinhala":"50","drama-tamil":"51","drama-english":"52","business-accounting":"60","geography":"61","civic-education":"62","entrepreneurship":"63","second-lang-sinhala":"64","second-lang-tamil":"65","pali":"66","sanskrit":"67","french":"68","german":"69","hindi":"70","japanese":"71","arabic":"72","korean":"73","chinese":"74","russian":"75","ict":"80","agriculture-food-tech":"81","aquatic-bioresources":"82","art-crafts":"84","home-economics":"85","health-pe":"86","communication-media":"87","design-construction":"88","design-mechanical":"89","design-electrical":"90","shorthand-sinhala":"92","shorthand-tamil":"93","shorthand-english":"94"};
+  const AL_CODES = {"physics":"01","chemistry":"02","mathematics-al":"07","agricultural-science":"08","biology":"09","combined-mathematics":"10","higher-mathematics":"11","common-general-test":"12","general-english":"13","civil-technology":"14","mechanical-technology":"15","electrical-electronic-it":"16","food-technology":"17","agro-technology":"18","bio-resource-technology":"19","ict-al":"20","economics":"21","geography-al":"22","political-science":"23","logic-scientific-method":"24","history-india":"25A","history-europe":"25B","history-modern-world":"25C","home-economics-al":"28","communication-media-al":"29","business-statistics":"31","business-studies":"32","accounting":"33","buddhism-al":"41","hinduism-al":"42","christianity-al":"43","islam-al":"44","buddhist-civilization":"45","hindu-civilization":"46","islamic-civilization":"47","greek-roman-civ":"48","christian-civilization":"49","art-al":"51","dancing-indigenous":"52","dancing-bharatha-al":"53","music-oriental-al":"54","music-carnatic-al":"55","music-western-al":"56","drama-sinhala-al":"57","drama-tamil-al":"58","drama-english-al":"59","engineering-technology":"65","bio-systems-technology":"66","science-for-technology":"67","sinhala-al":"71","tamil-al":"72","english-al":"73","pali-al":"74","sanskrit-al":"75","arabic-al":"78","malay-al":"79","french-al":"81","german-al":"82","russian-al":"83","hindi-al":"84","chinese-al":"86","japanese-al":"87","korean-al":"88"};
+  const AL_NAMES_EXTRA = {"11":["උසස් ගණිතය", "உயிரி் கணிதம்"],"33":["ගිණුම්කරණය", "கணக்கீடு"],"32":["ව්‍යාපාර අධ්‍යයනය", "வணிகக்கல்வி"],"21":["ආර්ථික විද්‍යාව", "பொருளியல்"],"31":["ව්‍යාපාර සංඛ්‍යානය", "வணிகப் புள்ளிவிபரவியல்"],"71":["සිංහල", "சிங்களம்"],"72":["දෙමළ", "தமிழ்"],"73":["ඉංග්‍රීසි", "ஆங்கிலம்"],"41":["බුද්ධ ධර්මය", "பௌத்தம்"],"42":["හින්දු ධර්මය", "இந்து சமயம்"],"43":["ක්‍රිස්තියානි ධර්මය", "கிறிஸ்தவம்"],"44":["ඉස්ලාම්", "இஸ்லாம்"],"45":["බෞද්ධ ශිෂ්ටාචාරය", "பௌத்த நாகரிகம்"],"46":["හින්දු ශිෂ්ටාචාරය", "இந்து நாகரிகம்"],"47":["ඉස්ලාම් ශිෂ්ටාචාරය", "இஸ்லாமிய நாகரிகம்"],"49":["ක්‍රිස්තියානි ශිෂ්ටාචාරය", "கிறிஸ்தவ நாகரிகம்"],"48":["ග්‍රීක හා රෝම ශිෂ්ටාචාරය", "கிரேக்க உரோம நாகரிகம்"],"22":["භූගෝල විද්‍යාව", "புவியியல்"],"23":["දේශපාලන විද්‍යාව", "அரசியல் விஞ்ஞானம்"],"25A":["ශ්‍රී ලංකා හා ඉන්දිය ඉතිහාසය", "இலங்கை, இந்திய வரலாறு"],"25B":["ශ්‍රී ලංකා හා යුරෝපා ඉතිහාසය", "இலங்கை, ஐரோப்பிய வரலாறு"],"25C":["ශ්‍රී ලංකා හා නූතන ලෝක ඉතිහාසය", "இலங்கைக நவீன உலக வரலாறு"],"24":["තර්ක ශාස්ත්‍රය හා විද්‍යාත්මක ක්‍රමය", "அளவையியலும் விஞ்ஞான முறையும்"],"29":["සන්නිවේදනය සහ මාධ්‍ය අධ්‍යයනය", "தொடர்பாடலும் ஊடகக்கற்கையும்"],"28":["ගෘහ ආර්ථික විද්‍යාව", "மனைப் பொருளியல்"],"74":["පාලි", "பாளி"],"75":["සංස්කෘත", "சமஸ்கிருதம்"],"78":["අරාබි", "அரபு"],"79":["මැලේ", "மலாய்"],"81":["ප්‍රංශ", "பிரெஞ்சு"],"82":["ජර්මන්", "ஜேர்மன்"],"83":["රුසියාන්", "ருஷியன்"],"84":["හින්දි", "ஹிந்தி"],"86":["චීන", "சீன மொழி"],"87":["ජපන්", "ஜப்பான்"],"88":["කොරියන්", "கொரியன்"],"51":["චිත්‍ර කලාව", "சித்திரக்கலை"],"54":["පෙරදිග සංගීතය", "கீழைத்தேய சங்கீதம்"],"56":["බටහිර සංගීතය", "மேலைத்தேய சங்கீதம்"],"55":["කර්ණාටක සංගීතය", "கர்நாடக சங்கீதம்"],"52":["නර්තනය (දේශීය)", "நாட்டியம் (தேசிய)"],"53":["නර්තනය (භරත)", "நாட்டியம் (பரதம்)"],"57":["නාට්‍ය හා රංග කලාව (සිංහල)", "நாடகமும் அரங்கியலும் (சிங்களம்)"],"58":["නාට්‍ය සහ රංග කලාව (දෙමළ)", "நாடகமும் அரங்கியலும் (தமிழ்)"],"59":["නාට්‍ය සහ රංග කලාව (ඉංග්‍රීසි)", "நாடகமும் அரங்கியலும் (ஆங்கிலம்)"],"14":["සිවිල් තාක්ෂණවේදය", "குடிசார் தொழில்நுட்பவியல்"],"15":["යාන්ත්‍රික තාක්ෂණවේදය", "பொறிமுறை தொழில்நுட்பவியல்"],"16":["විදුලිය , ඉලෙක්ට්‍රොනික හා තොරතුරු තාක්ෂණවේදය", "மின்,இலத்திரன், தகவல் தொழில்நுட்பவியல்"],"17":["ආහාර තාක්ෂණවේදය", "உணவுத் தொழில்நுட்பவியல்"],"18":["කෘෂි තාක්ෂණවේදය", "விவசாாயத் தொழில்நுட்பவியல்"],"19":["ජෛව සම්පත් තාක්ෂණවේදය", "உயிர் வளத் தொழில்நுட்பவியல்"],"65":["ඉංජිනේරු තාක්ෂණවේදය", "பொறியியற் தொழில்நுட்பவியல்"],"66":["ජෛව පද්ධති තාක්ෂණවේදය", "உயிர் முறைமைகள் தொழில்நுட்பவியல்"],"67":["තාක්ෂණවේදය සඳහා විද්‍යාව", "தொழில்நுட்பவியலுக்கான விஞ்ஞானம்"],"20":["තොරතුරු හා සන්නිවේදන තාක්ෂණවේදය", "தகவல் தொடர்பாடல் தொழில்நுட்பவியல்"],"13":["සාමාන්‍ය ඉංග්‍රීසි", "பொது ஆங்கிலம்"],"12":["සාමාන්‍ය පොදු පරීක්ෂණය", "பொதுச் சாதாரண பரீட்சை"]};
+  ALL.forEach(s => {
+    const codes = s.level === 'OL' ? OL_CODES : AL_CODES;
+    s.code = codes[s.id] || null;
+    s.grades = s.level === 'OL' ? [9, 10, 11] : [12, 13];
+    s.curriculumVersion = 'current';
+    const extra = AL_NAMES_EXTRA[s.code];
+    if (extra) { if (!s.si) s.si = extra[0]; if (!s.ta) s.ta = extra[1]; }
+  });
   const byId = {};
   ALL.forEach(s => { byId[s.id] = s; });
 
@@ -169,6 +190,6 @@
 
   return {
     OL, AL, ALL, byId, subjectsFor, displayName,
-    verification: { status: 'pending-verification', sourceNote: 'Initial owner-supplied catalogue — verify against current Department of Examinations year list (doenets.lk) before presenting as official.' }
+    verification: { status: 'verified-names-codes-2026', sourceNote: 'Subject names and DoE examination codes cross-checked 2026-12-16 against Department of Examinations sources (doenets.lk): O/L timetable 2025(2026) and 2026 (53/53 codes), A/L subject-number list (63/64 catalogue entries coded; History of Sri Lanka has no standalone code). Topic structures exist only where verified NIE/DoE syllabus documents are recorded.' }
   };
 });

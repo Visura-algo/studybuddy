@@ -421,4 +421,32 @@ check('platform: zero auto-assigned subjects, legacy confirmation flag, foundati
   assert.ok(css.includes("url('assets/images/mobile-bg.webp')"), 'mobile background not applied');
 });
 
+check('national registry: DoE codes unique/complete, grades by level, textbook coverage honest', () => {
+  const CAT = require('../js/curriculum-data.js');
+  const ol = CAT.ALL.filter(s => s.level === 'OL');
+  const al = CAT.ALL.filter(s => s.level === 'AL');
+  assert.strictEqual(ol.length, 53);
+  assert.strictEqual(al.length, 64);
+  assert.ok(ol.every(s => /^[0-9]{2}$/.test(s.code)), 'every O/L subject needs a 2-digit DoE code');
+  assert.strictEqual(new Set(ol.map(s => s.code)).size, 53);
+  const alCoded = al.filter(s => s.code);
+  assert.strictEqual(alCoded.length, 63); // History of Sri Lanka: no standalone code (25A/25B/25C)
+  assert.strictEqual(new Set(alCoded.map(s => s.code)).size, 63);
+  assert.strictEqual(CAT.byId['history-sri-lanka'].code, null);
+  assert.strictEqual(CAT.byId['combined-mathematics'].code, '10');
+  assert.strictEqual(CAT.byId['shorthand-english'].code, '94');
+  assert.ok(ol.every(s => JSON.stringify(s.grades) === '[9,10,11]'));
+  assert.ok(al.every(s => JSON.stringify(s.grades) === '[12,13]'));
+  assert.ok(CAT.ALL.every(s => s.curriculumVersion === 'current'));
+  assert.ok(CAT.verification.status.startsWith('verified'), 'registry verification status');
+  // Textbook coverage: only the 6 verified NIE records exist; nothing invented
+  const TB = require('../js/textbook-data.js');
+  assert.strictEqual(TB.books.length, 6);
+  assert.ok(TB.books.every(b => b.sourceUrl.startsWith('https://nie.lk/')));
+  const appJs = fs.readFileSync('js/app.js', 'utf8');
+  assert.ok(appJs.includes('textbookCoverage') && appJs.includes('tb-cov-grid'), 'textbook coverage panel missing');
+  assert.ok(fs.existsSync('scripts/coverage-report.js'), 'coverage generator missing');
+  assert.ok(fs.existsSync('reports/ARROWSTUDY_SUBJECT_COVERAGE_MATRIX.md'), 'coverage matrix report missing');
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);
