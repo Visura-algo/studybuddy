@@ -9,7 +9,10 @@
   (Principled BSDF: obsidian scales with normal detail, slate belly plates, translucent wing
   membrane, bone horns/teeth, dark claws, glossy eyes with emissive blue irises, metallic-blue
   dorsal spines with subtle emissive) → modelling → rigging → animation → Cycles QC renders
-  (front/side/top/head) → `.blend` save → GLB export.
+  (front/side/top/head) → `.blend` save → GLB export. (A texture-export bug where setting an
+  Image's colorspace after writing pixels reset it to black in Blender 5 was caught by PNG
+  hash checks and fixed in the script; final textures verified non-black and distinct in both
+  the PNG sources and the GLB-embedded images.)
 - **Modelling:** sculpt-displaced ellipsoids for body/chest/hips/skull/snout/brows/jaw; tube
   meshes (custom ring geometry with UVs) for neck, curved horns, legs, wing arms/fingers and a
   long tapering tail with club tip; custom subdivided wing membranes with scalloped trailing
@@ -31,7 +34,8 @@
 - `assets/pet/blender/arrowstudy-dragon.blend` (539 KB, editable source incl. camera/lights)
 - `assets/pet/blender/build_dragon.py` (full reproducible build; `DRAGON_RENDER=1` for QC stills)
 - `assets/pet/blender/textures/*.png` (4 generated PBR textures)
-- `assets/pet/arrowstudy-dragon.glb` (**1,504,008 bytes ≈ 1.5 MB**, 118 meshes, 1 skin,
+- `assets/pet/arrowstudy-dragon.glb` (**3,373,680 bytes ≈ 3.4 MB** with the embedded 1024²
+  PBR textures, 118 meshes, 1 skin,
   10 materials, 4 embedded textures, 5 animation clips) — verified by parsing the GLB header
   and by an automated test.
 

@@ -47,15 +47,18 @@ def make_image(name, w, h, fn, srgb=True):
             r, g, b = fn(x, y, w, h)
             i = row + x * 4
             px[i], px[i+1], px[i+2], px[i+3] = r, g, b, 1.0
-    img.pixels = px
-    img.filepath_raw = os.path.join(TEX_DIR, name + ".png")
+    # NOTE: set colorspace BEFORE writing pixels — changing it afterwards
+    # resets a generated Image datablock to black in Blender 5.
     img.colorspace_settings.name = 'sRGB' if srgb else 'Non-Color'
+    img.pixels.foreach_set(px)
+    img.update()
+    img.filepath_raw = os.path.join(TEX_DIR, name + ".png")
     img.save()
     return img
 
 def scale_height(x, y, w, h):
     """Overlapping scale rows: returns 0..1 height."""
-    sw, sh = 64, 52
+    sw, sh = 30, 26
     row = y // sh
     off = (sw // 2) if row % 2 else 0
     lx = ((x + off) % sw) / sw - 0.5
@@ -68,9 +71,9 @@ def scale_height(x, y, w, h):
 
 def scale_albedo(x, y, w, h):
     ht = scale_height(x, y, w, h)
-    base = (0.42, 0.48, 0.58)      # obsidian charcoal
-    hi = (0.64, 0.71, 0.82)        # blue-grey scale face
-    groove = (0.17, 0.19, 0.25)
+    base = (0.17, 0.20, 0.27)      # obsidian charcoal
+    hi = (0.32, 0.38, 0.50)        # blue-grey scale face
+    groove = (0.06, 0.07, 0.10)
     t = ht ** 1.4
     r = groove[0]*(1-t) + base[0]*t + (hi[0]-base[0]) * max(0.0, t-0.55) * 1.6
     g = groove[1]*(1-t) + base[1]*t + (hi[1]-base[1]) * max(0.0, t-0.55) * 1.6
@@ -98,7 +101,7 @@ def belly_albedo(x, y, w, h):
     plate = 0.82 + 0.18 * math.sin(band * math.pi)
     seam = 0.55 if band < 0.08 else 1.0
     v = plate * seam
-    return (0.52*v, 0.58*v, 0.66*v)
+    return (0.30*v, 0.34*v, 0.42*v)
 
 wing_tex = make_image("dragon_scales_albedo", 1024, 1024, scale_albedo)
 make_image("dragon_scales_roughness", 1024, 1024, scale_rough, srgb=False)
@@ -133,7 +136,7 @@ def principled(name, color, rough=0.6, metal=0.0, albedo=None, rough_img=None,
     if rough_img:
         nt.links.new(tex_node(rough_img).outputs["Color"], bsdf.inputs["Roughness"])
     if normal_img:
-        nrm = nt.nodes.new("ShaderNodeNormalMap"); nrm.inputs["Strength"].default_value = 1.4
+        nrm = nt.nodes.new("ShaderNodeNormalMap"); nrm.inputs["Strength"].default_value = 0.55
         nt.links.new(tex_node(normal_img).outputs["Color"], nrm.inputs["Color"])
         nt.links.new(nrm.outputs["Normal"], bsdf.inputs["Normal"])
     if alpha < 1.0:
@@ -141,7 +144,7 @@ def principled(name, color, rough=0.6, metal=0.0, albedo=None, rough_img=None,
     m.use_backface_culling = False
     return m
 
-MAT_SCALES = principled("DragonScales", (1.15, 1.15, 1.2), 0.55, 0.18,
+MAT_SCALES = principled("DragonScales", (0.9, 0.92, 1.0), 0.6, 0.12,
                         albedo=wing_tex,
                         rough_img=bpy.data.images["dragon_scales_roughness"],
                         normal_img=bpy.data.images["dragon_scales_normal"])
@@ -149,7 +152,7 @@ MAT_SCALES_DARK = principled("DragonScalesDark", (0.52, 0.58, 0.68), 0.45, 0.28,
                              albedo=wing_tex, normal_img=bpy.data.images["dragon_scales_normal"])
 MAT_BELLY = principled("DragonBelly", (0.52, 0.58, 0.66), 0.62, 0.05, albedo=belly_img)
 MAT_WING = principled("DragonWing", (0.025, 0.06, 0.14), 0.55, 0.05, alpha=0.98)
-MAT_HORN = principled("DragonHorn", (0.15, 0.13, 0.10), 0.55, 0.05)
+MAT_HORN = principled("DragonHorn", (0.10, 0.09, 0.07), 0.55, 0.05)
 MAT_CLAW = principled("DragonClaw", (0.035, 0.03, 0.028), 0.85, 0.0)
 MAT_EYE = principled("DragonEye", (0.02, 0.02, 0.03), 0.22, 0.0)
 MAT_IRIS = principled("DragonIris", (0.01, 0.09, 0.30), 0.25, 0.0,
