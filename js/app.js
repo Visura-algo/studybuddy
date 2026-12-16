@@ -735,16 +735,25 @@
       return `<button type="button" class="nav-link ${active ? 'active' : ''}" data-nav="${it.view}" data-focus="${it.focus || ''}" title="${esc(t(it.key))}" aria-current="${active ? 'page' : 'false'}"><span class="nav-ico"><i data-lucide="${it.icon}">${it.fb || ''}</i></span><span class="nav-label">${esc(t(it.key))}</span>${count ? `<span class="count">${count}</span>` : ''}</button>`;
     };
     $('#sideNav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group-label">${esc(t(g.label))}</div>` + g.items.filter(it => COMMUNITY_ENABLED || it.view !== 'community').map(itemHtml).join('')).join('');
-    /* Mobile: 4 primary slots + More sheet (Paper Hub, Community, AI Tutor,
-       Progress, Profile & Settings) — five slots total, per spec §4.2. */
-    const moreViews = (COMMUNITY_ENABLED ? ['library', 'papers', 'community', 'tutor', 'progress'] : ['library', 'papers', 'tutor', 'progress']);
-    const moreActive = moreViews.includes(view) || VIEW_AREA[view] === 'progress' && view === 'settings';
-    $('#mobileNav').innerHTML = NAV_ITEMS.slice(0, 4).map(itemHtml).join('')
-      + `<button type="button" class="nav-link ${moreActive ? 'active' : ''}" data-action="more-toggle" aria-haspopup="true"><span class="nav-ico"><i data-lucide="menu">⋯</i></span><span class="nav-label">${esc(t('more'))}</span></button>`;
+    /* Mobile bottom nav: Home / Study / Papers / Pet / Profile (spec §5) plus a
+       More sheet holding the remaining existing destinations (no route removed). */
+    const findNav = v => NAV_ITEMS.find(it => it.view === v);
+    const papersNav = findNav('papers');
+    const mobilePrimary = [
+      findNav('dashboard'), findNav('study'),
+      papersNav ? { ...papersNav, key: 'mobileTabPapers' } : null,
+      { view: 'pet', focus: '', icon: 'paw-print', fb: '🐾', key: 'mobileTabPet' },
+      { view: 'settings', focus: '', icon: 'circle-user-round', fb: '👤', key: 'profile' }
+    ].filter(Boolean);
+    const moreViews = ['planner', 'revisionHub', 'library', 'tutor', 'progress'];
+    const moreActive = moreViews.includes(view) || (VIEW_AREA[view] && moreViews.includes(VIEW_AREA[view]));
+    const moreCount = b.revision + b.mistakes + b.overdue;
+    $('#mobileNav').innerHTML = mobilePrimary.map(itemHtml).join('')
+      + `<button type="button" class="nav-link ${moreActive ? 'active' : ''}" data-action="more-toggle" aria-haspopup="true"><span class="nav-ico"><i data-lucide="menu">⋯</i></span><span class="nav-label">${esc(t('more'))}</span>${moreCount ? `<span class="count">${moreCount}</span>` : ''}</button>`;
     const sheet = $('#moreSheet');
     if (sheet) {
       sheet.innerHTML = NAV_ITEMS.filter(it => moreViews.includes(it.view)).map(itemHtml).join('')
-        + `<button type="button" class="nav-link ${view === 'settings' ? 'active' : ''}" data-nav="settings"><span class="nav-ico"><i data-lucide="settings">⚙️</i></span><span class="nav-label">${esc(t('settings'))}</span></button>`;
+        + itemHtml({ view: 'achievements', focus: '', icon: 'trophy', fb: '🏆', key: 'achievements' });
     }
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* emoji fallbacks inside <i> remain */ } }
     const aiBtn = $('#aiCardBtn'); if (aiBtn) aiBtn.textContent = '🤖 ' + t('askAi'); // guarded: sidebar promo card removed in simplification, AI Tutor is a top-level area
@@ -1525,7 +1534,85 @@
     else if (focusPick) nextUp = { eyebrow: t('nextUp'), title: focusPick.topic.title, sub: subj(focusPick.unit.subjectId) + ' · ' + focusPick.unit.title, btn: `<button type="button" class="btn btn-primary" data-action="dash-continue" data-subject-id="${focusPick.unit.subjectId}" data-slug="${focusSlug}">${esc(t('continueLearning'))} →</button>` };
     else if (dailyPeek && answeredCount < 3) nextUp = { eyebrow: t('nextUp'), title: t('dailyRevision'), sub: answeredCount + '/3', btn: `<button type="button" class="btn btn-primary" data-nav="daily">⚡ ${esc(t('dailyRevision'))} →</button>` };
     else nextUp = { eyebrow: t('nextUp'), title: t('mySyllabus'), sub: t('keepGoing'), btn: `<button type="button" class="btn btn-primary" data-nav="syllabus">${esc(t('continueLearning'))} →</button>` };
+
+    /* Mobile home (<=820px CSS shows this; desktop dashboard below is unchanged).
+       All figures come from existing state/analytics — nothing fabricated. */
+    const contSubjects = [];
+    {
+      const seenC = new Set();
+      const addC = s => { if (s && !s.deselected && !seenC.has(s.id) && contSubjects.length < 3) { seenC.add(s.id); contSubjects.push(s); } };
+      if (focusPick && focusPick.subject) addC(focusPick.subject);
+      const recentBySubj = {};
+      state.syllabus.forEach(u => (u.topics || []).forEach(tp => { if (tp.lastStudied && (!recentBySubj[u.subjectId] || tp.lastStudied > recentBySubj[u.subjectId])) recentBySubj[u.subjectId] = tp.lastStudied; }));
+      [...state.subjects].filter(s => !s.deselected).sort((x, y) => String(recentBySubj[y.id] || '').localeCompare(String(recentBySubj[x.id] || ''))).forEach(addC);
+      state.subjects.filter(s => !s.deselected).forEach(addC);
+    }
+    const mhContHtml = contSubjects.map(s => {
+      const cat = catForPersonal(s);
+      const slug = (s.slug || (cat ? cat.id : '') || '');
+      const pct = C.syllabusProgress(state, s.id).pct;
+      return `<button type="button" class="mh-cont-row" data-action="dash-continue" data-subject-id="${esc(s.id)}" data-slug="${esc(slug)}">
+        <span class="pill-dot" style="background:${esc(s.color)}"></span>
+        <span class="grow"><b>${esc(s.name)}</b><small>${pct}% · ${esc(t('overallProgress'))}</small></span>
+        <span class="mh-chev" aria-hidden="true">›</span></button>`;
+    }).join('');
+    const mhEmoji = PET_FB;
+    const mhPetHtml = state.pet
+      ? `<div class="mh-pet-row"><span class="mh-pet-emoji" aria-hidden="true">${mhEmoji[state.pet.type] || '🐾'}</span>
+         <span class="grow"><b>${esc(state.pet.name)}</b><small>${esc(PET_NAMES[state.pet.type] || state.pet.type)} · ${esc(petStageLabel)} · Lv ${xpLvl}</small>
+         <span class="progress mh-bar"><span style="width:${Math.round(xpCur / xpSpan * 100)}%"></span></span></span></div>
+         <button type="button" class="btn btn-primary btn-sm" data-nav="pet">🐾 ${esc(t('petCompanion'))} →</button>`
+      : `<p class="sub" style="margin:0">${esc(t('mobileNoPet'))}</p><button type="button" class="btn btn-primary btn-sm" data-nav="pet">🐾 ${esc(t('mobileChoosePet'))}</button>`;
+    const mhDailyBtn = answeredCount >= 3
+      ? `<span class="chip low">✓ ${esc(t('mobileDailyDone'))}</span><button type="button" class="btn btn-ghost btn-sm" data-nav="daily">⚡ ${esc(t('dailyRevision'))}</button>`
+      : `<button type="button" class="btn btn-primary btn-sm" data-nav="daily">⚡ ${esc(answeredCount ? t('mobileContinueDaily') : t('mobileStartDaily'))}</button>`;
+    const mobileHomeHtml = `<section class="mobile-home" aria-label="${esc(t('home'))}">
+      <div class="mh-hero">
+        <p class="mh-eyebrow">${esc(t(greetKey))}, ${esc(state.user.name.split(' ')[0])} 👋</p>
+        <h2>${esc(t('mobileReady'))}</h2>
+        <div class="mh-hero-stats">
+          <span><b>${a.streak}</b> ${esc(t('streakLabel'))}</span>
+          <span><b>${state.xp.total} XP</b> · Lv ${xpLvl}</span>
+          <span><b>${learnComp}</b> ${esc(t('topicsCompleted'))}</span>
+        </div>
+      </div>
+      <section class="panel mh-card">
+        <h3>📈 ${esc(t('overallProgress'))} · ${learnPct}%</h3>
+        <div class="progress" style="margin:10px 0 8px"><span style="width:${learnPct}%"></span></div>
+        <p class="micro" style="margin:0">✓ ${learnComp} · ◐ ${learnInp} · ${learnRem} — ${esc(t('hoursStudied'))}: <b>${Math.round(a.totalHours * 10) / 10}h</b></p>
+      </section>
+      <section class="panel mh-card">
+        <h3>▶️ ${esc(t('continueLearning'))}</h3>
+        ${contSubjects.length ? mhContHtml : `<p class="empty">${esc(t('yourSubjects'))} — ${esc(t('noSubjectsAvailable'))}</p><button type="button" class="btn btn-ghost btn-sm" data-nav="study">📚 ${esc(t('areaStudy'))} →</button>`}
+      </section>
+      <section class="panel mh-card">
+        <h3>🔎 ${esc(t('quickActions'))}</h3>
+        <div class="mh-quick">
+          <button type="button" class="mh-quick-btn" data-nav="study"><i data-lucide="book-open">📚</i><span>${esc(t('areaStudy'))}</span></button>
+          <button type="button" class="mh-quick-btn" data-nav="papers"><i data-lucide="file-text">📄</i><span>${esc(t('navPapers'))}</span></button>
+          <button type="button" class="mh-quick-btn" data-nav="syllabusLibrary"><i data-lucide="landmark">🏛️</i><span>${esc(t('syllabusLibrary'))}</span></button>
+          <button type="button" class="mh-quick-btn" data-nav="textbooks"><i data-lucide="book-open">📖</i><span>${esc(t('textbookLibrary'))}</span></button>
+          <button type="button" class="mh-quick-btn" data-nav="daily"><i data-lucide="zap">⚡</i><span>${esc(t('dailyRevision'))}</span></button>
+          <button type="button" class="mh-quick-btn" data-nav="planner"><i data-lucide="calendar">🗓️</i><span>${esc(t('areaPlanner'))}</span></button>
+        </div>
+      </section>
+      <section class="panel mh-card">
+        <h3>⚡ ${esc(t('dailyRevision'))} · ${answeredCount}/3</h3>
+        <p class="sub" style="margin:0 0 10px">${esc(dailySubjectsToday.join(' · ') || t('dailyRevision'))}</p>
+        ${mhDailyBtn}
+      </section>
+      <section class="panel mh-card">
+        <h3>🐾 ${esc(t('petCompanion'))}</h3>
+        ${mhPetHtml}
+      </section>
+      <section class="panel mh-card">
+        <h3>🗓️ ${esc(t('upcomingDeadlines'))}</h3>
+        ${upcomingDeadlines.length ? upcomingDeadlines.slice(0, 3).map(deadlineRow).join('') : `<p class="empty" style="margin:0">${esc(t('mobileNoTasks'))}</p>`}
+        ${exams.length ? `<p class="sub" style="margin-top:10px">🎓 ${exams.map(e => esc(e.title) + ' · ' + esc(e.date)).join(' · ')}</p>` : ''}
+      </section>
+    </section>`;
     return `
+    ${mobileHomeHtml}
     <section class="panel next-up">
       <p class="next-eyebrow">${esc(t(greetKey))}, ${esc(state.user.name.split(' ')[0])} 👋 · ${esc(nextUp.eyebrow)}</p>
       <h2>${esc(nextUp.title)}</h2>

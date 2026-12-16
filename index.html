@@ -152,6 +152,13 @@
       .home-links.open{display:flex}
     }
     @media(max-width:560px){ .feat-grid,.steps,.mock-cards{grid-template-columns:1fr} .home-nav .brand-tag{font-size:.58rem} }
+    @media(max-width:820px){
+      .hero{min-height:0;padding:22px 16px 30px;justify-content:flex-start}
+      body .hero::before{background-size:100% 100%,100% auto,auto;background-position:0% 0%,50% 0%,0% 0%;background-repeat:repeat,no-repeat,repeat}
+      body .hero p.lead{margin-top:min(58vw,360px);font-size:1.05rem}
+      .hero-ctas .btn{flex:1 1 180px;justify-content:center;text-align:center}
+      .hero-strip .chip{max-width:100%}
+    }
   </style>
 </head>
 <body>
