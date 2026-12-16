@@ -339,4 +339,28 @@ check('paper search: spec examples, combined filters, facets, sorting, entire-we
   assert.ok(!PS.facetOptions(R, {}, 'level').some(o => o.value === 'G5'));
 });
 
+check('dragon pet: Blender GLB asset, viewer module, importmap and fallback wiring', () => {
+  const fs = require('fs');
+  const glbPath = 'assets/pet/arrowstudy-dragon.glb';
+  assert.ok(fs.existsSync(glbPath), 'GLB missing');
+  const buf = fs.readFileSync(glbPath);
+  assert.ok(buf.length > 500000, 'GLB suspiciously small: ' + buf.length);
+  assert.strictEqual(buf.toString('ascii', 0, 4), 'glTF');
+  const jsonLen = buf.readUInt32LE(12);
+  const gltf = JSON.parse(buf.toString('utf8', 20, 20 + jsonLen));
+  const animNames = (gltf.animations || []).map(a => a.name);
+  for (const want of ['Idle', 'Attention', 'Happy', 'Resting', 'Excited']) {
+    assert.ok(animNames.includes(want), 'missing animation clip ' + want + ' (have: ' + animNames.join(',') + ')');
+  }
+  assert.ok((gltf.skins || []).length >= 1, 'GLB has no skin/rig');
+  assert.ok(fs.existsSync('assets/pet/blender/arrowstudy-dragon.blend'), 'Blender source missing');
+  assert.ok(fs.existsSync('assets/pet/blender/build_dragon.py'), 'Blender build script missing');
+  assert.ok(fs.existsSync('js/dragon-pet.js'), 'dragon viewer missing');
+  const appHtml = fs.readFileSync('app.html', 'utf8');
+  assert.ok(appHtml.includes('importmap') && appHtml.includes('js/dragon-pet.js'), 'app.html does not load dragon viewer/importmap');
+  const appJs = fs.readFileSync('js/app.js', 'utf8');
+  assert.ok(appJs.includes('SBDragonPet') && appJs.includes("state.pet.type === 'dragon'"), 'app.js dragon branch missing');
+  assert.ok(appJs.includes('falling back') || appJs.includes('procedural pet'), 'procedural fallback path missing');
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);

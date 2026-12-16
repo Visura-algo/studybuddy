@@ -2149,6 +2149,18 @@
     const emoji = PET_FB[state.pet.type] || '🐾';
     try {
       if (!window.WebGLRenderingContext) throw new Error('no-webgl');
+      if (state.pet.type === 'dragon' && window.SBDragonPet) {
+        petThree = { mode: evolved ? 'evolve' : 'idle', until: Date.now() + (evolved ? 3000 : 0), raf: 0, renderer: {} };
+        try {
+          const handle = await window.SBDragonPet.mount(el, {
+            stage: C.petStageForLevel(C.levelForXp(state.xp.total)),
+            evolved: !!evolved,
+            getState: () => ({ mode: petThree.mode, until: petThree.until, pet: state.pet })
+          });
+          if (handle && el.isConnected) { petThree.renderer = handle.renderer; petThree.dragon = true; return; }
+        } catch (drErr) { console.warn('Dragon GLB viewer failed, using procedural pet:', drErr); }
+        if (!el.isConnected) return;
+      }
       await loadThree();
       if (!el.isConnected) return;
       const THREEglobal = window.THREE;
