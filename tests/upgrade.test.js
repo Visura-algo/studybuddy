@@ -363,4 +363,22 @@ check('dragon pet: Blender GLB asset, viewer module, importmap and fallback wiri
   assert.ok(appJs.includes('falling back') || appJs.includes('procedural pet'), 'procedural fallback path missing');
 });
 
+check('mobile experience: dedicated mobile home, 5-tab bottom nav, responsive CSS', () => {
+  const fs = require('fs');
+  const appJs = fs.readFileSync('js/app.js', 'utf8');
+  assert.ok(appJs.includes('mobile-home') && appJs.includes('mh-cont-row') && appJs.includes('mh-quick-btn'), 'mobile home markup missing');
+  assert.ok(appJs.includes('"pet"') && appJs.includes('mobileTabPapers') && appJs.includes('mobileTabPet'), 'mobile primary tabs (papers/pet short labels) missing');
+  assert.ok(appJs.includes("moreViews = ['planner', 'revisionHub', 'library', 'tutor', 'progress']"), 'More sheet destinations changed unexpectedly');
+  assert.ok(!appJs.includes("data-nav=\"pet\"") || appJs.includes("view: 'pet'"), 'pet tab must route to existing pet view');
+  const css = fs.readFileSync('styles.css', 'utf8');
+  assert.ok(css.includes('.mobile-home{') && css.includes('.mh-quick') && css.includes('safe-area-inset-bottom'), 'mobile CSS missing');
+  assert.ok(css.includes('@media(max-width:430px)') && css.includes('@media(max-width:359px)'), 'small-phone breakpoints missing');
+  const i18n = fs.readFileSync('js/i18n.js', 'utf8');
+  for (const k of ['mobileReady', 'mobileStartDaily', 'mobileTabPapers', 'mobileTabPet']) {
+    assert.strictEqual((i18n.match(new RegExp(k + ':', 'g')) || []).length, 3, k + ' must exist in en/si/ta');
+  }
+  const idx = fs.readFileSync('index.html', 'utf8');
+  assert.ok(idx.includes('body .hero::before') && idx.includes('body .hero p.lead'), 'public mobile hero repair missing');
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);

@@ -622,3 +622,93 @@ details.chap summary::-webkit-details-marker{display:none}
 .library-card b{font-size:1.05rem}
 .library-card .count{margin-left:0}
 @media(max-width:820px){.library-cards{grid-template-columns:1fr}.library-card{min-height:0;flex-direction:row;align-items:center}}
+
+/* ===== Mobile experience upgrade (2026-12): dedicated mobile home, premium
+   bottom nav, header, and overflow/touch repairs. Desktop (>820px) unchanged. ===== */
+.mobile-home{display:none}
+.mh-hero{background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 26%,var(--card)),var(--card) 62%);border:1px solid var(--border);border-radius:20px;padding:20px 18px 16px;position:relative;overflow:hidden}
+.mh-hero::after{content:'';position:absolute;inset:auto -30% -55% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--brand2) 30%,transparent),transparent 70%);pointer-events:none}
+.mh-eyebrow{color:var(--brand2);font-weight:800;font-size:.86rem;margin:0 0 4px}
+.mh-hero h2{font-size:1.42rem;line-height:1.22;margin:0 0 12px;letter-spacing:-.01em;max-width:16em}
+.mh-hero-stats{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);position:relative;z-index:1}
+.mh-hero-stats b{color:var(--text);font-variant-numeric:tabular-nums}
+.mh-card{margin:0}
+.mh-card h3{font-size:1rem;margin:0 0 12px}
+.mh-cont-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 12px;border:1px solid var(--border);border-radius:14px;background:var(--card2);color:var(--text);min-height:56px;transition:border-color .18s,transform .12s}
+.mh-cont-row:active{transform:scale(.985)}
+.mh-cont-row .grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.mh-cont-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-cont-row small{color:var(--muted)}
+.mh-chev{font-size:1.3rem;color:var(--brand2);font-weight:800}
+.mh-card .mh-cont-row+.mh-cont-row{margin-top:8px}
+.mh-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mh-quick-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;padding:12px 6px;border:1px solid var(--border);border-radius:16px;background:var(--card2);color:var(--text);font-weight:700;font-size:.78rem;line-height:1.2;text-align:center;transition:border-color .18s,transform .12s}
+.mh-quick-btn:active{transform:scale(.96);border-color:var(--brand)}
+.mh-quick-btn svg{width:23px;height:23px;color:var(--brand2)}
+.mh-pet-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.mh-pet-emoji{font-size:2.6rem;line-height:1;width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:var(--card2);border:1px solid var(--border);flex:none}
+.mh-pet-row .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mh-pet-row small{color:var(--muted)}
+.mh-bar{display:block;margin-top:8px;height:8px}
+@media(max-width:820px){
+  .mobile-home{display:flex;flex-direction:column;gap:16px}
+  #viewRoot>.next-up,#viewRoot>.today-panel,#viewRoot>.area-row{display:none}
+  .mobile-head{position:sticky;top:0;z-index:45;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);padding:calc(10px + env(safe-area-inset-top)) 2px 10px;margin:0 -2px}
+  .main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .mobile-nav{padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;overflow-x:hidden}
+  .mobile-nav .nav-link{flex:1 1 0;min-width:0;min-height:54px;padding:8px 2px;border-radius:14px;transition:background .18s,transform .12s}
+  .mobile-nav .nav-link:active{transform:scale(.94)}
+  .mobile-nav .nav-link.active{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand2)}
+  .mobile-nav .nav-link.active .nav-ico{color:var(--brand2)}
+  .mobile-nav .nav-ico svg{width:22px;height:22px}
+  .mobile-nav .nav-label{font-size:.66rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .more-sheet{bottom:calc(84px + env(safe-area-inset-bottom));max-height:52vh;overflow-y:auto}
+  .more-sheet .nav-link{min-height:52px}
+  /* overflow + touch repairs for small screens */
+  img,svg,canvas,video{max-width:100%}
+  .inline-form{flex-wrap:wrap}
+  .inline-form label{flex:1 1 132px;min-width:0}
+  .inline-form input,.inline-form select,.inline-form textarea{min-width:0;width:100%}
+  .pop-panel{left:12px;right:12px;width:auto;max-width:none}
+  .dialog-card{width:calc(100vw - 24px);max-width:calc(100vw - 24px);box-sizing:border-box}
+  .hbar-row{grid-template-columns:88px 1fr 46px;font-size:.8rem}
+  .grade-row{flex-wrap:wrap}
+  .grade-row .btn{flex:1 1 30%}
+  .doc-toolbar{flex-wrap:wrap}
+  .focus-ring-wrap svg{max-width:100%;height:auto}
+  .cal-grid{gap:2px}
+  .hub-link{min-height:60px}
+  select,input[type=search],input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=time],textarea{font-size:16px}
+}
+@media(max-width:430px){
+  .mobile-theme-select{display:none}
+}
+@media(max-width:359px){
+  .mh-quick{grid-template-columns:repeat(2,1fr)}
+  .mh-hero h2{font-size:1.22rem}
+  .panel{padding:16px 14px}
+  .main{padding-left:12px;padding-right:12px}
+  .hbar-row{grid-template-columns:74px 1fr 42px;font-size:.76rem}
+  .next-stats{gap:4px 10px;font-size:.8rem}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1024px){
+  .pet3d{height:230px}
+  .doc-pages{height:62vh}
+}
+
+html,body{text-size-adjust:100%;-webkit-text-size-adjust:100%}
+@media(max-width:820px){
+  .mobile-head{gap:6px}
+  .mobile-head .brand{font-size:1.02rem;gap:8px;overflow:hidden;min-width:0}
+  .mobile-head .brand>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mobile-head .brand-logo{height:32px;max-width:42px}
+  .mh-tag{display:none!important}
+  .mobile-theme-select{max-width:94px;font-size:.8rem;padding:8px 4px}
+  .mobile-head .notif-btn{padding:8px 9px;flex:none}
+  .mh-avatar{width:38px;height:38px;flex:none}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom));border-radius:16px;padding:11px 16px;font-size:.9rem;line-height:1.35;max-width:calc(100vw - 28px)}
+  .dash-main{width:100%;min-width:0}
+  .quick-tools{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  .quick-tools .qt-btn{min-width:0;overflow:hidden}
+  .quick-tools .qt-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+}
