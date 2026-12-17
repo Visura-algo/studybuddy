@@ -70,6 +70,23 @@ status and live-verification results are recorded in the delivery message for th
   Browser: Accounting checkbox false→true, 0%→1%, persisted after fresh reload (unit 1/3).
   See Extraction/Checkbox/Progress/Persistence/Daily-Revision audit reports.
 
+## Addendum — Syllabus expansion II (2026-12-17)
+- Extractor hardened (column-filtered fallback for multi-column NIE tables, 3-line title
+  join cap, broader unit-heading pattern, blob-topic scoring, richer-document merge).
+  **Chemistry (14u/69t) and Biology (9u/110t) now validate and are imported** from their
+  official NIE English syllabi (nie.lk `eALSyl%20Chemistry.pdf`, `eALSyl%20Biology.pdf`
+  downloaded this release). Official structures now cover **24 subjects**.
+- All 32 external NIE Sinhala/Tamil syllabus PDFs from the document register were
+  downloaded and attempted; their legacy-font text layers do not parse into reliable
+  structures and are recorded per-document in the source register / extraction status —
+  honestly pending, not imported.
+- Reports added/updated: Source Register, Extraction Audit, Universal Engine, Checkbox
+  Validation, Progress Calculation, Persistence & Sync, Daily Revision Integration,
+  Active Research, regenerated coverage matrices (24 subjects with official topics).
+- Tests: upgrade **23/23**, core **33/33**, tutor **1000/1000**, cloud-safety **13/13**.
+  Browser: Chemistry detail renders official syllabus (0/69) with working checkbox
+  persisting across reload; Accounting re-verified (merge commit 5824262).
+
 ## Addendum — National Curriculum release (2026-12-16, same day)
 - **Registry:** all 117 subjects now carry DoE examination codes (O/L 53/53 verified against
   DoE timetables; A/L 63/64 against the DoE subject-number list — “History of Sri Lanka” has

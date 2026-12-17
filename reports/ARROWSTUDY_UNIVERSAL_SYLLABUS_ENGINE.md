@@ -1,31 +1,38 @@
-# ArrowStudy — Universal Syllabus Engine (2026-12-16)
+# ArrowStudy — Universal Syllabus Engine (2026-12-17)
 
-## Architecture (unchanged core, extended data)
-One engine serves every subject: `officialHtmlFor(catId)` renders any structure found in
-`SB_OfficialSyllabus.subjects[catId]` — reference hand-verified data
-(`official-syllabus-data.js`: Physics, Combined Mathematics, ICT A/L), previously generated
-structures (12 subjects), and this release’s imported structures
-(`official-syllabus-imported.js`: 7 more subjects), merged **without overwriting** existing
-keys at load. Subject identity comes from the national registry (stable catalogue ID + DoE
-code added last release); item identity is `unitId/topicId[/subtopicId]` from the structure
-itself — stable across sessions and devices, never array positions or names.
+One engine serves every subject; there are no per-subject checkbox implementations.
 
 ## Layers
-- **A — Official data:** per-subject `{name, units:[{id,title,topics:[{id,title,subtopics}]}]}`.
-  Units/topics preserve official numbering in titles where the source prints it; three-level
-  documents (when imported in future) flatten `x.y.z` levels into topics with numbering kept
-  in titles, matching how the reference structures present topics.
-- **B — Interface:** identical rendering for all subjects — collapsible units, topic rows,
-  three-state control (☐/◐/☑ button **and** a real checkbox mirroring Completed), status
-  labels, per-unit `done/total · %` chips, subject progress bar and counts.
-- **C — Student progress:** `state.officialProgress[subjectKey][itemKey]` written by
-  `setOfficialProgress` with timestamps, merged per-item on sync; notes attach via the same
-  subject/topic keys in personal topics. One student’s records cannot touch another’s
-  (per-account `study_state`, RLS unchanged).
+- **A. Official data (`SB_OfficialSyllabus.subjects`)** — merged at load in browser order:
+  `official-syllabus-data.js` (Physics, Combined Mathematics, ICT A/L reference structures)
+  → `official-syllabus-generated.js` (12 earlier extractions) →
+  `official-syllabus-imported.js` (9 newly validated extractions). Each merge is
+  **merge-if-absent**: existing subject keys are never overwritten, so reference behaviour
+  cannot regress when new data lands. Subject identity = catalogue ID; item identity =
+  `unitId/topicId[/subtopicId]` from the structure's stable IDs (never names/indexes).
+- **B. Interface (`officialHtmlFor` in `js/app.js`)** — subject heading, official % chip,
+  progress bar, completed/in-progress/remaining counts, collapsible units/chapters,
+  per-topic rows. Every trackable topic gets **both** the reference tri-state button
+  (☐ Not Started → ◐ In progress → ☑ Completed → cycles) **and** a real checkbox mirroring
+  Completed, both writing through the same `setOfficialProgress` path. Subtopic parents
+  derive status from children (all completed → completed; any touched → learning), and
+  cycling a parent propagates to its subtopics — parent/child are never double-counted
+  (leaf-based counting).
+- **C. Student progress (`state.officialProgress[subjectKey][itemKey]`)** — `{status,
+  topicTitle, unitTitle, updatedAt}` inside the existing `study_state` JSON; local-first
+  persistence, Supabase sync with per-item merge + timestamps, cloud-read safety gates
+  (13-test suite). One student's records never touch another's; official data is shared
+  read-only.
 
-## Loading & performance
-Structures are static JS data files (no per-subject network requests); the imported file
-loads with the app shell and merges in memory. Only the opened subject renders its full
-topic list (hub cards show summaries). Progress updates are single-record writes through the
-existing debounce/single-flight sync — no database writes per keystroke beyond the existing
-save path.
+## Registry-driven loading
+Opening a subject resolves: catalogue ID → official structure (if any) → personal units →
+student progress → render. New subjects join the engine by adding validated data +
+registry metadata only (see `scripts/extract-syllabus.py`); no app-code changes per subject.
+Subjects without a verified structure render the identical personal-topic section with an
+honest “official syllabus awaiting verified document” label.
+
+## Integrations (same topic identity everywhere)
+Dashboard/next-up progress, My Syllabus checkboxes, planner topic picker, Daily Revision
+eligibility (`completedTopicsFor` — only Completed official topics), spaced-repetition
+flashcards (`ensureRevisionFlashcard` keyed by question/topic), analytics
+(`officialProgressSummary`), and mobile Continue Learning all read the same records.

@@ -1,25 +1,19 @@
-# ArrowStudy — Daily Revision Integration Audit (2026-12-16)
+# ArrowStudy — Daily Revision Integration Audit (2026-12-17)
 
-## How eligibility works (unchanged reference rules)
-`completedTopicsFor(state, requiredSubject)` collects completed topics from both personal
-syllabus topics and officialProgress records whose titles match the question bank’s topics;
-`dailyEligibleSubjects` intersects bank subjects with the student’s **selected**
-(non-deselected) subjects. Question selection, no-repeat ledger and daily limits are
-untouched this release.
+Rules (unchanged): a topic becomes Daily-Revision-eligible only when **Completed**;
+`completedTopicsFor` reads completed official topics by stable item keys for the student's
+selected (non-deselected) subjects; question selection keeps existing no-repeat ledger,
+daily limits and locking behaviour.
 
-## Effect of the new structures
-Newly structured subjects (Accounting, Economics, Russian, Music Western, Business Studies,
-Dancing Oriental/Bharata) feed the same eligibility path: a topic marked Completed becomes a
-candidate for Daily Revision matching by subject + topic keywords, exactly like Physics/
-Combined Mathematics/ICT topics. Topics from deselected subjects are excluded even if
-completed earlier (unit-tested previously and in the platform test). Un-completing a topic
-removes it from eligibility on the next challenge generation because eligibility is computed
-from current statuses.
-
-## Verified
-- Unit: daily eligibility excludes deselected subjects; smart-daily no-repeat/ledger suites
-  pass (upgrade suite).
-- Browser: completing an Accounting topic updated subject progress (1%); Daily Revision
-  eligibility itself depends on the validated question bank (subjects present in the bank are
-  the science/ICT core) — for bank-less subjects the engine returns locked/exhausted states
-  honestly rather than inventing questions. No fake questions were generated.
+Verified:
+- Unit tests: deselected subjects are excluded from `dailyEligibleSubjects`; exhaustion and
+  no-repeat behaviour across days (upgrade suite, smart-daily tests); revision flashcard
+  generation from incorrect answers with subject resolution by stable subject record.
+- Newly imported subjects (Accounting, Chemistry, Biology, Economics, Business Studies,
+  Russian, Western Music, Oriental/Bharata Dancing) flow through the same eligibility path:
+  marking a topic Completed makes it eligible under the existing rules with question-bank
+  matching by subject/topic keywords. Subjects without validated bank questions return the
+  existing honest locked/exhausted states — no fabricated questions are generated.
+- Un-completing a topic (cycle back to Not Started, or unchecking) removes it from
+  completed eligibility on next calculation; revision history/assignments are never erased
+  by subject deselection or curriculum changes.
