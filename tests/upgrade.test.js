@@ -449,4 +449,55 @@ check('national registry: DoE codes unique/complete, grades by level, textbook c
   assert.ok(fs.existsSync('reports/ARROWSTUDY_SUBJECT_COVERAGE_MATRIX.md'), 'coverage matrix report missing');
 });
 
+check('syllabus expansion: imported structures merge-safe, sequential topics, progress reconciles', () => {
+  const fs = require('fs');
+  assert.ok(fs.existsSync('js/official-syllabus-imported.js'), 'imported syllabus data missing');
+  assert.ok(fs.existsSync('scripts/extract-syllabus.py'), 'extractor missing');
+  assert.ok(fs.existsSync('data/syllabus-extraction-status.json'), 'extraction status missing');
+  const merged = {};
+  for (const f of ['../js/official-syllabus-data.js', '../js/official-syllabus-generated.js', '../js/official-syllabus-imported.js']) {
+    delete require.cache[require.resolve(f)];
+    const m = require(f);
+    const subs = (m && m.SB_OfficialSyllabus && m.SB_OfficialSyllabus.subjects) || (m && m.subjects) || {};
+    Object.assign(merged, subs);
+  }
+  // reference subjects intact with their known shapes
+  assert.ok(merged['physics'] && merged['physics'].units.length >= 10, 'physics reference structure lost');
+  assert.ok(merged['combined-mathematics'] && merged['combined-mathematics'].units.length >= 2, 'CM reference structure lost');
+  assert.ok(merged['ict-al'], 'ICT reference structure lost');
+  // newly imported subjects
+  for (const k of ['accounting', 'economics', 'business-studies']) {
+    assert.ok(merged[k], k + ' imported structure missing');
+    assert.ok(merged[k].units.length >= 8, k + ' units');
+  }
+  assert.ok(Object.keys(merged).length >= 20, 'expected >=20 subjects with official structures, got ' + Object.keys(merged).length);
+  // every structure: topic ids unique per subject, progress math reconciles via store engine
+  const st = C.blankState({ name: 'T', email: 't@x.y' });
+  for (const [key, struct] of Object.entries(merged)) {
+    const ids = new Set();
+    let total = 0;
+    (struct.units || []).forEach(u => (u.topics || []).forEach(tp => {
+      assert.ok(tp.id && tp.title && tp.title.length > 3, key + ' topic shape: ' + JSON.stringify(tp).slice(0, 80));
+      assert.ok(!ids.has(tp.id), key + ' duplicate topic id ' + tp.id);
+      ids.add(tp.id);
+      total += (tp.subtopics && tp.subtopics.length) ? tp.subtopics.length : 1; // engine counts leaves
+    }));
+    assert.ok(total > 0, key + ' has no topics');
+    // simulate: complete first LEAF topic -> 1 completed, pct = round(100/total)
+    const firstUnit = struct.units[0];
+    const firstTopic = firstUnit.topics[0];
+    const leafKey = (firstTopic.subtopics && firstTopic.subtopics.length)
+      ? firstUnit.id + '/' + firstTopic.id + '/' + firstTopic.subtopics[0].id
+      : firstUnit.id + '/' + firstTopic.id;
+    C.setOfficialProgress(st, key, leafKey, 'completed', { topicTitle: firstTopic.title, unitTitle: firstUnit.title });
+    const sum = C.officialProgressSummary(st, key, struct);
+    assert.strictEqual(sum.completed, 1, key + ' completed count');
+    assert.strictEqual(sum.total, total, key + ' total = leaf topics');
+    assert.strictEqual(sum.completed + sum.inProgress + sum.remaining, sum.total, key + ' counts reconcile');
+    assert.strictEqual(sum.pct, Math.round(100 / total), key + ' pct');
+    // reset for next subject isolation check
+    C.setOfficialProgress(st, key, leafKey, 'not-started', {});
+  }
+});
+
 console.log(`\nAll ${passed} upgrade tests passed ✅`);

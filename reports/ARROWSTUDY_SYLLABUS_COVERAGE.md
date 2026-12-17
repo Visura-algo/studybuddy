@@ -1,6 +1,6 @@
 # ArrowStudy — Syllabus Coverage (generated 2026-12-16)
 
-Verified syllabus documents hosted: **59**. Subjects with structured official topics in the universal engine: **12** (topics total 103). All other subjects use personal-topic mode with an honest “official syllabus pending” label.
+Verified syllabus documents hosted: **59**. Subjects with structured official topics in the universal engine: **22** (topics total 554). All other subjects use personal-topic mode with an honest “official syllabus pending” label.
 
 | Subject | Level | Docs | Official topics |
 |---|---|---|---|
@@ -35,8 +35,8 @@ Verified syllabus documents hosted: **59**. Subjects with structured official to
 | Music (Western) | OL | 0 | 0 |
 | Music (Carnatic) | OL | 0 | 0 |
 | Art | OL | 1 | 0 |
-| Dancing (Oriental) | OL | 2 | 0 |
-| Dancing (Bharata) | OL | 2 | 0 |
+| Dancing (Oriental) | OL | 2 | 22 |
+| Dancing (Bharata) | OL | 2 | 16 |
 | Appreciation of English Literary Texts | OL | 0 | 0 |
 | Appreciation of Sinhala Literary Texts | OL | 0 | 0 |
 | Appreciation of Tamil Literary Texts | OL | 0 | 0 |
@@ -57,16 +57,16 @@ Verified syllabus documents hosted: **59**. Subjects with structured official to
 | Electronic Writing and Shorthand (Sinhala) | OL | 0 | 0 |
 | Electronic Writing and Shorthand (Tamil) | OL | 0 | 0 |
 | Electronic Writing and Shorthand (English) | OL | 0 | 0 |
-| Combined Mathematics | AL | 1 | 0 |
-| Physics | AL | 1 | 0 |
+| Combined Mathematics | AL | 1 | 40 |
+| Physics | AL | 1 | 18 |
 | Chemistry | AL | 1 | 0 |
 | Biology | AL | 1 | 0 |
 | Agricultural Science | AL | 2 | 0 |
 | Higher Mathematics | AL | 0 | 0 |
 | Mathematics | AL | 2 | 9 |
-| Accounting | AL | 2 | 0 |
-| Business Studies | AL | 2 | 0 |
-| Economics | AL | 2 | 0 |
+| Accounting | AL | 2 | 75 |
+| Business Studies | AL | 2 | 115 |
+| Economics | AL | 2 | 83 |
 | Business Statistics | AL | 0 | 0 |
 | Sinhala | AL | 1 | 0 |
 | Tamil | AL | 0 | 0 |
@@ -95,14 +95,14 @@ Verified syllabus documents hosted: **59**. Subjects with structured official to
 | Malay | AL | 0 | 0 |
 | French | AL | 0 | 0 |
 | German | AL | 1 | 0 |
-| Russian | AL | 1 | 0 |
+| Russian | AL | 1 | 39 |
 | Hindi | AL | 1 | 0 |
 | Chinese | AL | 1 | 7 |
 | Japanese | AL | 1 | 0 |
 | Korean | AL | 0 | 0 |
 | Art | AL | 0 | 0 |
 | Music (Oriental) | AL | 1 | 0 |
-| Music (Western) | AL | 1 | 0 |
+| Music (Western) | AL | 1 | 22 |
 | Music (Carnatic) | AL | 0 | 0 |
 | Dancing (Indigenous) | AL | 2 | 0 |
 | Dancing (Bharatha) | AL | 2 | 0 |
@@ -118,6 +118,6 @@ Verified syllabus documents hosted: **59**. Subjects with structured official to
 | Engineering Technology | AL | 1 | 0 |
 | Bio Systems Technology | AL | 2 | 8 |
 | Science for Technology | AL | 2 | 21 |
-| Information and Communication Technology | AL | 1 | 0 |
+| Information and Communication Technology | AL | 1 | 21 |
 | General English | AL | 1 | 5 |
 | Common General Test | AL | 0 | 0 |

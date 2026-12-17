@@ -8,7 +8,18 @@ const ROOT = path.join(__dirname, '..');
 const CAT = require(path.join(ROOT, 'js/curriculum-data.js'));
 const TB = require(path.join(ROOT, 'js/textbook-data.js'));
 const SYL = require(path.join(ROOT, 'js/syllabus-docs-generated.js'));
-const OFF = require(path.join(ROOT, 'js/official-syllabus-generated.js')).SB_OfficialSyllabus;
+const OFF = (() => {
+  const merged = { subjects: {} };
+  for (const f of ['js/official-syllabus-data.js', 'js/official-syllabus-generated.js', 'js/official-syllabus-imported.js']) {
+    try {
+      delete require.cache[require.resolve(path.join(ROOT, f))];
+      const m = require(path.join(ROOT, f));
+      const subs = (m && m.SB_OfficialSyllabus && m.SB_OfficialSyllabus.subjects) || (m && m.subjects) || {};
+      Object.assign(merged.subjects, subs);
+    } catch (e) { /* optional source */ }
+  }
+  return merged;
+})();
 const papers = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/papers-index.json'), 'utf8'));
 
 const norm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -76,6 +87,7 @@ function write(name, lines) {
   }
   L.push('');
   L.push(`Totals: ${rows.length} subjects · papers ${papers.counts.total} records (${papers.counts.AL} A/L, ${papers.counts.OL} O/L; ${papers.counts.withMarking} with verified marking URLs) · textbooks ${TB.books.length} · syllabus docs ${(SYL.documents || []).length}.`);
+  write('ARROWSTUDY_NATIONAL_SUBJECT_COVERAGE_MATRIX.md', L);
   write('ARROWSTUDY_SUBJECT_COVERAGE_MATRIX.md', L);
 }
 
