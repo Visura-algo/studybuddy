@@ -53,6 +53,23 @@ subjects, unified subject engine checkboxes, mobile background artwork).
 Branch `feat/platform-unified` → PR → merge to `main` → GitHub Pages. Commit SHA, build
 status and live-verification results are recorded in the delivery message for this release.
 
+## Addendum — Official Syllabus Expansion (2026-12-17)
+- **Reference audit** (`ARROWSTUDY_REFERENCE_SYLLABUS_ENGINE_AUDIT.md`): Physics (11 units/18
+  topics), Combined Mathematics (2/40) and ICT A/L (13/21) hand-verified structures in
+  `official-syllabus-data.js` define the engine; Chemistry had no structure (priority target).
+- **Active research** (`ARROWSTUDY_ACTIVE_OFFICIAL_SYLLABUS_RESEARCH.md`): NIE PDFs downloaded
+  for Biology, Chemistry, Geography (Teacher Guide) and Engineering Technology (Sinhala +
+  Tamil — English not found, not imported due to single-language engine).
+- **Extraction** (`scripts/extract-syllabus.py`, validation-gated): 30 documents processed,
+  8 validated — **7 new subjects imported** (Accounting 75 topics, Economics 83, Business
+  Studies 115, Russian 39, Music Western 22, Dancing Oriental 22, Dancing Bharata 16) with
+  sequential numbering and sane titles; Biology/Chemistry/Geography extractions rejected by
+  validation (column-bleed blob titles) and documented pending — nothing fabricated.
+- **Totals:** subjects with verified official structures **22/117** (was 15); registry-wide
+  automated test asserts progress reconciliation for every structured subject (upgrade 23/23).
+  Browser: Accounting checkbox false→true, 0%→1%, persisted after fresh reload (unit 1/3).
+  See Extraction/Checkbox/Progress/Persistence/Daily-Revision audit reports.
+
 ## Addendum — National Curriculum release (2026-12-16, same day)
 - **Registry:** all 117 subjects now carry DoE examination codes (O/L 53/53 verified against
   DoE timetables; A/L 63/64 against the DoE subject-number list — “History of Sri Lanka” has
