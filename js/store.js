@@ -588,6 +588,7 @@
     if (!state.achievements || typeof state.achievements !== 'object') state.achievements = {};
     if (!('pet' in state)) state.pet = null;
     if (!state.officialProgress || typeof state.officialProgress !== 'object') state.officialProgress = {};
+    if (!state.textbookProgress || typeof state.textbookProgress !== 'object') state.textbookProgress = {};
     if (!Array.isArray(state.savedResources)) state.savedResources = [];
     if (!state.tombstones || typeof state.tombstones !== 'object') state.tombstones = {};
     if (!Array.isArray(state.questionAssignments)) state.questionAssignments = [];
@@ -1005,6 +1006,89 @@
     const total = leaves.length;
     return { completed, inProgress, remaining: total - completed - inProgress, total, pct: total ? Math.round(completed / total * 100) : 0, byUnit, byTopic };
   }
+  /* Textbook progress (Hub checklists for verified textbook contents
+     structures, js/textbook-curriculum.js). Deliberately a SEPARATE namespace
+     from officialProgress: textbook chapters are the student-facing tracking
+     layer and must never overwrite official-syllabus records (or vice versa).
+     Stored per subjectKey -> leafKey -> record in the same synced state.
+     Leaf keys are stable: book key + volume index + printed chapter/topic
+     numbers (index fallback only where the book prints no numbers). A
+     chapter with no extracted topics is itself a leaf, so flat contents
+     pages still yield real, trackable progress instead of "0/0". */
+  function textbookLeafItems(book) {
+    const leaves = [];
+    // Multi-part books can repeat printed chapter numbers across volumes, and
+    // a contents page may list a "x.0" line twice; de-duplicate keys with a
+    // deterministic occurrence suffix so progress can never merge two items.
+    const topicKeySeen = {}, leafKeySeen = {};
+    const uniq = (seen, base) => {
+      seen[base] = (seen[base] || 0) + 1;
+      return seen[base] > 1 ? base + '~' + seen[base] : base;
+    };
+    ((book && book.volumes) || []).forEach((vol, vi) => {
+      (vol.chapters || []).forEach((ch, ci) => {
+        const chapKey = book.key + '#' + vi + ':' + (ch.no || ('c' + ci));
+        const topics = ch.topics || [];
+        if (!topics.length) {
+          leaves.push({ vol, chapter: ch, topic: null, sub: null, key: uniq(leafKeySeen, chapKey), chapKey, topicKey: null, volIdx: vi, chapIdx: ci });
+          return;
+        }
+        topics.forEach((t, ti) => {
+          const topicKey = uniq(topicKeySeen, chapKey + '/' + (t.no || ('t' + ti)));
+          if (t.subtopics && t.subtopics.length) {
+            t.subtopics.forEach((s, si) => leaves.push({ vol, chapter: ch, topic: t, sub: s, key: uniq(leafKeySeen, topicKey + '/' + (s.no || ('s' + si))), chapKey, topicKey, volIdx: vi, chapIdx: ci }));
+          } else {
+            leaves.push({ vol, chapter: ch, topic: t, sub: null, key: uniq(leafKeySeen, topicKey), chapKey, topicKey, volIdx: vi, chapIdx: ci });
+          }
+        });
+      });
+    });
+    return leaves;
+  }
+  function setTextbookProgress(state, subjectKey, leafKey, status, meta) {
+    ensureLearningState(state);
+    if (!state || !subjectKey || !leafKey || !TOPIC_STATUSES.includes(status)) return null;
+    if (!state.textbookProgress[subjectKey]) state.textbookProgress[subjectKey] = {};
+    const prev = state.textbookProgress[subjectKey][leafKey] || {};
+    const today = localDateKey(new Date());
+    const rec = {
+      status,
+      topicTitle: (meta && meta.topicTitle) || prev.topicTitle || '',
+      chapterTitle: (meta && meta.chapterTitle) || prev.chapterTitle || '',
+      bookTitle: (meta && meta.bookTitle) || prev.bookTitle || '',
+      updatedAt: new Date().toISOString()
+    };
+    if (status === 'completed') rec.completedAt = prev.completedAt || today;
+    state.textbookProgress[subjectKey][leafKey] = rec;
+    return rec;
+  }
+  function textbookItemStatus(state, subjectKey, leafKey) {
+    const sp = state && state.textbookProgress && state.textbookProgress[subjectKey];
+    return (sp && sp[leafKey] && sp[leafKey].status) || 'not-started';
+  }
+  function textbookBookSummary(state, subjectKey, book) {
+    const leaves = textbookLeafItems(book);
+    let completed = 0, inProgress = 0;
+    const byChapter = {};
+    leaves.forEach(lf => {
+      const st = textbookItemStatus(state, subjectKey, lf.key);
+      if (st === 'completed') completed++; else if (st === 'learning' || st === 'needs-revision') inProgress++;
+      const ck = lf.volIdx + ':' + lf.chapIdx;
+      if (!byChapter[ck]) byChapter[ck] = { completed: 0, total: 0 };
+      byChapter[ck].total++;
+      if (st === 'completed') byChapter[ck].completed++;
+    });
+    const total = leaves.length;
+    return { completed, inProgress, remaining: total - completed - inProgress, total, pct: total ? Math.round(completed / total * 100) : 0, byChapter };
+  }
+  function textbookProgressSummary(state, subjectKey, books) {
+    let completed = 0, inProgress = 0, total = 0;
+    (books || []).filter(b => b && b.status === 'extracted').forEach(b => {
+      const s = textbookBookSummary(state, subjectKey, b);
+      completed += s.completed; inProgress += s.inProgress; total += s.total;
+    });
+    return { completed, inProgress, remaining: total - completed - inProgress, total, pct: total ? Math.round(completed / total * 100) : 0 };
+  }
   /* Personal-topic progress for ONE personal subject (Hub cards/detail).
      Distinct from official progress: never merged into it, never double-counted. */
   function personalProgressFor(state, personalSubjectId) {
@@ -1168,6 +1252,18 @@
       off[sk] = merged;
     });
     out.officialProgress = off;
+    // textbookProgress (same per-item later-updatedAt-wins merge)
+    const tbk = {};
+    const tbkKeys = new Set([...Object.keys(local.textbookProgress || {}), ...Object.keys(remote.textbookProgress || {})]);
+    tbkKeys.forEach(sk => {
+      const L = local.textbookProgress[sk] || {}, R = remote.textbookProgress[sk] || {};
+      const mergedTb = Object.assign({}, R);
+      Object.keys(L).forEach(k => {
+        if (!mergedTb[k] || (L[k].updatedAt || '') >= (mergedTb[k].updatedAt || '')) mergedTb[k] = L[k];
+      });
+      tbk[sk] = mergedTb;
+    });
+    out.textbookProgress = tbk;
     // subjects union by id
     const subjById = {};
     (remote.subjects || []).forEach(s => { subjById[s.id] = s; });
@@ -1411,6 +1507,7 @@
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
+           setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject,
            toggleSavedResource, isSavedResource, recordTombstone,
