@@ -120,7 +120,15 @@ Probe results (legitimate direct URLs on nie.lk only):
 
 ## Deployment verification
 
-- Branch `feat/textbook-perfection` → PR → merge to `main`.
-- GitHub Pages: verify `sw.js` cache version bump and
-  `js/textbook-curriculum.js` totals (443 chapters) on the live origin,
-  then browser-test production (demo login → Chemistry/Physics/Mathematics).
+- Branch `feat/textbook-perfection` → PR #18 → merged to `main`
+  (`278740b`, 2026-12-18). Service-worker cache bumped to `arrowstudy-v51`.
+- GitHub Pages verified live in-browser: `SB_TextbookCurriculum.totals`
+  = 443 chapters / 760 topics / 79 subtopics / 196 pending on
+  `https://visura-algo.github.io/studybuddy/app.html`, no console errors.
+- Production interaction test: demo login → Curriculum Hub (A/L) → Physics →
+  37 textbook checkboxes rendered; ticking one persisted and updated the
+  Textbook chapters header 0% → 3%.
+- Local multi-subject tests on identical code (`localhost:8167`):
+  Chemistry A/L (127 items, cascade + persistence), Physics A/L incl. G13
+  volumes, Mathematics O/L (92 items; English/Sinhala/Tamil books), and a
+  pending-only subject (honest verified-pending box, 0 fake items).
