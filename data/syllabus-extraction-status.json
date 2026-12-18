@@ -100,7 +100,6 @@
   "version": "Implemented from 2017",
   "status": "issues",
   "issues": [
-   "blob-topics:longShare=0.36:maxLen=1383",
    "unit-2-title-missing",
    "unit-3-title-missing",
    "unit-4-title-missing",
@@ -240,7 +239,6 @@
   "version": "Implemented from 2017",
   "status": "issues",
   "issues": [
-   "blob-topics:longShare=0.16:maxLen=1024",
    "unit-1-title-missing",
    "unit-2-title-missing",
    "unit-3-title-missing",
@@ -271,7 +269,6 @@
   "version": "Implemented from 2017",
   "status": "issues",
   "issues": [
-   "blob-topics:longShare=0.04:maxLen=882",
    "unit-1-title-missing",
    "unit-2-title-missing",
    "unit-3-title-missing",
@@ -344,7 +341,6 @@
   "version": "Implemented from 2017",
   "status": "issues",
   "issues": [
-   "blob-topics:longShare=0.21:maxLen=1046",
    "unit-1-title-missing",
    "unit-2-title-missing",
    "unit-3-title-missing",
@@ -440,7 +436,6 @@
   "status": "issues",
   "issues": [
    "unit-1-title-missing",
-   "unit-2-title-missing",
    "unit-3-title-missing",
    "unit-5-title-missing"
   ],
@@ -459,7 +454,6 @@
   "version": "Implemented from 2018",
   "status": "issues",
   "issues": [
-   "blob-topics:longShare=0.26:maxLen=769",
    "unit-2-title-missing",
    "unit-3-title-missing",
    "unit-4-title-missing",
@@ -588,25 +582,131 @@
   "_existing": false
  },
  {
+  "subject": "Accounting",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/accounting__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Account.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 54,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Agricultural Science",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/agricultural-science__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Agri.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 64,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Bio Systems Technology",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/bio-systems-technology__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl BST.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 43,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
   "subject": "Biology",
   "levelKey": "AL",
   "language": "English",
   "file": "scripts/.cache-docs/biology__AL__English.pdf",
   "sourceUrl": "https://nie.lk/pdffiles/tg/eALSyl%20Biology.pdf",
   "version": "See official PDF title page",
-  "status": "issues",
-  "issues": [
-   "blob-topics:longShare=0.72:maxLen=1867",
-   "unit-2-title-missing",
-   "unit-3-title-missing",
-   "unit-4-title-missing",
-   "unit-7-title-missing"
-  ],
+  "status": "validated",
+  "issues": [],
   "pages": 90,
   "units": 9,
   "topics": 110,
   "_existing": false,
   "subjectKeyGuess": "biology"
+ },
+ {
+  "subject": "Biology",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/biology__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Biology.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 100,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Buddhism",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/buddhism__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Buddhism.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 25,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Buddhist Civilization",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/buddhist-civilization__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl BuddhistCul.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 30,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Business Studies",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/business-studies__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sAL_Syl BusinessSt.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 92,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
  },
  {
   "subject": "Chemistry",
@@ -615,16 +715,93 @@
   "file": "scripts/.cache-docs/chemistry__AL__English.pdf",
   "sourceUrl": "https://nie.lk/pdffiles/tg/eALSyl%20Chemistry.pdf",
   "version": "See official PDF title page",
-  "status": "issues",
-  "issues": [
-   "blob-topics:longShare=0.67:maxLen=1573",
-   "unit-3-nonsequential:[2, 3]"
-  ],
+  "status": "validated",
+  "issues": [],
   "pages": 77,
-  "units": 12,
-  "topics": 60,
+  "units": 14,
+  "topics": 69,
   "_existing": false,
   "subjectKeyGuess": "chemistry"
+ },
+ {
+  "subject": "Chemistry",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/chemistry__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Chemistry.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 69,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Combined Mathematics",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/combined-mathematics__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Com Maths.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 86,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Communication and Media Studies",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/communication-and-media-studies__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Media.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 40,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Dancing (Indigenous)",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/dancing-indigenous__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALsyl dance.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 31,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Economics",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/economics__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Econ.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 78,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
  },
  {
   "subject": "Geography",
@@ -635,7 +812,6 @@
   "version": "Teacher guide via NIE (syllabus content)",
   "status": "issues",
   "issues": [
-   "blob-topics:longShare=0.19:maxLen=1243",
    "unit-gaps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 17, 18, 19, 20, 22, 30, 50, 67, 73, 97]",
    "unit-0-nonsequential:[1, 2, 6, 7, 15, 19, 20, 31, 39, 66, 77]",
    "unit-1-nonsequential:[1, 2, 3, 4, 9]",
@@ -675,5 +851,329 @@
   "topics": 59,
   "_existing": false,
   "subjectKeyGuess": "geography-al"
+ },
+ {
+  "subject": "Geography",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/geography__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Geography.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 73,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Hindi",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/hindi__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Hindi.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 31,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Hinduism",
+  "levelKey": "AL",
+  "language": "Tamil",
+  "file": "scripts/.cache-docs/hinduism__AL__Tamil.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/tALSyl Hindu.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 28,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "History of Europe",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/history-of-europe__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl History.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 66,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "History of India",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/history-of-india__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl History.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 66,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "History of Sri Lanka",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/history-of-sri-lanka__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl History.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 66,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "History of the Modern World",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/history-of-the-modern-world__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl History.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 66,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Home Economics",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/home-economics__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl HomeEco.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 38,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Information and Communication Technology",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/information-and-communication-technology__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl ICT.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 61,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Japanese",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/japanese__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Japenes.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 48,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Logic and Scientific Method",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/logic-and-scientific-method__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Logic.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "unit-gaps:[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18]",
+   "unit-1-title-missing",
+   "unit-2-nonsequential:[1, 3]",
+   "unit-2-title-missing",
+   "unit-3-title-missing",
+   "unit-4-nonsequential:[2]",
+   "unit-4-title-missing",
+   "unit-5-title-missing",
+   "unit-6-title-missing",
+   "unit-7-title-missing",
+   "unit-8-title-missing",
+   "unit-10-title-missing",
+   "unit-11-title-missing",
+   "unit-12-title-missing",
+   "unit-13-title-missing",
+   "unit-14-title-missing",
+   "unit-15-title-missing",
+   "unit-16-title-missing",
+   "unit-17-title-missing",
+   "unit-18-title-missing"
+  ],
+  "pages": 55,
+  "units": 17,
+  "topics": 34,
+  "_existing": false,
+  "subjectKeyGuess": "logic-scientific-method"
+ },
+ {
+  "subject": "Mathematics",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/mathematics__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Maths.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 55,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Music (Oriental)",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/music-oriental__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Oriental Music.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 28,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Pali",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/pali__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Pali.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 32,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Physics",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/physics__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Physics.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 72,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Political Science",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/political-science__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Political.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 32,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Sanskrit",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/sanskrit__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Sanskrit.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 29,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Science for Technology",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/science-for-technology__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl SFT.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 47,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
+ },
+ {
+  "subject": "Sinhala",
+  "levelKey": "AL",
+  "language": "Sinhala",
+  "file": "scripts/.cache-docs/sinhala__AL__Sinhala.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/sALSyl Sinhala.pdf",
+  "version": "See official PDF title page",
+  "status": "issues",
+  "issues": [
+   "no-detailed-section"
+  ],
+  "pages": 46,
+  "units": 0,
+  "topics": 0,
+  "_existing": false
  }
 ]

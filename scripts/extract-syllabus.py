@@ -81,6 +81,17 @@ def extract(pdf_path, col_limit=None):
                 start = i
                 break
     if start is None:
+        _SUB3 = re.compile(r'^(\d+)\.(\d+)\.(\d{1,2})\s*(.*)$')
+        for i, (_, s, *_x) in enumerate(lines):
+            mm = _SUB3.match(s)
+            if not mm or len(re.findall(r'[A-Za-z]{3,}', mm.group(4) or '')) < 2:
+                continue
+            window = lines[i:i + 60]
+            hits = sum(1 for _ln in window if _SUB3.match(_ln[1]) and len(re.findall(r'[A-Za-z]{3,}', (_SUB3.match(_ln[1]).group(4) or ''))) >= 2)
+            if hits >= 4:
+                start = i
+                break
+    if start is None:
         return {'pages': len(doc), 'unit_titles': {}, 'topics': {}, 'noSection': True}
     # unit titles from anywhere (prefer detailed section, fall back to summary table)
     unit_titles = {}
@@ -103,7 +114,7 @@ def extract(pdf_path, col_limit=None):
             unit_titles[u] = title
             _prio[u] = pr
     for idx, (_, s, *_x) in enumerate(lines):
-        mu = re.match(r'^Unit\s+0*(\d{1,2})\s*[:.\-]\s*(.+)$', s)
+        mu = re.match(r'^Unit\s+0*(\d{1,2})(?:\s*[:.\-]\s*|\s+)(.+)$', s)
         if mu and len(mu.group(2)) > 3:
             joined = clean_join([mu.group(2)] + [lines[idx + k][1] for k in range(1, 3)
                         if idx + k < len(lines) and not re.match(r'^\d{1,3}$', lines[idx + k][1])
@@ -144,7 +155,8 @@ def extract(pdf_path, col_limit=None):
                 key3 = (unit, y, z)
                 title_parts = [mm.group(4)] if mm.group(4) else []
                 j = i + 1
-                while j < len(lines):
+                _joined = 0
+                while j < len(lines) and _joined < 3:
                     ns = lines[j][1]
                     if SUB3_RE.match(ns) or TOPIC_RE.match(ns) or UNIT_RE.match(ns):
                         break
@@ -155,6 +167,7 @@ def extract(pdf_path, col_limit=None):
                     if re.match(r'^\d{1,3}$', ns):
                         break
                     title_parts.append(ns)
+                    _joined += 1
                     j += 1
                 title = tidy(clean_join(title_parts))
                 words = re.findall(r'[A-Za-z]{3,}', title)
@@ -176,7 +189,8 @@ def extract(pdf_path, col_limit=None):
             unit, num = int(m.group(1)), int(m.group(2))
             title_parts = [m.group(3)] if m.group(3) else []
             j = i + 1
-            while j < len(lines):
+            _joined = 0
+            while j < len(lines) and _joined < 3:
                 ns = lines[j][1]
                 if TOPIC_RE.match(ns) or UNIT_RE.match(ns):
                     break
@@ -187,6 +201,7 @@ def extract(pdf_path, col_limit=None):
                 if re.match(r'^\d{1,3}$', ns):  # page numbers / counts
                     break
                 title_parts.append(ns)
+                _joined += 1
                 j += 1
             title = tidy(clean_join(title_parts))
             if re.search(r'syllabus\s*-{3,}', title, re.I) or '----' in title or re.match(r'^(grade\s*)?1[0-9](\s*[-–]\s*1[0-9])?\s*syllabus', title, re.I):
@@ -274,11 +289,20 @@ def main():
         try:
             ext = extract(pdf_path)
             _iss = validate(ext)
-            if any(i.startswith('blob-topics') for i in _iss):
-                ext2 = extract(pdf_path, col_limit=0.52)
-                _iss2 = validate(ext2)
-                if len(_iss2) < len(_iss):
-                    ext = ext2
+            if _iss:
+                def _score(L):
+                    _share = 1.0
+                    for _x in L:
+                        if _x.startswith('blob-topics'):
+                            try: _share = float(_x.split('longShare=')[1].split(':')[0])
+                            except Exception: pass
+                    return (_share, len(L))
+                for _lim in (0.52, 0.42, 0.34):
+                    ext2 = extract(pdf_path, col_limit=_lim)
+                    _iss2 = validate(ext2)
+                    # validate() may prune topics dict in ext2 — acceptable
+                    if _score(_iss2) < _score(_iss):
+                        ext, _iss = ext2, _iss2
         except Exception as e:
             status.append({**job, 'status': 'extract-error', 'error': f'{type(e).__name__}: {e}'})
             continue

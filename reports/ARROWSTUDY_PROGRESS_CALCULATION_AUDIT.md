@@ -1,24 +1,18 @@
-# ArrowStudy — Progress Calculation Audit (2026-12-16)
+# ArrowStudy — Progress Calculation Audit (2026-12-17)
 
-## Formula (existing reference rules, unchanged)
-- Trackable items = leaf topics (a topic with subtopics counts its subtopics, not itself).
-- Completed / In progress / Remaining are counted from `officialProgress` leaf statuses;
-  parent status is derived (all subtopics completed ⇒ parent completed; mixed ⇒ in progress).
-- Subject % = round(completed ÷ total × 100); unit % likewise per unit; total = 0 ⇒ 0%
-  with “No topics tracked yet” UI (no division by zero, no 0/0 fractions shown).
+Rules (unchanged reference implementation, `officialProgressSummary` /
+`subjectProgressSummary` in `js/store.js`):
+- Trackable items = leaf topics (subtopics counted instead of parents; parents derive).
+- completed % = round(completed ÷ total × 100); remaining = total − completed − in-progress;
+  in-progress is never counted as completed. Empty structures return zeros (no ÷0), and the
+  UI suppresses 0/0 fractions with an honest “No topics tracked yet”.
+- Unit chips use the same completed/total per unit; subject headline prefers the official
+  fraction when an official structure exists, personal fraction shown separately — never merged.
 
-## Verification
-- Registry-wide automated test (upgrade suite): for all 22 structured subjects, completing
-  one leaf yields completed=1 and pct=round(100/total), and
-  completed + inProgress + remaining = total. Reference subjects (Physics 18 topics/11 units,
-  Combined Mathematics 40 topics, ICT A/L 21 topics) included.
-- Browser: Accounting detail — unit chip “0/3 · 0%” → after one completion “1/3 · 33%” and
-  subject chip 1% (1/75), identical after reload. Combined Mathematics reference: 0%→3%
-  after one completion (1/40 ≈ 3%), persisted.
-- Dashboard/mobile-home overall % uses the same summaries (`subjectProgressSummary`
-  headline = official when available, else personal) — no second formula anywhere.
-
-## Known cosmetic defect
-Economics Unit 4’s extracted title retained a front-matter fragment
-(“Objectives of the syllabus …”). Counts/percentages are unaffected; recorded in the
-Extraction Audit for a future data cleanup pass.
+Measured checks:
+- Accounting browser test: unit 1/3 → 33%; subject 1/75 → 1%; line “1 completed ·
+  0 in progress · 74 remaining of 75 items” — reconciles exactly.
+- Combined Mathematics reference: 8/67 → 12% headline with personal 0/0 suppressed
+  (core test), then personal 1/2 reported separately while headline stays official.
+- Upgrade suite asserts sequential numbering + reconciliation across all imported subjects;
+  core suite (33 tests) covers official/personal summary splits and merge behaviour.

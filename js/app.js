@@ -981,6 +981,93 @@
       ${unitHtml}
     </div>`;
   }
+  function tbTriBtnHtml(subjectKey, itemKey, current, title) {
+    const icon = current === 'completed' ? '✓' : (current === 'learning' || current === 'needs-revision') ? '◑' : '○';
+    const label = current === 'completed' ? 'Completed' : (current === 'learning' || current === 'needs-revision') ? 'In Progress' : 'Not Started';
+    return `<button type="button" class="tri-btn st-${esc(current)}" data-action="textbook-cycle" data-subject="${esc(subjectKey)}" data-item="${esc(itemKey)}" aria-label="${esc(label)}: ${esc(title)}. Activate to change status."><span aria-hidden="true">${icon}</span> ${label}</button>`;
+  }
+  function findTextbookLeaf(subjectKey, leafKey) {
+    const all = (window.SB_TextbookCurriculum && SB_TextbookCurriculum.books[subjectKey]) || [];
+    for (const book of all) {
+      if (book.status !== 'extracted') continue;
+      const hit = C.textbookLeafItems(book).find(lf => lf.key === leafKey || lf.topicKey === leafKey || lf.chapKey === leafKey);
+      if (hit) return { book, leaf: hit };
+    }
+    return null;
+  }
+  function textbookDisplayStatus(subjectKey, leafKey, leaves) {
+    const explicit = C.textbookItemStatus(state, subjectKey, leafKey);
+    if (explicit !== 'not-started') return explicit;
+    const subs = leaves.filter(lf => lf.topicKey === leafKey && lf.sub);
+    if (subs.length) {
+      const sts = subs.map(lf => C.textbookItemStatus(state, subjectKey, lf.key));
+      if (sts.every(s => s === 'completed')) return 'completed';
+      if (sts.some(s => s !== 'not-started')) return 'learning';
+    }
+    return 'not-started';
+  }
+  function textbookHtmlFor(catId) {
+    const data = window.SB_TextbookCurriculum;
+    if (!data || !data.books) return '';
+    const books = data.books[catId] || [];
+    if (!books.length) return '';
+    const extracted = books.filter(b => b.status === 'extracted');
+    const pending = books.filter(b => b.status !== 'extracted');
+    const pendHtml = pending.length
+      ? `<p class="micro" style="margin:8px 0 0">Textbook verification in progress for ${pending.length} book${pending.length === 1 ? '' : 's'} (${pending.map(b => 'Grade ' + esc(b.grade) + ' ' + esc(b.language)).join('; ')}). Chapters appear here once extracted from the official textbook.</p>`
+      : '';
+    if (!extracted.length) {
+      return `<div class="official-box"><h2 style="margin-top:6px">📖 Textbook chapters</h2><p class="sub">Textbook contents are being verified against the official publications for this subject. Nothing is shown until real textbook chapters are extracted.</p>${pendHtml}</div>`;
+    }
+    const bookHtml = extracted.map(book => {
+      const summary = C.textbookBookSummary(state, catId, book);
+      const leaves = C.textbookLeafItems(book);
+      const volHtml = (book.volumes || []).map((vol, vi) => {
+        const chapHtml = (vol.chapters || []).map((ch, ci) => {
+          const ck = vi + ':' + ci;
+          const cs = summary.byChapter[ck] || { completed: 0, total: 0 };
+          const cpct = cs.total ? Math.round(cs.completed / cs.total * 100) : 0;
+          const chapKey = book.key + '#' + vi + ':' + (ch.no || ('c' + ci));
+          const chTitle = ch.title ? ((ch.no ? ch.no + ' ' : '') + ch.title) : ('Chapter ' + (ch.no || (ci + 1))); // no invented titles: printed number only
+          const pageBit = ch.page ? ` <span class="micro">pp. ${esc(ch.page)}${ch.pageEnd ? '–' + esc(ch.pageEnd) : ''}</span>` : '';
+          if (!(ch.topics || []).length) {
+            const chapLeaf = leaves.find(lf => lf.volIdx === vi && lf.chapIdx === ci);
+            const leafKey = chapLeaf ? chapLeaf.key : chapKey;
+            const st = C.textbookItemStatus(state, catId, leafKey);
+            return `<div class="item topic-row"><input type="checkbox" class="check" data-change-textbook="${esc(catId)}|${esc(leafKey)}" ${st === 'completed' ? 'checked' : ''} aria-label="Mark chapter completed: ${esc(ch.title)}" /><div class="grow"><b>${esc(chTitle)}</b>${pageBit}</div>${tbTriBtnHtml(catId, leafKey, st, ch.title)}</div>`;
+          }
+          const topicHtml = (ch.topics || []).map((tp, ti) => {
+            const tLeaf = leaves.find(lf => lf.volIdx === vi && lf.chapIdx === ci && lf.topic === tp);
+            const tKey = tLeaf ? tLeaf.topicKey : chapKey + '/' + (tp.no || ('t' + ti));
+            const tStatus = textbookDisplayStatus(catId, tKey, leaves);
+            const tPage = tp.page ? ` <span class="micro">p. ${esc(tp.page)}</span>` : '';
+            const subHtml = (tp.subtopics || []).map((s2, si) => {
+              const sLeaf = leaves.find(lf => lf.volIdx === vi && lf.chapIdx === ci && lf.sub === s2);
+              const sKey = sLeaf ? sLeaf.key : tKey + '/' + (s2.no || ('s' + si));
+              const sSt = C.textbookItemStatus(state, catId, sKey);
+              return `<div class="item topic-row sub-row"><input type="checkbox" class="check" data-change-textbook="${esc(catId)}|${esc(sKey)}" ${sSt === 'completed' ? 'checked' : ''} aria-label="Mark subtopic completed: ${esc(s2.title)}" /><div class="grow"><b>${esc(s2.title)}</b></div>${tbTriBtnHtml(catId, sKey, sSt, s2.title)}</div>`;
+            }).join('');
+            return `<details class="chap sub-chap"><summary><input type="checkbox" class="check" data-change-textbook="${esc(catId)}|${esc(tKey)}" ${tStatus === 'completed' ? 'checked' : ''} aria-label="Mark topic completed: ${esc(tp.title)}" /><span class="grow"><b>${esc(tp.title)}</b>${tPage}</span>${tbTriBtnHtml(catId, tKey, tStatus, tp.title)}</summary>${subHtml || '<p class="sub" style="padding:8px 12px">This topic is tracked as a whole above.</p>'}</details>`;
+          }).join('');
+          return `<details class="chap" ${ci === 0 ? 'open' : ''}><summary><b>${esc(chTitle)}</b>${pageBit} <span class="chip">${cs.completed}/${cs.total} • ${cpct}%</span></summary>${topicHtml}</details>`;
+        }).join('');
+        const volBit = (book.volumes || []).length > 1 ? `<p class="micro" style="margin:10px 0 4px"><b>Volume ${vi + 1}</b> — ${esc(vol.file || '')}</p>` : '';
+        return volBit + chapHtml;
+      }).join('');
+      return `<div style="margin-top:14px">
+        <h3 style="margin:0 0 4px">${esc(book.title || 'Textbook')} <span class="chip low">Grade ${esc(book.grade)} • ${esc(book.language)} • ${summary.pct}%</span></h3>
+        <p class="micro" style="margin:0 0 8px">${summary.completed}/${summary.total} items completed • ${summary.inProgress} in progress • ${summary.remaining} remaining${book.sourceUrl ? ` • <a href="${esc(book.sourceUrl)}" target="_blank" rel="noopener">Official source</a>` : ''}</p>
+        <div class="progress" style="margin:0 0 8px"><span style="width:${summary.pct}%"></span></div>
+        ${volHtml}
+      </div>`;
+    }).join('');
+    const agg = C.textbookProgressSummary(state, catId, books);
+    return `<div class="official-box">
+      <h2 style="margin-top:6px">📖 Textbook chapters <span class="chip low">${agg.pct}%</span></h2>
+      <p class="sub">Chapters and topics exactly as printed in the official textbook contents. Tick them off as you study — progress is saved on this device and synced to your account. The official syllabus checklist above remains the separate syllabus record.</p>
+      ${bookHtml}${pendHtml}
+    </div>`;
+  }
   function hubDetailHtml() {
     if (!selectedHubSlug) return '';
     const cat = SB_Curriculum.byId[selectedHubSlug];
@@ -1005,6 +1092,7 @@
             ? ` · ${done}/${topics.length} personal topics`
             : ` · No topics tracked yet`}</p>
       ${officialHtmlFor(cat.id)}
+      ${textbookHtmlFor(cat.id)}
       ${units.length ? units.map((u, ui) => {
         const ud = (u.topics || []).filter(x => C.topicStatus(x) === 'completed').length;
         return `<details class="chap" ${ui === 0 ? 'open' : ''}><summary><b>${esc(u.title)}</b> <span class="chip">${ud}/${(u.topics || []).length}</span></summary>
@@ -3122,6 +3210,35 @@
       save(); renderView();
       return;
     }
+    else if (act === 'textbook-cycle') {
+      const subjectKey = el.dataset.subject;
+      const itemKey = el.dataset.item || '';
+      const found = findTextbookLeaf(subjectKey, itemKey);
+      if (!found) return;
+      const leaves = C.textbookLeafItems(found.book);
+      const order = ['not-started', 'learning', 'completed'];
+      const cur = textbookDisplayStatus(subjectKey, itemKey, leaves);
+      const curIdx = order.indexOf(cur === 'needs-revision' ? 'learning' : cur);
+      const next = order[(curIdx + 1) % order.length];
+      const lf0 = leaves.find(lf => lf.key === itemKey || lf.topicKey === itemKey);
+      const meta = {
+        topicTitle: (lf0 && lf0.topic && lf0.topic.title) || (lf0 && lf0.sub && lf0.sub.title) || (lf0 && lf0.chapter.title) || '',
+        chapterTitle: lf0 ? lf0.chapter.title : '',
+        bookTitle: found.book.title || ''
+      };
+      C.setTextbookProgress(state, subjectKey, itemKey, next, meta);
+      const subs = leaves.filter(lf => lf.topicKey === itemKey && lf.sub);
+      if (subs.length) {
+        subs.forEach(lf => C.setTextbookProgress(state, subjectKey, lf.key, next, meta));
+      } else if (lf0 && lf0.sub && lf0.topicKey) {
+        const sibs = leaves.filter(lf => lf.topicKey === lf0.topicKey && lf.sub);
+        const sts = sibs.map(lf => C.textbookItemStatus(state, subjectKey, lf.key));
+        const derived = sts.every(s => s === 'completed') ? 'completed' : sts.every(s => s === 'not-started') ? 'not-started' : 'learning';
+        C.setTextbookProgress(state, subjectKey, lf0.topicKey, derived, meta);
+      }
+      save(); renderView();
+      return;
+    }
     else if (act === 'daily-hint') {
       const chH = C.peekDailyChallenge(state);
       const slotH = chH && chH.slots.find(s => s.subject === el.dataset.subject);
@@ -3344,6 +3461,26 @@
         if (parts.length === 2 && topic.subtopics && topic.subtopics.length) {
           topic.subtopics.forEach(s2 => C.setOfficialProgress(state, subjectKey, itemKey + '/' + s2.id, status, meta));
         }
+        save(); renderView();
+      }
+      return;
+    }
+    const tbEl = e.target.closest ? e.target.closest('[data-change-textbook]') : null;
+    if (tbEl) {
+      const [subjectKey, itemKey] = tbEl.dataset.changeTextbook.split('|');
+      const found = findTextbookLeaf(subjectKey, itemKey);
+      if (found) {
+        const leaves = C.textbookLeafItems(found.book);
+        const lf0 = leaves.find(lf => lf.key === itemKey || lf.topicKey === itemKey);
+        const meta = {
+          topicTitle: (lf0 && lf0.topic && lf0.topic.title) || (lf0 && lf0.sub && lf0.sub.title) || (lf0 && lf0.chapter.title) || '',
+          chapterTitle: lf0 ? lf0.chapter.title : '',
+          bookTitle: found.book.title || ''
+        };
+        const status = tbEl.checked ? 'completed' : 'not-started';
+        C.setTextbookProgress(state, subjectKey, itemKey, status, meta);
+        leaves.filter(lf => lf.topicKey === itemKey && lf.sub)
+          .forEach(lf => C.setTextbookProgress(state, subjectKey, lf.key, status, meta));
         save(); renderView();
       }
       return;

@@ -1,6 +1,6 @@
 # ArrowStudy — Syllabus Coverage (generated 2026-12-16)
 
-Verified syllabus documents hosted: **59**. Subjects with structured official topics in the universal engine: **22** (topics total 554). All other subjects use personal-topic mode with an honest “official syllabus pending” label.
+Verified syllabus documents hosted: **59**. Subjects with structured official topics in the universal engine: **24** (topics total 733). All other subjects use personal-topic mode with an honest “official syllabus pending” label.
 
 | Subject | Level | Docs | Official topics |
 |---|---|---|---|
@@ -59,8 +59,8 @@ Verified syllabus documents hosted: **59**. Subjects with structured official to
 | Electronic Writing and Shorthand (English) | OL | 0 | 0 |
 | Combined Mathematics | AL | 1 | 40 |
 | Physics | AL | 1 | 18 |
-| Chemistry | AL | 1 | 0 |
-| Biology | AL | 1 | 0 |
+| Chemistry | AL | 1 | 69 |
+| Biology | AL | 1 | 110 |
 | Agricultural Science | AL | 2 | 0 |
 | Higher Mathematics | AL | 0 | 0 |
 | Mathematics | AL | 2 | 9 |

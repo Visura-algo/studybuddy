@@ -1,43 +1,46 @@
-# ArrowStudy — Syllabus Extraction Audit (2026-12-16)
+# ArrowStudy — Syllabus Extraction Audit (2026-12-17)
 
-Pipeline: `scripts/extract-syllabus.py` (PyMuPDF) → `js/official-syllabus-imported.js`
-(merge-if-absent over reference/generated structures) + `data/syllabus-extraction-status.json`.
+Pipeline: `scripts/extract-syllabus.py` (PyMuPDF). For each hosted NIE syllabus PDF plus
+downloaded NIE documents in `scripts/.cache-docs/`, it extracts competency-level headings
+(`unit.topic` and flattened `unit.topic.subtopic` numbering) from the detailed syllabus
+section, assembles units/topics in document order, validates, and writes
+`js/official-syllabus-imported.js` (merge-if-absent) + `data/syllabus-extraction-status.json`.
 
-## Method
-For each PDF: extract page text in reading order; locate the detailed syllabus section
-(explicit “Proposed competencies…” heading, else first dense cluster of plausible
-competency-level headings); parse `unit.topic` headings (titles may wrap lines and may lack
-a space after the number, e.g. “4.8Details…”, “4.9” alone on a line — both handled); collect
-unit titles with detailed-section priority over front-matter/summary candidates; dehyphenate
-wrapped titles. Three-level documents (Biology/Chemistry `x.y.z` levels) use a flattening
-path preserving `y.z` numbering in titles.
+## Improvements made in this release
+- **Column-filtered fallback:** NIE detailed tables are multi-column
+  (Competency | Competency level | Contents). Plain reading-order extraction merges the
+  Contents column into blob topics. The extractor now retries with left-column filtering
+  (0.52 / 0.42 / 0.34 of page width) when validation reports blob topics or any issue, and
+  keeps whichever pass scores best (blob share, then issue count). This fixed Chemistry
+  (blob share 0.67 → validated, 14 units / 69 topics — matching the official 14-unit list)
+  and Biology (→ validated, 9 units / 110 topics via x.y.z flattening).
+- **Join cap:** topic-title continuation joining capped at 3 lines (competency titles wrap
+  ≤3 lines; unlimited joining absorbed Contents-column text).
+- **Unit headings:** `Unit 2 Title` without colon now recognised (Biology headings).
+- **Junk filters:** running headers (“School policies and programs”), front-matter titles,
+  and TOC page-range lines rejected as unit titles/topics.
+- **Multi-document merge:** when two grade documents exist for one subject, the richer
+  structure wins (previously units from two grades were interleaved out of order).
 
-## Validation (per document, all must pass to import)
-Sequential unit numbers, sequential topic numbers per unit, unit title present, sane titles
-(≥2 real words; no TOC number-list artefacts), no “blob” titles (long-title share/length
-guard against column bleed), ≥5 topics. Failures are excluded from import and recorded with
-reasons in `data/syllabus-extraction-status.json` — never silently imported.
+## Results (61 extraction jobs)
+- **Validated & imported: 9 subjects** — Accounting (16u/75t), Economics (12u/83t),
+  Business Studies (18u/115t), Russian A/L (10u/39t), Western Music A/L (8u/22t),
+  Dancing (Oriental) O/L (8u/22t from Grade 11 doc), Dancing (Bharata) O/L (5u/16t),
+  Biology A/L (9u/110t), Chemistry A/L (14u/69t).
+- **Already present (reference/generated structures retained):** Chinese A/L,
+  Communication & Media A/L (+ the 12 generated subjects whose re-extraction is not needed).
+- **Issues (documented per document in the status JSON):** 18 docs — mostly
+  unit-title-missing on subjects that already have generated structures (no user impact),
+  plus Agricultural Science (detailed-section start detected mid-document; topics 1.1–1.5
+  fragmented by table layout), German (unit gaps), Geography (teacher-guide layout with
+  page-number units), and the 32 downloaded Sinhala/Tamil NIE PDFs, whose text layers use
+  legacy non-Unicode fonts / Sinhala headings that the English-pattern extractor cannot
+  parse (`no-detailed-section`). These stay in personal-topic mode — nothing fabricated.
 
-## Results over 30 documents processed (27 hosted NIE PDFs + 3 downloaded)
-- **Imported (validated, new):** Accounting (16 units/75 topics), Economics (12/83),
-  Russian (A/L, 10/39), Music Western (8/22), Business Studies (18/115), Dancing Oriental
-  O/L (merged Grade 10+11 docs), Dancing Bharata O/L Grade 11 (5/16) — **7 subjects,
-  386 topics** in this batch (317 net-new after merge de-duplication with existing structures).
-- **Already present (extraction validated, existing structure kept):** Chinese, Communication
-  and Media Studies.
-- **Downloaded but not imported (layout prevents reliable headings):**
-  Biology A/L 2017 (topics found but column bleed produces blob titles; several unit titles
-  unparsed), Chemistry A/L 2017 (three-level numbering; blobs), Geography A/L Teacher Guide
-  (section numbering conflicts with topic pattern).
-- **Hosted but not imported:** 20 documents with unit-title gaps, non-sequential numbering,
-  blob titles, or no detectable detailed section under NIE template variants — each recorded
-  with its exact issue list in the status JSON.
-- Spot-validation: Accounting unit/topic counts reconcile with the PDF’s own Section-6 table
-  (e.g. Unit 1 = 3 levels, Unit 4 = 10 levels incl. “4.9” on its own line); sampled titles
-  read correctly. Economics Unit 4’s extracted title is imperfect (front-matter heading
-  leakage) — a known cosmetic defect in one unit title, topics unaffected.
-
-## Totals after this release
-Subjects with verified official structures: **22** (3 reference hand-verified + 12 previously
-generated + 7 newly imported). All other subjects remain in personal-topic mode with honest
-pending labelling — no topics were invented to fill gaps.
+## Validation performed
+Per-document: sequential topic numbering per unit, unit continuity, title presence,
+blob-topic detection (share >220 chars and max length). Browser spot-checks after import:
+Accounting (75 items, counts reconcile), Chemistry (69 items, checkbox + tri-state verified
+live locally). Extraction is automated from the official PDFs; titles preserve source
+wording/order, with known minor imperfections (some unit titles include trailing
+competency fragments) recorded here rather than silently cleaned up.
