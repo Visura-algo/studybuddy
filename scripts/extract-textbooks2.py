@@ -182,6 +182,76 @@ def toc_texts(doc):
     return texts
 
 
+def flat_parse(text):
+    """Flat contents layouts (many G9-11 books): `01 - TITLE .... 26` on one
+    line, or numbered title wrapped over lines with the page on its own line.
+    Each listed section becomes a chapter leaf (no topics are printed)."""
+    chapters, pending = [], None
+    skip = re.compile(r"^(foreword|preface|message|board of|panel of|acknowledg|"
+                      r"content|contents|curriculum committee|team of|publisher|"
+                      r"isbn|first print|second print|third print|all rights)", re.I)
+    def flush(page=None):
+        nonlocal pending
+        if pending and pending["title"] and not skip.match(pending["title"]):
+            chapters.append({"no": pending["no"], "title": pending["title"],
+                             "page": page or pending.get("page"), "pageEnd": None, "topics": []})
+        pending = None
+    lines = [ln.strip() for ln in text.splitlines()]
+    idx = 0
+    while idx < len(lines):
+        line = lines[idx]
+        idx += 1
+        if not line or set(line) <= set(".…•-–• "):
+            continue
+        # "01" / "- TITLE" / "26" three-line layout (workbook contents)
+        nxt = lines[idx] if idx < len(lines) else ""
+        if re.fullmatch(r"\d{1,2}", line) and re.match(r"^[-–—]\s*\S", nxt):
+            flush()
+            pending = {"no": line, "title": clean(nxt[1:].strip()), "page": None}
+            idx += 1
+            continue
+        mp = PAGE_RE.match(line)
+        if mp:
+            flush(mp.group(1))
+            continue
+        m = re.match(r"^(\d{1,2})\s*[-–.)]\s*(.+)$", line)
+        if m and not re.match(r"^\d+\.\d+", line):
+            flush()
+            rest = m.group(2).strip()
+            tail = re.search(r"^(.*?)\s+(\d{1,4})\s*$", rest)
+            if tail and len(tail.group(1)) >= 2 and not re.fullmatch(r"[\d\s.]+", tail.group(1)):
+                pending = {"no": m.group(1), "title": clean(tail.group(1)), "page": tail.group(2)}
+                flush()
+            else:
+                pending = {"no": m.group(1), "title": clean(rest), "page": None}
+            continue
+        if pending is not None and not skip.match(line):
+            pending["title"] = (pending["title"] + " " + line).strip() if pending["title"] else clean(line)
+    flush()
+    # de-duplicate identical (no,title) pairs keeping first occurrence
+    seen, out = set(), []
+    for c in chapters:
+        k = (c["no"], c["title"])
+        if k not in seen:
+            seen.add(k); out.append(c)
+    return out
+
+
+def flat_candidate_pages(doc):
+    pages = []
+    pat = re.compile(r"^\s*\d{1,2}\s*[-–.)]\s*\S")
+    keys = ("ontent", "අන්තර්ගත", "உள்ளடக்க", "பொருளடக்க")
+    for pi in range(min(25, doc.page_count)):
+        t = doc[pi].get_text("text")
+        if not any(k in t.lower() for k in keys):
+            continue
+        hits = sum(1 for ln in t.splitlines() if pat.match(ln.strip()))
+        bare = sum(1 for ln in t.splitlines() if re.fullmatch(r"\d{1,2}", ln.strip()))
+        if hits >= 3 or bare >= 4:
+            pages.append(t)
+    return pages
+
+
 def extract_part(path, language):
     try:
         doc = pymupdf.open(path)
@@ -199,11 +269,31 @@ def extract_part(path, language):
                 all(script_ok(t["title"], language) for t in c["topics"][:2])]
         if len(good) < len(chapters) * 0.5:
             chapters, status = [], "source-unavailable-legacy-font"
+    if not chapters:
+        cand = flat_parse("\n".join(flat_candidate_pages(doc)))
+        cand = [c for c in cand if c["title"]]
+        # Writers-panel/body pages can mimic flat lists: if most entries carry
+        # a printed page, drop the page-less residue; if most lack pages, the
+        # page was not a contents page at all.
+        if cand:
+            with_page = [c for c in cand if c.get("page")]
+            if len(with_page) >= len(cand) * 0.7:
+                cand = with_page
+            elif len(with_page) < len(cand) * 0.3:
+                cand = []
+        if len(cand) >= 2 and sum(1 for c in cand if script_ok(c["title"], language)) >= len(cand) * 0.5:
+            chapters, status = cand, "toc-flat"
+        elif cand:
+            status = "source-unavailable-legacy-font"
     vols = doc.get_toc()
     if not chapters and vols:
-        oc = group_entries([{"depth": 1, "no": str(i + 1),
-                              "title": t.strip(), "page": str(p) if p else None, "pageEnd": None}
-                             for lvl, t, p in vols if lvl == 1 and t.strip()])
+        entries, n = [], 0
+        for lvl, t, p in vols:
+            if lvl == 1 and t.strip():
+                n += 1
+                entries.append({"depth": 1, "no": str(n), "title": t.strip(),
+                                "page": str(p) if p else None, "pageEnd": None})
+        oc = group_entries(entries)
         if oc and all(script_ok(c["title"], language) for c in oc):
             chapters, status = oc, "pdf-outline"
     return {"file": os.path.basename(path), "pages": doc.page_count, "status": status,
@@ -231,7 +321,12 @@ def main():
         for i in range(len(pdfs)):
             p = os.path.join(PDF_DIR, f"{bid}.pdf" if len(pdfs) == 1 else f"{bid}_{i}.pdf")
             if os.path.exists(p):
-                volumes.append(extract_part(p, lang))
+                try:
+                    volumes.append(extract_part(p, lang))
+                except Exception as ex:
+                    volumes.append({"file": os.path.basename(p), "pages": 0,
+                                    "status": "extraction-error", "chapters": [],
+                                    "error": str(ex)[:200]})
             else:
                 volumes.append({"file": os.path.basename(p), "pages": 0,
                                 "status": "not-downloaded", "chapters": []})

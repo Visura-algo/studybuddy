@@ -130,7 +130,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "health-pe__g10__ta__3c43a033",
@@ -142,13 +142,129 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/10/heaith%20G-10%20T/book.pdf",
     "bookId": "1476",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 10,
+     "topics": 6,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1476.pdf",
+      "pages": 256,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "B÷µõUQ¯©õÚ \\‰Pö©õßøÓU Pmiö¯Ê¨¦÷Áõ®",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "¤ÒøÍ¨£¸Á A¤Â¸zvø¯ AÔ¢x öPõÒ÷Áõ®",
+        "page": "15",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "\\›¯õÚ öPõsoø»PøÍ¨ ÷£oU öPõÒ÷Áõ®",
+        "page": "26",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "ÂøÍ¯õmkUPÎ¾® öÁÎPÍa ö\\¯Ø£õkPÎ¾® Dk£k÷Áõ®",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.1",
+          "title": "öÁõ¼÷£õÀ",
+          "page": "42",
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "Áø»¨£¢uõmh®",
+          "page": "59",
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "PõØ£¢uõmh®",
+          "page": "67",
+          "subtopics": []
+         },
+         {
+          "no": "4.4",
+          "title": "öÁÎUPÍU PÀÂ",
+          "page": "79",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "ö©´ÁÀ¾|º ÂøÍ¯õmkUPÒ",
+        "page": "86",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "ÂøÍ¯õmk Âv•øÓPÒ ©ØÖ® JÊUP® Gß£ÁØøÓ ©vzxa ö\\¯Ø£k÷Áõ®",
+        "page": "118",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "B÷µõUQ¯ ÁõÌUøPUSz ÷uøÁ¯õÚ ÷£õ\\ønø¯¨ ö£ØÖ öPõÒ÷Áõ®",
+        "page": "137",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "EhÀ B÷µõUQ¯zøu¨ ÷£oU öPõÒ÷Áõ®",
+        "page": "165",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "B÷µõUQ¯©õÚ ÁõÌUøPUPõP  EhØÓøPø©PøÍ¨ ÷£q÷Áõ®",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "9.1",
+          "title": "_Põuõµzxhß öuõhº¦øh¯ EhØÓøPø©",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "9.2",
+          "title": "EÍ, \\‰P B÷µõUQ¯®",
+          "page": "199",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "10",
+        "title": "AßÓõh ÁõÌÂÀ Gvº÷|õUS® \\ÁõÀPÐUS öÁØÔPµ©õP •P[öPõkzx ©QÌa]¯õÚ ÁõÌUøPø¯ ÷©ØöPõÒ÷Áõ®         209",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "health-pe__g11__en__b1699a2a",
@@ -166,7 +282,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "health-pe__g11__si__ed04dfd5",
@@ -184,7 +300,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "health-pe__g11__ta__f3687067",
@@ -202,7 +318,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "health-pe__g9__en__322814c0",
@@ -238,7 +354,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "health-pe__g9__ta__663d8449",
@@ -256,7 +372,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
    },
    {
     "key": "health-pe__g9__ta__614dc0e5",
@@ -274,7 +390,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "second-lang-tamil": [
@@ -294,7 +410,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "second-lang-tamil__g11__si__7a0eec5a",
@@ -312,7 +428,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "second-lang-tamil__g9__si__c5dbf885",
@@ -330,7 +446,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "mathematics": [
@@ -344,13 +460,187 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/maths%20g-10%20p-I%20s/maths%20g-10%20p-I%20E.pdf",
     "bookId": "1578",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 5,
+     "topics": 21,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1578.pdf",
+      "pages": 198,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "×",
+        "page": "22",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.1",
+          "title": "× 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.1",
+          "title": "2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "× 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": "× 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": "2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.4",
+          "title": "× 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.4",
+          "title": "2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.5",
+          "title": "× 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.5",
+          "title": "2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.6",
+          "title": "× 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.6",
+          "title": "2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.7",
+          "title": "× 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.7",
+          "title": "2",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.4",
+          "title": "1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.8",
+          "title": "4",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.2",
+          "title": "9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": "6",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "6",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.2",
+          "title": "5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.7",
+          "title": "6",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.2",
+          "title": "9 From the values in the right hand side column, the two values that are closest to 5 are 4.84 and 5.29. They are the squares of 2.2 and 2.3 respectively. According to the above table, the square roots of 4.84 and 5.29 are respectively 2.2 and 2.3. This can be written symbolically as and ' Now let us examine which value from 4.84 and 5.29 is closer to 5. The difference between 4.84 and 5 = 5 – 4.84 = 0.16 The difference between 5.29 and 5 = 5.29 – 5 = 0.29 Accordingly, the value that is closer to 5 is 4.84. Therefore, 2.2 can be taken as an approximate value for the square root of 5. The value that is obtained for the square root of a positive integer which is correct to the first decimal place is called the",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g10__en__9dd215a7",
@@ -461,7 +751,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "mathematics__g10__si__9e71995b",
@@ -479,7 +769,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g10__ta__d51d1641",
@@ -497,7 +787,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g10__ta__e298c3e6",
@@ -515,7 +805,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "mathematics__g11__en__a74e2d3b",
@@ -527,13 +817,136 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/maths%20g-11%20p-I%20E/maths%20g-11%20p-I%20E.pdf",
     "bookId": "1580",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 10,
+     "topics": 7,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1580.pdf",
+      "pages": 122,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "For each of the following rational numbers state whether it is a finite decimal or a recurring decimal. Express the fractions which are recurring decimals in decimal form and then write them in a concise form. a. 3",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "\" 4 and",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.13",
+          "title": "1313",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.1",
+          "title": "3",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "b",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "c",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.11",
+          "title": "333",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.11",
+          "title": "3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.28",
+          "title": "5714285714285714",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.28",
+          "title": "5714 Exercise 1.1",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "d",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "in the above example are finite decimals while the rest are recurring decimals. The above discussion leads to the following statement. Every rational number can be written as a finite decimal or a recurring decimal. Let us now learn a marvelous result regarding rational numbers. Suppose the rational number  a b has a finite decimal representation. Let us assume that a and b have no common factors.  Then the denominator (that is, b) has only powers of",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "e",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "12.44",
+          "title": "44",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "18",
+        "title": "k",
+        "page": "128",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "21",
+        "title": "f",
+        "page": "32",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g11__en__87a03149",
@@ -545,13 +958,63 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/maths%20g-11%20p-II%20E/maths%20g-11%20p-II%20E.pdf",
     "bookId": "1583",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 6,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1583.pdf",
+      "pages": 154,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "500 2014.01.01 balance",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "025 2016.01.01 balance",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "000 _ 2013.12.31 interest _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "27",
+        "title": "500 _ 2014.12.31 interest _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "30",
+        "title": "250 _ 2015.12.31 interest _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "33",
+        "title": "275 _ According to the above statement the depositor has earned Rs 2 500 as interest in the year 2013. It is clear that the interest earned is 10% of the principal deposit. The sum of the money deposited in 2013 and the interest earned in the year 2013 that amounts to 27 500 is considered as the total in the account on 2014.01.01. Furthermore, the interest earned in the year 2014 is 2750 and it is 10% of the total Rs 27500. It is apparent that the interest earned at the end of the year is added to the account balance and the interest for the next year is calculate on the new balance. In this manner, when the interest is calculated every year, not only the principal but the previously earned interest also earns interest. The addition of interest to the principal is called compounding and the interest calculation on the compounded amount is called the compound interest method. The compound interest method can be used when calculating interest on a loan as well as on a deposit. Example 1 If a person takes a loan of Rs 10 000 at a compound interest rate of   10% per  year, calculate the total amount required to repay the entire loan in two years. Loan amount \t = Rs 10 000 Compound interest rate \t= 10% Interest for the first year\t = Rs 10 000    10",
+        "page": "100",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g11__en__868abdda",
@@ -569,7 +1032,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g11__si__7f2c771a",
@@ -587,7 +1050,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "mathematics__g11__si__ca089978",
@@ -599,13 +1062,63 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Sinhala/11/maths%20G-11%20P-II%20S/maths%20P-II%20G-11%20S.pdf",
     "bookId": "1197",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 6,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1197.pdf",
+      "pages": 152,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "500 2014.01.01 fYaIh",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "025 2016.01.01 fYaIh",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "000 _ 2013.12.31 fmd,sh _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "27",
+        "title": "500 _ 2014.12.31 fmd,sh _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "30",
+        "title": "250 _ 2015.12.31 fmd,sh _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "33",
+        "title": "275 _ by; jd¾;dj wkqj uqo,a ;ekam;alreg 2013 j¾Ih i`oyd remsh,a 2 500l fmd,S uqo,la ,eî we;' tu fmd,S uqo, remsh,a 25 000la jQ ;ekam;= uqo,ska 10%la nj meyeÈ,s h' tu jd¾;djg wkqj 2014.01.01 Èkg .sKqfï ;ekam;a j we;s uq¿ uqo, f,i i,ld we;af;a uq,ska ;ekam;a l< uqo, yd 2013 j¾Ihg ,enqKq fmd,S uqof,a tl;=j jQ remsh,a 27 500ls' ;j o\" 2014 j¾Ih i`oyd ,eî we;s fmd,sh remsh,a 2 750la jk w;r\" th remsh,a 27 500la jQ uq¿ uqo,ska 10%la nj meyeÈ,s h' fï wdldrhg iEu j¾Ihla wjidkfha u ,efnk fmd,sh\" fmd,sh .Kkh flfrk uqo,g tl;= lr ,efnk w.h uq¿ uqo, f,i i,ld\" B<`. j¾Ih i`oyd fmd,sh .Kkh lr we;s nj fmfka' fï wdldrhg iEu jirl § u fmd,sh .Kkh lsÍfï § uq,a uqo,g muKla fkd j jd¾Isl j tl;= ù we;s fmd,shg o fmd,shla ,nd § we;' tu ksid fuu l%uhg fmd,sh .Kkh lsÍfï l%uh je,a fmd,S l%uh f,i ye`Èkafõ' ;ekam;a uqo,a i`oyd fmd,sh .Kkh lsÍfï § fuka u Kh uqo,la ,nd .ekSfï § o\" Kh uqo, i`oyd fmd,sh .Kkh lsÍu je,a fmd,S l%uhg isÿ lrkq ,efí' ksoiqk 1 10%l jd¾Isl je,a fmd,S wkqmd;slhla hgf;a remsh,a 10 000la Khg .;a mqoa.,hl=g wjqreÿ 2la wjidkfha § Kfhka ksoyia ùu i`oyd f.úh hq;= uq¿ uqo, fidhkak' Khg .;a uqo, = re 10 000 jd¾Isl je,a fmd,S wkqmd;slh = 10% m<uq wjqreoao i`oyd fmd,sh\t = re 10 000    10",
+        "page": "100",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g11__si__f91c281b",
@@ -623,7 +1136,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g11__ta__06d87237",
@@ -635,13 +1148,108 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/11/maths%20g-11%20p-I%20T/maths%20G-11%20P-I%20T.pdf",
     "bookId": "1596",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 6,
+     "topics": 7,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1596.pdf",
+      "pages": 123,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "Cß u\\© ÁøPUSÔ¨¤À Gs SÔ  C»UP® 0 BÚx Cµshõ® u\\© uõÚzv¼¸¢x «ÐQßÓx. 4 Cß u\\© ÁøPUSÔ¨¤À Gs SÔ C»UP® 0 öuõhUPzv¼¸¢x «ÐQßÓx. 211",
+        "page": "99",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.13",
+          "title": "1313",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.1",
+          "title": "3",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "BQ¯ Cµsk®& Cß Á¾UPÒ ©õzvµ® PõµoPÍõP EÒÍÚ. J¸ ©h[S u\\©©õQ¯ J¸ ÂQu•Ö® Gsoß  2, 5 BQ¯Ú uÂº¢u ÷ÁöÓõ¸ •ußø© Gs £Sv°À J¸ Põµo¯õP C¸zuÀ ÷Ásk®. ©h[S u\\©[PøÍ GÊx®÷£õx ¤ßÁ¸® SÔ±mk •øÓU÷PØ£ GÊu¨£k®. ©h[S  u\\©® _¸UQU PõmhÀ",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.11",
+          "title": "333",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.28",
+          "title": "5714285714285714",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.11",
+          "title": "3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.28",
+          "title": "5714",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "CÀ Gs SÔUS® C»UPz öuõSv 285714 öuõhUPzv¼¸¢x «ÐQßÓx. CÆÂ¯À¦, AuõÁx J¸ SÔzu Gs SÔUS® C»UPz öuõSv öuõhºa]¯õP «ÐuÀ JÆöÁõ¸ ÂQu•Ö® GsqUS® ö£õxÁõÚ C¯À£õS®. CÆÁõÖ «Ð® £Sv  0 GÛß  AzuøP¯ u\\©® •iÄÖ u\\©® (Finite decimal) GÚ¨£k®. A÷u ÷ÁøÍ AÆÁõÖ CµõÂmhõÀ AøÁ ©h[S (Recurring /«Ð®) u\\©®  GÚ¨£k®. CuØ÷PØ£ SÔzu EuõµnzvÀ   1",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "BQ¯Ú •iÄÖ u\\©[PÍõP C¸US® A÷u ÷ÁøÍ ©ØøÓ¯ GÀ»õ® ©h[S u\\©[PÍõS®. CuØ÷PØ£ |õ® ¤ßÁ¸©õÖ GkzxøµUP»õ®. JÆöÁõ¸ ÂQu•Ö® Gsøn²® •iÄÖ u\\©©õP AÀ»x ©h[S u\\©©õP GÊu»õ®. ÂQu•Ö® GsPÒ £ØÔ¯ Kº A§ºÁ ÷£øÓ¨£ØÔU PØ÷£õ®. J¸ SÔzu ÂQu•Ö® Gsoß u\\©zøu ÁøPSÔUS® •iÄÖ u\\©® £ØÔa ]¢v¨÷£õ®.  a b GßÝ® ÂQu•Ö® GsoÀ u\\© ÁøPUSÔ¨¦ •iÄÖ u\\©® GÚÄ®  a, b BQ¯ÁØÔÀ ö£õxU PõµoPÒ CÀø»ö¯ÚÄ® öPõÒ÷Áõ®. A¨÷£õx £Sv°À ^AuõÁx b °À& 2 AÀ»x 5 ^AÀ»x 2,",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "12.44",
+          "title": "44",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "13",
+        "title": "BÚx öuõhUPzv¼¸¢x «ÐQßÓx",
+        "page": "37",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g11__ta__44a3b46b",
@@ -653,13 +1261,84 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/11/mat%20g-11%20p-II%20T/maths%20g-11%20p-II%20T.pdf",
     "bookId": "1595",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 8,
+     "topics": 1,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1595.pdf",
+      "pages": 168,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "500 2014.01.01 «v",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "025 2016.01.01 «v",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "9.2",
+          "title": "Tmk Ámi PhÝUPõÚ AÀ»x øÁ¨¦¨ £nzxUPõÚ Ámi PoUP¨£k® ÷ÁöÓõ¸ •øÓ¯õPU Tmk Ámi •øÓø¯ AÔ•Pgö\\´¯»õ®. C®•øÓ°ß RÌ Ámi PoUP¨£k® Âuzøu Kº EuõµnzøuU öPõsk Bµõ´÷Áõ®.",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "10",
+        "title": "% Bsk Ámiø¯a ö\\¾zx® J¸ Á[Q°À 3 Bsk Põ»zvØS ¹ {ø»¯õÚ øÁ¨ø£¨ ÷£q® J¸Á¸US 3 BskPÎß CÖv°À Á[Q°ß ‰»® ÁÇ[P¨£mh PnUS AÔUøP R÷Ç Põn¨£kQßÓx. vPv ÂÁµ® øÁ¨¦a ö\\´u £n® ¹. Ámi (¹.) 2013.01.01 £n øÁ¨¦",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "000 _ 2013.12.31 Ámi _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "27",
+        "title": "500 _ 2014.12.31 Ámi _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "30",
+        "title": "250 _ 2015.12.31 Ámi _",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "33",
+        "title": "275 _ ÷©ØSÔzu AÔUøPU÷PØ£ £n øÁ¨£õÍ¸US 2013 B® BskUPõP ¹. 2 500 Ámi QøhzxÒÍx. AÆÁmi ¹. 25 000 BÚ øÁ¨¦¨ £nzvÀ 10% Gß£x öuÎÁõS®. AÆÁÔUøPU÷PØ£ 2014.01.01 B¢ vPv PnUQÀ øÁ¨¤À C¸¢u ö©õzu¨ £n©õP P¸u¨£kÁx •u¼À øÁ¨¦a ö\\´u £nzvÚx® 2013 B® BsiØPõPU Qøhzu Ámi°Úx® ö©õzu©õQ¯ ¹. 27 500 BS®. ÷©¾® 2014 B® BsiØPõPU QøhzxÒÍ Ámi ¹. 2 750 BP C¸US® A÷u ÷ÁøÍ Ax ¹. 27 500 BÚ ö©õzu¨ £nzvÀ 10% Gß£x öuÎÁõS®. CÆÁõÖ JÆ÷Áõº Bsiß CÖv°¾® QøhUS® Ámiø¯ ö©õzu¨ £nzxhß ÷\\ºzx¨ ö£Ó¨£k® ö£Ö©õÚzøu øÁ¨¦a ö\\´u £n©õPU P¸v Akzu BskUPõÚ Ámi PoUP¨£mkÒÍx öu›QßÓx. CÆÁõÖ JÆ÷Áõº Bsi¾® Ámiø¯U PoUøP°À öuõhUP¨ £nzvØS ©õzvµ©À» Bsk÷uõÖ® ö£Ó¨£mkÒÍ ÁmiUS® Ámi ÁÇ[P¨£mkÒÍx. BP÷Á C®•øÓ°À Ámiø¯U PoUS® •øÓ TmkÁmi•øÓ GÚ¨£k®. øÁ¨¦¨ £nzxUPõÚ Ámiø¯U Po¨£x ÷£õßÖ PhøÚ¨ ö£Ö®÷£õx® PhÝUPõÚ Ámiø¯U PozuÀ Tmk Ámi •øÓUS ÷©ØöPõÒÍ¨£kQßÓx.",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g11__ta__2ea9ee41",
@@ -677,7 +1356,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g9__en__75b5baff",
@@ -689,13 +1368,84 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/maths%20G-9%20P-I%20E/maths%20G-9%20P-%20IE.pdf",
     "bookId": "1370",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 9,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1370.pdf",
+      "pages": 144,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Number Patterns",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Binary Numbers",
+        "page": "16",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "Fractions",
+        "page": "27",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Percentages",
+        "page": "42",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "Algebraic Expressions",
+        "page": "60",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Factors of Algebraic Expressions",
+        "page": "69",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "Axioms",
+        "page": "81",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Angles related to straight lines and parallel lines",
+        "page": "94",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "Liquid Measurements",
+        "page": "117",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g9__en__4d1efa20",
@@ -707,13 +1457,63 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/maths%20G-9%20P-II%20S/maths%20G9%20P-II%20E.pdf",
     "bookId": "1412",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 3,
+     "topics": 3,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1412.pdf",
+      "pages": 164,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.3",
+          "title": "3 India Indian Rupee",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.2",
+          "title": "6 Saudi Arabia Saudi Riyal",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "40",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "40.3",
+          "title": "2 Singapore Singapore Dollar 107.30 ^From the internet on 2017-03-05& Now let us consider how to solve problems related to exchange rates using proportions. Example 1 On a day that the exchange rate is Rs 151 for an American dollar, how many Sri Lankan rupees will a person who converts 50 American dollars receive? Value of 1 American dollar  = Rs 151 Value of 50 American dollars = Rs 151 × 50 = Rs 7550 Therefore, the person will receive Rs 7550. Example 2 A person visiting England, converted Rs 74 000 into sterling pounds on a day when the exchange rate was Rs 185 for a sterling pound. How many sterling pounds did he receive? The value of 185 Sri Lankan rupees  = 1 sterling pound The value of 1 Sri Lankan rupee =  1 185 sterling pounds The value of 74 000 Sri Lankan rupees = 1 185 × 74 000 sterling pounds =  400 sterling pounds ^ It is easy to simplify this if we keep 1 185 as a fraction without converting it into a decimal number&. Therefore, the amount of sterling pounds he received is 400.",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g9__en__91620ad7",
@@ -725,13 +1525,77 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/maths%20G-9%20P-III%20E/maths%20G-9%20P-III%20E.pdf",
     "bookId": "1333",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 8,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1333.pdf",
+      "pages": 132,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "21",
+        "title": "Inequalities",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "22",
+        "title": "Sets",
+        "page": "10",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "23",
+        "title": "Area",
+        "page": "28",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "24",
+        "title": "Probability",
+        "page": "42",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "Angles of polygon",
+        "page": "51",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "26",
+        "title": "Algebraic fractions",
+        "page": "65",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "27",
+        "title": "Scale diagrams",
+        "page": "79",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "28",
+        "title": "Data representation and interpretation",
+        "page": "93",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g9__si__c4372a24",
@@ -749,7 +1613,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g9__si__7660de14",
@@ -767,7 +1631,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "mathematics__g9__si__171ed073",
@@ -785,7 +1649,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g9__ta__03c7c844",
@@ -803,7 +1667,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
    },
    {
     "key": "mathematics__g9__ta__1dc5ac1a",
@@ -821,7 +1685,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "mathematics__g9__ta__0cb33bff",
@@ -839,7 +1703,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "mathematics__g9__ta__12af0899",
@@ -857,7 +1721,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "mathematics__g9__ta__81e0ad5f",
@@ -875,7 +1739,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "geography": [
@@ -889,13 +1753,69 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/geo%20G-10%20E/geo%20G-10%20E.pdf",
     "bookId": "1346",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 5,
+     "topics": 2,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1346.pdf",
+      "pages": 169,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Name the four main sub-systems that the earth is composed of",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Explain the inter-relationship that exists among the sub-systems with examples.",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "Illustrate the structure of the lithosphere using a diagram and name its parts.",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Write three uses of the lithosphere Prepare a leaflet including the followings. ² Unfavourable effects caused to the environment through human activities. ² The steps that could be taken to minimize them. Activities Assignment Atmosphere The atmosphere is the thin blanket of air around the earth that consists of various gases. The atmosphere is held by the earth due to its gravitational pull. The most important layer of the atmosphere is the area that extends up to 120km from the surface of the earth. 50% of the total air content of the atmosphere is present in the region that extends up to 5-6km from the earth’s surface. (David Waugh-2000) The atmosphere is immensely important for the existence of living beings and plant life as it provides oxygen for respiration of living beings and the necessary carbon dioxide for the process of photosynthesis. Argon",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "20",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "20.9",
+          "title": "5 Argon (Ar)",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "20.95",
+          "title": "% Nitrogen",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "geography__g10__ta__64c532b1",
@@ -913,7 +1833,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "geography__g11__en__afd7e1e0",
@@ -925,13 +1845,91 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/geo%20G-11%20E/geography%20G-11%20E.pdf",
     "bookId": "1282",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 10,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1282.pdf",
+      "pages": 168,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Natural resources of the Earth",
+        "page": "01",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Natural resources of Sri Lanka",
+        "page": "20",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "The world population",
+        "page": "52",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "The population of Sri Lanka",
+        "page": "63",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "Development",
+        "page": "72",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Natural hazards in the world",
+        "page": "87",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "Natural hazards in Sri Lanka",
+        "page": "103",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Climatic changes",
+        "page": "116",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "1: 50 000 Topographical maps of Sri Lanka",
+        "page": "123",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "Using graphs to represent data",
+        "page": "152",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "geography__g11__ta__d8e23701",
@@ -949,7 +1947,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "geography__g9__en__ad5c300e",
@@ -967,7 +1965,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "geography__g9__ta__3ded1c0c",
@@ -985,7 +1983,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "geography__g9__ta__91c7c52d",
@@ -1003,7 +2001,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "saivanery": [
@@ -1023,7 +2021,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "saivanery__g11__ta__991200cf",
@@ -1041,7 +2039,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "saivanery__g9__ta__54030cac",
@@ -1059,7 +2057,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "saivanery__g9__ta__d57ff340",
@@ -1077,7 +2075,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "civic-education": [
@@ -1097,7 +2095,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g10__si__48b1dbcd",
@@ -1115,7 +2113,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g10__ta__77be7c37",
@@ -1133,7 +2131,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g11__en__634fc435",
@@ -1169,7 +2167,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g11__ta__e26ca7c2",
@@ -1187,7 +2185,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g9__en__36f19832",
@@ -1205,7 +2203,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g9__si__17b78b7c",
@@ -1223,7 +2221,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g9__ta__2a2f75b6",
@@ -1241,7 +2239,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "civic-education__g9__ta__b7ae8a4c",
@@ -1259,7 +2257,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
    },
    {
     "key": "civic-education__g9__ta__cc25d574",
@@ -1277,7 +2275,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
    }
   ],
   "ict": [
@@ -1297,7 +2295,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "ict__g10__si__45ccce4a",
@@ -1315,7 +2313,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "ict__g10__ta__c1747612",
@@ -1333,7 +2331,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "ict__g11__en__7d6211d4",
@@ -1369,7 +2367,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "ict__g11__ta__f6d3f74e",
@@ -1387,7 +2385,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "ict__g9__en__bb911952",
@@ -1417,13 +2415,88 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/ict%20G-9%20E%20WB/ICT%20G-9%20E%20WB.pdf",
     "bookId": "1331",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 4,
+     "topics": 6,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1331.pdf",
+      "pages": 67,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "In order to prepare specifications for a computer you wish to purchase, complete the given table on the next page using the relevant data from the following table. Device Type Speed Price Processor",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.8",
+          "title": "GHz 8000.00",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.6",
+          "title": "GHz 12000.00",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.4",
+          "title": "GHz 4000.00",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.4",
+          "title": "GHz 10000.00",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "GHz 14000.00 Hard disk HDD 500 GB 3000.00",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "3",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.2",
+          "title": "GHz 6000.00",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "GB 6000.00 Video Graphic Adapter (VGA) Onboard VGA No extra cost DIV No extra cost HDMI No extra cost Separate VGA 1000.00 DIV with VGA 1500.00 HDMI with VGA and DVI 2000.00 Sound card Onboard No extra cost Separate 800.00 Item Specifications Price Processor Capacity of main memory Hard disk capacity Size of monitor Video Graphic Adapter Sound card Warranty Total",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "ict__g9__si__0b903aeb",
@@ -1441,7 +2514,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "ict__g9__si__51925e6b",
@@ -1459,7 +2532,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "ict__g9__ta__ae88d8f3",
@@ -1477,7 +2550,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "ict__g9__ta__07837076",
@@ -1495,7 +2568,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    }
   ],
   "science": [
@@ -1509,13 +2582,489 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/science%20G-10%20P-I%20E/science%20G-10%20P-I%20E.pdf",
     "bookId": "1336",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 12,
+     "topics": 62,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1336.pdf",
+      "pages": 224,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Chemical basis of life",
+        "page": "01",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.1",
+          "title": "Cabohydrates",
+          "page": "02",
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "Proteins",
+          "page": "07",
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": "Lipids",
+          "page": "10",
+          "subtopics": []
+         },
+         {
+          "no": "1.4",
+          "title": "Nucleic acids",
+          "page": "11",
+          "subtopics": []
+         },
+         {
+          "no": "1.5",
+          "title": "Water",
+          "page": "14",
+          "subtopics": []
+         },
+         {
+          "no": "1.6",
+          "title": "Minerals",
+          "page": "15",
+          "subtopics": []
+         },
+         {
+          "no": "1.7",
+          "title": "Vitamins",
+          "page": "19",
+          "subtopics": []
+         },
+         {
+          "no": "1.5",
+          "title": "Brain, lungs, kidneys, liver, heart, thyroid gland, muscles, bones P",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.0",
+          "title": "Urine, bones K",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "Motion in a straight line",
+        "page": "23",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.1",
+          "title": "Distance and displacement",
+          "page": "23",
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "Speed",
+          "page": "27",
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": "Velocity",
+          "page": "29",
+          "subtopics": []
+         },
+         {
+          "no": "2.4",
+          "title": "Acceleration",
+          "page": "32",
+          "subtopics": []
+         },
+         {
+          "no": "2.5",
+          "title": "Displacement - Time graphs",
+          "page": "36",
+          "subtopics": []
+         },
+         {
+          "no": "2.6",
+          "title": "Velocity - Time graphs",
+          "page": "37",
+          "subtopics": []
+         },
+         {
+          "no": "2.7",
+          "title": "Gravitational acceleration",
+          "page": "43",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "3",
+        "title": "Structure of matter",
+        "page": "52",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.1",
+          "title": "The planetary model of the atom",
+          "page": "53",
+          "subtopics": []
+         },
+         {
+          "no": "3.2",
+          "title": "Electronic configuration",
+          "page": "55",
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Modern periodic table",
+          "page": "57",
+          "subtopics": []
+         },
+         {
+          "no": "3.4",
+          "title": "Isotopes",
+          "page": "61",
+          "subtopics": []
+         },
+         {
+          "no": "3.5",
+          "title": "Patterns seen in the periodic table",
+          "page": "62",
+          "subtopics": []
+         },
+         {
+          "no": "3.6",
+          "title": "Metals, non metals and metalloids",
+          "page": "65",
+          "subtopics": []
+         },
+         {
+          "no": "3.7",
+          "title": "Chemical formulae",
+          "page": "74",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "Newton’s laws of motion",
+        "page": "84",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.1",
+          "title": "Nature of force and its effects",
+          "page": "84",
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "Momentum",
+          "page": "93",
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "Mass and weight",
+          "page": "95",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "Friction",
+        "page": "98",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.1",
+          "title": "Nature of friction",
+          "page": "98",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Static, limiting and dynamic states of frictional forces",
+          "page": "99",
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "Factors affecting the limiting frictional force",
+          "page": "101",
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "Practical applications of friction",
+          "page": "105",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "6",
+        "title": "Structure and functions of the plant and animal cell",
+        "page": "110",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.1",
+          "title": "Basic unit of life",
+          "page": "110",
+          "subtopics": []
+         },
+         {
+          "no": "6.2",
+          "title": "Concept of the cell",
+          "page": "110",
+          "subtopics": []
+         },
+         {
+          "no": "6.3",
+          "title": "Structure of cells",
+          "page": "111",
+          "subtopics": []
+         },
+         {
+          "no": "6.4",
+          "title": "Cell organelles and structures present in a cell",
+          "page": "115",
+          "subtopics": []
+         },
+         {
+          "no": "6.5",
+          "title": "Cell growth and cell division",
+          "page": "118",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "Quantification of elements and compounds",
+        "page": "123",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.1",
+          "title": "Relative atomic mass (Ar)",
+          "page": "123",
+          "subtopics": []
+         },
+         {
+          "no": "7.2",
+          "title": "Relative molecular mass (Mr)",
+          "page": "126",
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "Avogadro constant",
+          "page": "129",
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "Mole",
+          "page": "130",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "8",
+        "title": "Characteristics of organisms",
+        "page": "139",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "8.1",
+          "title": "Cellular organization",
+          "page": "140",
+          "subtopics": []
+         },
+         {
+          "no": "8.2",
+          "title": "Nutrition",
+          "page": "143",
+          "subtopics": []
+         },
+         {
+          "no": "8.3",
+          "title": "Respiration",
+          "page": "145",
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": "Irritability and Co-ordination",
+          "page": "147",
+          "subtopics": []
+         },
+         {
+          "no": "8.5",
+          "title": "Excretion",
+          "page": "147",
+          "subtopics": []
+         },
+         {
+          "no": "8.6",
+          "title": "Movement",
+          "page": "148",
+          "subtopics": []
+         },
+         {
+          "no": "8.7",
+          "title": "Reproduction",
+          "page": "149",
+          "subtopics": []
+         },
+         {
+          "no": "8.8",
+          "title": "Growth  and Development",
+          "page": "149",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "9",
+        "title": "Resultant force",
+        "page": "156",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "9.1",
+          "title": "The resultant of several forces",
+          "page": "156",
+          "subtopics": []
+         },
+         {
+          "no": "9.2",
+          "title": "Resultant of two collinear forces",
+          "page": "157",
+          "subtopics": []
+         },
+         {
+          "no": "9.3",
+          "title": "Resultant of two parallel forces",
+          "page": "163",
+          "subtopics": []
+         },
+         {
+          "no": "9.4",
+          "title": "Resultant of two inclined forces",
+          "page": "165",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "10",
+        "title": "Chemical bonds",
+        "page": "168",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "10.1",
+          "title": "Ionic bonds",
+          "page": "169",
+          "subtopics": []
+         },
+         {
+          "no": "10.2",
+          "title": "Covalent bonds",
+          "page": "174",
+          "subtopics": []
+         },
+         {
+          "no": "10.3",
+          "title": "Polarity of bonds",
+          "page": "181",
+          "subtopics": []
+         },
+         {
+          "no": "10.4",
+          "title": "Intermolecular bonds",
+          "page": "182",
+          "subtopics": []
+         },
+         {
+          "no": "10.5",
+          "title": "Properties of ionic and covalent compounds",
+          "page": "183",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "11",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "11.1",
+          "title": "Moment",
+          "page": "189",
+          "subtopics": []
+         },
+         {
+          "no": "11.2",
+          "title": "The couple of forces",
+          "page": "197",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "12",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "12.1",
+          "title": "Introduction to equilibrium of forces",
+          "page": "201",
+          "subtopics": []
+         },
+         {
+          "no": "12.2",
+          "title": "Equilibrium of a body under two forces",
+          "page": "202",
+          "subtopics": []
+         },
+         {
+          "no": "12.3",
+          "title": "Equilibrium of a body under three coplanar parallel forces",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "12.4",
+          "title": "Equilibrium of a body under three forces that are not parallel Access for knowledge with joy and leisure For free distribution",
+          "page": "2",
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g10__en__59617233",
@@ -1527,13 +3076,147 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/science%20G-10%20P-II%20E/science%20G-10%20P-II%20E.pdf",
     "bookId": "1253",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 3,
+     "topics": 17,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1253.pdf",
+      "pages": 202,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "18",
+        "title": "Work, energy and power",
+        "page": "125",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "18.1",
+          "title": "Work",
+          "page": "125",
+          "subtopics": []
+         },
+         {
+          "no": "18.2",
+          "title": "Energy",
+          "page": "127",
+          "subtopics": []
+         },
+         {
+          "no": "18.3",
+          "title": "Power",
+          "page": "136",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "19",
+        "title": "Current electricity",
+        "page": "140",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "19.1",
+          "title": "Static electricity and current electricity",
+          "page": "140",
+          "subtopics": []
+         },
+         {
+          "no": "19.2",
+          "title": "Electricity flowing through conductors",
+          "page": "143",
+          "subtopics": []
+         },
+         {
+          "no": "19.3",
+          "title": "Potential difference and the electromotive force",
+          "page": "146",
+          "subtopics": []
+         },
+         {
+          "no": "19.4",
+          "title": "Relationship between the current following through a conductor and potential difference accross the conductor",
+          "page": "149",
+          "subtopics": []
+         },
+         {
+          "no": "19.5",
+          "title": "Factors affecting the resistance of a conductor",
+          "page": "152",
+          "subtopics": []
+         },
+         {
+          "no": "19.6",
+          "title": "Resistors",
+          "page": "154",
+          "subtopics": []
+         },
+         {
+          "no": "19.7",
+          "title": "Combination of resistors",
+          "page": "161",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "20",
+        "title": "Inheritance",
+        "page": "169",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "20.1",
+          "title": "Diversity among organisms",
+          "page": "169",
+          "subtopics": []
+         },
+         {
+          "no": "20.2",
+          "title": "Mendel's experiments about inheritance",
+          "page": "174",
+          "subtopics": []
+         },
+         {
+          "no": "20.3",
+          "title": "Basic concepts of genetics",
+          "page": "179",
+          "subtopics": []
+         },
+         {
+          "no": "20.4",
+          "title": "Heredity of human",
+          "page": "182",
+          "subtopics": []
+         },
+         {
+          "no": "20.5",
+          "title": "Sex determination of human",
+          "page": "182",
+          "subtopics": []
+         },
+         {
+          "no": "20.6",
+          "title": "Human inherited disorders",
+          "page": "184",
+          "subtopics": []
+         },
+         {
+          "no": "20.7",
+          "title": "Genetic engineering",
+          "page": "188",
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g10__si__4ccd660e",
@@ -1551,7 +3234,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g10__si__fca45844",
@@ -1569,7 +3252,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g10__si__54e225ec",
@@ -1587,7 +3270,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "science__g10__si__badce449",
@@ -1605,7 +3288,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g10__ta__f1eb21ce",
@@ -1623,7 +3306,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "science__g10__ta__a0af4d37",
@@ -1635,13 +3318,35 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/10/Science%20G-10%20P-I%20T/Chapter%2001%20Biology.pdf",
     "bookId": "687",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 2,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "687_10.pdf",
+      "pages": 12,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "N Y",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "N B",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g11__en__9a8e2291",
@@ -1653,13 +3358,228 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/science%20G-11%20P-I%20E/science%20G-11%20P-I%20E.pdf",
     "bookId": "1334",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 8,
+     "topics": 24,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1334.pdf",
+      "pages": 220,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Living tissues",
+        "page": "01",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.1",
+          "title": "Plant tissues",
+          "page": "01",
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "Animal tissues",
+          "page": "10",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "Photosynthesis",
+        "page": "20",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.1",
+          "title": "Factors that affect photosynthesis",
+          "page": "21",
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "Products of photosynthesis",
+          "page": "22",
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": "Importance of photosynthesis",
+          "page": "28",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "3",
+        "title": "Mixtures",
+        "page": "30",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.1",
+          "title": "Type of mixtures",
+          "page": "30",
+          "subtopics": []
+         },
+         {
+          "no": "3.2",
+          "title": "Composition of mixtures",
+          "page": "40",
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Separation of compounds in mixtures",
+          "page": "52",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "Waves and their applications",
+        "page": "72",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.1",
+          "title": "Mechanical Waves",
+          "page": "73",
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "Electromagnetic Waves",
+          "page": "80",
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "Sound",
+          "page": "87",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "Geometrical Optics",
+        "page": "105",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.1",
+          "title": "Reflection of light",
+          "page": "105",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Curved (Spherical) Mirrors",
+          "page": "108",
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "Refraction of Light",
+          "page": "119",
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "Lenses",
+          "page": "126",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "6",
+        "title": "Biological processes in human body",
+        "page": "143",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.1",
+          "title": "Process of food digestion",
+          "page": "143",
+          "subtopics": []
+         },
+         {
+          "no": "6.2",
+          "title": "Process of respiration",
+          "page": "150",
+          "subtopics": []
+         },
+         {
+          "no": "6.3",
+          "title": "Process of excretion",
+          "page": "157",
+          "subtopics": []
+         },
+         {
+          "no": "6.4",
+          "title": "Process of blood circulation",
+          "page": "163",
+          "subtopics": []
+         },
+         {
+          "no": "6.5",
+          "title": "Coordination and homeostasis in human",
+          "page": "172",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "Acids, bases and salts",
+        "page": "190",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.1",
+          "title": "Acids",
+          "page": "190",
+          "subtopics": []
+         },
+         {
+          "no": "7.2",
+          "title": "Bases",
+          "page": "193",
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "Salts",
+          "page": "197",
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "Neutralisation",
+          "page": "198",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "8",
+        "title": "Heat changes associated with chemical reactions",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g11__en__82aefa0d",
@@ -1927,7 +3847,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g11__si__bb5ff65d",
@@ -1945,7 +3865,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g11__si__f68c6587",
@@ -1963,7 +3883,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g11__si__6e592f04",
@@ -1981,7 +3901,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g11__ta__ca54fc87",
@@ -1993,13 +3913,289 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/11/science%20G-11%20P-I%20T/science%20G-11%20P-I%20T.pdf",
     "bookId": "1271",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 15,
+     "topics": 26,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1271.pdf",
+      "pages": 256,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "01",
+        "title": "î£õó Þ¬öòƒèÀ‹ Môƒ° Þ¬öòƒèÀ‹",
+        "page": "01",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "1",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.1",
+          "title": "jhtu ,ioak;",
+          "page": "01",
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "jhtu ,ioaq;fis tifg;gLj;jy;",
+          "page": "02",
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": "tpyq;fpioak;",
+          "page": "11",
+          "subtopics": []
+         },
+         {
+          "no": "1.4",
+          "title": "tpyq;fpioaq;fis tifg;gLj;jy;",
+          "page": "11",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "02",
+        "title": "åOˆªî£°Š¹",
+        "page": "23",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.1",
+          "title": "xspj;njhFg;gpd; kPJ nry;thf;Fr; nrYj;Jk; fhuzpfs;",
+          "page": "24",
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "xspj;njhFg;gpd; tpisTfs;",
+          "page": "25",
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": "xspj;njhFg;gpw;Fj; Njitahd fhuzpfisg; guPl;rpj;jy;",
+          "page": "27",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "03",
+        "title": "èô¬õ",
+        "page": "34",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.1",
+          "title": "fyitfspd; tiffs;",
+          "page": "34",
+          "subtopics": []
+         },
+         {
+          "no": "3.2",
+          "title": "fyitnahd;wpd; mikg;G",
+          "page": "46",
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "fyitnahd;wpd; $Wfisg; gpupj;jy;",
+          "page": "58",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "04",
+        "title": "Ü¬ôèÀ‹ ÜõŸP¡ ðò¡ð£´èÀ‹",
+        "page": "81",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.1",
+          "title": "nghwpKiw miyfs;",
+          "page": "82",
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "kpd;fhe;j miyfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "xyp",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "05",
+        "title": "«èˆFó èEî åOJò™",
+        "page": "118",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.1",
+          "title": "xspj;njwpg;G",
+          "page": "118",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "tisthbfs; (Nfhsthbfs;)",
+          "page": "121",
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "xsp KwpT",
+          "page": "133",
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "tpy;iyfs;",
+          "page": "141",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "06",
+        "title": "ñQî àìŸ ªêò¡º¬øèœ",
+        "page": "160",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.1",
+          "title": "kdpjdpd; czTr; rkpghl;Lr; nrad;Kiw",
+          "page": "160",
+          "subtopics": []
+         },
+         {
+          "no": "6.2",
+          "title": "kdpjdpd; Rthrr; nrad;Kiw",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.3",
+          "title": "kdpjdpd; foptfw;Wk; njhFjp",
+          "page": "179",
+          "subtopics": []
+         },
+         {
+          "no": "6.4",
+          "title": "kdpjdpd; FUjp Rw;Nwhl;lj; njhFjp",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.5",
+          "title": "kdpjdpd; ,iaghf;fKk; Xu;rPu;j;jpl epiyAk;",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "07",
+        "title": "ÜIô‹, Íô‹, àŠ¹",
+        "page": "221",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.1",
+          "title": "mkpyk;",
+          "page": "221",
+          "subtopics": []
+         },
+         {
+          "no": "7.2",
+          "title": "%yk;",
+          "page": "225",
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "cg;G",
+          "page": "229",
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "eLepiyahf;fk;",
+          "page": "230",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "08",
+        "title": "Þóê£òù î£‚èƒèO¡ ªõŠð M¬÷¾",
+        "page": "235",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g11__ta__b994e990",
@@ -2017,7 +4213,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g9__en__78cd731c",
@@ -2029,13 +4225,140 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/science%20G-9%20P-I%20E/science%20G-9%20P-I%20E.pdf",
     "bookId": "1414",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 9,
+     "topics": 8,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1414.pdf",
+      "pages": 122,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Applications of Micro-organisms",
+        "page": "01",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.3",
+          "title": "Micro-organisms Environments and substrates of micro-organisms Effects of micro-organisms",
+          "page": "01",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "Eye and Ear",
+        "page": "16",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.5",
+          "title": "Structure and function of the human eye Defects of vision Eye diseases Structure and function of the human ear Defects of ear",
+          "page": "16",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "3",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.3",
+          "title": "Elements Compounds Mixtures",
+          "page": "39",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "Basic Concepts Associated with Force",
+        "page": "52",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.4",
+          "title": "Force Magnitude of force Direction of force and point of application Graphical representation of force",
+          "page": "52",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "Pressure Exerted by Solid",
+        "page": "60",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.4",
+          "title": "Pressure Factors affecting the pressure Units of pressure Changing the factors affecting pressure as needed",
+          "page": "60",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "6",
+        "title": "The Human Circulatory System",
+        "page": "72",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.4",
+          "title": "Structure of the human heart Arteries, veins and capillaries Components of blood and their functions Blood transfusion",
+          "page": "72",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "Plant Growth Substances",
+        "page": "83",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Support and Movements of Organisms",
+        "page": "89",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "8.3",
+          "title": "Support and movements of animals Bones, muscles and joints Support and movements of plants",
+          "page": "89",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "9",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "9.4",
+          "title": "Origin of the Earth Origin of life on the Earth Evolution Importance of evolution in bio-diversity",
+          "page": "98",
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g9__en__a243ed1e",
@@ -2047,13 +4370,147 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/science%20G-9%20P-II%20E/Science%20Part%20II%20English%20G-9.pdf",
     "bookId": "1335",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 10,
+     "topics": 8,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1335.pdf",
+      "pages": 180,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "10",
+        "title": "Electrolysis",
+        "page": "01",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "10.3",
+          "title": "Electrolysis Changes caused in a solution by an electric current Electroplating",
+          "page": "01",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "11",
+        "title": "Density",
+        "page": "10",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "Bio-diversity",
+        "page": "19",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "13",
+        "title": "Artificial Environment and Green Concept",
+        "page": "42",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "13.3",
+          "title": "Artificial environment and green concept Agricultural process Industrial process",
+          "page": "42",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "14",
+        "title": "Reflection and Refraction of Waves",
+        "page": "58",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "14.3",
+          "title": "Reflection of light Sound Refraction of light",
+          "page": "58",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "15",
+        "title": "Simple Machines",
+        "page": "84",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "15.4",
+          "title": "Lever Inclined plane Wheel and axle Pulleys",
+          "page": "86",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "16",
+        "title": "Nanotechnology and its Applications",
+        "page": "103",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "16.4",
+          "title": "Nanometer Nanotechnology Applications of nanotechnology Future condition that may arise because of nanotechnology",
+          "page": "104",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "17",
+        "title": "Lightning Accidents",
+        "page": "119",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "17.2",
+          "title": "How lightning occurs Prevention of lightning accidents",
+          "page": "120",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "18",
+        "title": "Natural Disasters",
+        "page": "129",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "18.5",
+          "title": "Cyclones Earthquakes Tsunami Wild fires The relationship between increase in global warming and natural disasters",
+          "page": "129",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "19",
+        "title": "Sustainable Use of Natural Resources",
+        "page": "152",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "19.3",
+          "title": "Water Minerals and rocks Trees",
+          "page": "153",
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g9__si__84967959",
@@ -2071,7 +4528,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g9__si__23500723",
@@ -2089,7 +4546,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g9__si__15651ab2",
@@ -2107,7 +4564,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g9__ta__07d32f17",
@@ -2125,7 +4582,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "science__g9__ta__b0d2a7a4",
@@ -2143,7 +4600,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "science__g9__ta__47212a90",
@@ -2155,13 +4612,222 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/9/science%20G-9%20PII%20T/cha%204.pdf",
     "bookId": "514",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
-     "subtopics": 0
+     "chapters": 2,
+     "topics": 20,
+     "subtopics": 16
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "514_0.pdf",
+      "pages": 78,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "4",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.1",
+          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.1",
+          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.1",
+          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.1",
+          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.1",
+          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs; ,ytr tpepNahfj;jpw;fhf",
+          "page": "6",
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "mZf;fspd; elj;ij",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "mZf;fspd; elj;ij",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "mZf;fspd; elj;ij",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "mZf;fspd; elj;ij",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "mZf;fspd; elj;ij",
+          "page": null,
+          "subtopics": [
+           {
+            "no": "4.2.1",
+            "title": "jpzpTf; fhg;G tpjp"
+           },
+           {
+            "no": "4.2.1",
+            "title": "jpzpTf; fhg;G tpjp"
+           },
+           {
+            "no": "4.2.1",
+            "title": "jpzpTf; fhg;G tpjp"
+           },
+           {
+            "no": "4.2.1",
+            "title": "jpzpTf; fhg;G tpjp"
+           },
+           {
+            "no": "4.2.1",
+            "title": "jpzpTf; fhg;G tpjp ,urhadj; jhf;fq;fspd;NghJ mtw;wpy; gq;Fnfhs;Sk; gjhu;j;jq;fspd; nkhj;jj; jpzptpy; vt;thwhd khw;wq;fs; Vw;gLfpd;wd vd;gijg; gw;wp ePq;fs; rpe;jpj;Jg; ghu;j;jJz;lh? ,it gw;wpa mDgtq;fisg; ngw;Wf;nfhs;sg; gpd;tUk; nraw;ghLfspy; <LgLNthk;. nraw;ghL 4.2.1 nraw;ghL 4.2.1 nraw;ghL 4.2.1 nraw;ghL 4.2.1 nraw;ghL 4.2.1 xNu jpzpitf; nfhz;l nky;ypa ,Uk;G ehu; cUz;ilfs; ,uz;ilg; glj;jpy; fhl;bathW rPuhd Nfhy; xd;wpy; fl;bj; njhq;f tpLq;fs;. Nfhiyf; fpilahfr; rkepiyg; gLj;jp xU ,Uk;G ehu; cUz;ilia Neubahfr; Rthiyapy; gpbj;J ntg;gNkw;Wq;fs;. • cq;fs; mtjhdpg;ig mwpf;ifg;gLj;Jq;fs;. ,q;F ,Uk;G ehu; cUz;il nre;epwr; RthiyAld; vupAk;. mNj Ntis> Nfhy; rkepiyia ,oe;J gbg;gbahf vupAk; cUz;ilapd; gf;fk; fPo;Nehf;fpr; nry;tij mtjhdpf;fyhk;. ,q;F ,Uk;G ehu; cUz;il vupAk;NghJ mjd; jpzpT (tpisnghUspd; jpzpT) mjpfhpj;Js;sJ. nraw;ghL 4.2.2 nraw;ghL 4.2.2 nraw;ghL 4.2.2 nraw;ghL 4.2.2 nraw;ghL 4.2.2 jPf;Fr;rpfs; rpytw;iw mtw;wpd; jiyg; gFjpfs; fPo;Nehf;fpapUf;FkhW nfhjpFohapDs; ,l;L> nfhjpFohapd; jpzpit mse;Jnfhs;Sq;fs;. gpd; nfhjpFohiar; Rthiyapy; gpbj;Jj; jPf;Fr;rpapd; jiyg; gFjp vhpAk;tiu ntg;gNkw;Wq;fs;. nfhjpFoha; Fsph;r;rpaile;j gpd;> kWgbAk; nfhjpFohapd; jpzpit mse;Jnfhs;Sq;fs;. nfhjpFohapd; Muk;gj; jpzpTf;Fk; ,Wjpj; jpzpTf;Fk; ,ilapy; fhzg;gLk; NtWghl;ilf; fzpj;Jf;nfhs;Sq;fs;. ,q;F ntg;gNkw;W Kd; fhzg;gl;l jpzptpYk; ghu;f;f ntg;gNkw;wpa gpd; jpzpT Fiwtile;J ,Ug;gij mtjhdpf;fyhk;.,q;F ,U nraw;ghLfspYk; gjhu;j;jq;fs; jpwe;j #oypy; (jpwe;j njhFjp) jhf;fkile;Js;sd. ,q;F jhf;fj;jpd; gpd; nraw;ghL 4.2.1 ,y; jpzpT mjpfupj;jikf;Fk; nraw;ghL 4.2.2 ,y; jpzpT Fiwe;jikf;Fk; fhuzk; vd;d? nraw;ghL 4.2.1 ,y; epfo;e;j ,urhadj; jhf;fj;jpd;NghJ #oypYs;s ,ytr tpepNahfj;jpw;fhf"
+           }
+          ]
+         },
+         {
+          "no": "4.3",
+          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs; ,ytr tpepNahfj;jpw;fhf",
+          "page": "22",
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
+          "page": null,
+          "subtopics": [
+           {
+            "no": "4.5.1",
+            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
+           },
+           {
+            "no": "4.5.1",
+            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
+           },
+           {
+            "no": "4.5.1",
+            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
+           },
+           {
+            "no": "4.5.1",
+            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
+           },
+           {
+            "no": "4.5.1",
+            "title": "fyg;GNyhfq;fs; vd;why; vd;d? %yfq;fis cNyhfq;fs;> my;YNyhfq;fs; vd ,Utifg;gLj;jyhk;. vkJ md;whlj; NjitfSf;fhf mit gy topfspy; gad;gLj;jg;gLfpd;wd. %yfq;fs; J}a gjhu;j;jq;fs; MFk;. %yfk; xj;j tifahd mZf;fshy; Mf;fg;gl;Ls;sJ. nghJthfg; gad;gLk; %yfq;fshd  ,Uk;G (mad;)> nrk;G (nfhg;gu;) Mfpad J}a cNyhfq;fshfg; gad;gLk; re;ju;g;gq;fs; tiuaWf;fg;gl;ldthFk;. ,Uk;G cUf;fhfTk; nrk;G gpj;jisahfTk; khw;wg;gl;Lg; gad;gLj;jg;gLfpd;wd. gy;NtWgl;l epu;khzq;fs;> cgfuzq;fs;> fUtpfs; vd;gtw;wpd; Mf;fj;jpw;Fg; gad;gLk; cUf;F> gpj;jis kw;Wk; ntz;fyk; Nghd;wd fyg;GNyhfq;fshFk;. Mguzf; ifj;njhopypy; gad;gLk;"
+           },
+           {
+            "no": "4.5.3",
+            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
+           },
+           {
+            "no": "4.5.3",
+            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
+           },
+           {
+            "no": "4.5.3",
+            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
+           },
+           {
+            "no": "4.5.3",
+            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
+           },
+           {
+            "no": "4.5.3",
+            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs; ,Uk;G mlq;fpa fyg;GNyhfq;fs; gy fhzg;gLfpd;wd. ehk; gad;gLj;Jk; ,f;fyg;GNyhfq;fspy; kpfTk; Kf;fpakhdJk; ngUksT gad;gLj;jg;gLtJk; cUf;F MFk;. epu;khzg; gzpfSf;Fk; gy;NtW ,ae;jpuq;fs;> cgfuzq;fs;> MAjq;fs;> tPl;by; gad;gLk; nghUs;fs; vd;gtw;iwr; nra;tjw;Fk; cUf;F gad;gLj;jg;gLfpd;wJ. ,Uk;Gld; ntt;NtW msTfspy; fhgidr; Nru;g;gjd; %yk; gytifahd cUf;F tiffs; jahupf;fg;gLfpd;wd. fhgd; fye;j rpy cUf;Ffisg; gw;wpg; ghu;g;Nghk;. nky;YUf;F nky;YUf;F nky;YUf;F nky;YUf;F nky;YUf;F  (Mild steel) :-  nky;YUf;F> ,Uk;Gld; kpff; Fiwe;j msT fhgd; fye;J ngwg;gl;ljhFk;. ,J cWjpahdJ@ thl;lj;jf;fJ@ ghyq;fs;> cau;e;j NfhGuq;fs;> fl;llq;fs;> thfdj;jpd; ntspg;Gwr; rl;lfk; Nghd;wtw;iw cUthf;fg; gad;gLk;. ty;YUf;F ty;YUf;F ty;YUf;F ty;YUf;F ty;YUf;F (Hard steel) :- ty;YUf;F> ,Uk;Gld; nky;YUf;iftplf; $ba msT fhgd; fye;J ngwg;gl;ljhFk;. ,J typikahdJ (cWjpahdJ)@ Nja;khdk; FiwthdJ@ thl;lj;jFkpay;G> ePl;lj;jFkpay;G vd;gd FiwthdJ@ ntl;Lths;> csp> rPTsp Nghd;w MAjq;fs; nra;ag; gad;gLk;. thu;g;gpUk;G thu;g;gpUk;G thu;g;gpUk;G thu;g;gpUk;G thu;g;gpUk;G (Cast iron) :- thu;g;gpUk;G ,Uk;Gld; mjpf msT fhgd; fyf;fg;gl;Lg; ngwg;gl;ljhFk;. ,J kpfTk; cWjpahdJ@ thl;lj;jFkpay;G kpff; FiwthdJ. vQ;rpd; rl;lfq;fisj; jahupf;fg; gad;gLk;. fiwapy; cUf;F fiwapy; cUf;F fiwapy; cUf;F fiwapy; cUf;F fiwapy; cUf;F (Stainless steel) :- ,Uk;Gld; fhgd; kw;Wk; FNuhkpak; (Cr),  epf;fy; (Ni) fye;J ngwg;gl;l xU fyg;GNyhfkhFk;. JUg;gpbf;fhJ@ gsgsg;ghdJ@ typikahdJ@ fj;jp> Ks;Sf; fuz;b> ePu;j; jpUFgpb> ePu;j;jhop> mWitr; rpfpr;ir cgfuzq;fs; vd;gtw;iw cw;gj;jp nra;ag; gad;gLk;. cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; cU 4.5.4 cU 4.5.4 cU 4.5.4 cU 4.5.4 cU 4.5.4 ntz;fyr; rpiy ntz;fyr; rpiy ntz;fyr; rpiy ntz;fyr; rpiy ntz;fyr; rpiy cU cU cU cU cU 4.5.5"
+           },
+           {
+            "no": "4.5.5",
+            "title": "gpj;jisapdhyhd gpj;jisapdhyhd gpj;jisapdhyhd gpj;jisapdhyhd gpj;jisapdhyhd nghUs;fs; nghUs;fs; nghUs;fs; nghUs;fs; nghUs;fs;"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "no": "22",
+        "title": "ful; jq;fk;> J}a nghd; cNyhfj;jpw;Fr; nrk;G fye;J ngwg;gLk; fyg;GNyhfkhFk;. jw;NghJ fyg;GNyhfq;fNs nghJthf cNyhfq;fSf;Fg; gjpyhfg; gad;gLj;jg;gLfpd;wd. vkJ gy;NtW Njitfisg; G+u;j;jp nra;tjw;fhf ntt;NtW ,ay;GfisAk; gz;igAk; nfhz;l mbg;gilg; nghUs;fis cw;gj;jp nra;tjw;Ff; fyg;GNyhfq;fs; gad;gLj;jg;gLfpd;wd. ,it xU cNyhfj;Jld; NtW cNyhfj;ij my;yJ cNyhfj;jd;ikaw;w jputpaq;fisf; fye;J ngwg;gLk; Vftpd cNyhff; fyitfshFk;. fyg;GNyhfq;fspd; ,ay;Gfs; mtw;wpid Mf;Fk; J}a cNyhfq;fspd; ,ay;GfspypUe;J NtWgl;litahFk;. cNyhfq;fSf;F NtW cNyhfq;fis my;yJ cNyhfq;fs; my;yhj gjhu;j;jq;fisf; fye;J ngwg;gLk; cNyhf ,ay;Gs;s gjhu;j;jq;fs; fyg;GNyhfq;fs; (alloys) vd;wiof;fg;gLk;. gy;NtW NjitfSf;Fg; nghUj;jkhd tifapy; ntt;NtW rpwg;gpay;Gfisf; nfhz;l E}w;Wf;fzf;fhd fyg;GNyhfq;fs; Mf;fg;gl;Ls;sd. mt;thW nghJthfg; gad;gLj;jg;gLk; fyg;GNyhfq;fs; rpytw;iwg; gw;wpg; ghu;g;Nghk;. cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; ,ytr tpepNahfj;jpw;fhf",
+        "page": "24",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "science__g9__ta__76a3c28d",
@@ -2179,7 +4845,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    }
   ],
   "history": [
@@ -2193,13 +4859,299 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/history%2010%20E/histoy%20G-10%20E.pdf",
     "bookId": "1767",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 10,
+     "topics": 33,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1767.pdf",
+      "pages": 150,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Sources of Studying History",
+        "page": "1",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.1",
+          "title": "Classification of Sources",
+          "page": "1",
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "Importance of Learning History",
+          "page": "6",
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": "Protecting Archaelogical Sources",
+          "page": "7",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "Ancient Settlements",
+        "page": "10",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.1",
+          "title": "Settlements in the Pre-historic Era",
+          "page": "10",
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "Settlements in Proto-historic Era",
+          "page": "19",
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": "Settlements in Early Historic Era",
+          "page": "23",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "3",
+        "title": "Evolution of Political Power in Sri Lanka",
+        "page": "31",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.1",
+          "title": "Pre-state Era",
+          "page": "31",
+          "subtopics": []
+         },
+         {
+          "no": "3.2",
+          "title": "The Concept of State",
+          "page": "38",
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Great Kings Who ruled This Country",
+          "page": "40",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "The Ancient Society of Sri Lanka",
+        "page": "44",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.1",
+          "title": "The Nature of Ruling",
+          "page": "44",
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": "Economy",
+          "page": "47",
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "Culture",
+          "page": "54",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "The Ancient Science and Technology in Sri Lanka",
+        "page": "63",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.1",
+          "title": "Early Stages of Scientific Ideas",
+          "page": "63",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "The Maturity of Scientific Usage",
+          "page": "65",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "6",
+        "title": "Historical Knowledge and Its Practical Application",
+        "page": "77",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.1",
+          "title": "Social Organization in the Historical Era",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.2",
+          "title": "Law and Tradition",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.3",
+          "title": "Finance and Exchange",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.4",
+          "title": "Representation of Women",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.5",
+          "title": "Local Food",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.6",
+          "title": "Protecting the Environment",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "Decline of Ancient Cities in the Dry Zone and Origin of New Kingdoms in South West",
+        "page": "91",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.1",
+          "title": "Background of the Urban Life",
+          "page": "91",
+          "subtopics": []
+         },
+         {
+          "no": "7.2",
+          "title": "The First Urbanization",
+          "page": "92",
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "Downfall of Polonnaruwa",
+          "page": "95",
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "The Second Urbanization",
+          "page": "96",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "8",
+        "title": "Kandyan Kingdom",
+        "page": "106",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "8.1",
+          "title": "Beginning and Expansion",
+          "page": "106",
+          "subtopics": []
+         },
+         {
+          "no": "8.2",
+          "title": "The Administrative Structure of the Kandyan Kingdom",
+          "page": "112",
+          "subtopics": []
+         },
+         {
+          "no": "8.3",
+          "title": "Economic System",
+          "page": "114",
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": "Social Organization",
+          "page": "115",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "9",
+        "title": "Renaissance",
+        "page": "118",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "9.1",
+          "title": "Reasons for the Renaissance",
+          "page": "118",
+          "subtopics": []
+         },
+         {
+          "no": "9.2",
+          "title": "Influence of the Renaissance on Sri Lanka",
+          "page": "124",
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "10",
+        "title": "Sri Lanka and the Western World",
+        "page": "127",
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "10.1",
+          "title": "Arrival of the Portuguese in Asia",
+          "page": "127",
+          "subtopics": []
+         },
+         {
+          "no": "10.2",
+          "title": "The Political Condition in Sri Lanka when the Portuguese arrived in Sri Lanka",
+          "page": "129",
+          "subtopics": []
+         },
+         {
+          "no": "10.3",
+          "title": "Sri Lanka and the Dutch",
+          "page": "136",
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "history__g10__si__f69d6437",
@@ -2217,7 +5169,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "history__g10__ta__c3efcf29",
@@ -2235,7 +5187,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "history__g11__en__435ce999",
@@ -2247,13 +5199,77 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/history%2011%20E/history%20G-11%20E.pdf",
     "bookId": "1768",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 8,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1768.pdf",
+      "pages": 164,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Industrial Revolution",
+        "page": "18",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Establishment of British Power in Sri Lanka",
+        "page": "40",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "National Renaissance in Sri Lanka",
+        "page": "50",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Political Changes in Sri Lanka under the British",
+        "page": "64",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "Social Changes in Sri Lanka Under the British",
+        "page": "78",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Receiving of  Independence to Sri Lanka",
+        "page": "105",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "Significant Revolutions in the World",
+        "page": "125",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "World Wars and Conventions",
+        "page": "154",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "history__g11__si__26fa2b2c",
@@ -2271,7 +5287,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "history__g11__ta__def9509a",
@@ -2289,7 +5305,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "history__g9__en__53ed79ac",
@@ -2301,13 +5317,63 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/history%20g9%20E/history%20G-9%20E.pdf",
     "bookId": "1766",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 6,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1766.pdf",
+      "pages": 156,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "01",
+        "title": "Capture of Coastal Areas of Sri Lanka by the Dutch",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "02",
+        "title": "British Power in Sri Lanka",
+        "page": "22",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "03",
+        "title": "Religious and National Revival of Sri Lanka",
+        "page": "55",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "04",
+        "title": "Independence Movement of India",
+        "page": "71",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "05",
+        "title": "Constitutional Reforms and the National Independence Movement of Sri Lanka",
+        "page": "102",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "06",
+        "title": "Sri Lanka after Independence",
+        "page": "123",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "history__g9__si__9eed6990",
@@ -2325,7 +5391,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "history__g9__ta__13f2cb0c",
@@ -2343,7 +5409,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "history__g9__ta__b712c61d",
@@ -2361,7 +5427,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "second-lang-sinhala": [
@@ -2381,7 +5447,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "second-lang-sinhala__g10__ta__0eaf359b",
@@ -2399,7 +5465,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "second-lang-sinhala__g11__ta__33cd47c3",
@@ -2417,7 +5483,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "second-lang-sinhala__g9__ta__04a3604e",
@@ -2435,7 +5501,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "second-lang-sinhala__g9__ta__7203416c",
@@ -2453,7 +5519,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "english-lang": [
@@ -2491,7 +5557,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "english-lang__g11__en__e9589d04",
@@ -2503,13 +5569,919 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/english%20PB%20G-11/book.pdf",
     "bookId": "1230",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 8,
+     "topics": 139,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1230.pdf",
+      "pages": 144,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.1",
+          "title": ", 1.2, 1.3, 1.4, 1",
+          "page": "1",
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ",1.2,1.3,1 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": ", 5.2, 5.6, 5.7, 6.2 Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 5 Activity   5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 5 Activity   4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 5.6, 7.1, 7 Activity 11",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1.2, 1.5, 4.7,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 1.3, 8 Activity   2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ",1.2, 8 Activity 10",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.5",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": ", 4.3, 5.3, 7 Activity   9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1 Activity   1",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.1",
+          "title": ", 2.2, 2.3, 2.4, 2.5, 2.6, 2",
+          "page": "2",
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": ", 2.3, 2.4, 2.5,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.6",
+          "title": ", 2 Activity   2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.1",
+          "title": "Activities 12,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": ", 2.7, 4.7, 8 Activity   7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": ", 2 Activity 10",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.4",
+          "title": ", 5 Activity   8",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "3",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.1",
+          "title": ", 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3",
+          "page": "3",
+          "subtopics": []
+         },
+         {
+          "no": "3.2",
+          "title": ", 5.3, 7 Activity   9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.1",
+          "title": ", 7 Activity   7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.1",
+          "title": "Activities 9,10",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.7",
+          "title": ", 3 Activity   4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.5",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.4",
+          "title": ", 3 Activity   4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity Dear Student, Please do not write anything in this book. Use your exercise book to do the activities that appear here.",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.1",
+          "title": ", 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4",
+          "page": "4",
+          "subtopics": []
+         },
+         {
+          "no": "4.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 5.2, 6.2, 6.6, 6.9 Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": ", 7.1, 7 Activity   9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": ", 5.6, 5.8, 8 Activity 10",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 6 Activity   2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": ", 6 Activity   3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": ", 5.3, 5 Activity   8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 5.2, 5 Activity   11",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": ", 6 Activity 12",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 1.1, 1.3, 5 Activity 9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.1",
+          "title": "Activity",
+          "page": "7",
+          "subtopics": []
+         },
+         {
+          "no": "4.6",
+          "title": ", 4 Activities 5,6,7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 5 Activity   8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 4.7, 5 Activity   3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.2",
+          "title": ", 8 Activity   7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 4.7, 5 Activity   9",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.1",
+          "title": ", 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5",
+          "page": "5",
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": ", 8.9, 8.13, 8 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": ", 7.5, 8 Activity   6",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": ", 6.1, 6 Activity 10",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "Activity",
+          "page": "3",
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5 Activity   5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5.6, 6 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": ", 7.2, 8.3, 8.4, 8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": ", 5 Activity   6",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5 Activity   9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5.3, 5 Activity 11",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": "Activity",
+          "page": "6",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 7 Activity 8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.6",
+          "title": ", 6 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 6 Activities 3,4,5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5 Activity   2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": ", 7 Activity   8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.5",
+          "title": ", 6.8, 7 Activity 10",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": ", 5 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "6",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.1",
+          "title": ", 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6",
+          "page": "6",
+          "subtopics": []
+         },
+         {
+          "no": "6.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.6",
+          "title": ", 6.7, 8 Activity   8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "1 Activity 11",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "1 Activity   6",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.4",
+          "title": "Activities 3,4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.5",
+          "title": ", 8 Activity 12",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.5",
+          "title": ", 8 Activity 14",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": ", 7 Activity   3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "1 Activity 14",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.8",
+          "title": "Activity",
+          "page": "9",
+          "subtopics": []
+         },
+         {
+          "no": "6.3",
+          "title": "Activity",
+          "page": "10",
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": ", 6 Activity   4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "0 Activity 10",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.1",
+          "title": ", 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7",
+          "page": "7",
+          "subtopics": []
+         },
+         {
+          "no": "7.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.1",
+          "title": ", 7.2, 8.3, 8.13,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.5",
+          "title": ", 7 Activity   8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.5",
+          "title": ", 7.8, 8 Activity 12",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.8",
+          "title": "Activity",
+          "page": "4",
+          "subtopics": []
+         },
+         {
+          "no": "7.5",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.8",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.1",
+          "title": ", 7 Activity 10",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": ", 8 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "Activities 16,17",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.6",
+          "title": "Activity",
+          "page": "8",
+          "subtopics": []
+         },
+         {
+          "no": "7.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.8",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.5",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.5",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "8",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "8.1",
+          "title": ", 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13, 8.14,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.15",
+          "title": ", 8.16, 8.17, 8",
+          "page": "8",
+          "subtopics": []
+         },
+         {
+          "no": "8.2",
+          "title": ", 8.6, 8 Activity   3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "3 Activity 13",
+          "page": "2",
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "4 Activity   4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.2",
+          "title": ", 8.12, 8.13, 8 Activity   5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "8 Activity 15",
+          "page": "5",
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "3 Activity   1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "5 Activities 12,13",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": ", 8 Activity   7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "6 Activity   5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "8 Activity 11",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "english-lang__g11__en__995f44d0",
@@ -2521,13 +6493,77 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/en%20wb%20g-11/english%20WBg-11.pdf",
     "bookId": "1561",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 8,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1561.pdf",
+      "pages": 140,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Our Responsibilities",
+        "page": "01",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "For A Better Tomorrow",
+        "page": "29",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "Best Use of  Time",
+        "page": "49",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "A Moment of  Fun",
+        "page": "59",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "A Simple Living",
+        "page": "67",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Reading is Fun",
+        "page": "77",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "Enigma",
+        "page": "100",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "Choices in Life",
+        "page": "109",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "english-lang__g9__en__7cab9f6b",
@@ -2539,13 +6575,1075 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/en%20pb%20g-9/english%20pb%20G-9.pdf",
     "bookId": "1560",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 8,
+     "topics": 165,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1560.pdf",
+      "pages": 136,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "1.1",
+          "title": "Pronounces English words properly",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "Reads aloud different types of texts accurately and meaningfully",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": "Pronounces English words and phrases properly 2. Uses mechanics of writing with understanding",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1.2, 1",
+          "page": "1",
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 2.6, 8 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 2 Activity 4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 2 Activity 9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 7.2, 8.8, 8 Activity 12",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1.2, 5.2, 5 Activities 1, 2",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 5.2, 5 Activity 6",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": ", 5 Activity 4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "Activity",
+          "page": "6",
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1.2, 3.5, 5.2, 5 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.1",
+          "title": ", 1 Activity 6",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 6 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": ", 5.5, 5 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": "Activities 10,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "1.3",
+          "title": ", 5 Activity 16",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "2",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.6",
+          "title": "Uses commas with understanding 3. Engages in active listening and responds appropriately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "3",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "3.3",
+          "title": "Listens to a simple text for specific information",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.4",
+          "title": "Listens and transfers information to other forms",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.5",
+          "title": "Identifies different information patterns and uses of word stress",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": ", 3.4, 3",
+          "page": "3",
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity",
+          "page": "2",
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.4",
+          "title": ", 3 Activity 4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": ", 3 Activity 5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "3.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "4",
+        "title": "Building up vocabulary using words appropriately and accurately to convey precise meaning",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.3",
+          "title": "Finds synonyms and antonyms for given words",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.4",
+          "title": "Uses affixes to change the word class and the meaning of words",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "Forms the plurals of nouns",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": "Uses nouns, verbs, adjectives and adverbs appropriately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.8",
+          "title": "Uses collective nouns and compound nouns properly 5. Extracts necessary information from various types of texts",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": ", 4.4, 4.5, 4.7, 4",
+          "page": "4",
+          "subtopics": []
+         },
+         {
+          "no": "4.8",
+          "title": "Activities 3,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.5",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "Activities 6,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": ", 5 Activity 3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.4",
+          "title": "Activities 10, 11,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "4.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "5",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "5.1",
+          "title": "Uses visual clues to derive the meaning of texts",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Extracts specific information from various types of simple texts",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": "Transfers information into other forms",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "Reads and responds to simple poems",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.5",
+          "title": "Reads and responds to simple folk tales",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.6",
+          "title": "Extracts the general ideas of a text",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": "Infers ellipted information",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.8",
+          "title": "Infers implied information",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.9",
+          "title": "Recognizes the organization of a text 6. Uses English grammar for the purpose of accurate and effective communication",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": ", 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5",
+          "page": "5",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activities 2,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.9",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.6",
+          "title": "Activity",
+          "page": "4",
+          "subtopics": []
+         },
+         {
+          "no": "5.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5.3, 7 Activity 7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": ", 5.6, 5 Activities 12, 13",
+          "page": "5",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.6",
+          "title": ", 5 Activity 11",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 8.8, 7 Activity 13",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5 Activity 8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "Activity",
+          "page": "7",
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": ", 5 Activity 11",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5",
+          "page": "8",
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.3",
+          "title": ", 4 Activity 8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5 Activity 5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": ", 5 Activity 8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.2",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "5.4",
+          "title": ", 5 Activity 15",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "6",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "6.1",
+          "title": "Construct simple sentences",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.2",
+          "title": "Uses pronouns appropriately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.6",
+          "title": "Uses adjectives properly",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.7",
+          "title": "Uses prepositions appropriately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.8",
+          "title": "Uses conjunctions appropriately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.9",
+          "title": "Uses adverbs appropriately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.10",
+          "title": "Uses the conditional clauses appropriately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.11",
+          "title": "Uses reported speech accurately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": ", 6.2, 6.6, 6.7, 6.8, 6.9, 6.10,6",
+          "page": "6",
+          "subtopics": []
+         },
+         {
+          "no": "6.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.7",
+          "title": ", 8 Activity 8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.8",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.9",
+          "title": "Activities 9,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.9",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.2",
+          "title": "Activities 3,",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "0 Activities 4, 5, 6",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "0 Activity 7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "6.1",
+          "title": "1 Activity 3",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "Uses English creatively and innovatively in written communication",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.1",
+          "title": "Writes descriptions of people, animals, places and things",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.2",
+          "title": "Describes pictures",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "Writes for personal purposes",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "Writes instructions",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.5",
+          "title": "Writes simple compositions on different types of texts",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.6",
+          "title": "Writes poems and stories",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.7",
+          "title": "Writes for official purposes 8. Communicates clearly, fluently and concisely",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.1",
+          "title": ", 7.2, 7.3, 7.4, 7.5, 7.6, 7",
+          "page": "7",
+          "subtopics": []
+         },
+         {
+          "no": "7.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.2",
+          "title": "Activity",
+          "page": "3",
+          "subtopics": []
+         },
+         {
+          "no": "7.2",
+          "title": ", 8 Activity 3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.6",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": ", 7 Activity 11",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.1",
+          "title": ", 7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": "Activity",
+          "page": "9",
+          "subtopics": []
+         },
+         {
+          "no": "7.4",
+          "title": ", 5 Activity 9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.5",
+          "title": "Activity",
+          "page": "10",
+          "subtopics": []
+         },
+         {
+          "no": "7.7",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "7.1",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "8",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "8.3",
+          "title": "Describes people, animals and objects using simple sentence patterns",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": "Speaks on familiar topics",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.8",
+          "title": "Describes the position of things accurately",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.9",
+          "title": "Describes pictures",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.11",
+          "title": "Describes past events and actions properly",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.12",
+          "title": "Uses question words to get information",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.13",
+          "title": "Uses language in a variety of contexts",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.14",
+          "title": "Describes future events",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.15",
+          "title": "Engages in telephone conversations No. of Competency Levels Competency",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.3",
+          "title": ", 8.4, 8.8, 8.9, 8.11, 8.12, 8.13, 8.14, 8",
+          "page": "8",
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "3 Activity 5",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "1 Activity 3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.3",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "4 Activity 3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "2 Activity 8",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "1 Activity 9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "4 Activity 4",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "3 Activity 1",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.4",
+          "title": ", 8.8, 8 Activity 3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.11",
+          "title": ", 7 Activity 9",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "2 Activity 7",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.1",
+          "title": "5 Activity 3",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.9",
+          "title": "Activity",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "8.8",
+          "title": ", 8 Activity 17",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "english-lang__g9__en__febee540",
@@ -2557,13 +7655,91 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/en%20wb%20g-9/en%20wb%20g-9.pdf",
     "bookId": "1576",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 10,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1576.pdf",
+      "pages": 80,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "01",
+        "title": "EVERYBODY'S GOOD AT SOMETHING",
+        "page": "01",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "02",
+        "title": "MAY I HELP YOU?",
+        "page": "05",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "03",
+        "title": "MEETING",
+        "page": "10",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "04",
+        "title": "EXTINCT FRIENDS",
+        "page": "16",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "05",
+        "title": "A SECOND CHANCE CALLED TOMORROW",
+        "page": "26",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "06",
+        "title": "ART",
+        "page": "34",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "07",
+        "title": "WHERE WE ARE",
+        "page": "42",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "08",
+        "title": "SUCCESS THROUGH CREATIVITY",
+        "page": "52",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "09",
+        "title": "THE GREATEST WEALTH",
+        "page": "55",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "BE HAPPY, BE BRIGHT, BE YOU!",
+        "page": "61",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    }
   ],
   "sinhala-lang-lit": [
@@ -2583,7 +7759,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "sinhala-lang-lit__g11__si__0175d587",
@@ -2601,7 +7777,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "sinhala-lang-lit__g9__si__e60e3d98",
@@ -2619,7 +7795,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "aquatic-bioresources": [
@@ -2639,7 +7815,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "aquatic-bioresources__g10__ta__ecab52ac",
@@ -2675,7 +7851,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "aquatic-bioresources__g11__ta__8a49b0d0",
@@ -2693,7 +7869,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "art-crafts": [
@@ -2713,7 +7889,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "art-crafts__g10__ta__0ab24982",
@@ -2731,7 +7907,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "art-crafts__g11__si__0fcace7d",
@@ -2749,7 +7925,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "art-crafts__g11__ta__63d64b86",
@@ -2767,7 +7943,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "design-electrical": [
@@ -2787,7 +7963,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "design-electrical__g10__ta__ab43bdfa",
@@ -2805,7 +7981,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
    },
    {
     "key": "design-electrical__g11__si__6c5aea69",
@@ -2823,7 +7999,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "design-electrical__g11__ta__17b64e60",
@@ -2841,7 +8017,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "entrepreneurship": [
@@ -3063,7 +8239,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "entrepreneurship__g10__ta__b897a66d",
@@ -3081,7 +8257,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "entrepreneurship__g11__en__a1bd0349",
@@ -3093,13 +8269,71 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/entrepreG-11%20E/entrep%20G-11%20E.pdf",
     "bookId": "1356",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 1,
+     "topics": 7,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1356.pdf",
+      "pages": 113,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "2.1",
+          "title": "Introduction to a marketing plan",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.2",
+          "title": "Market analysis",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.3",
+          "title": "Marketing strategies of the proposed business",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.4",
+          "title": "Sales forecast",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.5",
+          "title": "Sales income and sales expenses",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.6",
+          "title": "Marketing fixed assets",
+          "page": null,
+          "subtopics": []
+         },
+         {
+          "no": "2.7",
+          "title": "Preparing a marketing plan",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "entrepreneurship__g11__si__a44e9405",
@@ -3117,7 +8351,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "entrepreneurship__g11__ta__afde61c1",
@@ -3135,7 +8369,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    }
   ],
   "buddhism": [
@@ -3155,7 +8389,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "buddhism__g11__si__a0f95019",
@@ -3173,7 +8407,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "buddhism__g9__si__a1bd7623",
@@ -3191,7 +8425,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "business-accounting": [
@@ -3205,13 +8439,112 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/business%20St%20G-10%20E/Business%20and%20Accounting%20Studies_G10(E).pdf",
     "bookId": "1329",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 13,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "volumes": [
+     {
+      "file": "1329.pdf",
+      "pages": 184,
+      "status": "pdf-outline",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Frist Pages",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Chapter 01 - E",
+        "page": "11",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "Chapter 02 - E",
+        "page": "23",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Chapter 03 E",
+        "page": "33",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "Chapter 04",
+        "page": "57",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Chapter 05",
+        "page": "67",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "Chapter 06",
+        "page": "79",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Chapter 07",
+        "page": "87",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "Chapter 08",
+        "page": "93",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "Chapter 09",
+        "page": "121",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "11",
+        "title": "Chapter 10",
+        "page": "143",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "Chapter 11",
+        "page": "157",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "13",
+        "title": "Chapter 12",
+        "page": "167",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "business-accounting__g10__si__240a8bda",
@@ -3229,7 +8562,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "business-accounting__g10__ta__e2bf3786",
@@ -3247,7 +8580,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "business-accounting__g11__en__cc200aa4",
@@ -3265,7 +8598,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "incomplete-download"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "business-accounting__g11__si__0c0ede60",
@@ -3283,7 +8616,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "business-accounting__g11__ta__d188c80a",
@@ -3301,7 +8634,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "apprec-tamil-lit": [
@@ -3321,7 +8654,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "apprec-tamil-lit__g10__ta__1a2a64dd",
@@ -3339,7 +8672,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "apprec-tamil-lit__g10__ta__52e69a17",
@@ -3357,7 +8690,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "agriculture-food-tech": [
@@ -3377,7 +8710,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "agriculture-food-tech__g10__ta__23dc1ad8",
@@ -3395,7 +8728,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "agriculture-food-tech__g11__si__8abd3557",
@@ -3413,7 +8746,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "agriculture-food-tech__g11__ta__2367e677",
@@ -3431,7 +8764,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "design-construction": [
@@ -3451,7 +8784,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "design-construction__g10__ta__141dc447",
@@ -3469,7 +8802,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "design-construction__g11__si__60b51f12",
@@ -3487,7 +8820,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "design-construction__g11__ta__3901aaab",
@@ -3505,7 +8838,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "christianity": [
@@ -3525,7 +8858,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "christianity__g10__ta__e311daa6",
@@ -3543,7 +8876,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "christianity__g11__si__64cef52e",
@@ -3561,7 +8894,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "christianity__g11__ta__b3974cfe",
@@ -3579,7 +8912,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "christianity__g9__si__17e453f3",
@@ -3597,7 +8930,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "christianity__g9__ta__d669a351",
@@ -3615,7 +8948,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "christianity__g9__ta__814d996c",
@@ -3633,7 +8966,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "islam-ol": [
@@ -3653,7 +8986,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "islam-ol__g10__ta__c49f94fd",
@@ -3671,7 +9004,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "islam-ol__g11__si__9ef3016c",
@@ -3689,7 +9022,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "islam-ol__g11__ta__d8ab28f9",
@@ -3707,7 +9040,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "islam-ol__g9__si__b96801f0",
@@ -3725,7 +9058,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "islam-ol__g9__ta__638e6a67",
@@ -3743,7 +9076,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "islam-ol__g9__ta__4de20d2d",
@@ -3761,7 +9094,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "design-mechanical": [
@@ -3781,7 +9114,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "design-mechanical__g10__ta__2aa6edd7",
@@ -3799,7 +9132,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "design-mechanical__g11__si__a92b634f",
@@ -3817,7 +9150,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    },
    {
     "key": "design-mechanical__g11__ta__93881db2",
@@ -3835,7 +9168,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "source-unavailable-legacy-font"
    }
   ],
   "communication-media": [
@@ -3855,7 +9188,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "communication-media__g10__ta__7c8e9ae1",
@@ -3873,7 +9206,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "communication-media__g11__si__898a5efe",
@@ -3891,7 +9224,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "communication-media__g11__ta__cc9dc0f9",
@@ -3909,7 +9242,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "home-economics": [
@@ -3929,7 +9262,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
    },
    {
     "key": "home-economics__g11__ta__5c94f509",
@@ -3947,7 +9280,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "apprec-sinhala-lit": [
@@ -3967,7 +9300,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "apprec-sinhala-lit__g10__si__2aefb1f8",
@@ -3985,7 +9318,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "apprec-english-lit": [
@@ -3999,13 +9332,203 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/en%20ap%20g-10/English%20Literary%20texts.pdf",
     "bookId": "1570",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 26,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "no-toc-in-part"
+    "volumes": [
+     {
+      "file": "1570.pdf",
+      "pages": 100,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "To the Nile - \tJohn Keats",
+        "page": "01",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "A Bird Came Down the Walk -\t Emily Dickinson",
+        "page": "01",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "The Eagle -\t Alfred Lord Tennyson",
+        "page": "02",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "To the Evening Star -\t William Blake",
+        "page": "02",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "War is Kind - \tStephen Crane",
+        "page": "03",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "The Terrorist,He’s Watching -\t Wislawa Szymborska",
+        "page": "04",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "Farewell to Barn and Stack and Tree - \tA.E. Houseman",
+        "page": "05",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Breakfast - \tJacques Prevert",
+        "page": "06",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "Once Upon a Time - \tGabrial Okara",
+        "page": "07",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "I Know Why the Caged Bird Sings -\t Maya Angelou",
+        "page": "08",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "11",
+        "title": "Richard Cory - \tEdwin Arlington Robinson",
+        "page": "09",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "Big Match,",
+        "page": "1983",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "13",
+        "title": "The Earthen Goblet -\t Harindranath Chattopadhyaya",
+        "page": "12",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "14",
+        "title": "Father and Son -\t Cat Stevens",
+        "page": "13",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "15",
+        "title": "Fear -\t Gabriela Mistral",
+        "page": "14",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "16",
+        "title": "The Clown’s Wife - \tJohnson Agard",
+        "page": "15",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "17",
+        "title": "The Camel’s Hump -\t Rudyard Kipling",
+        "page": "16",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "18",
+        "title": "Upside-Down -\t Alexander Kushner",
+        "page": "17",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "19",
+        "title": "The Huntsman -\t Edward Lowbury",
+        "page": "18",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "20",
+        "title": "Two’s Company - \tRaymond Wilson",
+        "page": "19",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "1",
+        "title": "The Nightingale and the Rose -\tOscar Wilde",
+        "page": "20",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "An extract from‘Colin Cowdrey Lecture\t-\tThe Lahore Attack Kumar Sangakkara",
+        "page": "27",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "The Lumber Room -\tSaki",
+        "page": "30",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "An extract from‘Wave’- A Memoir of Life after the Tsunami Sonali Deraniyagala",
+        "page": "37",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "1",
+        "title": "Twilight of a Crane - \tYu Zuwa Junji Kinoshita",
+        "page": "41",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "The Bear -\tAnton Chekhov",
+        "page": "67",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    }
   ],
   "catholicism": [
@@ -4019,13 +9542,196 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/Catholicism%2010%20E/katholika%20G-10%20E.pdf",
     "bookId": "1770",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 25,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1770.pdf",
+      "pages": 136,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Classification of Biblical Books of the old Testament",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Classification of Biblical Books of the New Testament",
+        "page": "4",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "Classification of Epistles",
+        "page": "7",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Apocalyptic Literature",
+        "page": "10",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "Wisdom Literature",
+        "page": "15",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Paschal Mystery",
+        "page": "19",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "The Early Christian Community",
+        "page": "23",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "St. Paul",
+        "page": "26",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "St. Peter",
+        "page": "30",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "Characteristics of the Holy Church",
+        "page": "34",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "11",
+        "title": "Sri Lankan Catholic Church",
+        "page": "37",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "The Holy Eucharist",
+        "page": "44",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "13",
+        "title": "Paschal Meal",
+        "page": "49",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "14",
+        "title": "Sacrifice of Calvary",
+        "page": "55",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "15",
+        "title": "Generous and Exemplary Lives",
+        "page": "58",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "16",
+        "title": "Love of God",
+        "page": "64",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "17",
+        "title": "A Society of Love",
+        "page": "75",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "18",
+        "title": "Let Us Protect Precious Human Life",
+        "page": "81",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "19",
+        "title": "Pure Heart and Chaste Life",
+        "page": "88",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "20",
+        "title": "Material Possessions are in view of Treasures in Heaven",
+        "page": "94",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "21",
+        "title": "Let Us Live Truthfully",
+        "page": "100",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "22",
+        "title": "Liturgical Year",
+        "page": "105",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "23",
+        "title": "Holy Mass",
+        "page": "113",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "24",
+        "title": "The High Priestly Prayer",
+        "page": "120",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "Prayer at Gethsemane",
+        "page": "125",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "catholicism__g10__si__739d46e0",
@@ -4043,7 +9749,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "catholicism__g10__ta__2248027d",
@@ -4061,7 +9767,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "catholicism__g11__en__06d087f1",
@@ -4073,13 +9779,196 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/11/Catholicism%2011%20E/katholika%20G-11%20E.pdf",
     "bookId": "1771",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 25,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1771.pdf",
+      "pages": 128,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Pentatuech",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "The Deuterocanonical Books",
+        "page": "5",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "The Prophets of Israel",
+        "page": "8",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Gospels",
+        "page": "13",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "Creation",
+        "page": "17",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Fall of man into sin",
+        "page": "20",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "Exodus",
+        "page": "26",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "The Covenant of Sinai",
+        "page": "32",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "St. John the Baptist",
+        "page": "37",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "The Mission of Jesus Christ",
+        "page": "43",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "11",
+        "title": "Kingdom of God",
+        "page": "49",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "Baptism and Confirmation",
+        "page": "54",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "13",
+        "title": "The Sacraments of  Healing",
+        "page": "60",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "14",
+        "title": "Holy Orders",
+        "page": "67",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "15",
+        "title": "Sacrament of Matrimony",
+        "page": "71",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "16",
+        "title": "Religious  Life",
+        "page": "76",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "17",
+        "title": "Missionary Activity of Laity",
+        "page": "80",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "18",
+        "title": "Protecting the Environment",
+        "page": "86",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "19",
+        "title": "Peace",
+        "page": "89",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "20",
+        "title": "Spiritual and Corporal Works of Mercy",
+        "page": "93",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "21",
+        "title": "Precepts of the Church",
+        "page": "97",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "22",
+        "title": "The Lord's Prayer",
+        "page": "101",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "23",
+        "title": "Marian Devotion",
+        "page": "106",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "24",
+        "title": "Liturgy of Hours (Divine Office)",
+        "page": "113",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "Meditation",
+        "page": "117",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "catholicism__g11__si__8b5f0f17",
@@ -4097,7 +9986,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "catholicism__g11__ta__7fe109dd",
@@ -4115,7 +10004,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "catholicism__g9__en__6c04bb50",
@@ -4127,13 +10016,196 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/9/Catholicism%20G-9%20E/catholicism%20G-9.pdf",
     "bookId": "1774",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 25,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1774.pdf",
+      "pages": 110,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Classification of the Old Testament Books",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Classification of the New Testament Books",
+        "page": "5",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "The Book of Psalms",
+        "page": "7",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Synoptic Gospels",
+        "page": "12",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "5",
+        "title": "The Gospel of St. John",
+        "page": "15",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Fall of Man to Sin",
+        "page": "18",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "7",
+        "title": "Cain and Abel",
+        "page": "23",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Flood and the Covenant with Noah",
+        "page": "27",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "The Judges",
+        "page": "33",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "The Kings",
+        "page": "38",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "11",
+        "title": "Righteous Life",
+        "page": "44",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "Conversion",
+        "page": "49",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "13",
+        "title": "Sacrament of Reconciliation",
+        "page": "53",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "14",
+        "title": "Sacrament of the Anointing of the sick",
+        "page": "58",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "15",
+        "title": "The Rite of the Anointing of the Sick",
+        "page": "62",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "16",
+        "title": "Protect One’s life",
+        "page": "68",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "17",
+        "title": "Protecting the Lives of Others",
+        "page": "72",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "18",
+        "title": "Do Not Commit Adultery",
+        "page": "78",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "19",
+        "title": "You shall not Covet Your Neighbour’s Wife",
+        "page": "81",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "20",
+        "title": "Exemplary Lives",
+        "page": "83",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "21",
+        "title": "What is Asked in Prayer will be given",
+        "page": "87",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "22",
+        "title": "Ask Good Things in Prayer",
+        "page": "91",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "23",
+        "title": "The Canticles",
+        "page": "93",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "24",
+        "title": "Types of Prayer",
+        "page": "97",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "AsIPA",
+        "page": "100",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "catholicism__g9__si__20edf4d9",
@@ -4151,7 +10223,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "catholicism__g9__ta__9951f878",
@@ -4169,7 +10241,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "tamil-lang-lit": [
@@ -4189,7 +10261,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "tamil-lang-lit__g11__ta__95f3d56e",
@@ -4207,7 +10279,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "tamil-lang-lit__g9__ta__61d4d847",
@@ -4225,7 +10297,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "tamil-lang-lit__g9__ta__3bb96e6d",
@@ -4243,7 +10315,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "tamil-lang-lit__g9__ta__bb773da9",
@@ -4261,7 +10333,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "general-english": [
@@ -4275,13 +10347,84 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/17/general%20E%2012/general%20english.pdf",
     "bookId": "1756",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 9,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "volumes": [
+     {
+      "file": "1756.pdf",
+      "pages": 224,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "01",
+        "title": "SRI LANKAN ACHIEVERS",
+        "page": "01",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "02",
+        "title": "LIVING IN HARMONY",
+        "page": "31",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "03",
+        "title": "RELATIONSHIPS",
+        "page": "52",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "04",
+        "title": "ENGLISH AS A LOCAL AND GLOBAL LANGUAGE",
+        "page": "72",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "05",
+        "title": "CRIME AND SOCIAL RESPONSIBILITY",
+        "page": "97",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "06",
+        "title": "THE CYBER WORLD",
+        "page": "117",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "07",
+        "title": "CONTINUING EDUCATION",
+        "page": "138",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "08",
+        "title": "EMPLOYMENT",
+        "page": "166",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "09",
+        "title": "LISTENING ACTIVITIES",
+        "page": "203",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    }
   ],
   "japanese": [
@@ -4301,7 +10444,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "japanese__g11__si__a0d4686f",
@@ -4319,7 +10462,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "not-downloaded"
+    "pendingReason": "no-toc-in-part"
    }
   ],
   "agricultural-science": [
@@ -5887,7 +12030,7 @@ window.SB_TextbookCurriculum = {
     "kind": "resource-book",
     "status": "extracted",
     "counts": {
-     "chapters": 4,
+     "chapters": 6,
      "topics": 0,
      "subtopics": 0
     },
@@ -5922,6 +12065,27 @@ window.SB_TextbookCurriculum = {
         "no": "",
         "title": "Unit 4  (125-179) 2020.1.25",
         "page": "135",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     },
+     {
+      "file": "chemistry_g12_Si_රස_යන_ව_ද__ය_ව_සම_පත__ප_ත_-_4_5_ඒකක__12_.pdf",
+      "pages": 61,
+      "status": "pdf-outline",
+      "chapters": [
+       {
+        "no": "",
+        "title": "GCE-AL - Chemistry - Unit 04",
+        "page": "8",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "GCE-AL - Chemistry - Unit 05 2021.09",
+        "page": "35",
         "pageEnd": null,
         "topics": []
        }
@@ -7013,6 +13177,60 @@ window.SB_TextbookCurriculum = {
       ]
      }
     ]
+   },
+   {
+    "key": "physics__g13__en__fd1be048",
+    "grade": "13",
+    "language": "English",
+    "title": "Physics Resource Book Grade 13 - Unit 5-8",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2013%20Physics%20Unit%205-8%20en.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "extracted",
+    "counts": {
+     "chapters": 4,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "volumes": [
+     {
+      "file": "physics_g13_En_Physics_Resource_Book_Grade_13_-_Unit_9.pdf",
+      "pages": 158,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "",
+        "title": "Chapter 01 - Semiconductors and Uses of  Diodes",
+        "page": "1",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 02 - Transistors",
+        "page": "44",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 03 - Integrated Circuits and Operational Amplifiers",
+        "page": "82",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 04 - Digital Electronics",
+        "page": "106",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    }
   ],
   "science-for-technology": [
@@ -7150,7 +13368,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "சுகாதாரமும் உடற்கல்வியும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "second-lang-tamil__g9__si__c5dbf885",
@@ -7158,7 +13376,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "இரண்டாம் மொழி தமிழ் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g9__ta__81e0ad5f",
@@ -7166,7 +13384,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கணிதம் III - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "geography__g9__ta__91c7c52d",
@@ -7174,7 +13392,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "புவியியல் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "saivanery__g9__ta__d57ff340",
@@ -7182,7 +13400,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "சைவ நெறி - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g9__ta__2a2f75b6",
@@ -7190,7 +13408,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "குடியுரிமைக் கல்வி - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g11__en__634fc435",
@@ -7206,7 +13424,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "தகவல் மற்றும் தொடர்பாடல் தொழினுட்பவியல் செயல் நூல் - 2018 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "ict__g9__ta__ae88d8f3",
@@ -7214,7 +13432,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "தகவல் மற்றும் தொடர்பாடல் தொழினுட்பவியல் - 2018 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g9__si__84967959",
@@ -7222,15 +13440,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "භූගෝල විද්‍යාව - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "mathematics__g11__si__ca089978",
-   "subjectId": "mathematics",
-   "grade": "11",
-   "language": "Sinhala",
-   "title": "ගණිතය II කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "history__g11__si__26fa2b2c",
@@ -7238,7 +13448,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ඉතිහාසය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "second-lang-sinhala__g9__ta__04a3604e",
@@ -7246,15 +13456,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "இரண்டாம் மொழி - சிங்களம்",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "english-lang__g11__en__e9589d04",
-   "subjectId": "english-lang",
-   "grade": "11",
-   "language": "English",
-   "title": "English Pupils Book - New syllsbus",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "sinhala-lang-lit__g11__si__0175d587",
@@ -7262,7 +13464,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "සිංහල භාෂාව හා සාහිත්‍ය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "aquatic-bioresources__g10__si__126a839d",
@@ -7270,7 +13472,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ජලජ ජීව සම්පත් තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "art-crafts__g10__si__7c231dae",
@@ -7278,7 +13480,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ශි්ල්ප කලා - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "history__g9__si__9eed6990",
@@ -7286,15 +13488,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "ඉතිහාසය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "science__g10__en__59617233",
-   "subjectId": "science",
-   "grade": "10",
-   "language": "English",
-   "title": "Science Part II - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "ict__g9__en__bb911952",
@@ -7305,28 +13499,12 @@ window.SB_TextbookCurriculum = {
    "reason": "no-toc-in-part"
   },
   {
-   "key": "science__g11__ta__ca54fc87",
-   "subjectId": "science",
-   "grade": "11",
-   "language": "Tamil",
-   "title": "விஞ்ஞானம் பகுதி - I - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "geography__g11__en__afd7e1e0",
-   "subjectId": "geography",
-   "grade": "11",
-   "language": "English",
-   "title": "Geography - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
    "key": "design-electrical__g11__si__6c5aea69",
    "subjectId": "design-electrical",
    "grade": "11",
    "language": "Sinhala",
    "title": "නිර්මාණකරණය විදුලිය හා ඉලෙක්ට්‍රානික තාක්ෂණය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-electrical__g10__si__e4de035e",
@@ -7334,7 +13512,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "නිර්මාණකරණය විදුලිය හා ඉලෙක්ට්‍රරො‍නික තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "entrepreneurship__g10__si__68fc7dcc",
@@ -7342,7 +13520,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ව්‍යවසායකත්ව අධ්‍යයනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "buddhism__g10__si__7179eb57",
@@ -7350,7 +13528,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "බුද්ධ ධර්මය - නව විෂය නිර්දේෂය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "ict__g10__en__87c95f42",
@@ -7358,55 +13536,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "English",
    "title": "Information Communication Technology - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "business-accounting__g10__en__1cf5e1e0",
-   "subjectId": "business-accounting",
-   "grade": "10",
-   "language": "English",
-   "title": "Business & Accounting Studies - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "ict__g9__en__e490a1b0",
-   "subjectId": "ict",
-   "grade": "9",
-   "language": "English",
-   "title": "Information and Communication Technology - Work book - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "mathematics__g9__en__91620ad7",
-   "subjectId": "mathematics",
-   "grade": "9",
-   "language": "English",
-   "title": "Mathematics Part III - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "science__g11__en__9a8e2291",
-   "subjectId": "science",
-   "grade": "11",
-   "language": "English",
-   "title": "Science Part I - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "science__g9__en__a243ed1e",
-   "subjectId": "science",
-   "grade": "9",
-   "language": "English",
-   "title": "Science Part II - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "science__g10__en__c261c5d0",
-   "subjectId": "science",
-   "grade": "10",
-   "language": "English",
-   "title": "Science Part I - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "ict__g11__en__7d6211d4",
@@ -7422,7 +13552,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "English",
    "title": "Civic Education - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g10__en__2e154dc9",
@@ -7430,7 +13560,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "English",
    "title": "Civic Education - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "geography__g9__en__ad5c300e",
@@ -7438,23 +13568,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "English",
    "title": "Geography - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "geography__g10__en__c49d69a2",
-   "subjectId": "geography",
-   "grade": "10",
-   "language": "English",
-   "title": "Geography - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "entrepreneurship__g11__en__a1bd0349",
-   "subjectId": "entrepreneurship",
-   "grade": "11",
-   "language": "English",
-   "title": "Entrepreneurial Studies - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "aquatic-bioresources__g11__si__889464a2",
@@ -7462,7 +13576,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ජලජ ජීව සම්පත් තාක්ෂණය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "business-accounting__g11__en__cc200aa4",
@@ -7470,15 +13584,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "English",
    "title": "Business & Accounting Studies - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "mathematics__g9__en__75b5baff",
-   "subjectId": "mathematics",
-   "grade": "9",
-   "language": "English",
-   "title": "Mathematics Part I - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "health-pe__g11__en__b1699a2a",
@@ -7486,23 +13592,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "English",
    "title": "Health & Physical Education – new Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "mathematics__g9__en__4d1efa20",
-   "subjectId": "mathematics",
-   "grade": "9",
-   "language": "English",
-   "title": "Mathematics Part II - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "science__g9__en__78cd731c",
-   "subjectId": "science",
-   "grade": "9",
-   "language": "English",
-   "title": "Science Part I - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g10__si__badce449",
@@ -7510,7 +13600,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "විද්‍යාව - II කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "apprec-tamil-lit__g10__ta__e280969f",
@@ -7518,7 +13608,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "தமிழ் இலக்கிய நயம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "agriculture-food-tech__g10__ta__23dc1ad8",
@@ -7526,7 +13616,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "விவசாயமும் உணவுத் தொழினுட்பவியலும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-construction__g10__ta__141dc447",
@@ -7534,7 +13624,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "வடிவமைப்பும் நிருமாணத் தொழினுட்பவியலும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "christianity__g10__ta__e311daa6",
@@ -7542,7 +13632,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "கிறிஸ்தவம் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "business-accounting__g10__ta__e2bf3786",
@@ -7550,7 +13640,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "வணிகமும் கணக்கீட்டுக் கல்வியும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g10__ta__f1eb21ce",
@@ -7558,7 +13648,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "விஞ்ஞானம் - பகுதி II - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "islam-ol__g10__ta__c49f94fd",
@@ -7566,15 +13656,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "இஸ்லாம் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "health-pe__g10__ta__3c43a033",
-   "subjectId": "health-pe",
-   "grade": "10",
-   "language": "Tamil",
-   "title": "சுகாதாரமும் உடற்கல்வியும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "aquatic-bioresources__g10__ta__ecab52ac",
@@ -7590,7 +13672,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "புவியியல் - புதிய பாட திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-mechanical__g10__ta__2aa6edd7",
@@ -7598,7 +13680,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "வடிவமைப்பும் இயந்திரத் தொழினுட்பவியலும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "communication-media__g10__ta__7c8e9ae1",
@@ -7606,7 +13688,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "தொடர்பாடலும் ஊடகவியற் கற்கையும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g11__ta__e26ca7c2",
@@ -7614,7 +13696,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "குடியுரிமைக் கல்வி - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g10__ta__77be7c37",
@@ -7622,7 +13704,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "குடியியற் கல்வி - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "ict__g10__ta__c1747612",
@@ -7630,7 +13712,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "தகவல் மற்றும் தொடர்பாடல் தொழினுட்பவியல் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "home-economics__g11__ta__5c94f509",
@@ -7638,7 +13720,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "மனைப் பொருளியல் -2016 - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "history__g9__ta__b712c61d",
@@ -7646,7 +13728,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "வரலாறு - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "history__g10__ta__c3efcf29",
@@ -7654,7 +13736,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "வரலாறு - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "history__g11__ta__def9509a",
@@ -7662,7 +13744,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "வரலாறு - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "saivanery__g10__ta__0e1cca06",
@@ -7670,7 +13752,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "சைவநெறி - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g9__ta__76a3c28d",
@@ -7678,7 +13760,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "விஞ்ஞானம் II - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "communication-media__g11__si__898a5efe",
@@ -7686,7 +13768,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "සන්නිවේදනය හා මාධ්‍ය අධ්‍යයනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g9__si__17b78b7c",
@@ -7694,7 +13776,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "පුරවැසි අධ්‍යාපනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g11__si__8631cb1d",
@@ -7702,23 +13784,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ගෘහ ආර්ථික විද්‍යාව - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "english-lang__g9__en__7cab9f6b",
-   "subjectId": "english-lang",
-   "grade": "9",
-   "language": "English",
-   "title": "English Pupils Book - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "english-lang__g11__en__995f44d0",
-   "subjectId": "english-lang",
-   "grade": "11",
-   "language": "English",
-   "title": "English work book - New syllabus",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "apprec-sinhala-lit__g10__si__c5c88625",
@@ -7726,31 +13792,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "සිංහල සාහිත්‍ය රසාස්වාදය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "apprec-english-lit__g10__en__3f4e0505",
-   "subjectId": "apprec-english-lit",
-   "grade": "10",
-   "language": "English",
-   "title": "English Literary Appreciation - New Syllabus",
    "reason": "no-toc-in-part"
-  },
-  {
-   "key": "english-lang__g9__en__febee540",
-   "subjectId": "english-lang",
-   "grade": "9",
-   "language": "English",
-   "title": "English Workbook - New Syllabus",
-   "reason": "incomplete-download"
-  },
-  {
-   "key": "mathematics__g10__en__ff76d460",
-   "subjectId": "mathematics",
-   "grade": "10",
-   "language": "English",
-   "title": "Mathematics Part 1 - New Syllabus",
-   "reason": "incomplete-download"
   },
   {
    "key": "mathematics__g10__si__e666abaf",
@@ -7758,15 +13800,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ගණිතය - I කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "mathematics__g11__en__a74e2d3b",
-   "subjectId": "mathematics",
-   "grade": "11",
-   "language": "English",
-   "title": "Mathematics Part I - New Syllabus",
-   "reason": "incomplete-download"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "mathematics__g11__si__7f2c771a",
@@ -7774,7 +13808,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ගණිතය I කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "mathematics__g10__si__9e71995b",
@@ -7782,15 +13816,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ගණිතය - II කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "mathematics__g11__en__87a03149",
-   "subjectId": "mathematics",
-   "grade": "11",
-   "language": "English",
-   "title": "Mathematics Part II - New Syllabus",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "apprec-sinhala-lit__g10__si__2aefb1f8",
@@ -7798,7 +13824,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "සිංහල සාහිත්‍යය සංග්‍රහය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g11__en__868abdda",
@@ -7806,7 +13832,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "English",
    "title": "Mathematics Part III - New Syllabus",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g11__si__f91c281b",
@@ -7814,7 +13840,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ගණිතය III කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g10__ta__d51d1641",
@@ -7822,23 +13848,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "கணிதம் 11 - புதிய பாடத் திட்டம்",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "mathematics__g11__ta__44a3b46b",
-   "subjectId": "mathematics",
-   "grade": "11",
-   "language": "Tamil",
-   "title": "கணிதம் II - 2016 புதிய பாடத் திட்டம்I",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "mathematics__g11__ta__06d87237",
-   "subjectId": "mathematics",
-   "grade": "11",
-   "language": "Tamil",
-   "title": "கணிதம் I - 2016 புதிய பாடத் திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "buddhism__g11__si__a0f95019",
@@ -7846,7 +13856,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "බුද්ධ ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g10__ta__e298c3e6",
@@ -7854,7 +13864,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "கணிதம் I - புதிய பாடத் திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "mathematics__g11__ta__2ea9ee41",
@@ -7862,7 +13872,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "கணிதம் III - 2016 புதிய பாடத் திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "buddhism__g9__si__a1bd7623",
@@ -7870,7 +13880,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "බුද්ධ ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "sinhala-lang-lit__g9__si__e60e3d98",
@@ -7878,7 +13888,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "සිංහල භාෂාව හා සාහිත්‍යය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "sinhala-lang-lit__g10__si__35ff005c",
@@ -7886,7 +13896,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "සිංහල භාෂාව හා සාහිත්‍යය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "health-pe__g10__si__d91ac73a",
@@ -7894,7 +13904,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "සෞඛ්‍යය හා ශාරීරික අධ්‍යාපනය - නව විෂය නිර්දේෂය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "catholicism__g11__si__8b5f0f17",
@@ -7902,7 +13912,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "කතෝලික ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "catholicism__g10__si__739d46e0",
@@ -7910,7 +13920,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "කතෝලික ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "ict__g11__ta__f6d3f74e",
@@ -7918,7 +13928,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "தகவல் மற்றும் தொடர்பாடல் தொழினுட்பவியல் – 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g9__si__7660de14",
@@ -7926,7 +13936,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "ගණිතය II කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "business-accounting__g11__si__0c0ede60",
@@ -7934,7 +13944,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ව්‍යාපාර හා ගිණුමිකරණ අධ්‍යනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g9__si__15651ab2",
@@ -7942,7 +13952,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "විද්‍යාව - II කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g11__si__f68c6587",
@@ -7950,7 +13960,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "විද්‍යාව I කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "second-lang-sinhala__g9__ta__7203416c",
@@ -7958,7 +13968,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "දෙවන බස සිංහල - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "second-lang-sinhala__g11__ta__33cd47c3",
@@ -7966,7 +13976,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "දෙවන බස සිංහල - 2016 නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g11__si__11ea80aa",
@@ -7974,7 +13984,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "පුරවැසි අධ්‍යාපනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "ict__g9__si__0b903aeb",
@@ -7982,7 +13992,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "තොරතුරු හා සන්නිවේදන තාක්ෂණය - කියවීම් පොත - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g9__ta__1dc5ac1a",
@@ -7990,7 +14000,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கணிதம் I - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g10__si__fca45844",
@@ -7998,7 +14008,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "භූගෝල විද්‍යාව - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "civic-education__g10__si__48b1dbcd",
@@ -8006,7 +14016,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "පුරවැසි අධ්‍යාපනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "catholicism__g9__si__20edf4d9",
@@ -8014,7 +14024,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "කතෝලික ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "christianity__g9__si__17e453f3",
@@ -8022,7 +14032,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "ක්‍රිස්තු ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "ict__g9__si__51925e6b",
@@ -8030,7 +14040,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "තොරතුරු හා සන්නිවේදන තාක්ෂණය - වැඩ පොත - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "ict__g11__si__bf99488b",
@@ -8038,7 +14048,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "තොරතුරු හා සන්නිවේදන තාක්ෂණය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g9__si__c4372a24",
@@ -8046,7 +14056,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "ගණිතය 1 කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g9__si__23500723",
@@ -8054,7 +14064,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "විද්‍යාව - 1 කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g10__si__54e225ec",
@@ -8062,7 +14072,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "විද්‍යාව - I කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "islam-ol__g11__si__9ef3016c",
@@ -8070,7 +14080,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ඉස්ලාම් ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "islam-ol__g9__si__b96801f0",
@@ -8078,7 +14088,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "ඉස්ලාම් ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g10__si__4ccd660e",
@@ -8086,7 +14096,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ගෘහ ආර්ථික විද්‍යාව - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "health-pe__g9__si__4602a497",
@@ -8094,7 +14104,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "සෞඛ්‍යය හා ශාරීරික අධ්‍යාපනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "health-pe__g11__si__ed04dfd5",
@@ -8102,7 +14112,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "සෞඛය හා ශාරීරික අධ්යාපනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "business-accounting__g10__si__240a8bda",
@@ -8110,7 +14120,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ව්‍යාපාර හා ගිණුමිකරණ අධ්‍යයනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-construction__g11__si__60b51f12",
@@ -8118,7 +14128,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "නිර්මාණකරණය හා ඉදිකිරීම් තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "communication-media__g10__si__bd0288b3",
@@ -8126,7 +14136,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "සන්නිවේදනය හා මාධ්‍ය අධ්‍යයනය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "christianity__g11__si__64cef52e",
@@ -8134,7 +14144,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ක්‍රිස්තු ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "christianity__g10__si__548eb1dc",
@@ -8142,7 +14152,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ක්‍රිස්තියානි ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g11__si__6e592f04",
@@ -8150,7 +14160,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "විද්‍යාව II කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "history__g10__si__f69d6437",
@@ -8158,7 +14168,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ඉතිහාසය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "agriculture-food-tech__g10__si__a9d272e6",
@@ -8166,7 +14176,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "කෘෂි හා ආහාර තාක්ෂණය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "agriculture-food-tech__g11__si__8abd3557",
@@ -8174,7 +14184,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "කෘෂි හා ආහාර තාක්ෂණය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "art-crafts__g11__si__0fcace7d",
@@ -8182,7 +14192,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ශි්ල්ප කලා - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g9__si__171ed073",
@@ -8190,7 +14200,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Sinhala",
    "title": "ගණිතය III කොටස - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "second-lang-sinhala__g10__ta__0eaf359b",
@@ -8198,7 +14208,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "දෙවන බස සිංහල - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-mechanical__g11__si__a92b634f",
@@ -8206,7 +14216,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "නිර්මාණකරණය හා යාන්ත්‍රික තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "ict__g10__si__45ccce4a",
@@ -8214,7 +14224,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "තොරතුරු හා සන්නිවේදන තාක්ෂණය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "entrepreneurship__g11__si__a44e9405",
@@ -8222,7 +14232,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ව්‍යවසායකත්ව අධ්‍යයනය -2016 නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g11__si__bb5ff65d",
@@ -8230,7 +14240,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "භූගෝල විද්‍යාව - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "islam-ol__g10__si__f7f71529",
@@ -8238,7 +14248,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ඉස්ලාම් ධර්මය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "tamil-lang-lit__g10__ta__e0b95d32",
@@ -8246,7 +14256,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "தமிழ் மொழியும் இலக்கியமும் -புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "apprec-tamil-lit__g10__ta__52e69a17",
@@ -8254,7 +14264,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "தமிழ் இலக்கியத் தொகுப்பு - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "tamil-lang-lit__g11__ta__95f3d56e",
@@ -8262,15 +14272,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "தமிழ் மொழியும் இலக்கியமும் - 2016 புதிய பாடத் திட்டம்",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "general-english__g12-13__en__22dca4cc",
-   "subjectId": "general-english",
-   "grade": "12-13",
-   "language": "English",
-   "title": "General English",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "japanese__g10__si__ff011df4",
@@ -8278,7 +14280,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "ජපන් භාෂාව",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "japanese__g11__si__a0d4686f",
@@ -8286,55 +14288,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "ජපන් භාෂාව",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "history__g9__en__53ed79ac",
-   "subjectId": "history",
-   "grade": "9",
-   "language": "English",
-   "title": "History",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "history__g10__en__a1377d50",
-   "subjectId": "history",
-   "grade": "10",
-   "language": "English",
-   "title": "History",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "history__g11__en__435ce999",
-   "subjectId": "history",
-   "grade": "11",
-   "language": "English",
-   "title": "History",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "catholicism__g10__en__03f616c1",
-   "subjectId": "catholicism",
-   "grade": "10",
-   "language": "English",
-   "title": "Catholicism",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "catholicism__g11__en__06d087f1",
-   "subjectId": "catholicism",
-   "grade": "11",
-   "language": "English",
-   "title": "Catholicism",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "catholicism__g9__en__6c04bb50",
-   "subjectId": "catholicism",
-   "grade": "9",
-   "language": "English",
-   "title": "Catholicism",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g9__ta__0cb33bff",
@@ -8342,7 +14296,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கணிதம் II",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "civic-education__g9__ta__b7ae8a4c",
@@ -8350,7 +14304,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "வாழ்க்கைத் தேர்ச்சிகளும் குடியுரிமைக் கல்வியும் I",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part;source-unavailable-legacy-font"
   },
   {
    "key": "civic-education__g9__ta__cc25d574",
@@ -8358,7 +14312,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "வாழ்க்கைத் தேர்ச்சிகளும் குடியுரிமைக் கல்வியும் II",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part;source-unavailable-legacy-font"
   },
   {
    "key": "tamil-lang-lit__g9__ta__3bb96e6d",
@@ -8366,7 +14320,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "தமிழ் மொழியும் இலக்கியமும் I",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "tamil-lang-lit__g9__ta__bb773da9",
@@ -8374,7 +14328,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "தமிழ் மொழியும் இலக்கியமும் II",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "health-pe__g9__ta__663d8449",
@@ -8382,7 +14336,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "சுகாதாரமும் உடற்கல்வியும்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part;source-unavailable-legacy-font"
   },
   {
    "key": "christianity__g9__ta__d669a351",
@@ -8390,7 +14344,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கிறிஸ்தவம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "saivanery__g9__ta__54030cac",
@@ -8398,7 +14352,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "சைவ நெறி",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "islam-ol__g9__ta__638e6a67",
@@ -8406,7 +14360,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "இஸ்லாம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "catholicism__g9__ta__9951f878",
@@ -8414,15 +14368,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கத்தோலிக்க திருமுறை",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "science__g9__ta__47212a90",
-   "subjectId": "science",
-   "grade": "9",
-   "language": "Tamil",
-   "title": "விஞ்ஞானம் II",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g9__ta__07d32f17",
@@ -8430,7 +14376,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "விஞ்ஞானம் 1",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "mathematics__g9__ta__03c7c844",
@@ -8438,7 +14384,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கணிதம் 1",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part;source-unavailable-legacy-font"
   },
   {
    "key": "geography__g9__ta__3ded1c0c",
@@ -8446,7 +14392,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "புவியியல்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "history__g9__ta__13f2cb0c",
@@ -8454,7 +14400,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "வரலாறு",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-construction__g10__si__22bb24c6",
@@ -8462,7 +14408,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "නිර්මාණකරණය හා ඉදිකිරීම් තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-mechanical__g10__si__92f276d8",
@@ -8470,7 +14416,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "නිර්මාණකරණය හා යාන්ත්‍රික තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "english-lang__g10__en__f496fd70",
@@ -8486,7 +14432,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "English",
    "title": "English Work Book - New Syllbus",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "second-lang-sinhala__g10__ta__01a1843b",
@@ -8494,7 +14440,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "இரண்டாம் மொழி (சிங்களம்) புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "home-economics__g10__ta__3b6983d2",
@@ -8502,15 +14448,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "மனைப் பொருளியல் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
-  },
-  {
-   "key": "science__g10__ta__a0af4d37",
-   "subjectId": "science",
-   "grade": "10",
-   "language": "Tamil",
-   "title": "விஞ்ஞானம் பகுதி I - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part;source-unavailable-legacy-font"
   },
   {
    "key": "design-electrical__g10__ta__ab43bdfa",
@@ -8518,7 +14456,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "வடிவமைப்பும் மின் இலத்திரனியல் தொழினுட்பவியலும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part;source-unavailable-legacy-font"
   },
   {
    "key": "second-lang-tamil__g10__si__cdcd4f16",
@@ -8526,7 +14464,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "இரண்டாம் மொழி தமிழ் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "apprec-tamil-lit__g10__ta__1a2a64dd",
@@ -8534,7 +14472,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "தமிழ் இலக்கிய நயம் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "science__g11__ta__b994e990",
@@ -8542,7 +14480,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "விஞ்ஞானம் பகுதி - II - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "catholicism__g11__ta__7fe109dd",
@@ -8550,7 +14488,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "கத்தோலிக்க திருமறை – 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "saivanery__g11__ta__991200cf",
@@ -8558,7 +14496,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "சைவநெறி - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "communication-media__g11__ta__cc9dc0f9",
@@ -8566,7 +14504,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "தொடர்பாடல் மற்றும் ஊடகவியற் கற்கை -2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "second-lang-tamil__g11__si__7a0eec5a",
@@ -8574,7 +14512,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Sinhala",
    "title": "இரண்டாம் மொழி தமிழ் – புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-mechanical__g11__ta__93881db2",
@@ -8582,7 +14520,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "வடிவமைப்பும் இயந்திரத் தொழினுட்பவியலும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "geography__g11__ta__d8e23701",
@@ -8590,7 +14528,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "புவியியல் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-construction__g11__ta__3901aaab",
@@ -8598,7 +14536,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "வடிவமைப்பும் நிருமாணத் தொழினுட்பவியலும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-electrical__g11__ta__17b64e60",
@@ -8606,7 +14544,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "வடிவமைப்பும் மின் இலத்திரனியல் தொழினுட்பவியலும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "business-accounting__g11__ta__d188c80a",
@@ -8614,7 +14552,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "வணிகமும் கணக்கீட்டுக் கல்வியும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "art-crafts__g11__ta__63d64b86",
@@ -8622,7 +14560,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "கைத்திறன் கலைகள் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "aquatic-bioresources__g11__ta__8a49b0d0",
@@ -8630,7 +14568,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "நீருயிரின வளத் தொழினுட்பவியல் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "catholicism__g10__ta__2248027d",
@@ -8638,7 +14576,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "கத்தோலிக்க திருமறை – புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "art-crafts__g10__ta__0ab24982",
@@ -8646,7 +14584,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "கைத்திறன் கலைகள் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "entrepreneurship__g10__ta__b897a66d",
@@ -8654,7 +14592,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "முயற்சியாண்மைக் கல்வி - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "entrepreneurship__g11__ta__afde61c1",
@@ -8662,7 +14600,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "முயற்சியாண்மைக் கல்வி - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "islam-ol__g11__ta__d8ab28f9",
@@ -8670,7 +14608,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "இஸ்லாம் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "christianity__g11__ta__b3974cfe",
@@ -8678,7 +14616,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "கிறிஸ்தவம் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "health-pe__g11__ta__f3687067",
@@ -8686,7 +14624,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "சுகாதாரமும் உடற்கல்வியும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "agriculture-food-tech__g11__ta__2367e677",
@@ -8694,7 +14632,7 @@ window.SB_TextbookCurriculum = {
    "grade": "11",
    "language": "Tamil",
    "title": "விவசாயமும் உணவுத் தொழினுட்பவியலும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "health-pe__g9__en__322814c0",
@@ -8710,7 +14648,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "விஞ்ஞானம் 1 - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "tamil-lang-lit__g9__ta__61d4d847",
@@ -8718,7 +14656,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "தமிழ் மொழியும் இலக்கியமும் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "christianity__g9__ta__814d996c",
@@ -8726,7 +14664,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கிறிஸ்தவம் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "islam-ol__g9__ta__4de20d2d",
@@ -8734,7 +14672,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "இஸ்லாம் - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "mathematics__g9__ta__12af0899",
@@ -8742,7 +14680,7 @@ window.SB_TextbookCurriculum = {
    "grade": "9",
    "language": "Tamil",
    "title": "கணிதம் II - புதிய பாடத்திட்டம்",
-   "reason": "not-downloaded"
+   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "agricultural-science__g12-13__si__2658dddb",
@@ -8995,9 +14933,9 @@ window.SB_TextbookCurriculum = {
  ],
  "totals": {
   "subjectsWithBooks": 52,
-  "chapters": 104,
-  "topics": 198,
-  "subtopics": 63,
-  "pendingBooks": 231
+  "chapters": 443,
+  "topics": 760,
+  "subtopics": 79,
+  "pendingBooks": 196
  }
 };
