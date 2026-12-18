@@ -1,6 +1,6 @@
 # ArrowStudy — Complete Textbook Curriculum Implementation
 
-Generated: 2026-12-18 · Machine-readable companion: `reports/textbook-coverage.json`
+Generated: 2026-12-19 (perfection pass) · Machine-readable companion: `reports/textbook-coverage.json`
 (`node scripts/generate-coverage.js` regenerates both from the live data files.)
 
 ## 1. Summary
@@ -29,17 +29,17 @@ a reason — never invented to reach a percentage.
 | Metric | Count |
 | --- | --- |
 | Registered subjects audited | 117 |
-| Subjects with ≥1 extracted textbook | 15 |
-| Subjects complete (all identified books extracted) | 3 |
-| Subjects partial (some books extracted, more pending) | 12 |
-| Subjects pending verification (books identified, extraction/download outstanding) | 37 |
+| Subjects with ≥1 extracted textbook | 23 |
+| Subjects complete (all identified books extracted) | 5 |
+| Subjects partial (some books extracted, more pending) | 18 |
+| Subjects pending verification (books identified, extraction/download outstanding) | 29 |
 | Subjects with no textbook identified yet | 65 |
-| Textbooks identified (edupub + NIE) | 254 |
-| Textbooks extracted into the app | 23 |
-| Chapters imported | 104 |
-| Topics imported | 198 |
-| Subtopics imported | 63 |
-| Trackable items (leaves) | 314 |
+| Textbooks identified (edupub + NIE) | 255 |
+| Textbooks extracted into the app | 59 |
+| Chapters imported | 443 |
+| Topics imported | 760 |
+| Subtopics imported | 79 |
+| Trackable items (leaves) | 1135 |
 
 Verification of the registry: `js/curriculum-data.js` (`SB_Curriculum.ALL`)
 contains **117 subjects** (53 O/L + 64 A/L), confirming the earlier audit.
@@ -86,19 +86,19 @@ book extracted · **partial** = some extracted, more pending ·
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | buddhism | OL | 10,11,9 | 0/3 | 0 | 0 | Sinhala | pending-verification |
 | saivanery | OL | 10,11,9 | 0/4 | 0 | 0 | Tamil | pending-verification |
-| catholicism | OL | 10,11,9 | 0/9 | 0 | 0 | English,Sinhala,Tamil | pending-verification |
+| catholicism | OL | 10,11,9 | 3/9 | 75 | 0 | English,Sinhala,Tamil | partial |
 | christianity | OL | 10,11,9 | 0/7 | 0 | 0 | Sinhala,Tamil | pending-verification |
 | islam-ol | OL | 10,11,9 | 0/7 | 0 | 0 | Sinhala,Tamil | pending-verification |
 | sinhala-lang-lit | OL | 10,11,9 | 0/3 | 0 | 0 | Sinhala | pending-verification |
 | tamil-lang-lit | OL | 10,11,9 | 0/5 | 0 | 0 | Tamil | pending-verification |
-| english-lang | OL | 10,11,9 | 0/6 | 0 | 0 | English | pending-verification |
-| mathematics | OL | 10,11,9 | 1/26 | 4 | 6 | English,Sinhala,Tamil | partial |
-| history | OL | 10,11,9 | 0/10 | 0 | 0 | English,Sinhala,Tamil | pending-verification |
-| science | OL | 10,11,9 | 1/25 | 7 | 28 | English,Sinhala,Tamil | partial |
-| business-accounting | OL | 10,11 | 0/6 | 0 | 0 | English,Sinhala,Tamil | pending-verification |
-| geography | OL | 10,11,9 | 0/7 | 0 | 0 | English,Tamil | pending-verification |
+| english-lang | OL | 10,11,9 | 4/6 | 34 | 304 | English | partial |
+| mathematics | OL | 10,11,9 | 10/26 | 65 | 45 | English,Sinhala,Tamil | partial |
+| history | OL | 10,11,9 | 3/10 | 24 | 33 | English,Sinhala,Tamil | partial |
+| science | OL | 10,11,9 | 9/25 | 68 | 193 | English,Sinhala,Tamil | partial |
+| business-accounting | OL | 10,11 | 1/6 | 13 | 0 | English,Sinhala,Tamil | partial |
+| geography | OL | 10,11,9 | 2/7 | 15 | 2 | English,Tamil | partial |
 | civic-education | OL | 10,11,9 | 0/11 | 0 | 0 | English,Sinhala,Tamil | pending-verification |
-| entrepreneurship | OL | 10,11 | 1/6 | 3 | 23 | English,Sinhala,Tamil | partial |
+| entrepreneurship | OL | 10,11 | 2/6 | 4 | 30 | English,Sinhala,Tamil | partial |
 | second-lang-sinhala | OL | 10,11,9 | 0/5 | 0 | 0 | Tamil | pending-verification |
 | second-lang-tamil | OL | 10,11,9 | 0/3 | 0 | 0 | Sinhala | pending-verification |
 | pali | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
@@ -117,19 +117,19 @@ book extracted · **partial** = some extracted, more pending ·
 | art | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 | dancing-oriental | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 | dancing-bharata | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
-| apprec-english-lit | OL | 10 | 0/1 | 0 | 0 | English | pending-verification |
+| apprec-english-lit | OL | 10 | 1/1 | 26 | 0 | English | complete |
 | apprec-sinhala-lit | OL | 10 | 0/2 | 0 | 0 | Sinhala | pending-verification |
 | apprec-tamil-lit | OL | 10 | 0/3 | 0 | 0 | Tamil | pending-verification |
 | apprec-arabic-lit | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 | drama-sinhala | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 | drama-tamil | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 | drama-english | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
-| ict | OL | 10,11,9 | 0/12 | 0 | 0 | English,Sinhala,Tamil | pending-verification |
+| ict | OL | 10,11,9 | 1/12 | 4 | 6 | English,Sinhala,Tamil | partial |
 | agriculture-food-tech | OL | 10,11 | 0/4 | 0 | 0 | Sinhala,Tamil | pending-verification |
 | aquatic-bioresources | OL | 10,11 | 0/4 | 0 | 0 | Sinhala,Tamil | pending-verification |
 | art-crafts | OL | 10,11 | 0/4 | 0 | 0 | Sinhala,Tamil | pending-verification |
 | home-economics | OL | 10,11 | 0/2 | 0 | 0 | Tamil | pending-verification |
-| health-pe | OL | 10,11,9 | 1/10 | 4 | 8 | English,Sinhala,Tamil | partial |
+| health-pe | OL | 10,11,9 | 2/10 | 14 | 14 | English,Sinhala,Tamil | partial |
 | communication-media | OL | 10,11 | 0/4 | 0 | 0 | Sinhala,Tamil | pending-verification |
 | design-construction | OL | 10,11 | 0/4 | 0 | 0 | Sinhala,Tamil | pending-verification |
 | design-mechanical | OL | 10,11 | 0/4 | 0 | 0 | Sinhala,Tamil | pending-verification |
@@ -138,8 +138,8 @@ book extracted · **partial** = some extracted, more pending ·
 | shorthand-tamil | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 | shorthand-english | OL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 | combined-mathematics | AL | 12-13 | 1/3 | 5 | 0 | English,Sinhala,Tamil | partial |
-| physics | AL | 12 | 1/1 | 14 | 22 | English | complete |
-| chemistry | AL | 12,13 | 4/6 | 16 | 59 | English,Sinhala,Tamil | partial |
+| physics | AL | 12,13 | 2/2 | 18 | 22 | English | complete |
+| chemistry | AL | 12,13 | 4/6 | 18 | 59 | English,Sinhala,Tamil | partial |
 | biology | AL | 12,13 | 2/2 | 14 | 52 | English | complete |
 | agricultural-science | AL | 12,12-13,13 | 3/6 | 8 | 0 | English,Sinhala,Tamil | partial |
 | higher-mathematics | AL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
@@ -199,7 +199,7 @@ book extracted · **partial** = some extracted, more pending ·
 | bio-systems-technology | AL | 12,12-13,13 | 2/6 | 2 | 0 | Sinhala,Tamil | partial |
 | science-for-technology | AL | 12,12-13 | 1/3 | 1 | 0 | Sinhala,Tamil | partial |
 | ict-al | AL | 12-13 | 2/3 | 10 | 0 | English,Sinhala,Tamil | partial |
-| general-english | AL | 12-13 | 0/1 | 0 | 0 | English | pending-verification |
+| general-english | AL | 12-13 | 1/1 | 9 | 0 | English | complete |
 | common-general-test | AL | — | 0/0 | 0 | 0 | — | no-textbook-identified |
 
 ## 5. Audit of the 24 official syllabus structures vs textbooks
@@ -242,24 +242,32 @@ structure was replaced or relabelled.
 
 ## 7. Blockers & remaining work (explicit, not hidden)
 
-1. **edupub download throughput.** edupub.gov.lk throttles each connection
-   to ~6 KB/s and truncates transfers. The 20→60-worker resumable downloader
+1. **edupub downloads — COMPLETE.** The resumable 60-worker downloader
    (`scripts/download-textbooks-parallel.py`, queue: English → Sinhala →
-   Tamil, new syllabus first) continues in the background, but the full
-   588-PDF set takes days at server speed. As files land, re-running
-   `extract-textbooks2.py` + `generate-textbook-curriculum.py` +
-   `node tests/textbook-curriculum.test.js` picks them up with stable keys.
-   Currently 36/588 PDFs validated complete.
-2. **Legacy-font PDFs.** Many Sinhala/Tamil NIE/edupub PDFs embed non-Unicode
-   fonts; extracted text is garbled ASCII. These are marked
-   `source-unavailable-legacy-font` / pending rather than imported as
-   nonsense. Proper recovery needs OCR (tesseract is not installed in this
-   environment) or publisher re-issues.
-3. **Flip-book-only A/L books** (27): Physics G13 (en/si/ta), Biology
-   Sinhala/Tamil units, Physics Sinhala/Tamil G12 — nie.lk links only to
-   fliphtml5 readers. Direct-PDF URL patterns were tested where the pattern
-   was known (G12 Physics English); the rest are recorded as
-   `direct: false` in the inventory.
+   Tamil, new syllabus first) finished: 507 downloaded + 60 already valid,
+   21 failed — all parts of book 249, a missing document on the server.
+   **566/588 PDFs validated complete** (PDF magic + `%%EOF` tail + size).
+   Two loop-variable bugs found and fixed along the way (executor shadowing;
+   outline-fallback index). Extraction is rerunnable idempotently; see
+   `reports/ARROWSTUDY_CURRICULUM_QUALITY_AUDIT.md`.
+2. **Legacy-font PDFs (Sinhala/Tamil).** edupub/NIE Sinhala books embed
+   subsetted legacy FM fonts (proven on inspection: `FMAbabldBold`,
+   `FMAbhayax`, `FMEmanee` — cmap glyph names are the ASCII codepoints
+   themselves, so no semantic decode is embedded in the file). Extracted
+   text is deterministic garble with intact numbering/structure but
+   unverifiable titles. No Sinhala/Tamil OCR engine exists in this
+   environment (tesseract/easyocr/paddle absent; Windows OCR ships en-US
+   only). These are marked `source-unavailable-legacy-font` / pending —
+   importing garble as titles would be fabrication. Recovery path: install
+   a si/ta OCR engine (e.g. tesseract with `sin`/`tam` data) and re-run
+   contents-page OCR with page-image validation, or await Unicode re-issues.
+3. **Flip-book-only A/L books — partially resolved.** Direct NIE PDF URLs
+   were located and downloaded for **Physics G13 English Units 5–8, 9, 10,
+   11** (`Grade 13 Physics Unit … en.pdf` pattern; inventory updated,
+   extraction folded in). Remaining flip-only: Physics G13 Sinhala/Tamil,
+   Physics G12 Sinhala/Tamil, Biology Sinhala/Tamil units — probes of the
+   analogous `si`/`ta` URL patterns are recorded in the quality audit; no
+   PDF was assumed or invented where the server did not publish one.
 4. **65 subjects with no textbook identified yet** — mostly A/L humanities,
    languages, arts and technology-stream subjects, plus O/L second-language
    and oriental subjects. NIE's public indexes were searched; several of
@@ -267,18 +275,20 @@ structure was replaced or relabelled.
    under stream titles not yet mapped. They appear in the matrix above and
    in `textbook-coverage.json` as `no-textbook-identified` — the UI shows
    the official-syllabus/personal tracking for them with no fake textbook.
-5. **PR #17** (24-subject official syllabus expansion) is still open and
-   unmerged; production remains at 22 official subjects. Textbook data was
-   built to merge cleanly either way (separate files/namespaces).
+5. **PR #17 merged 2026-12-18** (`4212149`): the 24-subject official syllabus
+   expansion plus the first textbook layer (`arrowstudy-v50`) are in
+   production. This perfection pass ships via `feat/textbook-perfection`.
 
 ## 8. Validation
 
-- `node tests/textbook-curriculum.test.js` — **8/8 pass**: every registry
+- `node tests/textbook-curriculum.test.js` — **11/11 pass**: every registry
   subject accounted for; no duplicate leaf keys; no empty titles (other than
   printed-number-only chapter labels); counts reconcile with leaf items;
   progress round-trip, invalid-status rejection, official-namespace
   isolation; cloud-merge later-wins for textbook progress without clobbering
-  official progress; every pending book carries a reason.
+  official progress; every pending book carries a reason; chapter ordering
+  anomalies reported (1 known, printed in the Chemistry G12 contents page
+  itself); leaf keys deterministic; generator byte-idempotent.
 - Regression: `core.test.js` 33/33 · `upgrade.test.js` 23/23 ·
   `cloud-read-safety.test.js` 13/13. `node --check` clean on
   `store.js`, `app.js`, `textbook-curriculum.js`.
