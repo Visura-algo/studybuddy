@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-18T18:40:26.052Z",
+ "generatedAt": "2026-12-18T20:27:38.036Z",
  "totals": {
   "registeredSubjects": 117,
-  "complete": 5,
-  "partial": 18,
-  "pendingVerification": 29,
+  "complete": 3,
+  "partial": 21,
+  "pendingVerification": 28,
   "noTextbookIdentified": 65,
-  "textbooksIdentified": 255,
-  "textbooksExtracted": 59,
-  "chapters": 443,
-  "topics": 760,
-  "subtopics": 79,
-  "trackableItems": 1135
+  "textbooksIdentified": 261,
+  "textbooksExtracted": 63,
+  "chapters": 460,
+  "topics": 669,
+  "subtopics": 63,
+  "trackableItems": 1065
  },
  "subjects": [
   {
@@ -157,9 +157,9 @@
    "textbooksExtracted": 4,
    "textbooksPending": 2,
    "chapters": 34,
-   "topics": 304,
+   "topics": 282,
    "subtopics": 0,
-   "trackableItems": 322,
+   "trackableItems": 300,
    "pendingReasons": [
     "no-toc-in-part"
    ],
@@ -173,15 +173,15 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 26,
-   "textbooksExtracted": 10,
-   "textbooksPending": 16,
-   "chapters": 65,
-   "topics": 45,
+   "textbooksExtracted": 13,
+   "textbooksPending": 13,
+   "chapters": 83,
+   "topics": 5,
    "subtopics": 0,
-   "trackableItems": 92,
+   "trackableItems": 83,
    "pendingReasons": [
-    "source-unavailable-legacy-font",
     "no-toc-in-part",
+    "source-unavailable-legacy-font",
     "no-toc-in-part;source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
@@ -214,15 +214,16 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 25,
-   "textbooksExtracted": 9,
-   "textbooksPending": 16,
-   "chapters": 68,
-   "topics": 193,
-   "subtopics": 16,
-   "trackableItems": 222,
+   "textbooksExtracted": 8,
+   "textbooksPending": 17,
+   "chapters": 66,
+   "topics": 172,
+   "subtopics": 0,
+   "trackableItems": 186,
    "pendingReasons": [
     "no-toc-in-part",
-    "source-unavailable-legacy-font"
+    "source-unavailable-legacy-font",
+    "no-toc-in-part;source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "partial"
@@ -255,10 +256,10 @@
    "textbooksIdentified": 7,
    "textbooksExtracted": 2,
    "textbooksPending": 5,
-   "chapters": 15,
+   "chapters": 14,
    "topics": 2,
    "subtopics": 0,
-   "trackableItems": 16,
+   "trackableItems": 15,
    "pendingReasons": [
     "no-toc-in-part"
    ],
@@ -749,10 +750,10 @@
    "textbooksIdentified": 12,
    "textbooksExtracted": 1,
    "textbooksPending": 11,
-   "chapters": 4,
+   "chapters": 3,
    "topics": 6,
    "subtopics": 0,
-   "trackableItems": 7,
+   "trackableItems": 6,
    "pendingReasons": [
     "no-toc-in-part",
     "source-unavailable-legacy-font"
@@ -832,7 +833,6 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "no-toc-in-part;source-unavailable-legacy-font",
     "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
@@ -845,12 +845,12 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 10,
-   "textbooksExtracted": 2,
-   "textbooksPending": 8,
-   "chapters": 14,
-   "topics": 14,
+   "textbooksExtracted": 1,
+   "textbooksPending": 9,
+   "chapters": 10,
+   "topics": 6,
    "subtopics": 0,
-   "trackableItems": 22,
+   "trackableItems": 14,
    "pendingReasons": [
     "no-toc-in-part",
     "no-toc-in-part;source-unavailable-legacy-font"
@@ -903,18 +903,17 @@
    "grades": "10,11",
    "languages": "Sinhala,Tamil",
    "textbooksIdentified": 4,
-   "textbooksExtracted": 0,
-   "textbooksPending": 4,
-   "chapters": 0,
+   "textbooksExtracted": 2,
+   "textbooksPending": 2,
+   "chapters": 2,
    "topics": 0,
    "subtopics": 0,
-   "trackableItems": 0,
+   "trackableItems": 2,
    "pendingReasons": [
-    "no-toc-in-part",
-    "source-unavailable-legacy-font"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "partial"
   },
   {
    "subjectId": "design-electrical",
@@ -930,9 +929,8 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "source-unavailable-legacy-font",
-    "no-toc-in-part;source-unavailable-legacy-font",
-    "no-toc-in-part"
+    "no-toc-in-part",
+    "no-toc-in-part;source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -1012,17 +1010,20 @@
    "name": "Physics",
    "level": "AL",
    "grades": "12,13",
-   "languages": "English",
-   "textbooksIdentified": 2,
-   "textbooksExtracted": 2,
-   "textbooksPending": 0,
-   "chapters": 18,
+   "languages": "English,Sinhala,Tamil",
+   "textbooksIdentified": 6,
+   "textbooksExtracted": 3,
+   "textbooksPending": 3,
+   "chapters": 23,
    "topics": 22,
    "subtopics": 0,
-   "trackableItems": 37,
-   "pendingReasons": [],
+   "trackableItems": 42,
+   "pendingReasons": [
+    "source-unavailable-legacy-font",
+    "source-unavailable-legacy-font;unresolved-no-toc"
+   ],
    "officialSyllabusPresent": true,
-   "status": "complete"
+   "status": "partial"
   },
   {
    "subjectId": "chemistry",
@@ -1049,17 +1050,20 @@
    "name": "Biology",
    "level": "AL",
    "grades": "12,13",
-   "languages": "English",
-   "textbooksIdentified": 2,
+   "languages": "English,Sinhala,Tamil",
+   "textbooksIdentified": 4,
    "textbooksExtracted": 2,
-   "textbooksPending": 0,
+   "textbooksPending": 2,
    "chapters": 14,
    "topics": 52,
    "subtopics": 0,
    "trackableItems": 60,
-   "pendingReasons": [],
+   "pendingReasons": [
+    "unresolved-no-toc",
+    "source-unavailable-legacy-font"
+   ],
    "officialSyllabusPresent": false,
-   "status": "complete"
+   "status": "partial"
   },
   {
    "subjectId": "agricultural-science",
