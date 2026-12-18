@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-18T12:11:25.262Z",
+ "generatedAt": "2026-12-18T18:40:26.052Z",
  "totals": {
   "registeredSubjects": 117,
-  "complete": 3,
-  "partial": 12,
-  "pendingVerification": 37,
+  "complete": 5,
+  "partial": 18,
+  "pendingVerification": 29,
   "noTextbookIdentified": 65,
-  "textbooksIdentified": 254,
-  "textbooksExtracted": 23,
-  "chapters": 104,
-  "topics": 198,
-  "subtopics": 63,
-  "trackableItems": 314
+  "textbooksIdentified": 255,
+  "textbooksExtracted": 59,
+  "chapters": 443,
+  "topics": 760,
+  "subtopics": 79,
+  "trackableItems": 1135
  },
  "subjects": [
   {
@@ -28,7 +28,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -47,7 +47,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -59,17 +59,17 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 9,
-   "textbooksExtracted": 0,
-   "textbooksPending": 9,
-   "chapters": 0,
+   "textbooksExtracted": 3,
+   "textbooksPending": 6,
+   "chapters": 75,
    "topics": 0,
    "subtopics": 0,
-   "trackableItems": 0,
+   "trackableItems": 75,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "partial"
   },
   {
    "subjectId": "christianity",
@@ -85,7 +85,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -104,7 +104,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -123,7 +123,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -142,7 +142,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -154,19 +154,17 @@
    "grades": "10,11,9",
    "languages": "English",
    "textbooksIdentified": 6,
-   "textbooksExtracted": 0,
-   "textbooksPending": 6,
-   "chapters": 0,
-   "topics": 0,
+   "textbooksExtracted": 4,
+   "textbooksPending": 2,
+   "chapters": 34,
+   "topics": 304,
    "subtopics": 0,
-   "trackableItems": 0,
+   "trackableItems": 322,
    "pendingReasons": [
-    "no-toc-in-part",
-    "not-downloaded",
-    "incomplete-download"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "partial"
   },
   {
    "subjectId": "mathematics",
@@ -175,15 +173,16 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 26,
-   "textbooksExtracted": 1,
-   "textbooksPending": 25,
-   "chapters": 4,
-   "topics": 6,
+   "textbooksExtracted": 10,
+   "textbooksPending": 16,
+   "chapters": 65,
+   "topics": 45,
    "subtopics": 0,
-   "trackableItems": 7,
+   "trackableItems": 92,
    "pendingReasons": [
-    "incomplete-download",
-    "not-downloaded"
+    "source-unavailable-legacy-font",
+    "no-toc-in-part",
+    "no-toc-in-part;source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "partial"
@@ -195,17 +194,18 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 10,
-   "textbooksExtracted": 0,
-   "textbooksPending": 10,
-   "chapters": 0,
-   "topics": 0,
+   "textbooksExtracted": 3,
+   "textbooksPending": 7,
+   "chapters": 24,
+   "topics": 33,
    "subtopics": 0,
-   "trackableItems": 0,
+   "trackableItems": 47,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part",
+    "source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "partial"
   },
   {
    "subjectId": "science",
@@ -214,15 +214,15 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 25,
-   "textbooksExtracted": 1,
-   "textbooksPending": 24,
-   "chapters": 7,
-   "topics": 28,
-   "subtopics": 0,
-   "trackableItems": 28,
+   "textbooksExtracted": 9,
+   "textbooksPending": 16,
+   "chapters": 68,
+   "topics": 193,
+   "subtopics": 16,
+   "trackableItems": 222,
    "pendingReasons": [
-    "incomplete-download",
-    "not-downloaded"
+    "no-toc-in-part",
+    "source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "partial"
@@ -234,18 +234,17 @@
    "grades": "10,11",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 6,
-   "textbooksExtracted": 0,
-   "textbooksPending": 6,
-   "chapters": 0,
+   "textbooksExtracted": 1,
+   "textbooksPending": 5,
+   "chapters": 13,
    "topics": 0,
    "subtopics": 0,
-   "trackableItems": 0,
+   "trackableItems": 13,
    "pendingReasons": [
-    "incomplete-download",
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "partial"
   },
   {
    "subjectId": "geography",
@@ -254,18 +253,17 @@
    "grades": "10,11,9",
    "languages": "English,Tamil",
    "textbooksIdentified": 7,
-   "textbooksExtracted": 0,
-   "textbooksPending": 7,
-   "chapters": 0,
-   "topics": 0,
+   "textbooksExtracted": 2,
+   "textbooksPending": 5,
+   "chapters": 15,
+   "topics": 2,
    "subtopics": 0,
-   "trackableItems": 0,
+   "trackableItems": 16,
    "pendingReasons": [
-    "incomplete-download",
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "partial"
   },
   {
    "subjectId": "civic-education",
@@ -281,9 +279,8 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "incomplete-download",
-    "not-downloaded",
-    "no-toc-in-part"
+    "no-toc-in-part",
+    "no-toc-in-part;source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -295,15 +292,15 @@
    "grades": "10,11",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 6,
-   "textbooksExtracted": 1,
-   "textbooksPending": 5,
-   "chapters": 3,
-   "topics": 23,
+   "textbooksExtracted": 2,
+   "textbooksPending": 4,
+   "chapters": 4,
+   "topics": 30,
    "subtopics": 0,
-   "trackableItems": 23,
+   "trackableItems": 30,
    "pendingReasons": [
-    "not-downloaded",
-    "incomplete-download"
+    "no-toc-in-part",
+    "source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "partial"
@@ -322,7 +319,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -341,7 +338,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -445,7 +442,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -627,17 +624,15 @@
    "grades": "10",
    "languages": "English",
    "textbooksIdentified": 1,
-   "textbooksExtracted": 0,
-   "textbooksPending": 1,
-   "chapters": 0,
+   "textbooksExtracted": 1,
+   "textbooksPending": 0,
+   "chapters": 26,
    "topics": 0,
    "subtopics": 0,
-   "trackableItems": 0,
-   "pendingReasons": [
-    "no-toc-in-part"
-   ],
+   "trackableItems": 26,
+   "pendingReasons": [],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "complete"
   },
   {
    "subjectId": "apprec-sinhala-lit",
@@ -653,7 +648,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -672,7 +667,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -752,19 +747,18 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 12,
-   "textbooksExtracted": 0,
-   "textbooksPending": 12,
-   "chapters": 0,
-   "topics": 0,
+   "textbooksExtracted": 1,
+   "textbooksPending": 11,
+   "chapters": 4,
+   "topics": 6,
    "subtopics": 0,
-   "trackableItems": 0,
+   "trackableItems": 7,
    "pendingReasons": [
-    "incomplete-download",
-    "not-downloaded",
-    "no-toc-in-part"
+    "no-toc-in-part",
+    "source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "partial"
   },
   {
    "subjectId": "agriculture-food-tech",
@@ -780,7 +774,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -799,6 +793,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
+    "no-toc-in-part",
     "not-downloaded"
    ],
    "officialSyllabusPresent": false,
@@ -818,7 +813,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -837,7 +832,8 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part;source-unavailable-legacy-font",
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -849,16 +845,15 @@
    "grades": "10,11,9",
    "languages": "English,Sinhala,Tamil",
    "textbooksIdentified": 10,
-   "textbooksExtracted": 1,
-   "textbooksPending": 9,
-   "chapters": 4,
-   "topics": 8,
+   "textbooksExtracted": 2,
+   "textbooksPending": 8,
+   "chapters": 14,
+   "topics": 14,
    "subtopics": 0,
-   "trackableItems": 8,
+   "trackableItems": 22,
    "pendingReasons": [
-    "not-downloaded",
-    "incomplete-download",
-    "no-toc-in-part"
+    "no-toc-in-part",
+    "no-toc-in-part;source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "partial"
@@ -877,7 +872,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -896,7 +891,7 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -915,7 +910,8 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "no-toc-in-part",
+    "source-unavailable-legacy-font"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -934,7 +930,9 @@
    "subtopics": 0,
    "trackableItems": 0,
    "pendingReasons": [
-    "not-downloaded"
+    "source-unavailable-legacy-font",
+    "no-toc-in-part;source-unavailable-legacy-font",
+    "no-toc-in-part"
    ],
    "officialSyllabusPresent": false,
    "status": "pending-verification"
@@ -1013,15 +1011,15 @@
    "subjectId": "physics",
    "name": "Physics",
    "level": "AL",
-   "grades": "12",
+   "grades": "12,13",
    "languages": "English",
-   "textbooksIdentified": 1,
-   "textbooksExtracted": 1,
+   "textbooksIdentified": 2,
+   "textbooksExtracted": 2,
    "textbooksPending": 0,
-   "chapters": 14,
+   "chapters": 18,
    "topics": 22,
    "subtopics": 0,
-   "trackableItems": 33,
+   "trackableItems": 37,
    "pendingReasons": [],
    "officialSyllabusPresent": true,
    "status": "complete"
@@ -1035,10 +1033,10 @@
    "textbooksIdentified": 6,
    "textbooksExtracted": 4,
    "textbooksPending": 2,
-   "chapters": 16,
+   "chapters": 18,
    "topics": 59,
    "subtopics": 63,
-   "trackableItems": 113,
+   "trackableItems": 115,
    "pendingReasons": [
     "unresolved-no-toc",
     "source-unavailable-legacy-font;unresolved-no-toc"
@@ -2088,17 +2086,15 @@
    "grades": "12-13",
    "languages": "English",
    "textbooksIdentified": 1,
-   "textbooksExtracted": 0,
-   "textbooksPending": 1,
-   "chapters": 0,
+   "textbooksExtracted": 1,
+   "textbooksPending": 0,
+   "chapters": 9,
    "topics": 0,
    "subtopics": 0,
-   "trackableItems": 0,
-   "pendingReasons": [
-    "not-downloaded"
-   ],
+   "trackableItems": 9,
+   "pendingReasons": [],
    "officialSyllabusPresent": false,
-   "status": "pending-verification"
+   "status": "complete"
   },
   {
    "subjectId": "common-general-test",

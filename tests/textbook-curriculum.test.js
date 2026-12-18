@@ -139,4 +139,48 @@ check('generation metadata present', () => {
   assert.ok(TB.generatedFrom && TB.version >= 1);
 });
 
+check('chapter ordering is sane (printed numbers non-decreasing per volume)', () => {
+  // Anthologies legitimately restart at 1 per section, and at least one book
+  // (Chemistry G12) has a numbering typo printed in its own contents page.
+  // Those are source-faithful anomalies to REPORT, not silently rewrite;
+  // a regression beyond the known budget fails the gate.
+  const anomalies = [];
+  Object.keys(TB.books).forEach(sid => {
+    (TB.books[sid] || []).filter(b => b.status === 'extracted').forEach(book => {
+      (book.volumes || []).forEach((vol, vi) => {
+        let prev = -1;
+        (vol.chapters || []).forEach(ch => {
+          const n = parseInt(String(ch.no || '').split('.')[0], 10);
+          if (!isNaN(n)) {
+            if (n < prev && n !== 1) anomalies.push(`${book.key} vol${vi}: ${prev} -> ${n} (${ch.title})`);
+            prev = n;
+          }
+        });
+      });
+    });
+  });
+  anomalies.forEach(a => console.log('    ordering anomaly (printed in source):', a));
+  assert.ok(anomalies.length <= 5, `too many ordering anomalies: ${anomalies.length}`);
+});
+
+check('leaf keys are deterministic (idempotent import)', () => {
+  Object.keys(TB.books).forEach(sid => {
+    (TB.books[sid] || []).filter(b => b.status === 'extracted').forEach(book => {
+      const a = C.textbookLeafItems(book).map(l => l.key);
+      const b = C.textbookLeafItems(book).map(l => l.key);
+      assert.deepStrictEqual(a, b, `unstable leaf keys in ${book.key}`);
+    });
+  });
+});
+
+check('generator is byte-idempotent (re-run produces identical data file)', () => {
+  const { execSync } = require('node:child_process');
+  const crypto = require('node:crypto');
+  const file = path.join(ROOT, 'js/textbook-curriculum.js');
+  const before = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  execSync('python scripts/generate-textbook-curriculum.py', { cwd: ROOT, stdio: 'pipe' });
+  const after = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  assert.strictEqual(after, before, 're-running the generator changed the data file');
+});
+
 console.log(`\nAll ${passed} textbook-curriculum checks passed.`);
