@@ -11960,6 +11960,62 @@ window.SB_TextbookCurriculum = {
     "pendingReason": "source-unavailable-legacy-font"
    }
   ],
+  "dancing-bharata": [
+   {
+    "key": "dancing-bharata__g10__ta__64417ef2",
+    "grade": "10",
+    "language": "Tamil",
+    "title": "Bharatha Natyam Resource Book Grade 10 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/tGr10OM%20Bharata%20Reso.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
+    "key": "dancing-bharata__g11__ta__bdda5f00",
+    "grade": "11",
+    "language": "Tamil",
+    "title": "Bharatha Natyam Resource Book Grade 11 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/tGr11OM%20Bharata%20Reso.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
+    "key": "dancing-bharata__g9__ta__b5d07e9c",
+    "grade": "9",
+    "language": "Tamil",
+    "title": "Bharatha Natyam Resource Book Grade 9 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/tGr09OM%20Bharata%20Reso.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   }
+  ],
   "dancing-bharatha-al": [
    {
     "key": "dancing-bharatha-al__g12__ta__1a545cf5",
@@ -12398,6 +12454,62 @@ window.SB_TextbookCurriculum = {
     "pendingReason": "source-unavailable-legacy-font"
    }
   ],
+  "mathematics-al": [
+   {
+    "key": "mathematics-al__g12-13__en__a06008da",
+    "grade": "12-13",
+    "language": "English",
+    "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (English)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/resobk03.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "unresolved-no-toc"
+   },
+   {
+    "key": "mathematics-al__g12-13__si__e229b306",
+    "grade": "12-13",
+    "language": "Sinhala",
+    "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Sinhala)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/resobk02sin.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
+    "key": "mathematics-al__g12-13__ta__486c8f5f",
+    "grade": "12-13",
+    "language": "Tamil",
+    "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/resobk02.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   }
+  ],
   "mechanical-technology": [
    {
     "key": "mechanical-technology__g13__si__9a059dac",
@@ -12416,6 +12528,202 @@ window.SB_TextbookCurriculum = {
      "subtopics": 0
     },
     "pendingReason": "source-unavailable-legacy-font"
+   }
+  ],
+  "music-western": [
+   {
+    "key": "music-western__g10__en__b02ed6af",
+    "grade": "10",
+    "language": "English",
+    "title": "Western Music Grade 10 (English, 2015)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/eGr10OM%20Western%20Music.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "extracted",
+    "counts": {
+     "chapters": 24,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "volumes": [
+     {
+      "file": "music-western_g10_En_Western_Music_Grade_10_2015.pdf",
+      "pages": 102,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "",
+        "title": "Chapter 2 Sri Lankan Music - Nurthi & Nadagam",
+        "page": "3",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 3 Composers of the Romantic & Late Romantic Periods in Western Classical Music from 1830 – 1900",
+        "page": "6",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Types and Styles of Music",
+        "page": "11",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 4 Let’s Play the Recorder",
+        "page": "15",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Let’s  play music of the  Great Masters",
+        "page": "19",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter  5 Brass Wind Instruments of the Orchestra",
+        "page": "23",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Tone Production of Brass Wind Instruments",
+        "page": "27",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Enjoy Western Classical Music Concert",
+        "page": "30",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 6 Alto & Tenor Clefs (C clefs)",
+        "page": "33",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Transposition",
+        "page": "37",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Ornaments or Graces",
+        "page": "40",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Advance Exercises on Time  and  Note  Values",
+        "page": "42",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Melodic Minor Scales",
+        "page": "44",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Intervals & their Inversions",
+        "page": "47",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Inversions of Intervals",
+        "page": "48",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Sing, listen and identifying Intervals",
+        "page": "50",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Triads - Major & Minor",
+        "page": "52",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Form in Music- Variation Form",
+        "page": "55",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chords",
+        "page": "57",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Cadences",
+        "page": "60",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Arranging notes of the chords as Short Score",
+        "page": "61",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Arranging notes in Open Score",
+        "page": "64",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Arrange Cadences in Four Parts",
+        "page": "66",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Irregular note Groups",
+        "page": "71",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    }
   ],
   "physics": [
@@ -14408,6 +14716,30 @@ window.SB_TextbookCurriculum = {
    "reason": "source-unavailable-legacy-font"
   },
   {
+   "key": "dancing-bharata__g10__ta__64417ef2",
+   "subjectId": "dancing-bharata",
+   "grade": "10",
+   "language": "Tamil",
+   "title": "Bharatha Natyam Resource Book Grade 10 (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "dancing-bharata__g11__ta__bdda5f00",
+   "subjectId": "dancing-bharata",
+   "grade": "11",
+   "language": "Tamil",
+   "title": "Bharatha Natyam Resource Book Grade 11 (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "dancing-bharata__g9__ta__b5d07e9c",
+   "subjectId": "dancing-bharata",
+   "grade": "9",
+   "language": "Tamil",
+   "title": "Bharatha Natyam Resource Book Grade 9 (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
    "key": "dancing-bharatha-al__g12__ta__1a545cf5",
    "subjectId": "dancing-bharatha-al",
    "grade": "12",
@@ -14504,6 +14836,30 @@ window.SB_TextbookCurriculum = {
    "reason": "source-unavailable-legacy-font"
   },
   {
+   "key": "mathematics-al__g12-13__en__a06008da",
+   "subjectId": "mathematics-al",
+   "grade": "12-13",
+   "language": "English",
+   "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (English)",
+   "reason": "unresolved-no-toc"
+  },
+  {
+   "key": "mathematics-al__g12-13__si__e229b306",
+   "subjectId": "mathematics-al",
+   "grade": "12-13",
+   "language": "Sinhala",
+   "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Sinhala)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "mathematics-al__g12-13__ta__486c8f5f",
+   "subjectId": "mathematics-al",
+   "grade": "12-13",
+   "language": "Tamil",
+   "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
    "key": "mechanical-technology__g13__si__9a059dac",
    "subjectId": "mechanical-technology",
    "grade": "13",
@@ -14577,10 +14933,10 @@ window.SB_TextbookCurriculum = {
   }
  ],
  "totals": {
-  "subjectsWithBooks": 52,
-  "chapters": 460,
+  "subjectsWithBooks": 55,
+  "chapters": 484,
   "topics": 669,
   "subtopics": 63,
-  "pendingBooks": 198
+  "pendingBooks": 204
  }
 };

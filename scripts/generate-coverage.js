@@ -40,7 +40,12 @@ const subjects = (registry.ALL || []).map(s => {
   else status = 'no-textbook-identified';
   return {
     subjectId: s.id, name: s.name || s.title || s.id, level: s.level || '',
-    grades: grades.join(',') || (s.grade || ''), languages: langs.join(','),
+    grades: grades.join(',') || (s.grades || []).join(','),
+    // Honest provenance: textbook-derived grades only when books exist;
+    // otherwise the registry's level-based grades (DoE-verified O/L 9-11,
+    // A/L 12-13 in curriculum-data.js), never invented per-subject detail.
+    gradeSource: books.length ? 'textbook-grades' : 'registry-level',
+    languages: langs.join(','),
     textbooksIdentified: books.length, textbooksExtracted: extracted.length,
     textbooksPending: pending.length, chapters, topics, subtopics, trackableItems: leaves,
     pendingReasons: [...new Set(pending.map(b => b.pendingReason || 'pending'))],
