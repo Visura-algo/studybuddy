@@ -80,8 +80,8 @@ def fetch(task):
 
 print(f"{len(tasks)} pdfs to ensure with {WORKERS} workers", flush=True)
 stats = {"ok": 0, "skip": 0, "fail": 0}
-with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-    for ex in ex.map(fetch, tasks):
+with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+    for status, name, size in pool.map(fetch, tasks):
         stats[status] += 1
         if status == "ok":
             print(f"ok   {name} {size//1024}KB", flush=True)
