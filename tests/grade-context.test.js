@@ -63,6 +63,21 @@ check('gradeIncludes: numeric grade value', () => {
   assert.strictEqual(C.gradeIncludes(12, 13), false);
 });
 
+check('gradeIncludes: display encodings "Grade 10" / "Grades 12–13" as query or value', () => {
+  assert.strictEqual(C.gradeIncludes('Grade 10', 10), true);
+  assert.strictEqual(C.gradeIncludes('Grades 12–13', 12), true);
+  assert.strictEqual(C.gradeIncludes('Grades 12–13', 13), true);
+  assert.strictEqual(C.gradeIncludes('Grades 12–13', 10), false);
+  assert.strictEqual(C.gradeIncludes('Grade 13', 13), true);
+  assert.strictEqual(C.gradeIncludes('Grade 13', 12), false);
+  // query side also tolerates display strings (library select options)
+  assert.strictEqual(C.gradeIncludes('12-13', 'Grades 12–13'), true);
+  assert.strictEqual(C.gradeIncludes('Grade 12', 'Grades 12–13'), true);
+  assert.strictEqual(C.gradeIncludes('Grade 13', 'Grades 12–13'), true);
+  assert.strictEqual(C.gradeIncludes('10', 'Grades 12–13'), false);
+  assert.strictEqual(C.gradeIncludes('Grades 12–13', 'Grade 13'), true);
+});
+
 /* ---- gradeIncludes: strict no-verified-grade rule ---- */
 check('gradeIncludes: empty/null/undefined grade value matches NOTHING', () => {
   assert.strictEqual(C.gradeIncludes('', 10), false);
@@ -143,6 +158,28 @@ check('revision: O/L question bank is filtered out for A/L grades and vice versa
   assert.strictEqual(slotFor('12', olBank).status, 'no-grade-questions');
   assert.strictEqual(slotFor('10', olBank).status, 'ready');
   assert.strictEqual(slotFor('11', olBank).status, 'no-grade-questions');
+});
+
+check('revision: daily challenge re-rolls when the central grade changes (nothing answered)', () => {
+  const st = revisionState('10');
+  const bank2 = [{ id: 'q1', subject: 'Combined Mathematics', grade: '12-13', topic: 'Functions', keywords: ['function'], difficulty: 1, type: 'mcq', text: 'x', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e' }];
+  const d1 = C.getOrCreateDailyChallenge(st, bank2, '2026-12-19');
+  assert.strictEqual(d1.slots[0].status, 'no-grade-questions');
+  st.profile.grade = '12';
+  const d2 = C.getOrCreateDailyChallenge(st, bank2, '2026-12-19');
+  assert.strictEqual(d2.slots[0].status, 'ready');
+  assert.strictEqual(d2.slots[0].questionId, 'q1');
+  assert.strictEqual(d2.grade, '12');
+});
+check('revision: answered daily challenge is never discarded on grade change', () => {
+  const st = revisionState('12');
+  const bank2 = [{ id: 'q1', subject: 'Combined Mathematics', grade: '12-13', topic: 'Functions', keywords: ['function'], difficulty: 1, type: 'mcq', text: 'x', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e' }];
+  const d1 = C.getOrCreateDailyChallenge(st, bank2, '2026-12-19');
+  d1.slots[0].answer = { correct: true, xp: 10 };
+  st.profile.grade = '10';
+  const d2 = C.getOrCreateDailyChallenge(st, bank2, '2026-12-19');
+  assert.strictEqual(d2, d1); // same object: answered work preserved
+  assert.strictEqual(d2.grade, '12');
 });
 
 console.log('All ' + passed + ' grade-context checks passed.');

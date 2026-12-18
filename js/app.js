@@ -2542,7 +2542,11 @@
        so shared "12-13" books count for both 12 and 13. */
     if (!tbGradeFTouched) {
       const egGrade = C.effectiveGrade(state).grade;
-      tbGradeF = egGrade || 'ALL';
+      /* The select's option values are the books' display strings ("Grade 13",
+         "Grades 12–13") — resolve the central grade to a matching option so
+         gradeIncludes (which tolerates display encodings) still matches. */
+      const gset = [...new Set(books.map(b => b.grade))];
+      tbGradeF = egGrade ? (gset.find(g => C.gradeIncludes(g, egGrade)) || 'ALL') : 'ALL';
     }
     const filtered = books.filter(b =>
       (tbLevelF === 'ALL' || b.level === tbLevelF) &&
@@ -2556,7 +2560,11 @@
     <section class="panel photo-band photo-reading">
       <span class="eyebrow" style="color:var(--brand2);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800">Learning materials</span>
       <h2 style="margin:8px 0 6px">📖 ${esc(t('textbookLibrary'))}</h2>
-      <p class="sub" style="max-width:620px;margin-bottom:0">Find educational books and learning materials for your subjects.</p>
+      <p class="sub" style="max-width:620px;margin-bottom:0">Find educational books and learning materials for your subjects.${(() => {
+        const eg = C.effectiveGrade(state).grade;
+        if (eg && !tbGradeFTouched && !books.some(b => C.gradeIncludes(b.grade, eg))) return ` <span class="chip warn">No verified Grade ${esc(eg)} books in this library yet — showing all grades honestly.</span>`;
+        return '';
+      })()}</p>
     </section>
     <div class="panel">
       <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -3178,6 +3186,13 @@
       if (g && !C.isValidGradeForLevel(hubLevel, g)) { toast(hubLevel === 'AL' ? '⚠️ A/L grades are 12 and 13.' : '⚠️ O/L grades are 9, 10 and 11.'); return; }
       state.profile.grade = g;
       state.profile.updatedAt = new Date().toISOString();
+      /* Central grade changed -> surface-level overrides re-sync to it. Today's
+         daily challenge also re-rolls under the new grade — but only while
+         nothing has been answered, so recorded XP/answers are never discarded. */
+      tbGradeFTouched = false; paperLevelTouched = false;
+      const dk = C.localDateKey(new Date());
+      const dc = (state.dailyChallenges || {})[dk];
+      if (dc && !((dc.slots || []).some(s => s.answer))) delete state.dailyChallenges[dk];
       save(); renderView();
       toast(g ? 'Grade ' + g + ' selected — all surfaces now follow Grade ' + g + '.' : 'Showing every grade.');
       return;

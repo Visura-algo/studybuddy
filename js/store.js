@@ -638,24 +638,21 @@
     return { grade: String(n), level: n <= 11 ? 'OL' : 'AL' };
   }
   function gradeIncludes(gradeValue, grade) {
-    const g = parseInt(grade, 10);
-    if (isNaN(g)) return false;
-    const v = gradeValue;
-    if (v === null || v === undefined || v === '') return false; // no verified grade: match nothing
-    if (typeof v === 'number') return v === g;
-    const s = String(v).trim();
-    if (!s) return false;
-    if (/^\d+$/.test(s)) return parseInt(s, 10) === g;
-    /* Shared ranges: "12-13" (and defensive "9-11" style) — inclusive both ends. */
-    const m = /^(\d+)\s*[-–]\s*(\d+)$/.exec(s);
-    if (m) {
-      const a = parseInt(m[1], 10), b = parseInt(m[2], 10);
-      if (isNaN(a) || isNaN(b)) return false;
-      return g >= Math.min(a, b) && g <= Math.max(a, b);
-    }
-    /* Comma lists: "10,11" — any listed grade matches. */
-    if (s.includes(',')) return s.split(',').some(p => parseInt(p.trim(), 10) === g);
-    return false;
+    /* Both sides tolerate display encodings ("Grade 10", "Grades 12–13", "12-13").
+       The value must carry at least one verified grade number; the query may be a
+       single grade or a range — a range matches when the value includes either. */
+    const toNums = v => {
+      if (v === null || v === undefined || v === '') return [];
+      if (typeof v === 'number') return [v];
+      const s = String(v).toLowerCase().replace(/grades?/g, ' ');
+      const m = s.match(/\d+/g);
+      return m ? m.map(Number) : [];
+    };
+    const q = toNums(grade);
+    if (!q.length) return false;
+    const v = toNums(gradeValue);
+    if (!v.length) return false; // no verified grade: match nothing
+    return q.some(n => v.includes(n));
   }
   function gradeLabel(grade) {
     const n = parseInt(grade, 10);
@@ -862,8 +859,16 @@
     const date = dateKey || localDateKey(new Date());
     const existing = state.dailyChallenges[date];
     /* Stable set: an existing set for this local day is returned as-is, forever.
-       (Legacy sets created under the fixed-3 rule are respected too.) */
-    if (existing && Array.isArray(existing.slots) && existing.slots.length) { recordQuestionAssignments(state, existing); return existing; }
+       (Legacy sets created under the fixed-3 rule are respected too.)
+       Grade exception (Phase E): a set created under a different central grade
+       re-rolls under the new grade — but only while nothing has been answered,
+       so recorded XP/answers are never discarded. Answered sets keep their
+       creation-grade stamp. */
+    const eg = effectiveGrade(state).grade || '';
+    if (existing && Array.isArray(existing.slots) && existing.slots.length) {
+      if ((existing.grade || '') !== eg && !existing.slots.some(s => s.answer)) delete state.dailyChallenges[date];
+      else { recordQuestionAssignments(state, existing); return existing; }
+    }
     const prev = state.dailyChallenges[addLocalDays(date, -1)];
     const prevKeys = new Set(((prev && prev.slots) || []).map(s => s.topicKey).filter(Boolean));
     const used = usedQuestionIds(state);
@@ -879,7 +884,7 @@
       used.add(pick.question.id); prints.add(questionFingerprint(pick.question));
       return { subject: required, questionId: pick.question.id, topicKey: pick.topic.key, topicTitle: pick.topic.topicTitle, status: 'ready', answer: null };
     });
-    const challenge = { date, slots, bonusAwarded: false, createdAt: new Date().toISOString() };
+    const challenge = { date, grade: eg, slots, bonusAwarded: false, createdAt: new Date().toISOString() };
     state.dailyChallenges[date] = challenge;
     recordQuestionAssignments(state, challenge);
     return challenge;
