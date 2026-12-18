@@ -833,7 +833,16 @@
     if (!topics.length) return { status: 'locked', topics };
     const used = usedIds || usedQuestionIds(state);
     const prints = usedPrints || new Set([...used].map(id => { const q = (bank || []).find(x => x.id === id); return q ? questionFingerprint(q) : ''; }).filter(Boolean));
-    const subjectQs = (bank || []).filter(q => q.subject === required);
+    let subjectQs = (bank || []).filter(q => q.subject === required);
+    /* Central grade context (Phase E): when a grade is selected, only questions
+       verified for that grade are eligible — never cross-grade items. If the
+       subject has questions but none for this grade yet, say so honestly. */
+    const eg = effectiveGrade(state).grade;
+    if (eg) {
+      const graded = subjectQs.filter(q => gradeIncludes(q.grade, eg));
+      if (subjectQs.length && !graded.length) return { status: 'no-grade-questions', topics, grade: eg };
+      subjectQs = graded;
+    }
     const fresh = subjectQs.filter(q => !used.has(q.id) && !prints.has(questionFingerprint(q)));
     if (subjectQs.length && !fresh.length) return { status: 'exhausted', topics };
     let best = null;
@@ -866,7 +875,7 @@
     const subjects = dailyEligibleSubjects(state, bank).slice(0, 3);
     const slots = subjects.map(required => {
       const pick = pickDailyQuestion(state, bank, required, date, prevKeys, used, prints);
-      if (pick.status !== 'ready') return { subject: required, questionId: null, topicKey: null, topicTitle: null, status: pick.status, answer: null };
+      if (pick.status !== 'ready') return { subject: required, questionId: null, topicKey: null, topicTitle: null, status: pick.status, grade: pick.grade || null, answer: null };
       used.add(pick.question.id); prints.add(questionFingerprint(pick.question));
       return { subject: required, questionId: pick.question.id, topicKey: pick.topic.key, topicTitle: pick.topic.topicTitle, status: 'ready', answer: null };
     });

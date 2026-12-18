@@ -14,6 +14,10 @@
   const q = (id, subject, topic, keywords, difficulty, type, text, options, answer, explanation, hint) => ({
     id, subject, difficulty, type, text, options, answer, explanation, hint,
     topic, keywords, created: '2026-12-10', validation: 'validated',
+    /* Grade context (Phase E): every question here was validated against the
+       official NIE G.C.E. (A/L) syllabuses, so its verified grade range is
+       12-13 (shared). New O/L questions must carry their own grade value. */
+    grade: '12-13',
     source: SRC[subject === 'Combined Mathematics' ? 'maths' : subject === 'Physics' ? 'physics' : 'ict'] + ' — ' + topic
   });
   return [

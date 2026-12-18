@@ -108,4 +108,41 @@ check('integration: Grade 10 filter over textbook-curriculum books never leaks o
   assert.ok(noGrade + otherGrade + matched > 0, 'book inventory non-empty');
 });
 
+/* ---- revision engine: strict grade isolation (Phase E/G) ----
+   Uses the exported getOrCreateDailyChallenge (pickDailyQuestion is internal;
+   slots surface its status verbatim). */
+function revisionState(grade) {
+  return {
+    profile: { grade },
+    subjects: [{ id: 's1', name: 'Combined Mathematics' }],
+    syllabus: [{ id: 'u1', subjectId: 's1', title: 'Functions', topics: [{ id: 't1', title: 'Functions', status: 'completed' }] }],
+    questionAssignments: [], revisionHistory: [], dailyChallenges: {}
+  };
+}
+const revBank = [{ id: 'q1', subject: 'Combined Mathematics', grade: '12-13', topic: 'Functions', keywords: ['function'], difficulty: 1, type: 'mcq', text: 'x', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e' }];
+const slotFor = (grade, bank) => C.getOrCreateDailyChallenge(revisionState(grade), bank, '2026-12-19').slots.find(s => s.subject === 'Combined Mathematics');
+check('revision: Grade 12 student gets the shared 12-13 question', () => {
+  const slot = slotFor('12', revBank);
+  assert.strictEqual(slot.status, 'ready');
+  assert.strictEqual(slot.questionId, 'q1');
+});
+check('revision: Grade 13 student gets the shared 12-13 question', () => {
+  assert.strictEqual(slotFor('13', revBank).status, 'ready');
+});
+check('revision: Grade 10 student NEVER gets the 12-13 question — honest fallback', () => {
+  const slot = slotFor('10', revBank);
+  assert.strictEqual(slot.status, 'no-grade-questions');
+  assert.strictEqual(slot.grade, '10');
+  assert.strictEqual(slot.questionId, null);
+});
+check('revision: no grade selected -> question eligible (every-grade view)', () => {
+  assert.strictEqual(slotFor('', revBank).status, 'ready');
+});
+check('revision: O/L question bank is filtered out for A/L grades and vice versa', () => {
+  const olBank = [{ id: 'ol1', subject: 'Combined Mathematics', grade: '10', topic: 'Functions', keywords: ['function'], difficulty: 1, type: 'mcq', text: 'x', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e' }];
+  assert.strictEqual(slotFor('12', olBank).status, 'no-grade-questions');
+  assert.strictEqual(slotFor('10', olBank).status, 'ready');
+  assert.strictEqual(slotFor('11', olBank).status, 'no-grade-questions');
+});
+
 console.log('All ' + passed + ' grade-context checks passed.');

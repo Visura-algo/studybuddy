@@ -884,6 +884,7 @@
   let hubLevel = '', hubStream = '', hubCategory = '', hubSearchQ = '', selectedHubSlug = '';
   let libLevelF = 'ALL', libStreamF = 'ALL', libSubjectF = 'ALL', libVersionF = 'ALL';
   let tbLevelF = 'ALL', tbSubjectF = 'ALL', tbLangF = 'ALL', tbGradeF = 'ALL', openBookId = null;
+  let tbGradeFTouched = false; // manual 'All grades' explicitly overrides the central grade for the session
   let myFilter = 'all', mySearchQ = '';
   function personalSubjectFor(cat) {
     if (!cat) return null;
@@ -1011,15 +1012,28 @@
     if (!data || !data.books) return '';
     const books = data.books[catId] || [];
     if (!books.length) return '';
-    const extracted = books.filter(b => b.status === 'extracted');
+    /* Central grade context (Phase E): when a grade is selected, its verified
+       books come first; every other grade's books are demoted into a clearly
+       labelled collapsed group — visible, never silently mixed in. Books with
+       no verified grade match nothing (gradeIncludes rule) and get their own
+       honest group. With no grade selected: every grade, clearly labelled. */
+    const eg = C.effectiveGrade(state);
+    const extractedAll = books.filter(b => b.status === 'extracted');
+    let extracted = extractedAll, otherGradeBooks = [], noGradeBooks = [];
+    if (eg.grade) {
+      extracted = extractedAll.filter(b => C.gradeIncludes(b.grade, eg.grade));
+      const rest = extractedAll.filter(b => !C.gradeIncludes(b.grade, eg.grade));
+      noGradeBooks = rest.filter(b => b.grade === null || b.grade === undefined || b.grade === '');
+      otherGradeBooks = rest.filter(b => !(b.grade === null || b.grade === undefined || b.grade === ''));
+    }
     const pending = books.filter(b => b.status !== 'extracted');
     const pendHtml = pending.length
       ? `<p class="micro" style="margin:8px 0 0">Textbook verification in progress for ${pending.length} book${pending.length === 1 ? '' : 's'} (${pending.map(b => 'Grade ' + esc(b.grade) + ' ' + esc(b.language)).join('; ')}). Chapters appear here once extracted from the official textbook.</p>`
       : '';
-    if (!extracted.length) {
+    if (!extractedAll.length) {
       return `<div class="official-box"><h2 style="margin-top:6px">📖 Textbook chapters</h2><p class="sub">Textbook contents are being verified against the official publications for this subject. Nothing is shown until real textbook chapters are extracted.</p>${pendHtml}</div>`;
     }
-    const bookHtml = extracted.map(book => {
+    const bookBlockHtml = book => {
       const summary = C.textbookBookSummary(state, catId, book);
       const leaves = C.textbookLeafItems(book);
       const volHtml = (book.volumes || []).map((vol, vi) => {
@@ -1060,12 +1074,22 @@
         <div class="progress" style="margin:0 0 8px"><span style="width:${summary.pct}%"></span></div>
         ${volHtml}
       </div>`;
-    }).join('');
+    };
+    const matchedHtml = extracted.map(bookBlockHtml).join('');
+    const gradeBit = eg.grade
+      ? `<p class="micro" style="margin:0 0 8px">Showing verified <b>Grade ${esc(eg.grade)}</b> books first${extracted.length ? '' : ' — no verified textbook for this grade yet'}.</p>`
+      : `<p class="micro" style="margin:0 0 8px">Showing <b>every grade</b> — pick a grade in the header to focus this list.</p>`;
+    const otherGradeHtml = otherGradeBooks.length
+      ? `<details class="chap" style="margin-top:10px"><summary><b>Other grades</b> <span class="chip low">${otherGradeBooks.length} book${otherGradeBooks.length === 1 ? '' : 's'} — not part of Grade ${esc(eg.grade)}</span></summary><p class="micro" style="margin:6px 0">Books for other grades, kept visible but demoted so they are never ticked off against Grade ${esc(eg.grade)}. Their progress is stored separately per grade.</p>${otherGradeBooks.map(bookBlockHtml).join('')}</details>`
+      : '';
+    const noGradeHtml = noGradeBooks.length
+      ? `<details class="chap" style="margin-top:10px"><summary><b>No verified grade</b> <span class="chip low">${noGradeBooks.length} book${noGradeBooks.length === 1 ? '' : 's'}</span></summary><p class="micro" style="margin:6px 0">These books have no verified grade record yet, so they are never assigned to any grade.</p>${noGradeBooks.map(bookBlockHtml).join('')}</details>`
+      : '';
     const agg = C.textbookProgressSummary(state, catId, books);
     return `<div class="official-box">
       <h2 style="margin-top:6px">📖 Textbook chapters <span class="chip low">${agg.pct}%</span></h2>
       <p class="sub">Chapters and topics exactly as printed in the official textbook contents. Tick them off as you study — progress is saved on this device and synced to your account. The official syllabus checklist above remains the separate syllabus record.</p>
-      ${bookHtml}${pendHtml}
+      ${gradeBit}${matchedHtml}${otherGradeHtml}${noGradeHtml}${pendHtml}
     </div>`;
   }
   function hubDetailHtml() {
@@ -1139,6 +1163,7 @@
   function vCurriculum() {
     const prof = state.profile || {};
     if (!hubLevel) hubLevel = prof.level === 'A/L' ? 'AL' : 'OL';
+    const egGrade = C.effectiveGrade(state).grade;
     const stats = C.computeTopicStats(state);
     const a = C.computeAnalytics(state);
     const lang = state.settings.lang;
@@ -1158,8 +1183,14 @@
           ${hubLevel === 'AL' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" role="group" aria-label="Stream">${[['', 'All streams'], ['physical', 'Physical Science'], ['biological', 'Biological Science'], ['commerce', 'Commerce'], ['arts', 'Arts'], ['technology', 'Technology'], ['common', 'Common']].map(([v, l]) => `<button type="button" class="chip ${hubStream === v ? 'warn' : ''}" data-action="hub-streamval" data-val="${v}" style="cursor:pointer;border:1px solid var(--border)">${l}</button>`).join('')}</div>` : ''}
           <label style="display:block;max-width:360px;margin-bottom:10px">🔍 <input type="search" id="hubSearch" value="${esc(hubSearchQ)}" placeholder="Search subjects…" aria-label="Search subjects" /></label>
           <p class="sub" style="margin-bottom:10px">
-            ${prof.level ? `<span class="chip">${esc(prof.level)}</span> ` : ''}${prof.grade ? `<span class="chip">${esc(prof.grade)}</span> ` : ''}${prof.examYear ? `<span class="chip">${esc(prof.examYear)}</span> ` : ''}${prof.medium ? `<span class="chip">${esc(prof.medium.toUpperCase())}</span> ` : ''}${prof.stream ? `<span class="chip">${esc(prof.stream)}</span> ` : ''}
+            ${prof.level ? `<span class="chip">${esc(prof.level)}</span> ` : ''}${prof.examYear ? `<span class="chip">${esc(prof.examYear)}</span> ` : ''}${prof.medium ? `<span class="chip">${esc(prof.medium.toUpperCase())}</span> ` : ''}${prof.stream ? `<span class="chip">${esc(prof.stream)}</span> ` : ''}
           </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px" role="group" aria-label="Grade (central — controls textbooks, papers, revision and progress everywhere)">
+            <span class="micro" style="margin:0">Grade:</span>
+            ${(hubLevel === 'AL' ? ['12', '13'] : ['9', '10', '11']).map(g => `<button type="button" class="chip ${egGrade === g ? 'warn' : ''}" data-action="hub-grade" data-val="${g}" style="cursor:pointer;border:1px solid var(--border)">${g}</button>`).join('')}
+            <button type="button" class="chip ${!egGrade ? 'warn' : ''}" data-action="hub-grade" data-val="" style="cursor:pointer;border:1px solid var(--border)">All grades</button>
+          </div>
+          ${egGrade ? '' : '<p class="micro" style="margin:0 0 8px">Showing every verified grade — pick a grade above to focus textbooks, papers and revision.</p>'}
           <div style="display:flex;gap:9px;flex-wrap:wrap">
             <span class="chip">✓ ${stats.completed}/${stats.total} topics</span>
             <span class="chip warn">${Math.max(0, stats.total - stats.completed)} remaining</span>
@@ -1237,6 +1268,7 @@
        Syllabuses live exclusively in the Syllabus Library; textbooks remain in
        the Textbook Library. Paper Hub links out to the original paper providers. ---------- */
     let paperFilter = { q: '', level: '', stream: '', subject: '', year: '', medium: '', type: '', component: '', sort: 'newest' };
+    let paperLevelTouched = false; // manual level filter overrides the central grade for the session
     let revOnly = false; // Revision Flashcards filter (show generated cards only)
     function paperItems() {
       return [
@@ -1295,6 +1327,14 @@
           <div style="text-align:center"><button type="button" class="btn btn-primary btn-sm" onclick="location.reload()">${esc(t('retry'))}</button></div></section>`;
       }
       const lang = state.settings.lang;
+      /* Central grade context (Phase E): the paper index has no numeric grade —
+         honestly, exam papers sit at level granularity (O/L exam = end of Grade
+         11; A/L = Grades 12-13). The central grade therefore pre-syncs the
+         LEVEL filter until the user overrides it; nothing per-grade is invented. */
+      if (!paperLevelTouched) {
+        const eg = C.effectiveGrade(state);
+        paperFilter.level = eg.grade ? (eg.level === 'AL' ? 'AL' : 'OL') : '';
+      }
       const subjName = r => (lang === 'si' && r.subjectSi) ? r.subjectSi : (lang === 'ta' && r.subjectTa) ? r.subjectTa : r.subject;
       const facet = f => PS.facetOptions(records, paperFilter, f);
       const sel = (facetName, cur, allLabel) => `<option value="">${esc(allLabel)}</option>` + facet(facetName).map(o => opt(o.value, cur, o.value + ' (' + o.count + ')')).join('');
@@ -1334,7 +1374,7 @@
       </article>`).join('');
       return `<section class="panel">
         <h2>📄 ${esc(t('navPapers'))}</h2>
-        <p class="sub">${esc(t('papersSub'))}</p>
+        <p class="sub">${esc(t('papersSub'))}${paperFilter.level && C.effectiveGrade(state).grade ? ` · <span class="chip warn">Grade ${esc(C.effectiveGrade(state).grade)} → ${paperFilter.level === 'AL' ? 'A/L (Grades 12–13)' : 'O/L (exam after Grade 11)'}</span> <button type="button" class="chip" data-action="paper-level-reset" style="cursor:pointer;border:1px solid var(--border)">show all levels</button>` : ''}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
           <button type="button" class="btn btn-ghost btn-sm" data-nav="syllabusLibrary">🏛️ ${esc(t('syllabusLibrary'))}</button>
         </div>
@@ -1574,6 +1614,7 @@
       if (slot && slot.status === 'locked') { status = '🔒 Complete a topic to unlock'; cls = 'warn'; }
       else if (slot && slot.status === 'exhausted') { status = 'All questions used ✓'; cls = 'warn'; }
       else if (slot && slot.status === 'no-questions') { status = 'No validated questions yet'; cls = 'warn'; }
+      else if (slot && slot.status === 'no-grade-questions') { status = 'No validated Grade ' + (slot.grade || '') + ' questions yet'; cls = 'warn'; }
       else if (slot && slot.answer) { status = slot.answer.correct ? '✓ Done (+' + slot.answer.xp + ' XP)' : '✗ Answered — review scheduled'; cls = slot.answer.correct ? 'low' : 'high'; }
       else if (slot) status = 'Ready';
       return `<div class="dl-row"><span class="tl-dot" style="background:${slot && slot.answer ? (slot.answer.correct ? 'var(--good)' : 'var(--bad)') : 'var(--brand2)'}"></span><div class="grow"><b>${esc(subjName)}</b><small>${esc(slot ? slot.topicTitle || '' : '')}</small></div><span class="chip ${cls}">${esc(status)}</span></div>`;
@@ -2132,6 +2173,8 @@
         <button type="button" class="btn btn-ghost btn-sm" data-nav="curriculum">Open Curriculum Hub →</button></div>`;
       if (slot.status === 'exhausted') return `<div class="panel daily-card"><h2>${icon} ${esc(slot.subject)} <span class="chip warn">✓ ${esc(t('dailyExhaustedChip'))}</span></h2>
         <p class="sub">${esc(t('dailyExhausted'))}</p></div>`;
+      if (slot.status === 'no-grade-questions') return `<div class="panel daily-card"><h2>${icon} ${esc(slot.subject)} <span class="chip warn">Grade ${esc(slot.grade || '')}</span></h2>
+        <p class="sub">No validated Grade ${esc(slot.grade || '')} questions for this subject yet — we never serve questions from another grade. New ones are added over time.</p></div>`;
       if (slot.status === 'no-questions' || !slot.questionId) return `<div class="panel daily-card"><h2>${icon} ${esc(slot.subject)}</h2>
         <p class="sub">You have completed topics here, but our validated question bank has no matching question yet. We only show verified questions — new ones are added over time.</p></div>`;
       const q = bank.find(x => x.id === slot.questionId);
@@ -2493,11 +2536,19 @@
       if (book) return textbookViewer(book);
       openBookId = null;
     }
+    /* Central grade context (Phase E): the library grade filter pre-syncs with
+       state.profile.grade until the user manually overrides it this session.
+       Matching goes through C.gradeIncludes — the only grade-matching rule —
+       so shared "12-13" books count for both 12 and 13. */
+    if (!tbGradeFTouched) {
+      const egGrade = C.effectiveGrade(state).grade;
+      tbGradeF = egGrade || 'ALL';
+    }
     const filtered = books.filter(b =>
       (tbLevelF === 'ALL' || b.level === tbLevelF) &&
       (tbSubjectF === 'ALL' || b.subject === tbSubjectF) &&
       (tbLangF === 'ALL' || b.language === tbLangF) &&
-      (tbGradeF === 'ALL' || b.grade === tbGradeF));
+      (tbGradeF === 'ALL' || C.gradeIncludes(b.grade, tbGradeF)));
     const subjects = [...new Set(books.map(b => b.subject))];
     const grades = [...new Set(books.map(b => b.grade))];
     const sel = (id, val, opts, label) => `<label style="flex:1 1 160px;margin:0">${label}<select id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${val === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
@@ -3024,7 +3075,8 @@
       toast(nowSaved ? '🔖 Saved to My Library' : 'Removed from saved resources');
       return;
     }
-    else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; renderView(); return; }
+    else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; paperLevelTouched = true; renderView(); return; }
+    else if (act === 'paper-level-reset') { paperLevelTouched = true; paperFilter.level = ''; renderView(); return; }
     else if (act === 'subject-panel-toggle') {
       const p = $('#subjectPanel');
       if (p) { p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) refreshSubjectPanel(); }
@@ -3118,6 +3170,18 @@
     else if (act === 'recent-note') { editingNoteId = id; showView('notes', 'lab'); return; }
     else if (act === 'onboarding-skip') { state.profile = Object.assign({}, state.profile || {}, { complete: true }); hideOnboarding(); save(); return; }
     else if (act === 'hub-level') { hubLevel = el.dataset.level; hubCategory = ''; hubStream = ''; renderView(); return; }
+    else if (act === 'hub-grade') {
+      /* Central grade context: one click re-points textbooks, papers, revision
+         and analytics everywhere. Validated against the hub level; 'All
+         grades' (empty) is the explicit every-grade view, never a default. */
+      const g = el.dataset.val || '';
+      if (g && !C.isValidGradeForLevel(hubLevel, g)) { toast(hubLevel === 'AL' ? '⚠️ A/L grades are 12 and 13.' : '⚠️ O/L grades are 9, 10 and 11.'); return; }
+      state.profile.grade = g;
+      state.profile.updatedAt = new Date().toISOString();
+      save(); renderView();
+      toast(g ? 'Grade ' + g + ' selected — all surfaces now follow Grade ' + g + '.' : 'Showing every grade.');
+      return;
+    }
     else if (act === 'hub-streamval') { hubStream = el.dataset.val || ''; renderView(); return; }
     else if (act === 'hub-cat') { hubCategory = el.dataset.cat || ''; renderView(); return; }
     else if (act === 'hub-add') {
@@ -3443,10 +3507,10 @@
     if (e.target.id === 'libVersionSel') { libVersionF = e.target.value; renderView(); return; }
     if (e.target.id === 'tbfLevel') { tbLevelF = e.target.value; renderView(); return; }
     if (e.target.id === 'tbfSubject') { tbSubjectF = e.target.value; renderView(); return; }
-    if (e.target.id === 'tbfGrade') { tbGradeF = e.target.value; renderView(); return; }
+    if (e.target.id === 'tbfGrade') { tbGradeF = e.target.value; tbGradeFTouched = true; renderView(); return; }
     if (e.target.id === 'tbfLang') { tbLangF = e.target.value; renderView(); return; }
     const paperF = e.target.dataset && e.target.dataset.paperFilter;
-    if (paperF && paperF in paperFilter) { paperFilter[paperF] = e.target.value; renderView(); return; }
+    if (paperF && paperF in paperFilter) { if (paperF === 'level') paperLevelTouched = true; paperFilter[paperF] = e.target.value; renderView(); return; }
     const offEl = e.target.closest ? e.target.closest('[data-change-official]') : null;
     if (offEl) {
       const [subjectKey, itemKey] = offEl.dataset.changeOfficial.split('|');
@@ -3760,7 +3824,10 @@
     if (f.id === 'sessionForm') {
       e.preventDefault();
       const mins = Math.max(1, +val(f, 'minutes') || 0);
-      state.sessions.push({ id: C.uid(), subjectId: val(f, 'subjectId'), minutes: mins, date: todayISO(), topic: val(f, 'topic') });
+      /* Grade stamp (Phase E): recorded from the central grade at write time —
+         existing records are never backfilled. Unstamped items surface as
+         'ungraded' in analytics, never mislabelled. */
+      state.sessions.push({ id: C.uid(), subjectId: val(f, 'subjectId'), minutes: mins, date: todayISO(), topic: val(f, 'topic'), grade: C.effectiveGrade(state).grade || '' });
       trackActivity('session_completed', 'dashboard');
       toast(`⏱️ Logged ${mins} min — keep the streak alive! 🔥`);
     } else if (f.id === 'taskForm') {
@@ -3774,6 +3841,8 @@
         if (tk) Object.assign(tk, data);
         toast('✏️ Task updated');
       } else {
+        /* Grade stamp at write time (Phase E) — never backfilled onto existing tasks. */
+        data.grade = C.effectiveGrade(state).grade || '';
         state.tasks.push(Object.assign({ id: C.uid(), done: false, createdAt: new Date().toISOString() }, data));
         toast('✅ Task added');
       }
@@ -3818,7 +3887,7 @@
       e.preventDefault(); askTutor(val(f, 'q')); return;
     } else if (f.id === 'examForm') {
       e.preventDefault();
-      state.exams.push({ id: C.uid(), title: val(f, 'title'), subjectId: val(f, 'subjectId'), date: val(f, 'date'), notes: val(f, 'notes') });
+      state.exams.push({ id: C.uid(), title: val(f, 'title'), subjectId: val(f, 'subjectId'), date: val(f, 'date'), notes: val(f, 'notes'), grade: C.effectiveGrade(state).grade || '' });
       toast('📝 Exam added — countdown started!');
     } else if (f.id === 'mistakeForm') {
       e.preventDefault();
