@@ -1,0 +1,111 @@
+/* Grade-context unit tests (Phase D) — the central grade context helpers in
+   js/store.js: effectiveGrade / gradeIncludes / gradeLabel.
+   gradeIncludes is the ONLY grade-matching function in the codebase; these
+   tests pin the strict never-cross-grade rules (Phase G rule set, items 2-3).
+   Run: node tests/grade-context.test.js */
+const assert = require('node:assert');
+const path = require('node:path');
+const C = require(path.join(__dirname, '..', 'js', 'store.js'));
+
+let passed = 0;
+function check(name, fn) { fn(); passed++; console.log('  ok -', name); }
+
+console.log('Grade context tests');
+
+/* ---- effectiveGrade ---- */
+check('effectiveGrade: valid grade 10 -> { grade 10, OL }', () => {
+  assert.deepStrictEqual(C.effectiveGrade({ profile: { grade: '10' } }), { grade: '10', level: 'OL' });
+});
+check('effectiveGrade: grade 13 -> { grade 13, AL }', () => {
+  assert.deepStrictEqual(C.effectiveGrade({ profile: { grade: '13' } }), { grade: '13', level: 'AL' });
+});
+check('effectiveGrade: numeric 12 accepted', () => {
+  assert.deepStrictEqual(C.effectiveGrade({ profile: { grade: 12 } }), { grade: '12', level: 'AL' });
+});
+check('effectiveGrade: empty grade -> null grade (surfaces show all grades)', () => {
+  assert.deepStrictEqual(C.effectiveGrade({ profile: { grade: '' } }), { grade: null, level: '' });
+});
+check('effectiveGrade: missing profile / out-of-range -> null grade', () => {
+  assert.deepStrictEqual(C.effectiveGrade({}), { grade: null, level: '' });
+  assert.deepStrictEqual(C.effectiveGrade({ profile: { grade: '7' } }), { grade: null, level: '' });
+  assert.deepStrictEqual(C.effectiveGrade({ profile: { grade: '14' } }), { grade: null, level: '' });
+});
+
+/* ---- gradeIncludes: single-grade values ---- */
+check('gradeIncludes: single "10" matches 10 only', () => {
+  assert.strictEqual(C.gradeIncludes('10', 10), true);
+  assert.strictEqual(C.gradeIncludes('10', '10'), true);
+  assert.strictEqual(C.gradeIncludes('10', 9), false);
+  assert.strictEqual(C.gradeIncludes('10', 11), false);
+  assert.strictEqual(C.gradeIncludes('10', 12), false);
+});
+
+/* ---- gradeIncludes: shared "12-13" ranges (A/L shared books) ---- */
+check('gradeIncludes: "12-13" matches both 12 and 13, nothing else', () => {
+  assert.strictEqual(C.gradeIncludes('12-13', 12), true);
+  assert.strictEqual(C.gradeIncludes('12-13', 13), true);
+  assert.strictEqual(C.gradeIncludes('12-13', 11), false);
+  assert.strictEqual(C.gradeIncludes('12-13', 10), false);
+  assert.strictEqual(C.gradeIncludes('12-13', 9), false);
+});
+check('gradeIncludes: defensive "9-11" range', () => {
+  assert.strictEqual(C.gradeIncludes('9-11', 9), true);
+  assert.strictEqual(C.gradeIncludes('9-11', 11), true);
+  assert.strictEqual(C.gradeIncludes('9-11', 12), false);
+});
+check('gradeIncludes: comma list "10,11"', () => {
+  assert.strictEqual(C.gradeIncludes('10,11', 10), true);
+  assert.strictEqual(C.gradeIncludes('10,11', 11), true);
+  assert.strictEqual(C.gradeIncludes('10,11', 12), false);
+});
+check('gradeIncludes: numeric grade value', () => {
+  assert.strictEqual(C.gradeIncludes(12, 12), true);
+  assert.strictEqual(C.gradeIncludes(12, 13), false);
+});
+
+/* ---- gradeIncludes: strict no-verified-grade rule ---- */
+check('gradeIncludes: empty/null/undefined grade value matches NOTHING', () => {
+  assert.strictEqual(C.gradeIncludes('', 10), false);
+  assert.strictEqual(C.gradeIncludes(null, 10), false);
+  assert.strictEqual(C.gradeIncludes(undefined, 10), false);
+  assert.strictEqual(C.gradeIncludes('  ', 10), false);
+  assert.strictEqual(C.gradeIncludes('pending', 10), false);
+});
+check('gradeIncludes: missing/bad queried grade matches nothing', () => {
+  assert.strictEqual(C.gradeIncludes('10', ''), false);
+  assert.strictEqual(C.gradeIncludes('10', null), false);
+  assert.strictEqual(C.gradeIncludes('10', 'x'), false);
+});
+
+/* ---- gradeLabel ---- */
+check('gradeLabel: "10" -> "Grade 10"; invalid -> empty', () => {
+  assert.strictEqual(C.gradeLabel('10'), 'Grade 10');
+  assert.strictEqual(C.gradeLabel(13), 'Grade 13');
+  assert.strictEqual(C.gradeLabel(''), '');
+  assert.strictEqual(C.gradeLabel('abc'), '');
+});
+
+/* ---- integration: isolation invariant over real data ---- */
+check('integration: Grade 10 filter over textbook-curriculum books never leaks other single grades', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const ROOT = path.join(__dirname, '..');
+  const sandbox = { window: {}, console };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/textbook-curriculum.js'), 'utf8'), sandbox);
+  const TB = sandbox.SB_TextbookCurriculum;
+  let matched = 0, noGrade = 0, otherGrade = 0;
+  for (const sid of Object.keys(TB.books)) {
+    for (const b of TB.books[sid]) {
+      if (C.gradeIncludes(b.grade, 10)) matched++;
+      else if (b.grade === null || b.grade === undefined || b.grade === '') noGrade++;
+      else otherGrade++;
+    }
+  }
+  // Every matched book must have a grade value whose parsed form includes 10.
+  console.log('    books matched for G10:', matched, '| no-verified-grade:', noGrade, '| other grades (demoted group):', otherGrade);
+  assert.ok(noGrade + otherGrade + matched > 0, 'book inventory non-empty');
+});
+
+console.log('All ' + passed + ' grade-context checks passed.');

@@ -623,6 +623,44 @@
     if (!l || isNaN(g)) return false;
     return gradesForLevel(l).includes(g);
   }
+
+  /* ---------------- Central grade context (Phase D) ----------------
+     Single source of truth: state.profile.grade ('9'..'13', '' when unset).
+     gradeIncludes() is the ONLY grade-matching function in the codebase —
+     no surface may hand-roll its own grade filter. Shared encodings such as
+     "12-13" (A/L books verified for both grades) match both 12 and 13.
+     A resource with no verified grade matches NOTHING (it belongs in the
+     demoted "no verified grade" group, never silently in the selected grade). */
+  function effectiveGrade(state) {
+    const g = state && state.profile ? String(state.profile.grade || '').trim() : '';
+    const n = parseInt(g, 10);
+    if (!g || isNaN(n) || n < 9 || n > 13) return { grade: null, level: '' };
+    return { grade: String(n), level: n <= 11 ? 'OL' : 'AL' };
+  }
+  function gradeIncludes(gradeValue, grade) {
+    const g = parseInt(grade, 10);
+    if (isNaN(g)) return false;
+    const v = gradeValue;
+    if (v === null || v === undefined || v === '') return false; // no verified grade: match nothing
+    if (typeof v === 'number') return v === g;
+    const s = String(v).trim();
+    if (!s) return false;
+    if (/^\d+$/.test(s)) return parseInt(s, 10) === g;
+    /* Shared ranges: "12-13" (and defensive "9-11" style) — inclusive both ends. */
+    const m = /^(\d+)\s*[-–]\s*(\d+)$/.exec(s);
+    if (m) {
+      const a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+      if (isNaN(a) || isNaN(b)) return false;
+      return g >= Math.min(a, b) && g <= Math.max(a, b);
+    }
+    /* Comma lists: "10,11" — any listed grade matches. */
+    if (s.includes(',')) return s.split(',').some(p => parseInt(p.trim(), 10) === g);
+    return false;
+  }
+  function gradeLabel(grade) {
+    const n = parseInt(grade, 10);
+    return isNaN(n) ? '' : 'Grade ' + n;
+  }
   /* sel: array of catalogue ids in order. Provisional (undecided) is handled by
      the caller via profile.subjectsPending, not as a valid final selection. */
   function validateMainSubjectSelection(sel, level) {
@@ -1509,7 +1547,7 @@
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
-           normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject,
+           normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject,
            toggleSavedResource, isSavedResource, recordTombstone,
            shortNoteFromExplanation, resolveSubjectIdForRevision, ensureRevisionFlashcard,
            questionFingerprint, usedQuestionIds, dailyEligibleSubjects, recordQuestionAssignments };
