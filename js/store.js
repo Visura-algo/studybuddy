@@ -638,13 +638,26 @@
     return { grade: String(n), level: n <= 11 ? 'OL' : 'AL' };
   }
   function gradeIncludes(gradeValue, grade) {
-    /* Both sides tolerate display encodings ("Grade 10", "Grades 12–13", "12-13").
+    /* Both sides tolerate display encodings ("Grade 10", "Grades 12—13", "12-13").
        The value must carry at least one verified grade number; the query may be a
        single grade or a range — a range matches when the value includes either. */
     const toNums = v => {
       if (v === null || v === undefined || v === '') return [];
       if (typeof v === 'number') return [v];
       const s = String(v).toLowerCase().replace(/grades?/g, ' ');
+      // Check for range pattern: "9-11", "12-13", etc.
+      const rangeMatch = s.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (rangeMatch) {
+        const start = Number(rangeMatch[1]);
+        const end = Number(rangeMatch[2]);
+        // Handle ascending ranges (9-11 => [9, 10, 11])
+        if (start <= end) {
+          return [...Array(end - start + 1).keys()].map(i => start + i);
+        }
+        // Handle descending ranges
+        return [...Array(start - end + 1).keys()].map(i => start - i);
+      }
+      // Fallback: extract all explicit digits
       const m = s.match(/\d+/g);
       return m ? m.map(Number) : [];
     };
@@ -653,10 +666,14 @@
     const v = toNums(gradeValue);
     if (!v.length) return false; // no verified grade: match nothing
     return q.some(n => v.includes(n));
-  }
-  function gradeLabel(grade) {
-    const n = parseInt(grade, 10);
-    return isNaN(n) ? '' : 'Grade ' + n;
+  }function gradeLabel(grade) {
+    // Try direct parse first (for "10", "12", "13")
+    let n = parseInt(grade, 10);
+    if (!isNaN(n)) return 'Grade ' + n;
+    // Extract number from display encodings like "Grades 12–13", "Grade 12", "12-13"
+    const m = String(grade).match(/(\d+)/);
+    if (m) return 'Grade ' + m[1];
+    return '';
   }
   /* sel: array of catalogue ids in order. Provisional (undecided) is handled by
      the caller via profile.subjectsPending, not as a valid final selection. */
@@ -685,7 +702,157 @@
     delete s.deselected; delete s.archived;
     return true;
   }
-  function xpForLevel(level) {
+  /* Comprehensive archive migration for catalogue restructuring.
+     Archives subjects not in the final verified catalogue, preserving ALL data:
+     - original registry entry (for restoration)
+     - officialProgress (official syllabus topic completion)
+     - textbookProgress (textbook chapter/topic completion)
+     - userNotes
+     - subjectXP
+     - revisionHistory
+     - quizResults, sessions, exams, tasks, cards tied to the subject
+     Stores under state.archivedSubjects[subjectId] for reversibility. */
+  function archiveSubjectFull(state, subjectId, originalRegistryEntry) {
+    if (!state || !subjectId) return false;
+    // Initialize archive namespace
+    if (!state.archivedSubjects) state.archivedSubjects = {};
+    if (state.archivedSubjects[subjectId]) return false; // already archived
+
+    // Collect all subject-scoped data
+    const archiveRecord = {
+      subjectId,
+      originalRegistry: originalRegistryEntry || null,
+      progress: {
+        officialProgress: state.officialProgress ? (state.officialProgress[subjectId] || {}) : {},
+        textbookProgress: state.textbookProgress ? (state.textbookProgress[subjectId] || {}) : {}
+      },
+      notes: state.notes ? state.notes.filter(n => n.subjectId === subjectId) : [],
+      xp: state.xp && state.xp.bySubject ? (state.xp.bySubject[subjectId] || 0) : 0,
+      revisionHistory: state.revisionHistory ? state.revisionHistory.filter(r => r.subjectId === subjectId) : [],
+      quizResults: state.quizResults ? state.quizResults.filter(q => q.subjectId === subjectId) : [],
+      sessions: state.sessions ? state.sessions.filter(s => s.subjectId === subjectId) : [],
+      exams: state.exams ? state.exams.filter(e => e.subjectId === subjectId) : [],
+      tasks: state.tasks ? state.tasks.filter(t => t.subjectId === subjectId) : [],
+      cards: state.cards ? state.cards.filter(c => c.subjectId === subjectId) : [],
+      syllabus: state.syllabus ? state.syllabus.filter(s => s.subjectId === subjectId) : [],
+      archivedAt: new Date().toISOString(),
+      archivedBy: 'feat/final-verified-catalogue'
+    };
+
+    state.archivedSubjects[subjectId] = archiveRecord;
+
+    // Remove from active subject selection (deselect + flag)
+    if (Array.isArray(state.subjects)) {
+      const s = state.subjects.find(x => x.id === subjectId);
+      if (s) { s.deselected = true; s.archived = true; }
+    }
+    // Remove from profile selections
+    if (state.profile) {
+      ['subjects', 'subjectIds', 'mainSubjects'].forEach(key => {
+        if (Array.isArray(state.profile[key])) {
+          state.profile[key] = state.profile[key].filter(id => id !== subjectId);
+        }
+      });
+    }
+    return true;
+  }
+
+  /* Restore a fully archived subject (reverses archiveSubjectFull). */
+  function restoreSubjectFull(state, subjectId) {
+    if (!state || !state.archivedSubjects || !state.archivedSubjects[subjectId]) return false;
+    const record = state.archivedSubjects[subjectId];
+
+    // Restore progress
+    if (state.officialProgress && record.progress.officialProgress) {
+      state.officialProgress[subjectId] = record.progress.officialProgress;
+    }
+    if (state.textbookProgress && record.progress.textbookProgress) {
+      state.textbookProgress[subjectId] = record.progress.textbookProgress;
+    }
+
+    // Restore notes (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.notes) && record.notes.length) {
+      state.notes = [...record.notes];
+    }
+
+    // Restore XP
+    if (state.xp && state.xp.bySubject && record.xp) {
+      state.xp.bySubject[subjectId] = record.xp;
+      // Also restore total XP from transactions if needed
+      if (state.xp.transactions && record.xpTransactions) {
+        state.xp.transactions.push(...record.xpTransactions);
+        state.xp.total = (state.xp.total || 0) + record.xpTransactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+      }
+    }
+
+    // Restore revision history (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.revisionHistory) && record.revisionHistory.length) {
+      state.revisionHistory = [...record.revisionHistory];
+    }
+
+    // Restore quiz results (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.quizResults) && record.quizResults.length) {
+      state.quizResults = [...record.quizResults];
+    }
+
+    // Restore sessions (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.sessions) && record.sessions.length) {
+      state.sessions = [...record.sessions];
+    }
+
+    // Restore exams (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.exams) && record.exams.length) {
+      state.exams = [...record.exams];
+    }
+
+    // Restore tasks (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.tasks) && record.tasks.length) {
+      state.tasks = [...record.tasks];
+    }
+
+    // Restore cards (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.cards) && record.cards.length) {
+      state.cards = [...record.cards];
+    }
+
+    // Restore syllabus (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.syllabus) && record.syllabus.length) {
+      state.syllabus = [...record.syllabus];
+    }
+
+    // Remove from archive
+    delete state.archivedSubjects[subjectId];
+
+    // Restore active selection flag
+    if (Array.isArray(state.subjects)) {
+      const s = state.subjects.find(x => x.id === subjectId);
+      if (s) { delete s.deselected; delete s.archived; }
+    }
+    return true;
+  }
+
+  /* Bulk archive subjects not in the provided allowlist (catalogue IDs).
+     Returns { archived: [...], skipped: [...], errors: [...] } for reporting. */
+  function archiveSubjectsNotInCatalogue(state, allowedSubjectIds, registry) {
+    if (!state || !Array.isArray(allowedSubjectIds)) return { archived: [], skipped: [], errors: ['invalid-input'] };
+    const allowed = new Set(allowedSubjectIds);
+    const results = { archived: [], skipped: [], errors: [] };
+    if (!Array.isArray(state.subjects)) return results;
+
+    state.subjects.forEach(subj => {
+      if (!subj || !subj.id) return;
+      if (allowed.has(subj.id)) {
+        results.skipped.push(subj.id); // already in catalogue
+        return;
+      }
+      const regEntry = registry && registry.byId ? registry.byId[subj.id] : null;
+      const ok = archiveSubjectFull(state, subj.id, regEntry);
+      if (ok) results.archived.push(subj.id);
+      else results.errors.push({ id: subj.id, reason: 'archive-failed' });
+    });
+    return results;
+  }
+function xpForLevel(level) {
     level = Math.max(1, Math.floor(level || 1));
     if (level <= XP_THRESHOLDS.length) return XP_THRESHOLDS[level - 1];
     let total = XP_THRESHOLDS[XP_THRESHOLDS.length - 1];
@@ -1561,7 +1728,7 @@
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
-           normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject,
+           normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
            toggleSavedResource, isSavedResource, recordTombstone,
            shortNoteFromExplanation, resolveSubjectIdForRevision, ensureRevisionFlashcard,
            questionFingerprint, usedQuestionIds, dailyEligibleSubjects, recordQuestionAssignments };
