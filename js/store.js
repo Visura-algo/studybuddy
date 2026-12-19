@@ -623,6 +623,58 @@
     if (!l || isNaN(g)) return false;
     return gradesForLevel(l).includes(g);
   }
+
+  /* ---------------- Central grade context (Phase D) ----------------
+     Single source of truth: state.profile.grade ('9'..'13', '' when unset).
+     gradeIncludes() is the ONLY grade-matching function in the codebase —
+     no surface may hand-roll its own grade filter. Shared encodings such as
+     "12-13" (A/L books verified for both grades) match both 12 and 13.
+     A resource with no verified grade matches NOTHING (it belongs in the
+     demoted "no verified grade" group, never silently in the selected grade). */
+  function effectiveGrade(state) {
+    const g = state && state.profile ? String(state.profile.grade || '').trim() : '';
+    const n = parseInt(g, 10);
+    if (!g || isNaN(n) || n < 9 || n > 13) return { grade: null, level: '' };
+    return { grade: String(n), level: n <= 11 ? 'OL' : 'AL' };
+  }
+  function gradeIncludes(gradeValue, grade) {
+    /* Both sides tolerate display encodings ("Grade 10", "Grades 12—13", "12-13").
+       The value must carry at least one verified grade number; the query may be a
+       single grade or a range — a range matches when the value includes either. */
+    const toNums = v => {
+      if (v === null || v === undefined || v === '') return [];
+      if (typeof v === 'number') return [v];
+      const s = String(v).toLowerCase().replace(/grades?/g, ' ');
+      // Check for range pattern: "9-11", "12-13", etc.
+      const rangeMatch = s.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (rangeMatch) {
+        const start = Number(rangeMatch[1]);
+        const end = Number(rangeMatch[2]);
+        // Handle ascending ranges (9-11 => [9, 10, 11])
+        if (start <= end) {
+          return [...Array(end - start + 1).keys()].map(i => start + i);
+        }
+        // Handle descending ranges
+        return [...Array(start - end + 1).keys()].map(i => start - i);
+      }
+      // Fallback: extract all explicit digits
+      const m = s.match(/\d+/g);
+      return m ? m.map(Number) : [];
+    };
+    const q = toNums(grade);
+    if (!q.length) return false;
+    const v = toNums(gradeValue);
+    if (!v.length) return false; // no verified grade: match nothing
+    return q.some(n => v.includes(n));
+  }function gradeLabel(grade) {
+    // Try direct parse first (for "10", "12", "13")
+    let n = parseInt(grade, 10);
+    if (!isNaN(n)) return 'Grade ' + n;
+    // Extract number from display encodings like "Grades 12–13", "Grade 12", "12-13"
+    const m = String(grade).match(/(\d+)/);
+    if (m) return 'Grade ' + m[1];
+    return '';
+  }
   /* sel: array of catalogue ids in order. Provisional (undecided) is handled by
      the caller via profile.subjectsPending, not as a valid final selection. */
   function validateMainSubjectSelection(sel, level) {
@@ -650,7 +702,157 @@
     delete s.deselected; delete s.archived;
     return true;
   }
-  function xpForLevel(level) {
+  /* Comprehensive archive migration for catalogue restructuring.
+     Archives subjects not in the final verified catalogue, preserving ALL data:
+     - original registry entry (for restoration)
+     - officialProgress (official syllabus topic completion)
+     - textbookProgress (textbook chapter/topic completion)
+     - userNotes
+     - subjectXP
+     - revisionHistory
+     - quizResults, sessions, exams, tasks, cards tied to the subject
+     Stores under state.archivedSubjects[subjectId] for reversibility. */
+  function archiveSubjectFull(state, subjectId, originalRegistryEntry) {
+    if (!state || !subjectId) return false;
+    // Initialize archive namespace
+    if (!state.archivedSubjects) state.archivedSubjects = {};
+    if (state.archivedSubjects[subjectId]) return false; // already archived
+
+    // Collect all subject-scoped data
+    const archiveRecord = {
+      subjectId,
+      originalRegistry: originalRegistryEntry || null,
+      progress: {
+        officialProgress: state.officialProgress ? (state.officialProgress[subjectId] || {}) : {},
+        textbookProgress: state.textbookProgress ? (state.textbookProgress[subjectId] || {}) : {}
+      },
+      notes: state.notes ? state.notes.filter(n => n.subjectId === subjectId) : [],
+      xp: state.xp && state.xp.bySubject ? (state.xp.bySubject[subjectId] || 0) : 0,
+      revisionHistory: state.revisionHistory ? state.revisionHistory.filter(r => r.subjectId === subjectId) : [],
+      quizResults: state.quizResults ? state.quizResults.filter(q => q.subjectId === subjectId) : [],
+      sessions: state.sessions ? state.sessions.filter(s => s.subjectId === subjectId) : [],
+      exams: state.exams ? state.exams.filter(e => e.subjectId === subjectId) : [],
+      tasks: state.tasks ? state.tasks.filter(t => t.subjectId === subjectId) : [],
+      cards: state.cards ? state.cards.filter(c => c.subjectId === subjectId) : [],
+      syllabus: state.syllabus ? state.syllabus.filter(s => s.subjectId === subjectId) : [],
+      archivedAt: new Date().toISOString(),
+      archivedBy: 'feat/final-verified-catalogue'
+    };
+
+    state.archivedSubjects[subjectId] = archiveRecord;
+
+    // Remove from active subject selection (deselect + flag)
+    if (Array.isArray(state.subjects)) {
+      const s = state.subjects.find(x => x.id === subjectId);
+      if (s) { s.deselected = true; s.archived = true; }
+    }
+    // Remove from profile selections
+    if (state.profile) {
+      ['subjects', 'subjectIds', 'mainSubjects'].forEach(key => {
+        if (Array.isArray(state.profile[key])) {
+          state.profile[key] = state.profile[key].filter(id => id !== subjectId);
+        }
+      });
+    }
+    return true;
+  }
+
+  /* Restore a fully archived subject (reverses archiveSubjectFull). */
+  function restoreSubjectFull(state, subjectId) {
+    if (!state || !state.archivedSubjects || !state.archivedSubjects[subjectId]) return false;
+    const record = state.archivedSubjects[subjectId];
+
+    // Restore progress
+    if (state.officialProgress && record.progress.officialProgress) {
+      state.officialProgress[subjectId] = record.progress.officialProgress;
+    }
+    if (state.textbookProgress && record.progress.textbookProgress) {
+      state.textbookProgress[subjectId] = record.progress.textbookProgress;
+    }
+
+    // Restore notes (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.notes) && record.notes.length) {
+      state.notes = [...record.notes];
+    }
+
+    // Restore XP
+    if (state.xp && state.xp.bySubject && record.xp) {
+      state.xp.bySubject[subjectId] = record.xp;
+      // Also restore total XP from transactions if needed
+      if (state.xp.transactions && record.xpTransactions) {
+        state.xp.transactions.push(...record.xpTransactions);
+        state.xp.total = (state.xp.total || 0) + record.xpTransactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+      }
+    }
+
+    // Restore revision history (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.revisionHistory) && record.revisionHistory.length) {
+      state.revisionHistory = [...record.revisionHistory];
+    }
+
+    // Restore quiz results (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.quizResults) && record.quizResults.length) {
+      state.quizResults = [...record.quizResults];
+    }
+
+    // Restore sessions (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.sessions) && record.sessions.length) {
+      state.sessions = [...record.sessions];
+    }
+
+    // Restore exams (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.exams) && record.exams.length) {
+      state.exams = [...record.exams];
+    }
+
+    // Restore tasks (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.tasks) && record.tasks.length) {
+      state.tasks = [...record.tasks];
+    }
+
+    // Restore cards (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.cards) && record.cards.length) {
+      state.cards = [...record.cards];
+    }
+
+    // Restore syllabus (replace to make roundtrip truly reversible)
+    if (Array.isArray(state.syllabus) && record.syllabus.length) {
+      state.syllabus = [...record.syllabus];
+    }
+
+    // Remove from archive
+    delete state.archivedSubjects[subjectId];
+
+    // Restore active selection flag
+    if (Array.isArray(state.subjects)) {
+      const s = state.subjects.find(x => x.id === subjectId);
+      if (s) { delete s.deselected; delete s.archived; }
+    }
+    return true;
+  }
+
+  /* Bulk archive subjects not in the provided allowlist (catalogue IDs).
+     Returns { archived: [...], skipped: [...], errors: [...] } for reporting. */
+  function archiveSubjectsNotInCatalogue(state, allowedSubjectIds, registry) {
+    if (!state || !Array.isArray(allowedSubjectIds)) return { archived: [], skipped: [], errors: ['invalid-input'] };
+    const allowed = new Set(allowedSubjectIds);
+    const results = { archived: [], skipped: [], errors: [] };
+    if (!Array.isArray(state.subjects)) return results;
+
+    state.subjects.forEach(subj => {
+      if (!subj || !subj.id) return;
+      if (allowed.has(subj.id)) {
+        results.skipped.push(subj.id); // already in catalogue
+        return;
+      }
+      const regEntry = registry && registry.byId ? registry.byId[subj.id] : null;
+      const ok = archiveSubjectFull(state, subj.id, regEntry);
+      if (ok) results.archived.push(subj.id);
+      else results.errors.push({ id: subj.id, reason: 'archive-failed' });
+    });
+    return results;
+  }
+function xpForLevel(level) {
     level = Math.max(1, Math.floor(level || 1));
     if (level <= XP_THRESHOLDS.length) return XP_THRESHOLDS[level - 1];
     let total = XP_THRESHOLDS[XP_THRESHOLDS.length - 1];
@@ -795,7 +997,16 @@
     if (!topics.length) return { status: 'locked', topics };
     const used = usedIds || usedQuestionIds(state);
     const prints = usedPrints || new Set([...used].map(id => { const q = (bank || []).find(x => x.id === id); return q ? questionFingerprint(q) : ''; }).filter(Boolean));
-    const subjectQs = (bank || []).filter(q => q.subject === required);
+    let subjectQs = (bank || []).filter(q => q.subject === required);
+    /* Central grade context (Phase E): when a grade is selected, only questions
+       verified for that grade are eligible — never cross-grade items. If the
+       subject has questions but none for this grade yet, say so honestly. */
+    const eg = effectiveGrade(state).grade;
+    if (eg) {
+      const graded = subjectQs.filter(q => gradeIncludes(q.grade, eg));
+      if (subjectQs.length && !graded.length) return { status: 'no-grade-questions', topics, grade: eg };
+      subjectQs = graded;
+    }
     const fresh = subjectQs.filter(q => !used.has(q.id) && !prints.has(questionFingerprint(q)));
     if (subjectQs.length && !fresh.length) return { status: 'exhausted', topics };
     let best = null;
@@ -815,8 +1026,16 @@
     const date = dateKey || localDateKey(new Date());
     const existing = state.dailyChallenges[date];
     /* Stable set: an existing set for this local day is returned as-is, forever.
-       (Legacy sets created under the fixed-3 rule are respected too.) */
-    if (existing && Array.isArray(existing.slots) && existing.slots.length) { recordQuestionAssignments(state, existing); return existing; }
+       (Legacy sets created under the fixed-3 rule are respected too.)
+       Grade exception (Phase E): a set created under a different central grade
+       re-rolls under the new grade — but only while nothing has been answered,
+       so recorded XP/answers are never discarded. Answered sets keep their
+       creation-grade stamp. */
+    const eg = effectiveGrade(state).grade || '';
+    if (existing && Array.isArray(existing.slots) && existing.slots.length) {
+      if ((existing.grade || '') !== eg && !existing.slots.some(s => s.answer)) delete state.dailyChallenges[date];
+      else { recordQuestionAssignments(state, existing); return existing; }
+    }
     const prev = state.dailyChallenges[addLocalDays(date, -1)];
     const prevKeys = new Set(((prev && prev.slots) || []).map(s => s.topicKey).filter(Boolean));
     const used = usedQuestionIds(state);
@@ -828,11 +1047,11 @@
     const subjects = dailyEligibleSubjects(state, bank).slice(0, 3);
     const slots = subjects.map(required => {
       const pick = pickDailyQuestion(state, bank, required, date, prevKeys, used, prints);
-      if (pick.status !== 'ready') return { subject: required, questionId: null, topicKey: null, topicTitle: null, status: pick.status, answer: null };
+      if (pick.status !== 'ready') return { subject: required, questionId: null, topicKey: null, topicTitle: null, status: pick.status, grade: pick.grade || null, answer: null };
       used.add(pick.question.id); prints.add(questionFingerprint(pick.question));
       return { subject: required, questionId: pick.question.id, topicKey: pick.topic.key, topicTitle: pick.topic.topicTitle, status: 'ready', answer: null };
     });
-    const challenge = { date, slots, bonusAwarded: false, createdAt: new Date().toISOString() };
+    const challenge = { date, grade: eg, slots, bonusAwarded: false, createdAt: new Date().toISOString() };
     state.dailyChallenges[date] = challenge;
     recordQuestionAssignments(state, challenge);
     return challenge;
@@ -1509,7 +1728,7 @@
            setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
-           normalizeLevel, gradesForLevel, isValidGradeForLevel, validateMainSubjectSelection, archiveSubject, restoreSubject,
+           normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
            toggleSavedResource, isSavedResource, recordTombstone,
            shortNoteFromExplanation, resolveSubjectIdForRevision, ensureRevisionFlashcard,
            questionFingerprint, usedQuestionIds, dailyEligibleSubjects, recordQuestionAssignments };

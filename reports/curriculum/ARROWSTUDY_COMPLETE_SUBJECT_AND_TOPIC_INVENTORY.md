@@ -1,0 +1,3255 @@
+# ArrowStudy — Complete Subject and Topic Inventory
+
+Generated mechanically from production data files by `scripts/generate-release-inventory.js`.
+No hand-written topic lists. Re-run the generator after any data change.
+
+- Catalogue registry: `js/curriculum-data.js` (SB_Curriculum.ALL)
+- Official syllabus structures: `js/official-syllabus-data.js` + `js/official-syllabus-generated.js` + `js/official-syllabus-imported.js` (browser merge order)
+- Textbook layer: `js/textbook-curriculum.js` (SB_TextbookCurriculum.books, NIE/edupub textbook tables of contents)
+- Extraction register: `data/syllabus-extraction-status.json`
+
+Topic counts below count BOTH layers separately. "Official leaves" = official topics/subtopics trackable in the app. "Textbook trackable" = textbook chapters/topics/subtopics trackable in the app. A subject in multiple streams is ONE unique subject.
+
+## Summary counts (unique subjects)
+
+| Level | Unique subjects | With official-syllabus structure | With ≥1 extracted textbook | With neither |
+|---|---|---|---|---|
+| O/L (Grades 9–11) | 18 | 2 | 10 | 7 |
+| A/L (Grades 12–13) | 28 | 16 | 10 | 10 |
+
+Totals: 46 unique subjects · official-syllabus leaves 767 · textbook chapters 365, topics 669, subtopics 63 (catalogue subjects only; textbook layer also holds non-catalogue slugs — see gap analysis).
+
+## 1. O/L subjects (Grades 9–11)
+
+### Buddhism (`buddhism`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 11
+- Category: foundation
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Buddhism Syllabus; edupub textbooks G9–11 (legacy-font pending)
+- Official-syllabus structure: NO
+- Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Sinhala Language and Literature (`sinhala-lang-lit`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 21
+- Category: foundation
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L Sinhala Syllabus; edupub textbooks G9–11 (legacy-font pending)
+- Official-syllabus structure: NO
+- Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Tamil Language and Literature (`tamil-lang-lit`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 22
+- Category: foundation
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L Tamil Syllabus; edupub textbooks G9–11 (legacy-font pending)
+- Official-syllabus structure: NO
+- Textbook layer: 5 book(s), 0 extracted, 5 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### English Language (`english-lang`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 31
+- Category: foundation
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L English Syllabus 2017; edupub textbooks G9–11 (4/6 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 6 book(s), 4 extracted, 2 pending · 34 chapters, 282 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *English Pupils Book - New syllsbus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/english%20PB%20G-11/book.pdf)
+  - Ch 1: 
+    - ,1.2,1.3,1 Activity   1
+    - , 5.2, 5.6, 5.7, 6.2 Activity
+    - , 5 Activity   5
+    - , 1 Activity   1
+    - , 5 Activity   4
+    - , 5.6, 7.1, 7 Activity 11
+    - , 1.3, 8 Activity   2
+    - , 1 Activity 1
+    - ,1.2, 8 Activity 10
+    - Activity
+    - , 4.3, 5.3, 7 Activity   9
+    - , 1 Activity   1
+  - Ch 2: 
+    - , 2 Activity   2
+    - Activities 12,
+    - , 2.7, 4.7, 8 Activity   7
+    - , 2 Activity 10
+    - , 5 Activity   8
+  - Ch 3: 
+    - , 5.3, 7 Activity   9
+    - , 7 Activity   7
+    - Activity
+    - Activities 9,10
+    - , 3 Activity   4
+    - Activity
+    - Activity
+    - Activity
+    - , 3 Activity   4
+    - Activity Dear Student, Please do not write anything in this book. Use your exercise book to do the activities that appear here.
+  - Ch 4: 
+    - Activity
+    - , 5.2, 6.2, 6.6, 6.9 Activity
+    - , 7.1, 7 Activity   9
+    - , 5.6, 5.8, 8 Activity 10
+    - , 6 Activity   2
+    - , 6 Activity   3
+    - , 5.3, 5 Activity   8
+    - , 5.2, 5 Activity   11
+    - , 6 Activity 12
+    - , 1.1, 1.3, 5 Activity 9
+    - Activity
+    - , 4 Activities 5,6,7
+    - , 5 Activity   8
+    - , 4.7, 5 Activity   3
+    - , 8 Activity   7
+    - Activity
+    - , 4.7, 5 Activity   9
+  - Ch 5: 
+    - Activity
+    - , 8.9, 8.13, 8 Activity   1
+    - Activity
+    - , 7.5, 8 Activity   6
+    - , 6.1, 6 Activity 10
+    - Activity
+    - Activity
+    - , 5 Activity   5
+    - , 5.6, 6 Activity   1
+    - Activity
+    - , 5 Activity   6
+    - , 5 Activity   9
+    - , 5.3, 5 Activity 11
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - , 7 Activity 8
+    - Activity
+    - Activity
+    - , 6 Activity   1
+    - Activity
+    - , 6 Activities 3,4,5
+    - , 5 Activity   2
+    - , 7 Activity   8
+    - , 6.8, 7 Activity 10
+    - , 5 Activity   1
+    - Activity
+    - Activity
+  - Ch 6: 
+    - Activity
+    - , 6.7, 8 Activity   8
+    - Activity
+    - 1 Activity 11
+    - Activity
+    - Activity
+    - 1 Activity   6
+    - Activities 3,4
+    - Activity
+    - , 8 Activity 12
+    - , 8 Activity 14
+    - , 7 Activity   3
+    - 1 Activity 14
+    - Activity
+    - Activity
+    - Activity
+    - , 6 Activity   4
+    - 0 Activity 10
+  - Ch 7: 
+    - Activity
+    - Activity
+    - Activity
+    - , 7 Activity   8
+    - Activity
+    - Activity
+    - , 7.8, 8 Activity 12
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - , 7 Activity 10
+    - Activity
+    - , 8 Activity   1
+    - Activities 16,17
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+  - Ch 8: 
+    - , 8.6, 8 Activity   3
+    - 3 Activity 13
+    - 4 Activity   4
+    - Activity
+    - , 8.12, 8.13, 8 Activity   5
+    - 8 Activity 15
+    - 3 Activity   1
+    - Activity
+    - Activity
+    - Activity
+    - 5 Activities 12,13
+    - , 8 Activity   7
+    - 6 Activity   5
+    - Activity
+    - 8 Activity 11
+- *English work book - New syllabus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/en%20wb%20g-11/english%20WBg-11.pdf)
+  - Ch 1: Our Responsibilities
+  - Ch 4: For A Better Tomorrow
+  - Ch 5: Best Use of  Time
+  - Ch 6: A Moment of  Fun
+  - Ch 7: A Simple Living
+  - Ch 8: Reading is Fun
+  - Ch 9: Enigma
+  - Ch 10: Choices in Life
+- *English Pupils Book - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/en%20pb%20g-9/english%20pb%20G-9.pdf)
+  - Ch 1: 
+    - Pronounces English words properly
+    - Reads aloud different types of texts accurately and meaningfully
+    - Pronounces English words and phrases properly 2. Uses mechanics of writing with understanding
+    - , 1 Activity 1
+    - , 2.6, 8 Activity 1
+    - , 2 Activity 4
+    - , 2 Activity 9
+    - , 7.2, 8.8, 8 Activity 12
+    - , 1.2, 5.2, 5 Activities 1, 2
+    - , 5.2, 5 Activity 6
+    - , 1 Activity 1
+    - Activity
+    - , 5 Activity 4
+    - Activity
+    - , 1.2, 3.5, 5.2, 5 Activity 1
+    - Activity
+    - , 1 Activity 6
+    - , 6 Activity 1
+    - , 5.5, 5 Activity 1
+    - Activity
+    - Activities 10,
+    - , 5 Activity 16
+  - Ch 2: 
+    - Uses commas with understanding 3. Engages in active listening and responds appropriately
+    - Activity
+  - Ch 3: 
+    - Listens to a simple text for specific information
+    - Listens and transfers information to other forms
+    - Identifies different information patterns and uses of word stress
+    - Activity
+    - Activity
+    - , 3 Activity 4
+    - Activity
+    - , 3 Activity 5
+    - Activity
+    - Activity
+    - Activity
+  - Ch 4: Building up vocabulary using words appropriately and accurately to convey precise meaning
+    - Finds synonyms and antonyms for given words
+    - Uses affixes to change the word class and the meaning of words
+    - Forms the plurals of nouns
+    - Uses nouns, verbs, adjectives and adverbs appropriately
+    - Uses collective nouns and compound nouns properly 5. Extracts necessary information from various types of texts
+    - Activities 3,
+    - Activity
+    - Activity
+    - Activities 6,
+    - , 5 Activity 3
+    - Activity
+    - Activity
+    - Activities 10, 11,
+    - Activity
+  - Ch 5: 
+    - Uses visual clues to derive the meaning of texts
+    - Extracts specific information from various types of simple texts
+    - Transfers information into other forms
+    - Reads and responds to simple poems
+    - Reads and responds to simple folk tales
+    - Extracts the general ideas of a text
+    - Infers ellipted information
+    - Infers implied information
+    - Recognizes the organization of a text 6. Uses English grammar for the purpose of accurate and effective communication
+    - Activity
+    - Activity
+    - Activities 2,
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - , 5.3, 7 Activity 7
+    - , 5.6, 5 Activities 12, 13
+    - Activity
+    - Activity
+    - , 5 Activity 11
+    - , 8.8, 7 Activity 13
+    - Activity
+    - , 5 Activity 8
+    - Activity
+    - Activity
+    - , 5 Activity 11
+    - Activity
+    - Activity
+    - Activity
+    - , 4 Activity 8
+    - Activity
+    - , 5 Activity 5
+    - Activity
+    - , 5 Activity 8
+    - Activity
+    - Activity
+    - , 5 Activity 15
+  - Ch 6: 
+    - Construct simple sentences
+    - Uses pronouns appropriately
+    - Uses adjectives properly
+    - Uses prepositions appropriately
+    - Uses conjunctions appropriately
+    - Uses adverbs appropriately
+    - Uses the conditional clauses appropriately
+    - Uses reported speech accurately
+    - Activity
+    - , 8 Activity 8
+    - Activity
+    - Activity
+    - Activities 9,
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - Activity
+    - Activities 3,
+    - 0 Activities 4, 5, 6
+    - 0 Activity 7
+    - 1 Activity 3
+  - Ch 7: Uses English creatively and innovatively in written communication
+    - Writes descriptions of people, animals, places and things
+    - Describes pictures
+    - Writes for personal purposes
+    - Writes instructions
+    - Writes simple compositions on different types of texts
+    - Writes poems and stories
+    - Writes for official purposes 8. Communicates clearly, fluently and concisely
+    - Activity
+    - Activity
+    - , 8 Activity 3
+    - Activity
+    - Activity
+    - Activity
+    - , 7 Activity 11
+    - Activity
+    - Activity
+    - Activity
+    - , 5 Activity 9
+    - Activity
+    - Activity
+    - Activity
+  - Ch 8: 
+    - Describes people, animals and objects using simple sentence patterns
+    - Speaks on familiar topics
+    - Describes the position of things accurately
+    - Describes pictures
+    - Describes past events and actions properly
+    - Uses question words to get information
+    - Uses language in a variety of contexts
+    - Describes future events
+    - Engages in telephone conversations No. of Competency Levels Competency
+    - 3 Activity 5
+    - Activity
+    - 1 Activity 3
+    - Activity
+    - 4 Activity 3
+    - 2 Activity 8
+    - 1 Activity 9
+    - 4 Activity 4
+    - 3 Activity 1
+    - , 8.8, 8 Activity 3
+    - , 7 Activity 9
+    - 2 Activity 7
+    - 5 Activity 3
+    - Activity
+    - , 8 Activity 17
+- *English Workbook - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/en%20wb%20g-9/en%20wb%20g-9.pdf)
+  - Ch 01: EVERYBODY'S GOOD AT SOMETHING
+  - Ch 02: MAY I HELP YOU?
+  - Ch 03: MEETING
+  - Ch 04: EXTINCT FRIENDS
+  - Ch 05: A SECOND CHANCE CALLED TOMORROW
+  - Ch 06: ART
+  - Ch 07: WHERE WE ARE
+  - Ch 08: SUCCESS THROUGH CREATIVITY
+  - Ch 09: THE GREATEST WEALTH
+  - Ch 10: BE HAPPY, BE BRIGHT, BE YOU!
+
+### Mathematics (`mathematics`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 32
+- Category: foundation
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L Maths Syllabus 2017; edupub textbooks G9–11 (13/26 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 26 book(s), 13 extracted, 13 pending · 83 chapters, 5 topics, 0 subtopics · ⚠ 4 legacy-font mojibake title(s)
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Mathematics Part 1 - New Syllabus* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/maths%20g-10%20p-I%20s/maths%20g-10%20p-I%20E.pdf)
+  - Ch 1: Perimeter
+  - Ch 2: Square Root
+  - Ch 3: Fractions
+  - Ch 4: Binomial Expressions
+  - Ch 5: Congruence of Triangles
+  - Ch 6: Area
+  - Ch 7: Factors of Quadratic Expressions
+  - Ch 8: Triangles I
+  - Ch 9: Triangles II
+  - Ch 10: Inverse Proportions
+  - Ch 11: Data Representation
+  - Ch 12: Least Common Multiple of Algebraic Expressions
+  - Ch 13: Algebraic Fractions
+  - Ch 14: Percentages
+  - Ch 15: Equations
+  - Ch 16: Parallelograms I
+  - Ch 17: Parallelograms II
+  - Ch 18: Sets
+- *Mathematics Part II - New Syllabus* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/maths%20G-10%20P-II%20E/maths%20P-II%20G-10%20E.pdf)
+  - Ch 19: Logarithms I
+  - Ch 20: Logarithms II
+  - Ch 21: Graphs
+  - Ch 22: Rate
+  - Ch 23: Formulae
+  - Ch 24: Arithmetic Progressions
+  - Ch 25: Algebraic Inequalities
+  - Ch 26: Frequency Distributions
+  - Ch 27: Chords of a Circle
+  - Ch 28: Constructions
+  - Ch 29: Surface Area and Volume
+  - Ch 30: Probability
+  - Ch 31: Angles in a Circle
+  - Ch 32: Scale Diagrams
+- *ගණිතය - I කොටස - නව විෂය නිර්දේශය* — G10, Sinhala, edupub.gov.lk (http://edupub.gov.lk/Administrator/Sinhala/10/maths%20g-10%20p-I%20s/maths%20g-10%20p-I%20S.pdf)
+  - Ch 4: 
+    - ;a 5;a w;r fjki = 5 − 4.84 = 0
+  - Ch 16: ys j¾.uQ,h 4 nj;a
+- *கணிதம் I - புதிய பாடத் திட்டம்* — G10, Tamil, edupub.gov.lk (http://edupub.gov.lk/Administrator/Tamil/10/maths%20g-10%20p-I%20T/Maths%20Gr%2010%20P%20I%20(T).pdf)
+  - Ch 1: Cß ÁºUP‰»®
+  - Ch 4: Cß ÁºUP‰»®
+    - E® 5.29 E® 5 CØSU Qmi¯ ö£Ö©õÚ[PÒ BS® ⚠legacy-font
+  - Ch 7: 
+    - 9 AmhÁøn°ß  4 BÁx {µ¼À EÒÍ ö£Ö©õÚ[PÎÀ Cµsk ö£Ö©õÚ[PÒ ⚠legacy-font
+  - Ch 9: Cß ÁºUP‰»®
+  - Ch 16: Cß ÁºUP‰»®
+  - Ch 25: Cß ÁºUP‰»® ÁºUP‰»® Gß£x “      ’’  GßÓ SÔ±miÚõÀ SÔUP¨£k®. BP÷Á |õ® ⚠legacy-font
+- *Mathematics Part I - New Syllabus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/maths%20g-11%20p-I%20E/maths%20g-11%20p-I%20E.pdf)
+  - Ch 1: Real Numbers
+  - Ch 2: Indices and Logarithms -I
+  - Ch 3: Indices and Logarithms -II
+  - Ch 4: Surface Area of Solids
+  - Ch 5: Volume of Solids
+  - Ch 6: Binomial Expressions
+  - Ch 7: Algebraic Fractions
+  - Ch 8: Areas of Plane Figures between  Parallel Lines
+- *Mathematics Part II - New Syllabus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/maths%20g-11%20p-II%20E/maths%20g-11%20p-II%20E.pdf)
+  - Ch 2: 500 2014.01.01 balance
+  - Ch 3: 025 2016.01.01 balance
+  - Ch 25: 000 _ 2013.12.31 interest _
+  - Ch 27: 500 _ 2014.12.31 interest _
+  - Ch 30: 250 _ 2015.12.31 interest _
+- *ගණිතය I කොටස - නව විෂය නිර්දේශය* — G11, Sinhala, edupub.gov.lk (http://edupub.gov.lk/Administrator/Sinhala/11/maths%20g-11%20p-I%20S/maths%20g-11%20p-I%20S.pdf)
+  - Ch 2: ys w.h oYuia:dk 60la olajd .Kkh l< úg fufia ,efí'
+- *ගණිතය II කොටස - නව විෂය නිර්දේශය* — G11, Sinhala, edupub.gov.lk (http://edupub.gov.lk/Administrator/Sinhala/11/maths%20G-11%20P-II%20S/maths%20P-II%20G-11%20S.pdf)
+  - Ch 2: 500 2014.01.01 fYaIh
+  - Ch 3: 025 2016.01.01 fYaIh
+  - Ch 25: 000 _ 2013.12.31 fmd,sh _
+  - Ch 27: 500 _ 2014.12.31 fmd,sh _
+  - Ch 30: 250 _ 2015.12.31 fmd,sh _
+- *கணிதம் I - 2016 புதிய பாடத் திட்டம்* — G11, Tamil, edupub.gov.lk (http://edupub.gov.lk/Administrator/Tamil/11/maths%20g-11%20p-I%20T/maths%20G-11%20P-I%20T.pdf)
+  - Ch 2: Cß u\© ÁøPUSÔ¨¤À Gs SÔ  C»UP® 0 BÚx Cµshõ® u\© uõÚzv¼¸¢x «ÐQßÓx. 4 Cß u\© ÁøPUSÔ¨¤À Gs SÔ C»UP® 0 öuõhUPzv¼¸¢x «ÐQßÓx. 211 ⚠legacy-font
+  - Ch 13: BÚx öuõhUPzv¼¸¢x «ÐQßÓx
+- *கணிதம் II - 2016 புதிய பாடத் திட்டம்I* — G11, Tamil, edupub.gov.lk (http://edupub.gov.lk/Administrator/Tamil/11/mat%20g-11%20p-II%20T/maths%20g-11%20p-II%20T.pdf)
+  - Ch 25: 000 _ 2013.12.31 Ámi _
+  - Ch 27: 500 _ 2014.12.31 Ámi _
+  - Ch 30: 250 _ 2015.12.31 Ámi _
+- *Mathematics Part I - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/maths%20G-9%20P-I%20E/maths%20G-9%20P-%20IE.pdf)
+  - Ch 1: Number Patterns
+  - Ch 2: Binary Numbers
+  - Ch 3: Fractions
+  - Ch 4: Percentages
+  - Ch 5: Algebraic Expressions
+  - Ch 6: Factors of Algebraic Expressions
+  - Ch 7: Axioms
+  - Ch 8: Angles related to straight lines and parallel lines
+  - Ch 9: Liquid Measurements
+- *Mathematics Part II - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/maths%20G-9%20P-II%20S/maths%20G9%20P-II%20E.pdf)
+  - Ch 1: 
+    - 3 India Indian Rupee
+  - Ch 2: 
+    - 6 Saudi Arabia Saudi Riyal
+- *Mathematics Part III - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/maths%20G-9%20P-III%20E/maths%20G-9%20P-III%20E.pdf)
+  - Ch 21: Inequalities
+  - Ch 22: Sets
+  - Ch 23: Area
+  - Ch 24: Probability
+  - Ch 25: Angles of polygon
+  - Ch 26: Algebraic fractions
+  - Ch 27: Scale diagrams
+  - Ch 28: Data representation and interpretation
+
+### History (`history`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 33
+- Category: foundation
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L History Syllabus; edupub textbooks G9–11 (3/10 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 10 book(s), 3 extracted, 7 pending · 24 chapters, 33 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *History* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/history%2010%20E/histoy%20G-10%20E.pdf)
+  - Ch 1: Sources of Studying History
+    - Classification of Sources
+    - Importance of Learning History
+    - Protecting Archaelogical Sources
+  - Ch 2: Ancient Settlements
+    - Settlements in the Pre-historic Era
+    - Settlements in Proto-historic Era
+    - Settlements in Early Historic Era
+  - Ch 3: Evolution of Political Power in Sri Lanka
+    - Pre-state Era
+    - The Concept of State
+    - Great Kings Who ruled This Country
+  - Ch 4: The Ancient Society of Sri Lanka
+    - The Nature of Ruling
+    - Economy
+    - Culture
+  - Ch 5: The Ancient Science and Technology in Sri Lanka
+    - Early Stages of Scientific Ideas
+    - The Maturity of Scientific Usage
+  - Ch 6: Historical Knowledge and Its Practical Application
+    - Social Organization in the Historical Era
+    - Law and Tradition
+    - Finance and Exchange
+    - Representation of Women
+    - Local Food
+    - Protecting the Environment
+  - Ch 7: Decline of Ancient Cities in the Dry Zone and Origin of New Kingdoms in South West
+    - Background of the Urban Life
+    - The First Urbanization
+    - Downfall of Polonnaruwa
+    - The Second Urbanization
+  - Ch 8: Kandyan Kingdom
+    - Beginning and Expansion
+    - The Administrative Structure of the Kandyan Kingdom
+    - Economic System
+    - Social Organization
+  - Ch 9: Renaissance
+    - Reasons for the Renaissance
+    - Influence of the Renaissance on Sri Lanka
+  - Ch 10: Sri Lanka and the Western World
+    - Arrival of the Portuguese in Asia
+    - The Political Condition in Sri Lanka when the Portuguese arrived in Sri Lanka
+    - Sri Lanka and the Dutch
+- *History* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/history%2011%20E/history%20G-11%20E.pdf)
+  - Ch 1: Industrial Revolution
+  - Ch 2: Establishment of British Power in Sri Lanka
+  - Ch 3: National Renaissance in Sri Lanka
+  - Ch 4: Political Changes in Sri Lanka under the British
+  - Ch 5: Social Changes in Sri Lanka Under the British
+  - Ch 6: Receiving of  Independence to Sri Lanka
+  - Ch 7: Significant Revolutions in the World
+  - Ch 8: World Wars and Conventions
+- *History* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/history%20g9%20E/history%20G-9%20E.pdf)
+  - Ch 01: Capture of Coastal Areas of Sri Lanka by the Dutch
+  - Ch 02: British Power in Sri Lanka
+  - Ch 03: Religious and National Revival of Sri Lanka
+  - Ch 04: Independence Movement of India
+  - Ch 05: Constitutional Reforms and the National Independence Movement of Sri Lanka
+  - Ch 06: Sri Lanka after Independence
+
+### Science (`science`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 34
+- Category: foundation
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L Science Syllabus 2017; edupub textbooks G9–11 (9/25 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 25 book(s), 8 extracted, 17 pending · 66 chapters, 172 topics, 0 subtopics · ⚠ 1 legacy-font mojibake title(s)
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Science Part I - New Syllabus* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/science%20G-10%20P-I%20E/science%20G-10%20P-I%20E.pdf)
+  - Ch 1: Chemical basis of life
+    - Cabohydrates
+    - Proteins
+    - Lipids
+    - Nucleic acids
+    - Water
+    - Minerals
+    - Vitamins
+    - Brain, lungs, kidneys, liver, heart, thyroid gland, muscles, bones P
+    - Urine, bones K
+  - Ch 2: Motion in a straight line
+    - Distance and displacement
+    - Speed
+    - Velocity
+    - Acceleration
+    - Displacement - Time graphs
+    - Velocity - Time graphs
+    - Gravitational acceleration
+  - Ch 3: Structure of matter
+    - The planetary model of the atom
+    - Electronic configuration
+    - Modern periodic table
+    - Isotopes
+    - Patterns seen in the periodic table
+    - Metals, non metals and metalloids
+    - Chemical formulae
+  - Ch 4: Newton’s laws of motion
+    - Nature of force and its effects
+    - Momentum
+    - Mass and weight
+  - Ch 5: Friction
+    - Nature of friction
+    - Static, limiting and dynamic states of frictional forces
+    - Factors affecting the limiting frictional force
+    - Practical applications of friction
+  - Ch 6: Structure and functions of the plant and animal cell
+    - Basic unit of life
+    - Concept of the cell
+    - Structure of cells
+    - Cell organelles and structures present in a cell
+    - Cell growth and cell division
+  - Ch 7: Quantification of elements and compounds
+    - Relative atomic mass (Ar)
+    - Relative molecular mass (Mr)
+    - Avogadro constant
+    - Mole
+  - Ch 8: Characteristics of organisms
+    - Cellular organization
+    - Nutrition
+    - Respiration
+    - Irritability and Co-ordination
+    - Excretion
+    - Movement
+    - Reproduction
+    - Growth  and Development
+  - Ch 9: Resultant force
+    - The resultant of several forces
+    - Resultant of two collinear forces
+    - Resultant of two parallel forces
+    - Resultant of two inclined forces
+  - Ch 10: Chemical bonds
+    - Ionic bonds
+    - Covalent bonds
+    - Polarity of bonds
+    - Intermolecular bonds
+    - Properties of ionic and covalent compounds
+  - Ch 11: 
+    - Moment
+    - The couple of forces
+  - Ch 12: 
+    - Introduction to equilibrium of forces
+    - Equilibrium of a body under two forces
+    - Equilibrium of a body under three coplanar parallel forces
+- *Science Part II - New Syllabus* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/science%20G-10%20P-II%20E/science%20G-10%20P-II%20E.pdf)
+  - Ch 18: Work, energy and power
+    - Work
+    - Energy
+    - Power
+  - Ch 19: Current electricity
+    - Static electricity and current electricity
+    - Electricity flowing through conductors
+    - Potential difference and the electromotive force
+    - Relationship between the current following through a conductor and potential difference accross the conductor
+    - Factors affecting the resistance of a conductor
+    - Resistors
+    - Combination of resistors
+  - Ch 20: Inheritance
+    - Diversity among organisms
+    - Mendel's experiments about inheritance
+    - Basic concepts of genetics
+    - Heredity of human
+    - Sex determination of human
+    - Human inherited disorders
+    - Genetic engineering
+- *விஞ்ஞானம் பகுதி I - புதிய பாடத்திட்டம்* — G10, Tamil, edupub.gov.lk (http://edupub.gov.lk/Administrator/Tamil/10/Science%20G-10%20P-I%20T/Chapter%2001%20Biology.pdf)
+  - Ch 2: N Y
+  - Ch 4: N B
+- *Science Part I - New Syllabus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/science%20G-11%20P-I%20E/science%20G-11%20P-I%20E.pdf)
+  - Ch 1: Living tissues
+    - Plant tissues
+    - Animal tissues
+  - Ch 2: Photosynthesis
+    - Factors that affect photosynthesis
+    - Products of photosynthesis
+    - Importance of photosynthesis
+  - Ch 3: Mixtures
+    - Type of mixtures
+    - Composition of mixtures
+    - Separation of compounds in mixtures
+  - Ch 4: Waves and their applications
+    - Mechanical Waves
+    - Electromagnetic Waves
+    - Sound
+  - Ch 5: Geometrical Optics
+    - Reflection of light
+    - Curved (Spherical) Mirrors
+    - Refraction of Light
+    - Lenses
+  - Ch 6: Biological processes in human body
+    - Process of food digestion
+    - Process of respiration
+    - Process of excretion
+    - Process of blood circulation
+    - Coordination and homeostasis in human
+  - Ch 7: Acids, bases and salts
+    - Acids
+    - Bases
+    - Salts
+    - Neutralisation
+  - Ch 8: Heat changes associated with chemical reactions
+- *Science Part II - New Syllabus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/science%20G-11%20P-II%20E/science%20G-11%20%20P-II%20E.pdf)
+  - Ch 9: Heat
+    - Temperature
+    - Heat
+    - Change of state of matter
+    - Thermal expansion
+    - Heat transfer
+  - Ch 10: Power and Energy of  Electric Appliances
+    - Power output of an electric appliance
+    - Electric energy consumed by electric appliances
+    - Efficiency of electric appliances and conserving power
+    - Home electric circuits
+    - Measuring electric energy in kilowatt hours
+  - Ch 11: Electronics
+    - p – n Junction
+    - p-n Junction diode
+    - Rectification of Alternating Currents
+    - Transistors
+  - Ch 12: Electrochemistry
+    - Electrochemical cells
+    - Electrolysis
+    - Corrosion of metals
+  - Ch 13: Electromagnetism and Electromagnetic Induction
+    - Magnetism
+    - Magnetic effect of a current
+    - Electromagnetic induction
+  - Ch 14: Hydrocarbons and Their Derivatives
+    - Hydrocarbons
+    - Derivatives of ethene
+    - Polymers
+  - Ch 15: Biosphere
+    - Organizational levels and interactions of biosphere
+    - Mechanisms involve in maintaining the equilibrium of ecosystems
+    - Different environmental pollutants and their effects
+    - The factors that affect the life style of human and problems created
+    - Sustainable development and environmental management
+- *விஞ்ஞானம் பகுதி - I - 2016 புதிய பாடத்திட்டம்* — G11, Tamil, edupub.gov.lk (http://edupub.gov.lk/Administrator/Tamil/11/science%20G-11%20P-I%20T/science%20G-11%20P-I%20T.pdf)
+  - Ch 01: î£õó Þ¬öòƒèÀ‹ Môƒ° Þ¬öòƒèÀ‹
+  - Ch 1: 
+    - jhtu ,ioak;
+    - jhtu ,ioaq;fis tifg;gLj;jy;
+    - tpyq;fpioak;
+    - tpyq;fpioaq;fis tifg;gLj;jy;
+  - Ch 02: åOˆªî£°Š¹
+  - Ch 2: 
+    - xspj;njhFg;gpd; kPJ nry;thf;Fr; nrYj;Jk; fhuzpfs;
+    - xspj;njhFg;gpd; tpisTfs;
+    - xspj;njhFg;gpw;Fj; Njitahd fhuzpfisg; guPl;rpj;jy;
+  - Ch 03: èô¬õ
+  - Ch 3: 
+    - fyitfspd; tiffs;
+    - fyitnahd;wpd; mikg;G
+    - fyitnahd;wpd; $Wfisg; gpupj;jy;
+  - Ch 04: Ü¬ôèÀ‹ ÜõŸP¡ ðò¡ð£´èÀ‹
+  - Ch 4: 
+    - nghwpKiw miyfs;
+    - kpd;fhe;j miyfs;
+    - xyp
+  - Ch 05: «èˆFó èEî åOJò™
+  - Ch 5: 
+    - xspj;njwpg;G
+    - tisthbfs; (Nfhsthbfs;)
+    - xsp KwpT
+    - tpy;iyfs;
+  - Ch 06: ñQî àìŸ ªêò¡º¬øèœ
+  - Ch 6: 
+    - kdpjdpd; czTr; rkpghl;Lr; nrad;Kiw
+    - kdpjdpd; Rthrr; nrad;Kiw
+    - kdpjdpd; foptfw;Wk; njhFjp
+    - kdpjdpd; FUjp Rw;Nwhl;lj; njhFjp
+    - kdpjdpd; ,iaghf;fKk; Xu;rPu;j;jpl epiyAk;
+  - Ch 07: ÜIô‹, Íô‹, àŠ¹
+  - Ch 7: 
+    - mkpyk;
+    - %yk;
+    - cg;G
+    - eLepiyahf;fk;
+  - Ch 08: Þóê£òù î£‚èƒèO¡ ªõŠð M¬÷¾ ⚠legacy-font
+- *Science Part I - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/science%20G-9%20P-I%20E/science%20G-9%20P-I%20E.pdf)
+  - Ch 1: Applications of Micro-organisms
+    - Micro-organisms Environments and substrates of micro-organisms Effects of micro-organisms
+  - Ch 2: Eye and Ear
+    - Structure and function of the human eye Defects of vision Eye diseases Structure and function of the human ear Defects of ear
+  - Ch 3: 
+    - Elements Compounds Mixtures
+  - Ch 4: Basic Concepts Associated with Force
+    - Force Magnitude of force Direction of force and point of application Graphical representation of force
+  - Ch 5: Pressure Exerted by Solid
+    - Pressure Factors affecting the pressure Units of pressure Changing the factors affecting pressure as needed
+  - Ch 6: The Human Circulatory System
+    - Structure of the human heart Arteries, veins and capillaries Components of blood and their functions Blood transfusion
+  - Ch 7: Plant Growth Substances
+  - Ch 8: Support and Movements of Organisms
+    - Support and movements of animals Bones, muscles and joints Support and movements of plants
+  - Ch 9: 
+    - Origin of the Earth Origin of life on the Earth Evolution Importance of evolution in bio-diversity
+- *Science Part II - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/science%20G-9%20P-II%20E/Science%20Part%20II%20English%20G-9.pdf)
+  - Ch 10: Electrolysis
+    - Electrolysis Changes caused in a solution by an electric current Electroplating
+  - Ch 11: Density
+  - Ch 12: Bio-diversity
+  - Ch 13: Artificial Environment and Green Concept
+    - Artificial environment and green concept Agricultural process Industrial process
+  - Ch 14: Reflection and Refraction of Waves
+    - Reflection of light Sound Refraction of light
+  - Ch 15: Simple Machines
+    - Lever Inclined plane Wheel and axle Pulleys
+  - Ch 16: Nanotechnology and its Applications
+    - Nanometer Nanotechnology Applications of nanotechnology Future condition that may arise because of nanotechnology
+  - Ch 17: Lightning Accidents
+    - How lightning occurs Prevention of lightning accidents
+  - Ch 18: Natural Disasters
+    - Cyclones Earthquakes Tsunami Wild fires The relationship between increase in global warming and natural disasters
+  - Ch 19: Sustainable Use of Natural Resources
+    - Water Minerals and rocks Trees
+
+### Business and Accounting Studies (`business-accounting`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: 60
+- Category: cat1
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Business & Accounting Syllabus; edupub textbooks G10–11 (1/6 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 6 book(s), 1 extracted, 5 pending · 13 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Business & Accounting Studies - New Syllabus* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/business%20St%20G-10%20E/Business%20and%20Accounting%20Studies_G10(E).pdf)
+  - Ch 1: Frist Pages
+  - Ch 2: Chapter 01 - E
+  - Ch 3: Chapter 02 - E
+  - Ch 4: Chapter 03 E
+  - Ch 5: Chapter 04
+  - Ch 6: Chapter 05
+  - Ch 7: Chapter 06
+  - Ch 8: Chapter 07
+  - Ch 9: Chapter 08
+  - Ch 10: Chapter 09
+  - Ch 11: Chapter 10
+  - Ch 12: Chapter 11
+  - Ch 13: Chapter 12
+
+### Geography (`geography`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 61
+- Category: cat1
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Geography Syllabus; edupub textbooks G9–11 (2/7 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 7 book(s), 2 extracted, 5 pending · 14 chapters, 2 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Geography - New Syllabus* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/geo%20G-10%20E/geo%20G-10%20E.pdf)
+  - Ch 1: Name the four main sub-systems that the earth is composed of
+  - Ch 2: Explain the inter-relationship that exists among the sub-systems with examples.
+  - Ch 3: Illustrate the structure of the lithosphere using a diagram and name its parts.
+  - Ch 20: 
+    - 5 Argon (Ar)
+    - % Nitrogen
+- *Geography - New Syllabus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/geo%20G-11%20E/geography%20G-11%20E.pdf)
+  - Ch 1: Natural resources of the Earth
+  - Ch 2: Natural resources of Sri Lanka
+  - Ch 3: The world population
+  - Ch 4: The population of Sri Lanka
+  - Ch 5: Development
+  - Ch 6: Natural hazards in the world
+  - Ch 7: Natural hazards in Sri Lanka
+  - Ch 8: Climatic changes
+  - Ch 9: 1: 50 000 Topographical maps of Sri Lanka
+  - Ch 10: Using graphs to represent data
+
+### Civic Education (`civic-education`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 62
+- Category: cat1
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Civic Education Syllabus; edupub textbooks G9–11 (legacy-font pending)
+- Official-syllabus structure: NO
+- Textbook layer: 11 book(s), 0 extracted, 11 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Entrepreneurship Studies (`entrepreneurship`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: 63
+- Category: cat1
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Entrepreneurship Syllabus; edupub textbooks G10–11 (2/6 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 6 book(s), 2 extracted, 4 pending · 4 chapters, 30 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Entrepreneurship Education - New Syllabus* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/Entrepreneurial%20Studies%20G-10%20E/Chapter%2001%20-%20E.pdf)
+  - Ch 2: 
+    - Introduction of business and businessman
+    - Needs and wants
+    - Characteristics of businesses
+    - Similarities of a businessman and an entrepreneur
+    - Differences between a businessman and an entrepreneur
+    - Types of entrepreneurs Business entrepreneurs Social entrepreneurs Internal entrepreneurs
+  - Ch 4: 
+    - Small scale businesses
+    - Relationship between small scale businesses and entrepreneurship
+    - Importance of small scale businesses for economic development
+    - Strengths of small scale businesses
+    - Limitations of small scale businesses
+    - Reasons for the failure of small scale businesses
+    - Actions to be taken for the success of small scale businesses
+    - Roles of an entrepreneur
+    - Skills to be developed by an entrepreneur Entrepreneurship and Small scale businesses
+  - Ch 5: 
+    - Importance of studying the business environment
+    - Classifying the business environment
+    - Internal environment and its influence
+    - External environment and its influence
+    - Nature of the Sri Lankan economy
+    - Major business sectors of the Sri Lankan economy
+    - Abundant resources in Sri Lanka
+    - Environmental trends Business environment
+- *Entrepreneurial Studies - New Syllabus* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/entrepreG-11%20E/entrep%20G-11%20E.pdf)
+  - Ch 2: 
+    - Introduction to a marketing plan
+    - Market analysis
+    - Marketing strategies of the proposed business
+    - Sales forecast
+    - Sales income and sales expenses
+    - Marketing fixed assets
+    - Preparing a marketing plan
+
+### Music (Western) (`music-western`)
+
+- Level: O/L · Grades: 10 · DoE code: 41
+- Category: cat2
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L Western Music Syllabus; edupub textbook G10 (1/1 extracted) — COMPLETE
+- Official-syllabus structure: NO
+- Textbook layer: 1 book(s), 1 extracted, 0 pending · 24 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Western Music Grade 10 (English, 2015)* — G10, English, nie.lk (https://nie.lk/pdffiles/other/eGr10OM%20Western%20Music.pdf)
+  - Ch : Chapter 2 Sri Lankan Music - Nurthi & Nadagam
+  - Ch : Chapter 3 Composers of the Romantic & Late Romantic Periods in Western Classical Music from 1830 – 1900
+  - Ch : Types and Styles of Music
+  - Ch : Chapter 4 Let’s Play the Recorder
+  - Ch : Let’s  play music of the  Great Masters
+  - Ch : Chapter  5 Brass Wind Instruments of the Orchestra
+  - Ch : Tone Production of Brass Wind Instruments
+  - Ch : Enjoy Western Classical Music Concert
+  - Ch : Chapter 6 Alto & Tenor Clefs (C clefs)
+  - Ch : Transposition
+  - Ch : Ornaments or Graces
+  - Ch : Advance Exercises on Time  and  Note  Values
+  - Ch : Melodic Minor Scales
+  - Ch : Intervals & their Inversions
+  - Ch : Inversions of Intervals
+  - Ch : Sing, listen and identifying Intervals
+  - Ch : Triads - Major & Minor
+  - Ch : Form in Music- Variation Form
+  - Ch : Chords
+  - Ch : Cadences
+  - Ch : Arranging notes of the chords as Short Score
+  - Ch : Arranging notes in Open Score
+  - Ch : Arrange Cadences in Four Parts
+  - Ch : Irregular note Groups
+
+### Dancing (Bharata) (`dancing-bharata`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 45
+- Category: cat2
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Bharata Dancing Syllabus; edupub textbooks G9–11 Tamil (legacy-font pending)
+- Official-syllabus structure: YES — 5 unit(s), 16 topics, 0 subtopics, 16 trackable leaves
+- Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Appreciates environment critically
+  - The candidates are expected to describe numerous side accompaniments
+  - The students are expected to describe the vocational dances which were seen and
+  - The students are expected to depict and imitate numerous scenes
+- Unit 2: Unit 2: Gesticulates the various songs appreciated by
+  - The creative Abhinaya of the candidate is expected depict excellent verses of
+  - The candidates are expected to create appropriateAdavuKorvaies
+  - Creating a folk dance based On their surroundings.  Professional dances  Identifying the dances which
+- Unit 3: Unit 3: Presents by Abinaya the basic excersices, Adavu,Various Anga
+  - Describe the BharathaNatya Adavus in a proper systematic sequence
+  - Perform the basic
+  - Second item of
+- Unit 4: Unit 4: Describes
+  - The basic concept
+  - Adavus in BharathaNatyam, Symbols of Thala scale, folk Musical instruments
+  - The basic concept of BharathaNatyam, Lakshana of dance
+  - Identify the folk instruments  folk musical instruments
+- Unit 5: Unit 5: Identifies the cultural and historical
+  - Explain the contribution and background of the artistes. Explain the
+  - Dance in relations to the historical religious
+  - Analyze the historical
+
+### Appreciation of Sinhala Literary Texts (`apprec-sinhala-lit`)
+
+- Level: O/L · Grades: 10 · DoE code: 47
+- Category: cat2
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Sinhala Literature Syllabus; edupub textbook G10 (pending)
+- Official-syllabus structure: NO
+- Textbook layer: 2 book(s), 0 extracted, 2 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Information and Communication Technology (`ict`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 80
+- Category: cat3
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE O/L ICT Syllabus 2017; edupub textbooks G9–11 (1/12 extracted)
+- Official-syllabus structure: YES — 1 unit(s), 7 topics, 18 subtopics, 20 trackable leaves
+- Textbook layer: 12 book(s), 1 extracted, 11 pending · 3 chapters, 6 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE OL Syllabus — Grade 11
+  - Introduction
+  - Aims of the Information and Communication Technology Curriculum
+  - Writes programs to solve problems
+    - Uses data types in programming.
+    - Uses operators in programming
+    - Develops programs involving selection control  structure
+    - Develops programs involving basic iterations.
+    - Develops programs with nested control structures
+    - Develops programs using one dimensional arrays.
+    - Structures programs through the use of sub- programs.
+    - Explores the evolution of programming languages.
+  - Explores the Systems
+    - Describes the concept of information system.
+    - Explains the Systems
+  - Uses the Internet for information search and communication
+    - Uses the Internet to access information
+    - Uses the Internet for communication
+  - Develops Multimedia contents to express ideas effectively.
+    - Creates effective still graphics using suitable graphic
+    - Edit Audio and video contents using suitable software
+    - Effectively integrates multimedia contents
+  - Develops websites incorporating multimedia
+    - Structures information for development of websites.
+    - Develops web sites using web development tools
+    - Demonstrates preparedness to publish web sites
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Information and Communication Technology - Work book - New Syllabus* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/ict%20G-9%20E%20WB/ICT%20G-9%20E%20WB.pdf)
+  - Ch 1: 
+    - GHz 8000.00
+    - GHz 12000.00
+  - Ch 2: 
+    - GHz 4000.00
+    - GHz 10000.00
+    - GHz 14000.00 Hard disk HDD 500 GB 3000.00
+  - Ch 3: 
+    - GHz 6000.00
+
+### Agriculture and Food Technology (`agriculture-food-tech`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: 81
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Agriculture Syllabus; edupub textbooks G10–11 (pending)
+- Official-syllabus structure: NO
+- Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Home Economics (`home-economics`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: 85
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Home Economics Syllabus; edupub textbooks G10–11 Tamil (pending)
+- Official-syllabus structure: NO
+- Textbook layer: 2 book(s), 0 extracted, 2 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Health and Physical Education (`health-pe`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 86
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE O/L Health & PE Syllabus; edupub textbooks G9–11 (2/10 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 10 book(s), 1 extracted, 9 pending · 10 chapters, 6 topics, 0 subtopics · ⚠ 13 legacy-font mojibake title(s)
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *சுகாதாரமும் உடற்கல்வியும் - புதிய பாடத்திட்டம்* — G10, Tamil, edupub.gov.lk (http://edupub.gov.lk/Administrator/Tamil/10/heaith%20G-10%20T/book.pdf)
+  - Ch 1: B÷µõUQ¯©õÚ \‰Pö©õßøÓU Pmiö¯Ê¨¦÷Áõ® ⚠legacy-font
+  - Ch 2: ¤ÒøÍ¨£¸Á A¤Â¸zvø¯ AÔ¢x öPõÒ÷Áõ® ⚠legacy-font
+  - Ch 3: \›¯õÚ öPõsoø»PøÍ¨ ÷£oU öPõÒ÷Áõ® ⚠legacy-font
+  - Ch 4: ÂøÍ¯õmkUPÎ¾® öÁÎPÍa ö\¯Ø£õkPÎ¾® Dk£k÷Áõ® ⚠legacy-font
+    - öÁõ¼÷£õÀ ⚠legacy-font
+    - Áø»¨£¢uõmh®
+    - PõØ£¢uõmh®
+    - öÁÎUPÍU PÀÂ
+  - Ch 5: ö©´ÁÀ¾|º ÂøÍ¯õmkUPÒ ⚠legacy-font
+  - Ch 6: ÂøÍ¯õmk Âv•øÓPÒ ©ØÖ® JÊUP® Gß£ÁØøÓ ©vzxa ö\¯Ø£k÷Áõ® ⚠legacy-font
+  - Ch 7: B÷µõUQ¯ ÁõÌUøPUSz ÷uøÁ¯õÚ ÷£õ\ønø¯¨ ö£ØÖ öPõÒ÷Áõ® ⚠legacy-font
+  - Ch 8: EhÀ B÷µõUQ¯zøu¨ ÷£oU öPõÒ÷Áõ® ⚠legacy-font
+  - Ch 9: B÷µõUQ¯©õÚ ÁõÌUøPUPõP  EhØÓøPø©PøÍ¨ ÷£q÷Áõ® ⚠legacy-font
+    - _Põuõµzxhß öuõhº¦øh¯ EhØÓøPø© ⚠legacy-font
+    - EÍ, \‰P B÷µõUQ¯® ⚠legacy-font
+  - Ch 10: AßÓõh ÁõÌÂÀ Gvº÷|õUS® \ÁõÀPÐUS öÁØÔPµ©õP •P[öPõkzx ©QÌa]¯õÚ ÁõÌUøPø¯ ÷©ØöPõÒ÷Áõ®         209 ⚠legacy-font
+
+## A/L Physical Science (stream assignment: 4 of 28 unique A/L subjects)
+
+### Combined Mathematics (`combined-mathematics`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 10
+- Streams: Physical Science
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Combined Maths Syllabus 2017; NIE resource books (1/3 extracted)
+- Official-syllabus structure: YES — 2 unit(s), 40 topics, 38 subtopics, 65 trackable leaves
+- Textbook layer: 3 book(s), 1 extracted, 2 pending · 5 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Combined Mathematics I
+  - Real numbers
+    - Classifies the set of real numbers (1.1)
+    - Surds and decimal representations (1.2)
+  - Functions
+    - Review of functions (2.1)
+    - Types of functions (2.2)
+  - Quadratic functions and quadratic equations
+    - Properties of quadratic functions (3.1)
+    - Roots of a quadratic equation (3.2)
+  - Polynomials
+    - Explores polynomials of a single variable (4.1)
+    - Algebraic operations (4.2)
+    - Remainder and factor theorems (4.3)
+  - Rational functions
+    - Partial fractions (5.1)
+  - Index laws and logarithmic laws
+    - Index and logarithmic laws (6.1)
+  - Inequalities
+    - Basic properties of inequalities (7.1)
+    - Analyses inequalities (7.2)
+    - Modulus inequalities (7.3)
+  - Angular measurements
+    - Radians and degrees (8.1)
+    - Arc length and sector area (8.2)
+  - Circular functions
+    - Basic trigonometric functions (9.1)
+    - Values at standard angles (9.2)
+    - Angles differing by multiples of π/2 and π (9.3)
+    - Graphical behaviour of circular functions (9.4)
+    - General solutions of trigonometric equations (9.5)
+  - Trigonometric identities
+    - Pythagorean identities (10.1)
+    - Sum and difference formulae (10.2)
+    - Product-sum and sum-product formulae (10.3)
+    - Double, triple and half angle formulae (10.4)
+  - Sine rule and cosine rule
+    - States sine rule and cosine rule (11.1)
+    - Proves and applies the rules (11.2)
+  - Inverse trigonometric functions
+    - Inverse trigonometric functions (12.1)
+    - Graphical representation (12.2)
+    - Solving problems (12.3)
+  - Limits
+    - Meaning of a limit (13.1)
+    - Limit theorems (13.2)
+    - Standard limit (xⁿ−aⁿ)/(x−a) (13.3)
+    - Limit sin x/x (13.4)
+    - One-sided limits (13.5)
+    - Limits at infinity (13.6)
+    - Infinite limits (13.7)
+    - Continuity at a point (13.8)
+  - Derivatives
+  - Applications of derivatives
+  - Integration
+  - Straight line
+  - Circle
+  - Permutations and combinations
+  - Principle of mathematical induction
+  - Series
+  - Binomial expansion
+  - Complex numbers
+  - Matrices
+- Unit 2: Combined Mathematics II
+  - Vectors
+  - Systems of coplanar forces acting at a point
+  - Systems of coplanar forces acting on a rigid body
+  - Motion in a straight line
+  - Projectiles
+  - Friction
+  - Relative motion
+  - Newton's laws of motion
+  - Work, power and energy
+  - Impulse and collision
+  - Circular motion
+  - Jointed rods and frameworks
+  - Simple harmonic motion
+  - Centre of mass
+  - Probability
+  - Statistics
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Combined Mathematics A/L - Statics Additional Reading Book I* — G12-13, English, nie.lk (https://nie.lk/pdffiles/other/eALOM%20Com%20Maths%20Statics%20-Book-I.pdf)
+  - Ch : Part B
+  - Ch : Combined Mathematics II Part A
+  - Ch : Part B
+  - Ch : Solutions  for  Practice  Questions
+  - Ch 1.0: Vectors
+
+### Physics (`physics`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 01
+- Streams: Physical Science, Biological Science
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Physics Syllabus 2017; NIE textbooks G12–13 (2/2 extracted, Eng) — COMPLETE
+- Official-syllabus structure: YES — 11 unit(s), 18 topics, 2 subtopics, 19 trackable leaves
+- Textbook layer: 6 book(s), 3 extracted, 3 pending · 23 chapters, 22 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Measurement
+  - Scope of physics and scientific method (1.1)
+  - Physical quantities, units and dimensions
+    - Uses units appropriately (1.2)
+    - Investigates quantities using dimensions (1.3)
+  - Measuring instruments and errors (1.4)
+  - Scalars and vectors (1.5)
+- Unit 2: Unit 2: Mechanics
+  - Kinematics and projectile motion (2.1)
+  - Resultant forces, moments and centre of gravity (2.2)
+  - Newton's laws, momentum and friction (2.3)
+  - Equilibrium (2.4)
+  - Work, energy and power (2.5)
+- Unit 3: Unit 3: Oscillations and Waves
+  - Oscillations and waves
+- Unit 4: Unit 4: Thermal Physics
+  - Thermal physics
+- Unit 5: Unit 5: Gravitational Field
+  - Gravitational field
+- Unit 6: Unit 6: Electrostatic Field
+  - Electrostatic field
+- Unit 7: Unit 7: Magnetic Field
+  - Magnetic field
+- Unit 8: Unit 8: Current Electricity
+  - Current electricity
+- Unit 9: Unit 9: Electronics
+  - Electronics
+- Unit 10: Unit 10: Mechanical Properties of Matter
+  - Mechanical properties of matter
+- Unit 11: Unit 11: Matter and Radiation
+  - Matter and radiation
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Physics Resource Book Grade 12 - Unit 1 Measurement, Unit 2 Mechanics* — G12, English, nie.lk (https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2012%20Physics%20Unit%201%202%20en.pdf)
+  - Ch Unit 1: Measurement
+    - Introduction to physics
+    - Physical quantities and units
+    - Dimensions
+    - Measuring instruments
+    - Scalar quantities and vector quantities
+  - Ch Unit 2: Mechanics
+    - Kinematics
+    - Resultant of a system of coplanar forces
+    - Force and motion
+    - Equilibrium of forces
+    - Work, energy and power
+    - Rotational motion and circular motion
+    - Hydrostatistics
+    - Fluid  dynamics
+  - Ch : Oscillations
+  - Ch : Wave motion
+  - Ch : Properties of waves
+  - Ch : Stationary waves in stretched strings
+  - Ch : Transmission of sound through gases
+  - Ch : Doppler effect
+  - Ch : Nature of sound
+  - Ch : Electromagnetic waves
+  - Ch : Geometrical optics
+  - Ch : The human eye
+  - Ch : Optical instruments
+  - Ch Unit 4: Thermal Physics
+    - 4.1 Temperature
+    - 4.2 Thermal expansion of solids and liquids
+    - 4.3 Gas laws
+    - 4.4 Kinetic theory of gases
+    - 4.5 Exchange of Heat
+    - 4.6 Changes of state
+    - 4.7 Vapour and humidity
+    - 4.8 Thermodynamsics
+    - 4.9 Transfer of heat
+- *Physics Resource Book Grade 12 - Units 1-4 (Tamil)* — G12, Tamil, nie.lk (https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2012%20Physics%20Unit%201-4%20ta.pdf)
+  - Ch : Tamil Physics Front Pages draft
+  - Ch : Tamil Physics Chapter 1 draft 3
+  - Ch : Tamil Physics Chapter 2 draft 3
+  - Ch : Tamil Physics Chapter 3 draft 3
+  - Ch : Tamil Physics Chapter 4 draft 3
+- *Physics Resource Book Grade 13 - Unit 5-8* — G13, English, nie.lk (https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2013%20Physics%20Unit%205-8%20en.pdf)
+  - Ch : Chapter 01 - Semiconductors and Uses of  Diodes
+  - Ch : Chapter 02 - Transistors
+  - Ch : Chapter 03 - Integrated Circuits and Operational Amplifiers
+  - Ch : Chapter 04 - Digital Electronics
+
+### Chemistry (`chemistry`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 02
+- Streams: Physical Science, Biological Science
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Chemistry Syllabus 2017; NIE textbooks G12–13 (4/6 extracted)
+- Official-syllabus structure: YES — 14 unit(s), 69 topics, 0 subtopics, 69 trackable leaves
+- Textbook layer: 6 book(s), 4 extracted, 2 pending · 18 chapters, 59 topics, 63 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Atomic Structure models of atomic
+  - Reviews the models of atomic structure
+  - Investigates the different types of electromagnetic radiation
+  - States the evidence for electronic energy levels of atoms Variation of successive ionization
+  - States the ground state electronic configuration of isolated (gaseous)
+  - Analyses the electronic configuration of elements to verify
+- Unit 2: Unit 2: Bonding and Structure bonding and
+  - Analyses the primary interactions of polyatomic systems by means of
+  - Analyses the shapes of covalent and polar covalent molecules and
+  - Analyses the secondary interactions existing in various systems
+- Unit 3: Unit 3: Chemical calculations Periods 37
+  - Determines chemical formulae using physical quantities related to
+  - Uses different kind of methods to balance the equations Concentration (molarity), mol/volume
+  - Carries out calculations associated with stoichiometry and
+- Unit 4: Unit 4: State of matter; Gaseous State the behavior
+  - Uses organization of particles in three principal states of matter to explain
+  - Uses the model of ideal gas as a means of describing the behavioral patterns
+  - Uses molecular kinetic theory of gases as a means of explaining the
+  - Uses Dalton law of partial pressures to explain the behavior of a gaseous mixture
+  - Analyses amendments to the ideal gas equation for applying it to real
+- Unit 5: Unit 5: Predicts the stability of chemical
+  - Explores concepts related to enthalpy Extensive and intensive properties System, surroundings and boundary
+  - Defines the enthalpy changes and calculates enthalpy changes
+  - Calculates the lattice enthalpy or enthalpy of formation of an ionic
+  - Predicts the spontaneity of chemical reactions Experimental determination of the
+- Unit 6: Unit 6: Chemistry of s, p and d block elements the
+  - Investigates the properties of elements in the s block
+  - Investigates the properties of elements and compounds of p
+  - Investigates the properties of compounds and their trends associated
+  - Investigates properties of elements of d block and their variation
+  - Investigates properties of compounds of the d block.
+  - Investigates properties of complex compounds of the d block
+- Unit 7: Unit 7: Basic concepts of organic chemistry the variety of
+  - Investigates the importance of organic chemistry as a special field of
+  - Investigates the variety of organic compounds in terms of the
+  - Names simple aliphatic organic compounds. Trivial names of common organic
+  - Investigates the different possible arrangements of atoms in molecules
+- Unit 8: Unit 8: Hydrocarbons and halohydrocarbons the
+  - Investigates the structure,physical properties and nature of bonds of aliphatic
+  - Investigates and compares the chemical reactions of alkanes, alkenes and
+  - Investigates the nature of bonding in benzene
+  - Analyses the stability of benzene in terms of its characteristic
+  - Recognizes the directing abilityof substituent groups of monosubstituted
+  - Investigates the structure and polar nature of C-X bond and reactions of
+  - Analyses the nucleophilic substitution reactions of alkylhalides in
+- Unit 9: Unit 9: Oxygen containing organic compounds the
+  - Investigates the structure, polar nature of carbonoxygen bond and
+  - Analyses the reactions of phenol in terms of its carbon-oxygen bond
+  - Investigates the effect of the -OH group on the reactivity of the
+  - Investigates the polar nature and unsaturated nature of > C=O bond in
+  - Compares the structure and properties of carboxylic acids
+  - Investigates the characteristic reactions of acid derivatives
+- Unit 10: Unit 10: Nitrogen containing organic compounds 10. Investigates the
+  - Analyses amines and aniline in terms of their characteristic
+  - Compares and contrasts the basicity of amines with other organic
+  - Investigates the reactions of diazonium salts Reactions in which the diazonium
+- Unit 11: Unit 11: Chemical kinetics principles of
+  - Introduces reaction rate and determines the factors affecting the rate of chemical
+  - Uses molecular kinetic theory to explain the effect of factors affecting the
+  - Controls the rate of a reaction by appropriately manipulating the
+  - Investigates the effect of physical nature and catalysts on reaction rate
+  - Uses reaction mechanisms to describe the rate of chemical reactions.
+- Unit 12: Unit 12: Uses the concept of equilibrium
+  - Quantitatively determines the macroscopic properties of systems
+  - Quantifies properties of ionic equilibrium systems related to weak
+  - Prepares buffer solutions according to the requirements
+  - Quantifies properties of equilibrium systems related to
+  - Investigates how liquid - vapour equilibrium varies in single component
+  - Investigates the variation of liquid -
+  - Investigates the distribution of substances between two immiscible
+- Unit 13: Unit 13: Electrochemistry Competency Competency level Contents
+  - Uses conductivity to understand the nature of solutes and their concentration in
+  - Investigates electrodes in equilibrium and electrode reactions
+  - Determines the properties of electrochemical cells.
+  - Identifies the requirements to be fulfilled in the process of
+- Unit 14: Unit 14: Industrial chemistry and Environmental pollution Periods 65 the selected
+  - Investigates the production and uses of elements and compounds of s
+  - Investigates the production and uses of the compounds and elements of p
+  - Investigates production and uses of d-block elements and their compounds
+  - Investigates the chemistry of polymeric substances
+  - Investigates some chemical industries based on plant materials
+  - Chemistry of the air pollution by industrial emissions. Air quality parameters
+  - Chemistry of water pollution by industrial discharges
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Chemistry Resource Book Grade 12 - General & Inorganic Chemistry (Units 1, 2, 3 & 6)* — G12, English, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2012-%20Chemistry%20Resource%20Book-%20General%20&%20Inorganic%20Chemistry%20(Unit%201,%202,%203%20&%206)-%20English.pdf)
+  - Ch 4.0: Atomic structure
+    - The atomic theory of matter
+      - Properties of cathode rays (Experimental observations)
+      - The nucleus of the atom
+      - Properties of positive rays (Experimental observations)
+      - Rutherford’s gold foil experiment
+      - Atomic number, isotopes and mass number
+      - The atomic mass scale
+      - Average atomic mass and relative atomic mass of an element
+      - Ions
+    - Electromagnetic radiation and wave-like properties of matter
+      - Quantization of energy
+    - Electronic energy levels of atoms
+      - The hydrogen spectrum
+      - Shapes of orbitals
+      - Orbitals and quantum numbers
+    - Electron configuration
+      - The Aufbau principle
+      - The Pauli exclusion principle
+      - Hund's rule
+      - Condensed electron configurations
+    - Building of periodic table
+    - Periodic trends shown by s and p block elements
+      - Sizes of atoms and ions
+      - Ionization energy
+      - Electron gain energy
+      - Electronegativity
+  - Ch 2.0: Structure and bonding
+    - Covalent bonds
+      - Lewis dot diagrams and Lewis dot-dash structures
+    - Dative covalent bonds
+    - Valance Shell Electron Pair Repulsion theory (VSEPR theory)
+      - Hybridization of atomic orbitals
+      - Formation of double and triple bonds
+      - Resonance structures
+      - Effect of electronegativity and geometry on the polarity of molecules
+      - Dipole moment
+      - Factors affecting the magnitude of electronegativity
+    - Ionic bonds/ ionic interactions
+    - Metallic bonds
+    - Secondary interactions
+  - Ch 3.0: Chemical calculations
+    - Oxidation number
+      - Basic rules that applied in the determination of the oxidation states of an atom in a molecule/ polyatomic ion or in a compound
+      - Use of oxidation numbers to understand electron transfer between atoms in redox reactions 3.2 Nomenclature of inorganic compounds
+      - Names of ionic compounds derived from monoatomic ions
+      - Names of ionic compounds derived from elements that form more than one type of cation
+      - Names of simple covalent compounds
+      - Polyatomic ions
+      - Inorganic acids 3.3 Atomic mass, mole and Avogadro constant
+      - The connection between atomic mass unit, moles and Avogadro constant
+      - Calculation of average atomic mass of elements
+      - Mole
+      - Molar mass
+    - Types of chemical formulae
+      - Chemical calculations using chemical formulae
+      - Determination of the empirical and molecular formula of a compound
+      - Determination of molecular formula using the empirical formula mass and molecular mass
+    - Composition of a substance in a mixture
+      - Composition given in fractions
+      - Percentage composition in a solution (homogeneous mixture)
+      - Molality
+      - Molarity 3.6 Balancing chemical reactions
+      - Balancing a chemical reaction by inspection method
+      - Balancing a chemical reaction by the redox method
+      - Balancing simple nuclear reactions 3.7 Preparation of solutions 3.8 Calculations based on chemical reactions
+  - Ch 4.0: Chemistry of s, p and d block elements
+    - Group 17 elements
+      - Group trends
+      - Simple compounds of Group 17
+      - Reactions of chlorine
+    - Group 18 elements
+      - Group trends
+      - Simple compounds of group 18 elements
+    - Periodic trends shown by s and p block elements
+      - The valence electron configuration
+      - Metallic character
+      - Reactions of third period oxides with water, acids and bases
+      - Acid, base and amphoteric nature of hydroxides and hydrides
+      - Nature of the halides across the third period d Block Elements
+    - Transition elements
+      - Occurrence
+      - Properties of fourth period d block elements
+      - Oxides of d block elements
+      - Chemistry of some selected d block oxides
+      - Coordination compounds of transition metal ions
+  - Ch Unit 7: Basic concepts of organic chemistry……………………………..….........…	 1-25
+    - 1.1 Organic chemistry in day to day life……...……………...……...…………..
+    - 1.1.1 Why carbon can form a large number of organic compounds with vast structural diversity? Uniqueness of carbon 1.2 Diversity of organic compounds in terms of functional groups…..……..…
+    - 1.2.1 Classes of compounds with functional groups containing heteroatoms 1.2.1.1	 Alcohols 1.2.1.2	 Ethers 1.2.1.3  	 Aldehyde 1.2.1.4	 Ketones 1.2.1.5  	 Alkyl halides 1.2.1.6  	 Carboxylic acids 1.2.1.7  	 Acid halides, esters and amides (derivatives of carboxylic acids) 1.2.1.8  	 Amines 1.3 IUPAC nomenclature of organic compounds...……………………….…….
+    - 1.3.1 IUPAC Nomenclature 1.3.2 Alkane hydrocarbons 1.3.3 Nomenclature of branched chain alkanes 1.3.4     	 Nomenclature of alkene and alkyne hydrocarbons 1.3.5 IUPAC nomenclature of compounds other than hydrocarbons 1.3.6 IUPAC nomenclature of compounds containing more than one functional group 1.4 Isomerism………………………………………………..………………........
+    - 1.4.1 Constitutional (structural) isomerism 1.4.2 Stereoisomerism
+  - Ch Unit 8: Hydrocarbons and halohydrocarbons…………………….……….…….
+    - 2.1 Structure, physical properties and nature of bonds of aliphatic hydrocarbons…………………………………………………………………..
+    - 2.1.1 Properties of alkanes 2.1.2 Structure of alkanes 2.1.3 Properties of alkenes and alkynes 2.1.4 Structure of alkenes 2.1.5 Structure of alkynes 2.2 Reactions of alkanes, alkenes and alkynes ………………………………….…...	33 2.2.1 Reactions of alkanes 2.2.1.1  	 Chlorination of alkanes 2.2.2 Reactions of alkenes 2.2.2.1  	 Addition of hydrogen halides (HCl, HBr or HI) 2.2.2.2  	 Addition of bromine to alkenes 2.2.2.3  	 Addition of sulphuric acid and the hydrolysis of the addition product 2.2.2.4	 Catalytic addition of hydrogen (Hydrogenation) 2.2.2.5  	 Reaction of alkenes with cold, alkaline, dilute potassium permanganate 2.2.3 Reactions of alkynes 2.2.3.1  	 Addition of bromine 2.2.3.2  	 Addition of hydrogen halides 2.2.3.3  	 Addition of water 2.2.3.4	 Catalytic addition of hydrogen (Hydrogenation) 2.2.4 Acidic nature of alkynes with terminal hydrogen 2.3 The nature of bonding in benzene……………….……………....….….……
+    - 2.3.1 Structure of benzene 2.3.2 Stability of benzene 2.4 Characteristic reactions of benzene exemplifying its stability……….....….
+    - 2.4.1 Electrophilic substitution reactions of benzene 2.4.1.1	 Nitration 2.4.1.2	 Friedel - Crafts alkylation 2.4.1.3	 Friedel - Crafts acylation 2.4.1.4	 Halogenation 2.4.2 Resistance of benzene ring towards oxidation 2.4.3 Resistance of benzene ring towards hydrogenation 2.5 Directing ability of substituent groups of mono substituted benzene….….
+    - 2.5.1 Ortho para directing groups 2.5.2 Meta directing groups 2.6 Structure and reactions of alkyl halides……………..………….….……….
+    - 2.7 Nucleophilic substitution reactions of alkyl halides in terms of the timing of bond making and bond breaking steps ……..……………............
+  - Ch Unit 9: Oxygen containing organic compounds………….…………….….........…..	53-73
+    - 3.1        	 Structure, properties and reactions of alcohols…….……………….………
+    - 3.1.1 Classification of monohydric alcohols 3.1.2 Physical properties 3.1.3 Reactions of alcohols 3.1.3.1	 Reactions involving cleavage of O-H bond 3.1.3.2	 Nucleophilic substitution reactions involving cleavage of C-O bond ix x 3.1.3.3	 Elimination reaction 3.1.3.4	 Oxidation of alcohols 3.2        	 Structure, properties and reactions of phenols…………………………….
+    - 3.2.1 Acidity of phenols 3.2.2 Reactions involving cleavage of the O-H bond 3.2.3 Non-occurrence of nucleophilic substitution reactions by breaking C-O bond 3.3 Reactivity of the benzene ring in phenols…………………………………..
+    - 3.3.1 Reaction of phenol with Br2 3.3.2 Nitration of phenol 3.4 Structure, properties and reactions aldehydes and ketones……..….…….
+    - 3.4.1 Physical properties 3.4.2 Reactions of aldehydes and ketones 3.4.3 Nucleophilic addition reactions 3.4.3.1	 Addition of HCN to aldehydes and ketones 3.4.3.2	 Reaction with Grignard reagents 3.4.3.3	 Reaction with 2,4-dinitrophenyl hydrazine (2,4-DNP or Brady reagent) 3.4.4 Self-condensation reactions of aldehydes and ketones 3.4.5 Reduction of aldehydes and ketones by lithium aluminium hydride (LiAlH4) or sodium borohydride (NaBH4) 3.4.6 Reduction of aldehydes and ketones by Zn(Hg)/conc. HCl (Clemmensonreduction) 3.4.7 Oxidation of aldehydes 3.4.7.1	 Oxidation by Tollens reagent 3.4.7.2	 Oxidation by Fehling solution 3.4.7.3  	 Oxidation by acidified potassium dichromate or acidified chromic oxide or acidified potassium permanganate 3.5        	 Structure properties and reactions of carboxylic acids………………...….
+    - 3.5.1 Physical properties 3.5.2 Reactions of the -COOH group 3.5.2.1	 Reactions involving cleavage of the O–H (Comparison of the acidity of carboxylic acids with that of alcohols and phenols) 3.5.2.2	 Reactions involving cleavage of the C–O bond 3.5.2.3	 Reduction of carboxylic acids with LiAlH4 3.6 Reactions of carboxylic acid derivatives………………………….…….......
+    - 3.6.1 Reactions of acid chloride 3.6.1.1	 Reaction with aqueous sodium hydroxide 3.6.1.2	 Reaction with water 3.6.1.3	 Reaction with alcohols and phenols 3.6.1.4	 Reaction with ammonia and primary amines 3.6.2 Reactions of esters 3.6.2.1	 Reaction with dilute mineral acids xi 3.6.2.2	 Reaction with aqueous sodium hydroxide 3.6.2.3	 Reaction with Grignard reagent 3.6.2.4	 Reduction by LiAlH4 3.6.3 Reactions of amides 3.6.3.1	 Reaction with aqueous sodium hydroxide 3.6.3.2	 Reduction with LiAlH4
+  - Ch Unit 10: Nitrogen containing organic compounds…………..…………………....…	 74-80
+    - 4.1 Structure, properties and reactions of primary amines and aniline…......
+    - 4.1.1 Classification of amines 4.1.2 Reactivity of the benzene ring of aniline 4.1.3 Reactions of primary amines 4.1.3.1  	 Reaction of amines with alkyl halides 4.1.3.2  	 Reaction of amines with aldehydes and ketones 4.1.3.3  	 Reaction of amines with acid chloride 4.1.3.4  	 Reaction of amines with nitrous acid (NaNO2/HCl) 4.2 Basicity of amines……………………………………………...………….....
+    - 4.2.1 Basicity of amines versus   alcohols 4.2.2 Basicity of primary aliphatic   amines and aniline 4.2.3 Basicity of amines compared to amide 4.3 Reactions of aromatic diazonium salts…………...………………...………
+    - 4.3.1   	 Reactions in which the diazonium group is replaced by another atom or a group 4.3.3.1	 Reaction of diazonium salts with water 4.3.3.2	 Reaction of diazonium salts with hypophosphorous acid (H3PO2) 4.3.3.3	 Reaction of diazonium salts with CuCl and CuBr 4.3.3.4	 Reaction of diazonium salts with CuCN 4.3.3.5  	 Reaction of diazonium salts with KI 4.3.2 Reactions in which the diazonium ion acts as an electrophile Appendix
+  - Ch Unit 4: Gaseous state of matter………………..…………...….……….....….........…..…01-29
+    - 1.1       Organization of particles in three principal states and their typical characteristics……………………………….……………………...........………..…02 1.2       Gaseous state………………………...……………………...……...……..........…….05 1.2.1    Gas laws 1.2.2    Boyle law (pressure – volume relationship) 1.2.3    Charles law (temperature – volume relationship) 1.2.4    Avogadro law (amount – volume relationship) 1.2.5    Molar volume 1.2.6    Combined gas law 1.3       Dalton law of partial pressure……………………..........…………..………...…….16 1.3.1	 Partial pressure in terms of mole fraction 1.4       Molecular kinetic theory of gases…………………………..……………….............19 1.4.1    Assumptions of the molecular kinetic theory of an ideal gas 1.4.2    Equation of molecular kinetic theory 1.4.3    Root mean square speed and mean speed 1.4.4    Maxwell - Boltzmann distribution 1.5       Amendments to ideal gas equation to apply for real gases…………..........…....…24 1.5.1    van der Waals equation 1.5.2    Critical temperature and liquefaction of gases
+  - Ch Unit 5: Energetics…………………………………............…...……….………….…….30-57
+    - 2.1 Basic terms in thermochemistry and thermodynamics………........................…...31 2.1.1	 System, surrounding and boundary 2.1.2	 Types of systems 2.1.3	 Properties of a system 2.1.4	 State of a system 2.1.5    Enthalpy (H) 2.1.6    Heat 2.2   Enthalpy changes and standard enthalpy changes associated with different thermochemical processes/reactions……………………………...….......…...........36 2.2.1    Exothermic and endothermic processes 2.2.2    Thermochemical equations 2.2.3    Enthalpy diagrams 2.2.4    Enthalpy changes and standard enthalpy changes 2.2.5    Indirect determination of ∆H (∆Hθ)  Hess law 2.3 Lattice enthalpy :Born-Haber cycle……………….......................………...………51 2.4 Spontaneity of chemical reactions…………………….............…………………....53 vii
+    - Gaseous State of Matter 1. Gaseous State of Matter 1.1 Organization of particles in three principal  states and their typical characteristics 1.2 Gaseous state 1.2.1  	Gas laws Ideal gas and ideal gas equation Calculations based on ideal gas equation 1.2.2	 Boyle law (pressure – volume relationship) 1.2.3	 Charles law (temperature – volume relationship) 1.2.4	 Avogadro law (amount – volume relationship) 1.2.5	 Molar volume (Vm) 1.2.6	 Combined gas law 1.3      Dalton law of partial pressure 1.3.1	 Partial pressure in terms of mole fraction 1.4 Molecular kinetic theory of gases 1.4.1   Assumptions of the molecular kinetic theory of  an ideal gas 1.4.2	 Equation of molecular kinetic theory 1.4.3	 Root mean square speed and mean speed 1.4.4	 Maxwell - Boltzmann distribution 1.5 Amendments to ideal gas equation to apply for real gases 1.5.1	 van der Waals equation 1.5.2	 Critical temperature and liquefaction of gases
+- *රසායන විද්‍යාව සම්පත් පොත - 1,2,3,6 ඒකක (12 ශ්‍රේණිය)* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2012-%20Chemistry%20Resource%20Book-%20General%20&%20Inorganic%20Chemistry%20(Unit%201,%202,%203%20&%206)-%20Sinhala.pdf)
+  - Ch : Unit 1 (1-42)  2021.01.23
+  - Ch : Unit 2 (43-88) content flow edited copy 1.23
+  - Ch : Unit 3 (89 - 124) 2021.1.25
+  - Ch : Unit 4  (125-179) 2020.1.25
+  - Ch : GCE-AL - Chemistry - Unit 04
+  - Ch : GCE-AL - Chemistry - Unit 05 2021.09
+- *Chemistry Resource Book Grade 13 - Physical Chemistry Part II (Units 11, 12 & 13)* — G13, English, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2013-%20Chemistry%20Resource%20Book-%20Physical%20Chemistry-%20Part%20II%20(Unit%2011,%2012%20&%2013)-%20English.pdf)
+  - Ch Unit 14: Industrial chemistry and environmental pollution …………….……........ 01-96
+    - 1.1      Industrial chemistry
+    - 1.1.1  Chemical industries 1.1.2  Requirements to be considered in establishing chemical industries 1.1.3  Use of raw materials for chemical industry 1.2 Extraction of Mg – DOW process
+    - 1.3 Production of caustic soda
+    - 1.4    Production of soap
+    - 1.5 Production of Na2CO3 (Solvay process/ ammonia soda process)
+    - 1.6 Production of ammonia (Haber-Bosh process)
+    - 1.7 Production of nitric acid (Ostwald method)
+    - 1.8 Production of sulphuric acid (Contact process)
+    - 1.9 Production of titanium dioxide from rutile
+    - 1.10   Extraction of iron
+    - 1.11  Polymers
+    - 1.11.1  Rubber and plastic 1.11.2  Natural rubber 1.11.3  Vulcanization of natural rubber 1.11.4  Additives used for the polymer related products 1.12  Chemical products related to plant sources
+    - 1.12.1   Production of vinegar 1.12.2   Production of ethanol 1.12.3   Essential oils 1.12.4   Biodiesel 1.13    Chemistry of air pollution caused by industrial emissions
+    - 1.13.1   Acid rain 1.13.2   Global warming 1.13.3   Depletion of the ozone layer 1.13.4   Photochemical smog 1.14    Chemistry of the water pollution caused by industrial emissions                             80 1.14.1   Water cycle and water pollution 1.14.2   Water quality parameters 1.14.3   Waste water quality parameters
+    - G. C. E. (A/L) CHEMISTRY - UNIT 14 Industrial Chemistry and Environmental Pollution 1.Industrial Chemistry and Environmental Pollution 1.1 Industrial chemisty 1.1.1 	Chemical industries 1.1.2 	Requirements to be considered in establishing chemical industries 1.1.3	 Use of raw materials for chemical industry 1.2 Extraction of magnesium – DOW process 1.3 Production of caustic soda 1.4   	 Production of soap 1.5 Production of sodium carbonate (Solvay process/ ammonia soda process) 1.6 Production of ammonia (Haber Bosch method) 1.7  	 Production of nitric acid (Ostwald method) 1.8 Production of sulphuric acid (Contact process) 1.9 Production of titanium dioxide from rutile 1.10   Extraction of iron 1.11 Polymers 1.11.1 Rubber and plastic 1.11.2 Natural rubber 1.11.3 Vulcanization of natural rubber 1.11.4 Additives used for the polymer related products 1.12 Chemical products related to plant sources 1.12.1 Production of vinegar 1.12.2 Production of ethanol 1.12.3 Essential oils 1.12.4 Biodiesel 1.13 Chemistry of air pollution caused by industrial emissions 1.13.1 Acid rain 1.13.2 Global warming 1.13.3 Depletion of the ozone layer 1.13.4 Photochemical smog 1.14 Chemistry of the water pollution caused by industrial emissions 1.14.1 Water cycle and water pollution 1.14.2 Water quality parameters 1.14.3 Waste water quality parameters
+- *රසායන විද්‍යාව සම්පත් පොත - 11,12,13 ඒකක (13 ශ්‍රේණිය)* — G13, Sinhala, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2013-%20Chemistry%20Resource%20Book-%20Physical%20Chemistry-%20Part%20II%20(Unit%2011,%2012%20&%2013)-%20Sinhala.pdf)
+  - Ch : Physical Chemistry- Part 2-  Correction Edit 2020.12.01
+
+### Information and Communication Technology (`ict-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 20
+- Streams: Physical Science, Technology
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L ICT Syllabus 2017; NIE textbooks G12–13 (2/3 extracted)
+- Official-syllabus structure: YES — 13 unit(s), 21 topics, 0 subtopics, 21 trackable leaves
+- Textbook layer: 3 book(s), 2 extracted, 1 pending · 10 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Concept of ICT
+  - Basic building blocks of information (1.1)
+  - Need of technology to create and manage information (1.2)
+  - Abstract model of information creation (1.3)
+  - Basic components of a computer system (1.4)
+  - Activities of data processing (1.5)
+  - Applications of ICT in different domains (1.6)
+  - Impact of ICT on society (1.7)
+- Unit 2: Unit 2: Introduction to Computer
+  - Evolution of computing devices and generations (2.1)
+  - Computer hardware and interfaces (2.2)
+- Unit 3: Unit 3: Data Representation
+  - Data representation
+- Unit 4: Unit 4: Fundamentals of Digital Circuits
+  - Fundamentals of digital circuits
+- Unit 5: Unit 5: Computer Operating System
+  - Computer operating system
+- Unit 6: Unit 6: Data Communication and Networking
+  - Data communication and networking
+- Unit 7: Unit 7: System Analysis and Design
+  - System analysis and design
+- Unit 8: Unit 8: Database Management
+  - Database management
+- Unit 9: Unit 9: Programming
+  - Programming
+- Unit 10: Unit 10: Web Development
+  - Web development
+- Unit 11: Unit 11: Internet of Things
+  - Internet of Things
+- Unit 12: Unit 12: ICT in Business
+  - ICT in business
+- Unit 13: Unit 13: New Trends and Future Directions of ICT
+  - New trends and future directions of ICT
+  - Project
+
+**Textbook topics (complete list, extracted books only):**
+
+- *ICT Resource Book (G.C.E. A/L)* — G12-13, English, nie.lk (https://nie.lk/pdffiles/other/eOMAL%20ICT%20Resource%20book.pdf)
+  - Ch : Python Programming
+  - Ch : Website Development
+  - Ch : E-Commerce
+  - Ch : Trends and Future Directions of ICT
+- *තොරතුරු හා සන්නිවේදන තාක්ෂණය (ICT) - සම්පත් පොත (අ.පො.ස. උසස් පෙළ)* — G12-13, Sinhala, nie.lk (https://nie.lk/pdffiles/other/sOMAL%20ICT%20Resource%20book.pdf)
+  - Ch : විෂයමොලො කමිටුව 5. ි හි  පේධ්‍ති
+  - Ch : පයි න්න ක්‍රමතල්ඛකරණය
+  - Ch : තවබ් අඩවි  සංවර්ධ්‍නය
+  - Ch : විදුත් වොණිජයය (E-Commerce)
+  - Ch : විමර්ශන
+  - Ch : පොරිභොික ශබ්දමොලොව
+
+## A/L Biological Science (stream assignment: 4 of 28 unique A/L subjects)
+
+### Physics (`physics`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 01
+- Streams: Physical Science, Biological Science
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Physics Syllabus 2017; NIE textbooks G12–13 (2/2 extracted, Eng) — COMPLETE
+- Official-syllabus structure: YES — 11 unit(s), 18 topics, 2 subtopics, 19 trackable leaves
+- Textbook layer: 6 book(s), 3 extracted, 3 pending · 23 chapters, 22 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Measurement
+  - Scope of physics and scientific method (1.1)
+  - Physical quantities, units and dimensions
+    - Uses units appropriately (1.2)
+    - Investigates quantities using dimensions (1.3)
+  - Measuring instruments and errors (1.4)
+  - Scalars and vectors (1.5)
+- Unit 2: Unit 2: Mechanics
+  - Kinematics and projectile motion (2.1)
+  - Resultant forces, moments and centre of gravity (2.2)
+  - Newton's laws, momentum and friction (2.3)
+  - Equilibrium (2.4)
+  - Work, energy and power (2.5)
+- Unit 3: Unit 3: Oscillations and Waves
+  - Oscillations and waves
+- Unit 4: Unit 4: Thermal Physics
+  - Thermal physics
+- Unit 5: Unit 5: Gravitational Field
+  - Gravitational field
+- Unit 6: Unit 6: Electrostatic Field
+  - Electrostatic field
+- Unit 7: Unit 7: Magnetic Field
+  - Magnetic field
+- Unit 8: Unit 8: Current Electricity
+  - Current electricity
+- Unit 9: Unit 9: Electronics
+  - Electronics
+- Unit 10: Unit 10: Mechanical Properties of Matter
+  - Mechanical properties of matter
+- Unit 11: Unit 11: Matter and Radiation
+  - Matter and radiation
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Physics Resource Book Grade 12 - Unit 1 Measurement, Unit 2 Mechanics* — G12, English, nie.lk (https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2012%20Physics%20Unit%201%202%20en.pdf)
+  - Ch Unit 1: Measurement
+    - Introduction to physics
+    - Physical quantities and units
+    - Dimensions
+    - Measuring instruments
+    - Scalar quantities and vector quantities
+  - Ch Unit 2: Mechanics
+    - Kinematics
+    - Resultant of a system of coplanar forces
+    - Force and motion
+    - Equilibrium of forces
+    - Work, energy and power
+    - Rotational motion and circular motion
+    - Hydrostatistics
+    - Fluid  dynamics
+  - Ch : Oscillations
+  - Ch : Wave motion
+  - Ch : Properties of waves
+  - Ch : Stationary waves in stretched strings
+  - Ch : Transmission of sound through gases
+  - Ch : Doppler effect
+  - Ch : Nature of sound
+  - Ch : Electromagnetic waves
+  - Ch : Geometrical optics
+  - Ch : The human eye
+  - Ch : Optical instruments
+  - Ch Unit 4: Thermal Physics
+    - 4.1 Temperature
+    - 4.2 Thermal expansion of solids and liquids
+    - 4.3 Gas laws
+    - 4.4 Kinetic theory of gases
+    - 4.5 Exchange of Heat
+    - 4.6 Changes of state
+    - 4.7 Vapour and humidity
+    - 4.8 Thermodynamsics
+    - 4.9 Transfer of heat
+- *Physics Resource Book Grade 12 - Units 1-4 (Tamil)* — G12, Tamil, nie.lk (https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2012%20Physics%20Unit%201-4%20ta.pdf)
+  - Ch : Tamil Physics Front Pages draft
+  - Ch : Tamil Physics Chapter 1 draft 3
+  - Ch : Tamil Physics Chapter 2 draft 3
+  - Ch : Tamil Physics Chapter 3 draft 3
+  - Ch : Tamil Physics Chapter 4 draft 3
+- *Physics Resource Book Grade 13 - Unit 5-8* — G13, English, nie.lk (https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2013%20Physics%20Unit%205-8%20en.pdf)
+  - Ch : Chapter 01 - Semiconductors and Uses of  Diodes
+  - Ch : Chapter 02 - Transistors
+  - Ch : Chapter 03 - Integrated Circuits and Operational Amplifiers
+  - Ch : Chapter 04 - Digital Electronics
+
+### Chemistry (`chemistry`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 02
+- Streams: Physical Science, Biological Science
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Chemistry Syllabus 2017; NIE textbooks G12–13 (4/6 extracted)
+- Official-syllabus structure: YES — 14 unit(s), 69 topics, 0 subtopics, 69 trackable leaves
+- Textbook layer: 6 book(s), 4 extracted, 2 pending · 18 chapters, 59 topics, 63 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Atomic Structure models of atomic
+  - Reviews the models of atomic structure
+  - Investigates the different types of electromagnetic radiation
+  - States the evidence for electronic energy levels of atoms Variation of successive ionization
+  - States the ground state electronic configuration of isolated (gaseous)
+  - Analyses the electronic configuration of elements to verify
+- Unit 2: Unit 2: Bonding and Structure bonding and
+  - Analyses the primary interactions of polyatomic systems by means of
+  - Analyses the shapes of covalent and polar covalent molecules and
+  - Analyses the secondary interactions existing in various systems
+- Unit 3: Unit 3: Chemical calculations Periods 37
+  - Determines chemical formulae using physical quantities related to
+  - Uses different kind of methods to balance the equations Concentration (molarity), mol/volume
+  - Carries out calculations associated with stoichiometry and
+- Unit 4: Unit 4: State of matter; Gaseous State the behavior
+  - Uses organization of particles in three principal states of matter to explain
+  - Uses the model of ideal gas as a means of describing the behavioral patterns
+  - Uses molecular kinetic theory of gases as a means of explaining the
+  - Uses Dalton law of partial pressures to explain the behavior of a gaseous mixture
+  - Analyses amendments to the ideal gas equation for applying it to real
+- Unit 5: Unit 5: Predicts the stability of chemical
+  - Explores concepts related to enthalpy Extensive and intensive properties System, surroundings and boundary
+  - Defines the enthalpy changes and calculates enthalpy changes
+  - Calculates the lattice enthalpy or enthalpy of formation of an ionic
+  - Predicts the spontaneity of chemical reactions Experimental determination of the
+- Unit 6: Unit 6: Chemistry of s, p and d block elements the
+  - Investigates the properties of elements in the s block
+  - Investigates the properties of elements and compounds of p
+  - Investigates the properties of compounds and their trends associated
+  - Investigates properties of elements of d block and their variation
+  - Investigates properties of compounds of the d block.
+  - Investigates properties of complex compounds of the d block
+- Unit 7: Unit 7: Basic concepts of organic chemistry the variety of
+  - Investigates the importance of organic chemistry as a special field of
+  - Investigates the variety of organic compounds in terms of the
+  - Names simple aliphatic organic compounds. Trivial names of common organic
+  - Investigates the different possible arrangements of atoms in molecules
+- Unit 8: Unit 8: Hydrocarbons and halohydrocarbons the
+  - Investigates the structure,physical properties and nature of bonds of aliphatic
+  - Investigates and compares the chemical reactions of alkanes, alkenes and
+  - Investigates the nature of bonding in benzene
+  - Analyses the stability of benzene in terms of its characteristic
+  - Recognizes the directing abilityof substituent groups of monosubstituted
+  - Investigates the structure and polar nature of C-X bond and reactions of
+  - Analyses the nucleophilic substitution reactions of alkylhalides in
+- Unit 9: Unit 9: Oxygen containing organic compounds the
+  - Investigates the structure, polar nature of carbonoxygen bond and
+  - Analyses the reactions of phenol in terms of its carbon-oxygen bond
+  - Investigates the effect of the -OH group on the reactivity of the
+  - Investigates the polar nature and unsaturated nature of > C=O bond in
+  - Compares the structure and properties of carboxylic acids
+  - Investigates the characteristic reactions of acid derivatives
+- Unit 10: Unit 10: Nitrogen containing organic compounds 10. Investigates the
+  - Analyses amines and aniline in terms of their characteristic
+  - Compares and contrasts the basicity of amines with other organic
+  - Investigates the reactions of diazonium salts Reactions in which the diazonium
+- Unit 11: Unit 11: Chemical kinetics principles of
+  - Introduces reaction rate and determines the factors affecting the rate of chemical
+  - Uses molecular kinetic theory to explain the effect of factors affecting the
+  - Controls the rate of a reaction by appropriately manipulating the
+  - Investigates the effect of physical nature and catalysts on reaction rate
+  - Uses reaction mechanisms to describe the rate of chemical reactions.
+- Unit 12: Unit 12: Uses the concept of equilibrium
+  - Quantitatively determines the macroscopic properties of systems
+  - Quantifies properties of ionic equilibrium systems related to weak
+  - Prepares buffer solutions according to the requirements
+  - Quantifies properties of equilibrium systems related to
+  - Investigates how liquid - vapour equilibrium varies in single component
+  - Investigates the variation of liquid -
+  - Investigates the distribution of substances between two immiscible
+- Unit 13: Unit 13: Electrochemistry Competency Competency level Contents
+  - Uses conductivity to understand the nature of solutes and their concentration in
+  - Investigates electrodes in equilibrium and electrode reactions
+  - Determines the properties of electrochemical cells.
+  - Identifies the requirements to be fulfilled in the process of
+- Unit 14: Unit 14: Industrial chemistry and Environmental pollution Periods 65 the selected
+  - Investigates the production and uses of elements and compounds of s
+  - Investigates the production and uses of the compounds and elements of p
+  - Investigates production and uses of d-block elements and their compounds
+  - Investigates the chemistry of polymeric substances
+  - Investigates some chemical industries based on plant materials
+  - Chemistry of the air pollution by industrial emissions. Air quality parameters
+  - Chemistry of water pollution by industrial discharges
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Chemistry Resource Book Grade 12 - General & Inorganic Chemistry (Units 1, 2, 3 & 6)* — G12, English, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2012-%20Chemistry%20Resource%20Book-%20General%20&%20Inorganic%20Chemistry%20(Unit%201,%202,%203%20&%206)-%20English.pdf)
+  - Ch 4.0: Atomic structure
+    - The atomic theory of matter
+      - Properties of cathode rays (Experimental observations)
+      - The nucleus of the atom
+      - Properties of positive rays (Experimental observations)
+      - Rutherford’s gold foil experiment
+      - Atomic number, isotopes and mass number
+      - The atomic mass scale
+      - Average atomic mass and relative atomic mass of an element
+      - Ions
+    - Electromagnetic radiation and wave-like properties of matter
+      - Quantization of energy
+    - Electronic energy levels of atoms
+      - The hydrogen spectrum
+      - Shapes of orbitals
+      - Orbitals and quantum numbers
+    - Electron configuration
+      - The Aufbau principle
+      - The Pauli exclusion principle
+      - Hund's rule
+      - Condensed electron configurations
+    - Building of periodic table
+    - Periodic trends shown by s and p block elements
+      - Sizes of atoms and ions
+      - Ionization energy
+      - Electron gain energy
+      - Electronegativity
+  - Ch 2.0: Structure and bonding
+    - Covalent bonds
+      - Lewis dot diagrams and Lewis dot-dash structures
+    - Dative covalent bonds
+    - Valance Shell Electron Pair Repulsion theory (VSEPR theory)
+      - Hybridization of atomic orbitals
+      - Formation of double and triple bonds
+      - Resonance structures
+      - Effect of electronegativity and geometry on the polarity of molecules
+      - Dipole moment
+      - Factors affecting the magnitude of electronegativity
+    - Ionic bonds/ ionic interactions
+    - Metallic bonds
+    - Secondary interactions
+  - Ch 3.0: Chemical calculations
+    - Oxidation number
+      - Basic rules that applied in the determination of the oxidation states of an atom in a molecule/ polyatomic ion or in a compound
+      - Use of oxidation numbers to understand electron transfer between atoms in redox reactions 3.2 Nomenclature of inorganic compounds
+      - Names of ionic compounds derived from monoatomic ions
+      - Names of ionic compounds derived from elements that form more than one type of cation
+      - Names of simple covalent compounds
+      - Polyatomic ions
+      - Inorganic acids 3.3 Atomic mass, mole and Avogadro constant
+      - The connection between atomic mass unit, moles and Avogadro constant
+      - Calculation of average atomic mass of elements
+      - Mole
+      - Molar mass
+    - Types of chemical formulae
+      - Chemical calculations using chemical formulae
+      - Determination of the empirical and molecular formula of a compound
+      - Determination of molecular formula using the empirical formula mass and molecular mass
+    - Composition of a substance in a mixture
+      - Composition given in fractions
+      - Percentage composition in a solution (homogeneous mixture)
+      - Molality
+      - Molarity 3.6 Balancing chemical reactions
+      - Balancing a chemical reaction by inspection method
+      - Balancing a chemical reaction by the redox method
+      - Balancing simple nuclear reactions 3.7 Preparation of solutions 3.8 Calculations based on chemical reactions
+  - Ch 4.0: Chemistry of s, p and d block elements
+    - Group 17 elements
+      - Group trends
+      - Simple compounds of Group 17
+      - Reactions of chlorine
+    - Group 18 elements
+      - Group trends
+      - Simple compounds of group 18 elements
+    - Periodic trends shown by s and p block elements
+      - The valence electron configuration
+      - Metallic character
+      - Reactions of third period oxides with water, acids and bases
+      - Acid, base and amphoteric nature of hydroxides and hydrides
+      - Nature of the halides across the third period d Block Elements
+    - Transition elements
+      - Occurrence
+      - Properties of fourth period d block elements
+      - Oxides of d block elements
+      - Chemistry of some selected d block oxides
+      - Coordination compounds of transition metal ions
+  - Ch Unit 7: Basic concepts of organic chemistry……………………………..….........…	 1-25
+    - 1.1 Organic chemistry in day to day life……...……………...……...…………..
+    - 1.1.1 Why carbon can form a large number of organic compounds with vast structural diversity? Uniqueness of carbon 1.2 Diversity of organic compounds in terms of functional groups…..……..…
+    - 1.2.1 Classes of compounds with functional groups containing heteroatoms 1.2.1.1	 Alcohols 1.2.1.2	 Ethers 1.2.1.3  	 Aldehyde 1.2.1.4	 Ketones 1.2.1.5  	 Alkyl halides 1.2.1.6  	 Carboxylic acids 1.2.1.7  	 Acid halides, esters and amides (derivatives of carboxylic acids) 1.2.1.8  	 Amines 1.3 IUPAC nomenclature of organic compounds...……………………….…….
+    - 1.3.1 IUPAC Nomenclature 1.3.2 Alkane hydrocarbons 1.3.3 Nomenclature of branched chain alkanes 1.3.4     	 Nomenclature of alkene and alkyne hydrocarbons 1.3.5 IUPAC nomenclature of compounds other than hydrocarbons 1.3.6 IUPAC nomenclature of compounds containing more than one functional group 1.4 Isomerism………………………………………………..………………........
+    - 1.4.1 Constitutional (structural) isomerism 1.4.2 Stereoisomerism
+  - Ch Unit 8: Hydrocarbons and halohydrocarbons…………………….……….…….
+    - 2.1 Structure, physical properties and nature of bonds of aliphatic hydrocarbons…………………………………………………………………..
+    - 2.1.1 Properties of alkanes 2.1.2 Structure of alkanes 2.1.3 Properties of alkenes and alkynes 2.1.4 Structure of alkenes 2.1.5 Structure of alkynes 2.2 Reactions of alkanes, alkenes and alkynes ………………………………….…...	33 2.2.1 Reactions of alkanes 2.2.1.1  	 Chlorination of alkanes 2.2.2 Reactions of alkenes 2.2.2.1  	 Addition of hydrogen halides (HCl, HBr or HI) 2.2.2.2  	 Addition of bromine to alkenes 2.2.2.3  	 Addition of sulphuric acid and the hydrolysis of the addition product 2.2.2.4	 Catalytic addition of hydrogen (Hydrogenation) 2.2.2.5  	 Reaction of alkenes with cold, alkaline, dilute potassium permanganate 2.2.3 Reactions of alkynes 2.2.3.1  	 Addition of bromine 2.2.3.2  	 Addition of hydrogen halides 2.2.3.3  	 Addition of water 2.2.3.4	 Catalytic addition of hydrogen (Hydrogenation) 2.2.4 Acidic nature of alkynes with terminal hydrogen 2.3 The nature of bonding in benzene……………….……………....….….……
+    - 2.3.1 Structure of benzene 2.3.2 Stability of benzene 2.4 Characteristic reactions of benzene exemplifying its stability……….....….
+    - 2.4.1 Electrophilic substitution reactions of benzene 2.4.1.1	 Nitration 2.4.1.2	 Friedel - Crafts alkylation 2.4.1.3	 Friedel - Crafts acylation 2.4.1.4	 Halogenation 2.4.2 Resistance of benzene ring towards oxidation 2.4.3 Resistance of benzene ring towards hydrogenation 2.5 Directing ability of substituent groups of mono substituted benzene….….
+    - 2.5.1 Ortho para directing groups 2.5.2 Meta directing groups 2.6 Structure and reactions of alkyl halides……………..………….….……….
+    - 2.7 Nucleophilic substitution reactions of alkyl halides in terms of the timing of bond making and bond breaking steps ……..……………............
+  - Ch Unit 9: Oxygen containing organic compounds………….…………….….........…..	53-73
+    - 3.1        	 Structure, properties and reactions of alcohols…….……………….………
+    - 3.1.1 Classification of monohydric alcohols 3.1.2 Physical properties 3.1.3 Reactions of alcohols 3.1.3.1	 Reactions involving cleavage of O-H bond 3.1.3.2	 Nucleophilic substitution reactions involving cleavage of C-O bond ix x 3.1.3.3	 Elimination reaction 3.1.3.4	 Oxidation of alcohols 3.2        	 Structure, properties and reactions of phenols…………………………….
+    - 3.2.1 Acidity of phenols 3.2.2 Reactions involving cleavage of the O-H bond 3.2.3 Non-occurrence of nucleophilic substitution reactions by breaking C-O bond 3.3 Reactivity of the benzene ring in phenols…………………………………..
+    - 3.3.1 Reaction of phenol with Br2 3.3.2 Nitration of phenol 3.4 Structure, properties and reactions aldehydes and ketones……..….…….
+    - 3.4.1 Physical properties 3.4.2 Reactions of aldehydes and ketones 3.4.3 Nucleophilic addition reactions 3.4.3.1	 Addition of HCN to aldehydes and ketones 3.4.3.2	 Reaction with Grignard reagents 3.4.3.3	 Reaction with 2,4-dinitrophenyl hydrazine (2,4-DNP or Brady reagent) 3.4.4 Self-condensation reactions of aldehydes and ketones 3.4.5 Reduction of aldehydes and ketones by lithium aluminium hydride (LiAlH4) or sodium borohydride (NaBH4) 3.4.6 Reduction of aldehydes and ketones by Zn(Hg)/conc. HCl (Clemmensonreduction) 3.4.7 Oxidation of aldehydes 3.4.7.1	 Oxidation by Tollens reagent 3.4.7.2	 Oxidation by Fehling solution 3.4.7.3  	 Oxidation by acidified potassium dichromate or acidified chromic oxide or acidified potassium permanganate 3.5        	 Structure properties and reactions of carboxylic acids………………...….
+    - 3.5.1 Physical properties 3.5.2 Reactions of the -COOH group 3.5.2.1	 Reactions involving cleavage of the O–H (Comparison of the acidity of carboxylic acids with that of alcohols and phenols) 3.5.2.2	 Reactions involving cleavage of the C–O bond 3.5.2.3	 Reduction of carboxylic acids with LiAlH4 3.6 Reactions of carboxylic acid derivatives………………………….…….......
+    - 3.6.1 Reactions of acid chloride 3.6.1.1	 Reaction with aqueous sodium hydroxide 3.6.1.2	 Reaction with water 3.6.1.3	 Reaction with alcohols and phenols 3.6.1.4	 Reaction with ammonia and primary amines 3.6.2 Reactions of esters 3.6.2.1	 Reaction with dilute mineral acids xi 3.6.2.2	 Reaction with aqueous sodium hydroxide 3.6.2.3	 Reaction with Grignard reagent 3.6.2.4	 Reduction by LiAlH4 3.6.3 Reactions of amides 3.6.3.1	 Reaction with aqueous sodium hydroxide 3.6.3.2	 Reduction with LiAlH4
+  - Ch Unit 10: Nitrogen containing organic compounds…………..…………………....…	 74-80
+    - 4.1 Structure, properties and reactions of primary amines and aniline…......
+    - 4.1.1 Classification of amines 4.1.2 Reactivity of the benzene ring of aniline 4.1.3 Reactions of primary amines 4.1.3.1  	 Reaction of amines with alkyl halides 4.1.3.2  	 Reaction of amines with aldehydes and ketones 4.1.3.3  	 Reaction of amines with acid chloride 4.1.3.4  	 Reaction of amines with nitrous acid (NaNO2/HCl) 4.2 Basicity of amines……………………………………………...………….....
+    - 4.2.1 Basicity of amines versus   alcohols 4.2.2 Basicity of primary aliphatic   amines and aniline 4.2.3 Basicity of amines compared to amide 4.3 Reactions of aromatic diazonium salts…………...………………...………
+    - 4.3.1   	 Reactions in which the diazonium group is replaced by another atom or a group 4.3.3.1	 Reaction of diazonium salts with water 4.3.3.2	 Reaction of diazonium salts with hypophosphorous acid (H3PO2) 4.3.3.3	 Reaction of diazonium salts with CuCl and CuBr 4.3.3.4	 Reaction of diazonium salts with CuCN 4.3.3.5  	 Reaction of diazonium salts with KI 4.3.2 Reactions in which the diazonium ion acts as an electrophile Appendix
+  - Ch Unit 4: Gaseous state of matter………………..…………...….……….....….........…..…01-29
+    - 1.1       Organization of particles in three principal states and their typical characteristics……………………………….……………………...........………..…02 1.2       Gaseous state………………………...……………………...……...……..........…….05 1.2.1    Gas laws 1.2.2    Boyle law (pressure – volume relationship) 1.2.3    Charles law (temperature – volume relationship) 1.2.4    Avogadro law (amount – volume relationship) 1.2.5    Molar volume 1.2.6    Combined gas law 1.3       Dalton law of partial pressure……………………..........…………..………...…….16 1.3.1	 Partial pressure in terms of mole fraction 1.4       Molecular kinetic theory of gases…………………………..……………….............19 1.4.1    Assumptions of the molecular kinetic theory of an ideal gas 1.4.2    Equation of molecular kinetic theory 1.4.3    Root mean square speed and mean speed 1.4.4    Maxwell - Boltzmann distribution 1.5       Amendments to ideal gas equation to apply for real gases…………..........…....…24 1.5.1    van der Waals equation 1.5.2    Critical temperature and liquefaction of gases
+  - Ch Unit 5: Energetics…………………………………............…...……….………….…….30-57
+    - 2.1 Basic terms in thermochemistry and thermodynamics………........................…...31 2.1.1	 System, surrounding and boundary 2.1.2	 Types of systems 2.1.3	 Properties of a system 2.1.4	 State of a system 2.1.5    Enthalpy (H) 2.1.6    Heat 2.2   Enthalpy changes and standard enthalpy changes associated with different thermochemical processes/reactions……………………………...….......…...........36 2.2.1    Exothermic and endothermic processes 2.2.2    Thermochemical equations 2.2.3    Enthalpy diagrams 2.2.4    Enthalpy changes and standard enthalpy changes 2.2.5    Indirect determination of ∆H (∆Hθ)  Hess law 2.3 Lattice enthalpy :Born-Haber cycle……………….......................………...………51 2.4 Spontaneity of chemical reactions…………………….............…………………....53 vii
+    - Gaseous State of Matter 1. Gaseous State of Matter 1.1 Organization of particles in three principal  states and their typical characteristics 1.2 Gaseous state 1.2.1  	Gas laws Ideal gas and ideal gas equation Calculations based on ideal gas equation 1.2.2	 Boyle law (pressure – volume relationship) 1.2.3	 Charles law (temperature – volume relationship) 1.2.4	 Avogadro law (amount – volume relationship) 1.2.5	 Molar volume (Vm) 1.2.6	 Combined gas law 1.3      Dalton law of partial pressure 1.3.1	 Partial pressure in terms of mole fraction 1.4 Molecular kinetic theory of gases 1.4.1   Assumptions of the molecular kinetic theory of  an ideal gas 1.4.2	 Equation of molecular kinetic theory 1.4.3	 Root mean square speed and mean speed 1.4.4	 Maxwell - Boltzmann distribution 1.5 Amendments to ideal gas equation to apply for real gases 1.5.1	 van der Waals equation 1.5.2	 Critical temperature and liquefaction of gases
+- *රසායන විද්‍යාව සම්පත් පොත - 1,2,3,6 ඒකක (12 ශ්‍රේණිය)* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2012-%20Chemistry%20Resource%20Book-%20General%20&%20Inorganic%20Chemistry%20(Unit%201,%202,%203%20&%206)-%20Sinhala.pdf)
+  - Ch : Unit 1 (1-42)  2021.01.23
+  - Ch : Unit 2 (43-88) content flow edited copy 1.23
+  - Ch : Unit 3 (89 - 124) 2021.1.25
+  - Ch : Unit 4  (125-179) 2020.1.25
+  - Ch : GCE-AL - Chemistry - Unit 04
+  - Ch : GCE-AL - Chemistry - Unit 05 2021.09
+- *Chemistry Resource Book Grade 13 - Physical Chemistry Part II (Units 11, 12 & 13)* — G13, English, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2013-%20Chemistry%20Resource%20Book-%20Physical%20Chemistry-%20Part%20II%20(Unit%2011,%2012%20&%2013)-%20English.pdf)
+  - Ch Unit 14: Industrial chemistry and environmental pollution …………….……........ 01-96
+    - 1.1      Industrial chemistry
+    - 1.1.1  Chemical industries 1.1.2  Requirements to be considered in establishing chemical industries 1.1.3  Use of raw materials for chemical industry 1.2 Extraction of Mg – DOW process
+    - 1.3 Production of caustic soda
+    - 1.4    Production of soap
+    - 1.5 Production of Na2CO3 (Solvay process/ ammonia soda process)
+    - 1.6 Production of ammonia (Haber-Bosh process)
+    - 1.7 Production of nitric acid (Ostwald method)
+    - 1.8 Production of sulphuric acid (Contact process)
+    - 1.9 Production of titanium dioxide from rutile
+    - 1.10   Extraction of iron
+    - 1.11  Polymers
+    - 1.11.1  Rubber and plastic 1.11.2  Natural rubber 1.11.3  Vulcanization of natural rubber 1.11.4  Additives used for the polymer related products 1.12  Chemical products related to plant sources
+    - 1.12.1   Production of vinegar 1.12.2   Production of ethanol 1.12.3   Essential oils 1.12.4   Biodiesel 1.13    Chemistry of air pollution caused by industrial emissions
+    - 1.13.1   Acid rain 1.13.2   Global warming 1.13.3   Depletion of the ozone layer 1.13.4   Photochemical smog 1.14    Chemistry of the water pollution caused by industrial emissions                             80 1.14.1   Water cycle and water pollution 1.14.2   Water quality parameters 1.14.3   Waste water quality parameters
+    - G. C. E. (A/L) CHEMISTRY - UNIT 14 Industrial Chemistry and Environmental Pollution 1.Industrial Chemistry and Environmental Pollution 1.1 Industrial chemisty 1.1.1 	Chemical industries 1.1.2 	Requirements to be considered in establishing chemical industries 1.1.3	 Use of raw materials for chemical industry 1.2 Extraction of magnesium – DOW process 1.3 Production of caustic soda 1.4   	 Production of soap 1.5 Production of sodium carbonate (Solvay process/ ammonia soda process) 1.6 Production of ammonia (Haber Bosch method) 1.7  	 Production of nitric acid (Ostwald method) 1.8 Production of sulphuric acid (Contact process) 1.9 Production of titanium dioxide from rutile 1.10   Extraction of iron 1.11 Polymers 1.11.1 Rubber and plastic 1.11.2 Natural rubber 1.11.3 Vulcanization of natural rubber 1.11.4 Additives used for the polymer related products 1.12 Chemical products related to plant sources 1.12.1 Production of vinegar 1.12.2 Production of ethanol 1.12.3 Essential oils 1.12.4 Biodiesel 1.13 Chemistry of air pollution caused by industrial emissions 1.13.1 Acid rain 1.13.2 Global warming 1.13.3 Depletion of the ozone layer 1.13.4 Photochemical smog 1.14 Chemistry of the water pollution caused by industrial emissions 1.14.1 Water cycle and water pollution 1.14.2 Water quality parameters 1.14.3 Waste water quality parameters
+- *රසායන විද්‍යාව සම්පත් පොත - 11,12,13 ඒකක (13 ශ්‍රේණිය)* — G13, Sinhala, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2013-%20Chemistry%20Resource%20Book-%20Physical%20Chemistry-%20Part%20II%20(Unit%2011,%2012%20&%2013)-%20Sinhala.pdf)
+  - Ch : Physical Chemistry- Part 2-  Correction Edit 2020.12.01
+
+### Biology (`biology`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 09
+- Streams: Biological Science
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Biology Syllabus 2017; NIE textbooks G12–13 (2/2 extracted, Eng) — COMPLETE
+- Official-syllabus structure: YES — 9 unit(s), 110 topics, 0 subtopics, 110 trackable leaves
+- Textbook layer: 4 book(s), 2 extracted, 2 pending · 14 chapters, 52 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 2: Chemical and cellular basis of life (80 Periods) Competency Competency level
+  - 1.1 Inquires in to the elemental composition of organisms
+  - 1.2 Investigates the physical and chemical properties of water important for life
+  - 1.3 Examines the chemical nature and functions of main
+  - 2.0 Examines cell as the basic functioning unit of life
+  - 2.1 Elaborates on the contribution of microscopes to the expansion of
+  - 2.2 Describes the historical background of the cell and analyses the structure and functions of the sub
+  - 3.0 Investigates the importance of cell division
+  - 4.0 Investigates energy relationships in the metabolic
+  - 4.2 Investigates the role of Enzymes in regulating metabolic reactions Enzymes
+  - 4.3 Examines photosynthesis as an energy fixing mechanism
+  - 4.4 Examines cellular respiration as a process of obtaining energy Cellular respiration
+- Unit 2: Unit 3: Evolution and diversity of organisms (60 periods) energy for living organisms Competency
+  - 1.0 Explores evolution of life
+  - 1.1 Uses the theories of origin of life and natural selection to analyze the process of evolution of life
+  - 2.0 Explores the diversity of organisms
+  - 2.1 Constructs hierarchy of taxa on scientific basis Identification of organisms, classification and nomenclature
+  - 2.7 Uses the characteristic features to study organisms belonging to phylum Chordata
+- Unit 3: Unit 4: Plant form and function (80 Periods) structure,
+  - 1.0 Explores structure, growth and development of plants
+  - 1.1 Examines different types of tissues and relates the structure of plant tissues to their functions Meristems- locations and role
+  - 1.2 Examines the changes taking place in the growth and development process of a plant
+  - 2.0 Examines resource acquisition and transport in vascular plants
+  - 2.1 Investigates the shoot architecture and light capture Structure and functional adaptations of leaf for efficient photosynthesis
+  - 2.2 Investigates the process of gaseous exchange in plants Anatomy of typical dicot and monocot leaves
+  - 2.3 Investigates the concepts of acquisition of water and minerals concepts and principles underlying
+  - 2.4 Investigates the process involved in transport of materials in phloem Basic characteristics of phloem transport
+  - 2.5 Investigates the processes of water loss in plants Transpiration Routes of transpiration
+  - 3.0 Explores the diversity of nutritional processes in plants
+  - 3.1 Investigates the modes of nutrition of plants Nutrition and its importance for plants Autotrophic nutrition
+  - 3.2 Investigates nutritional requirements for the optimal growth of plants Form of absorption, functions and
+  - 4.0 Inquires into reproductive process in plants
+  - 4.1 Uses the trends in life cycles, to relate the adaptations of plants for a terrestrial life
+  - 4.2 Examines structures and functions associated with sexual reproduction in flowering plants Sexual reproduction in flowering plants
+  - 5.0 Explores plant responses to internal
+  - 5.1 Investigates responses of plants to different stimuli Responses to light
+  - 5.2 Investigates the role of plant growth substances/regulators/hormones in response to different stimuli
+  - 5.3 Investigates response of plants to some biotic and abiotic stresses Abiotc stress- drought, flooding, cold
+- Unit 4: Unit 5: Animal form and function (195 periods) Competency Competency level
+  - 1.0 Explores structure, and growth of animals
+  - 1.1 Relates the structure of animal tissues to their functions Types of animal tissues, their
+  - 2.0 Explores nutrition in animals
+  - 2.1 Explores heterotrophic nutrition in animals Heterotrophic nutrition Holozoic nutrition
+  - 2.2 Relates the structure of the human digestive system to its functions Structure and functions of the
+  - 3.0 Investigates circulation and gas exchange of
+  - 3.1 Investigates the organization of circulatory systems in animals Need of a circulatory system in
+  - 3.2 Relates the structure of the human circulatory system to its functions Structure and functions of the
+  - 3.4 Explores the diversity of respiratory structures in the animal kingdom Respiratory structures of animals
+  - 4.0 Explores immunity Explores types of immunity Immunity
+  - 5.0 Explores osmo regulation and excretion
+  - 5.1 Examines the relationship between metabolism and excretory substances Importance and need of osmo
+  - 5.2 Investigates the diversity of excretory structures of organisms Different excretory structures in
+  - 5.3 Investigates the gross structure and functioning of the human urinary system Human urinary system
+  - 6.0 Investigates the structures and functions involved in
+  - 6.2 Investigates the gross structure and functions of the human nervous system Organization and main parts of the
+  - 6.3 Explores how nerve impulses are generated and transmitted Transmission of nerve impulses
+  - 6.4 Explores the injuries and common disorders of the nervous system Common disorders of nervous
+  - 6.5 Explores the functions of different sensory structures in human Human sensory structures
+  - 6.6 Relates the structures of the eye and ear to their functions Basic structure and functions of the human eye
+  - 6.7 Investigates the basic structure and functions of the human skin Basic layers of the human skin-
+  - 7.0 Explores endocrinal regulation and homeostasis
+  - 7.2 Investigates how a constant Internal environment is maintained within a range in the body
+  - 8.0 Inquires in to the reproductive process in
+  - 8.1 Inquires into different types of reproduction in animals Different types of reproduction Asexual, sexual reproduction
+  - 8.2 Inquires into structure and functions of the
+  - 8.3 Inquires in to structure and functions of the female reproductive system Structure and function of the female
+  - 8.4 Inquires into the processes involved in fertilization up to birth Fertilization
+  - 8.5 Develops an awareness on reproductive health Early signs of pregnancy Pregnancy tests
+  - 9.0 Inquires into the types of supporting systems and
+  - 9.1 Inquires into the structure and functions of the skeletal systems and movement of animals
+  - 9.2 .Investigates the structure and functions of the axial skeleton of man Organization of the human skeletal
+  - 9.3 . Investigates the structure and functions of
+- Unit 5: Unit 6: Genetics (25Periods) Competency Competency level
+  - 1.1 Inquires the scientific basis experiments Mendelian heredity ( Mendelism) xperiments
+  - 1.2 Examines the patterns of inheritance of Mendelian characters in humans Common human Mendelian
+  - 1.3 Uses concepts and principles to explain genetic patterns that laws
+  - 1.4 Investigates evolution of life using changes in gene frequencies Population genetics
+  - 1.5 Explores the basic concepts in plant and animal breeding Plant and animal breeding
+- Unit 6: Unit 7: Molecular Biology and Recombinant DNA Technology (40Periods) Competency Competency Level
+  - 1.0 Investigates the molecular basis of
+  - 1.1 Examines the structures and functions of genetic materials Structure of DNA and RNA
+  - 1.2 Examines genes and how they work The nature of genes- Prokaryotic and Eukaryotic
+  - 1.3 Examine the molecular basis of mutations Mutation and mutagens Types of mutations;
+  - 2.0 Gets updated on gene technology
+  - 2.1 Gets updated on tools, techniques and methods of gene technology DNA manipulation and in vitro
+  - 2.2 Gets updated on DNA analysis Various techniques used in DNA analysis (methods are not expected for
+  - 2.3 Updates on the applications of gene technology Genetically modified organisms and their uses in;
+- Unit 7: Unit 8: Environmental Biology (40 periods) Competency Competency Level
+  - 1.0 Engages in a biological analysis on relationships
+  - 1.1 Investigates components of an ecosystem Introduction to Environmental Biology : Importance
+  - 1.2 Investigates major processes of an ecosystem Structure and function of ecosystems:
+  - 2.0 Explores the heterogeneous nature of the biotic
+  - 2.1 Investigates main biomes of the world Biomes Main terrestrial biomes of the
+  - 2.2 Investigates ecosystems of Sri Lanka Major ecosystems in Sri Lanka Terrestrial
+  - 3.0 Explore biodiversity as a component of
+  - 4.0 Explores global issues related to environment
+  - 4.1 Gets updated on the global environmental problems Contributory factors and Impacts of
+  - 5.0 Explores methods of biodiversity and
+  - 5.1 Investigates how biodiversity and environment can be conserved at global and
+- Unit 8: Unit 9: Microbiology (50 periods) Competency Competency Level
+  - 1.0 Investigates diversity and handling of microorganisms
+  - 1.2 Eexplores some basic laboratory techniques in microbiology Methods of sterilization-
+  - 2.0 Investigates microorganisms as human pathogens
+  - 2.1 Explores the concepts, principles relevant to infectious diseases Microorganisms and diseases
+  - 2.2 Explores the methods of controlling microbial population Methods of controlling microbial
+  - 3.0 Investigates the use of micro organisms in
+  - 3.1 Investigates and explores the use of micro - organisms in industry, agriculture
+  - 3.2 Explores the functions of soil microorganisms to maintain soil health
+  - 4.1 Uses the microbiological concepts and principles in potable
+  - 4.2 Explores the environmental and sanitary importance of recycling of solid
+  - 5.0 Explores the impact of microbes on food
+  - 5.1 Contributes to the prevention of diseases that are caused by spoilt
+- Unit 9: Unit 10: Applied Biology (25 periods) Competency Competency Level
+  - 1.0 Uses biological concepts and principles to
+  - 1.1 Investigates ornamental fish culture systems Aquaculture
+  - 1.2 Investigates into opportunities related to horticultural practices
+  - 1.3 Uses biological knowledge for understanding and minimizing damage
+  - 1.4 Utilizes the knowledge on food preservation and postharvest losses
+  - 1.5 Gets updated in applications of emerging technologies related
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Biology Resource Book Grade 12* — G12, English, nie.lk (https://nie.lk/pdffiles/other/eGr12OM%20BioResoBook.pdf)
+  - Ch Unit 1: Introduction to Biology
+    - Nature scope and importance of biology with reference to
+    - challenges faced by the mankind The nature and the organizational patterns of the living world
+  - Ch Unit 2: Chemical and cellular basis of life
+    - Elemental composition of organisms
+    - Physical and chemical properties of water important for life
+    - Chemical nature and functions of main organic compounds of organisms
+    - Contribution of microscope to the expansion of knowledge on cells and cellular organization
+    - Historical background of the cell and analyses the structure and functions of the sub cellular units
+    - The cell cycle and the process of cell division
+    - The energy relationships in metabolic processes
+    - The role of Enzymes in regulating metabolic reactions
+    - Photosynthesis as an energy ﬁ xing mechanism
+    - Cellular respiration as a process of obtaining energy
+  - Ch Unit 3: Evolution and diversity of organisms
+    - The theories of origin of life and natural selection to analyze the process of evolution of life
+    - Hierarchy of taxa on scientiﬁ c basis
+    - The diversity of organisms within the Domain Bacteria
+    - The diversity of organisms within the kingdom Protista
+    - The diversity of organisms within the kingdom Plantae
+    - The diversity of organisms within the kingdom Fungi
+    - The diversity of organisms within the kingdom Animalia
+    - The characteristic features to study organisms belonging to phylum Chordata
+  - Ch Unit 4: Plant form and function
+    - Structure, growth and development of plants
+    - plant tissues systems
+    - Growth and development process of a plant
+    - The shoot architecture and light capture
+    - The process of gaseous exchange in plants
+- *Biology Resource Book Grade 13 (Animal form and function Part II, Genetics)* — G13, English, nie.lk (https://nie.lk/pdffiles/other/eGr13OM%20BioResoBook.pdf)
+  - Ch : DNA replication
+  - Ch : Genes and how they work
+  - Ch : Mutations
+  - Ch : Gene technology
+  - Ch : DNA Analysis
+  - Ch : Application of  Genetically Modiﬁ ed Organisms
+  - Ch : Cartagena Protocol on Bio safety  and National  Bio safety
+  - Ch : frame  work of Sri Lanka
+  - Ch Unit 5: Animal Form and Function
+    - Processes and systems involved in coordination
+    - The gross structure and the functions of the human nervous system
+    - Human sensory structures and functions
+    - Basic Structures and Functions of the Human Skin
+    - The role of human endocrine system
+    - Maintenance of constant internal environment within limits in the human body  40 Modes of reproduction seen among animals
+    - Structure and Function of the Human Male Reproductive System
+    - Structure and Function of the Human Female Reproductive System
+    - Hormonal control of the human female reproductive cycles
+    - Birth Control Methods
+    - Modern reproductive technology for resolving infertility problems
+    - The structure and functions of the skeletal systems of animals
+    - The human skeleton
+    - Organization of the human axial skeletal system
+    - The structure and functions of the human appendicular skeleton
+    - Main types of joints in the human skeletal system
+  - Ch Unit 6: Genetics
+    - Vocabulary in genetics
+    - Monohybrid Cross
+    - Dihybrid Cross
+    - Success of Mendel’s experiments
+    - Probability laws and Mendelian inheritance
+    - The testcross
+    - Patterns of inheritance of Mendelian characteristics in humans
+    - Non-Mendelian inheritance
+    - Polyallelism (Multiple alleles)
+    - Population genetics
+    - Plant and animal breeding
+
+### Agricultural Science (`agricultural-science`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 08
+- Streams: Biological Science
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Agricultural Science Syllabus; NIE textbooks G12–13 (3/6 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 6 book(s), 3 extracted, 3 pending · 8 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *කෘෂි විද්‍යාව පරිශීලන ග්‍රන්ථය - 12 ශ්‍රේණිය* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/Other/s12oth81.pdf)
+  - Ch : Server Error
+- *Agriculture Science Revision Exercises (Question Bank)* — G12-13, English, nie.lk (https://nie.lk/pdffiles/other/ALAgri_Question_bank_Eng.pdf)
+  - Ch : ii. Multiple Answers
+  - Ch : iii. Defifnitions
+  - Ch : vi. Structured Essey Questions
+  - Ch : v. Structured Essey Answers
+  - Ch : vi. Essey Questions
+  - Ch : vii.Essey Answers
+- *කෘෂි විද්‍යාව පරිශීලන ග්‍රන්ථය - 13 ශ්‍රේණිය* — G13, Sinhala, nie.lk (https://nie.lk/pdffiles/Other/s13oth81.pdf)
+  - Ch : Server Error
+
+## A/L Commerce (stream assignment: 4 of 28 unique A/L subjects)
+
+### Accounting (`accounting`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 33
+- Streams: Commerce
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Accounting Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: YES — 16 unit(s), 75 topics, 0 subtopics, 75 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Analyses Accounting and its need.
+  - Evaluates the importance of providing accounting information to the parties who are
+  - Analyses the changes and trends in accounting based on changes in accounting environmen-
+  - Analyses Accounting as a process.
+- Unit 2: Unit 2: Presents transactions and events of a
+  - Evaluates how the total assets of a business agrees with its total of liabilities and equity.
+  - Discloses the changes in equity through the transactions and events of a
+  - Prepares Income Statement and Statementof Financial position
+- Unit 3: Unit 3: Records business transactions and events
+  - Disclose the importance of following double entry principle when recording transactions
+  - Records transactions of a business.
+- Unit 4: Unit 4: Posts transactions to the ledger using prime
+  - Evaluates the importance of maintaining prime entry books.
+  - Records cash transaction of a business.
+  - Maintains the petty cash book to record petty cash expenses.
+  - Prepares bank reconciliation statement.
+  - Maintains records related to trade goods purchased on credit.
+  - Maintains information related to trade stocks sold on credit.
+  - Records transactions in the General journal.
+  - Details connection between control accounts and Subsidiary Ledgers.
+  - Prepares financial statements after balancing ledger
+  - Rectifies the errors that occur in recording transactions.
+- Unit 5: Unit 5: Uses accounting concepts by analysing the basis
+  - Analyses Accounting concepts.
+  - Analyses the accounting entity and the entity concept.
+  - Applies the going concern concept.
+  - Applies the money measurement concept.
+  - Applies the periodicity concept.
+  - Applies the accrual concept.
+  - Applies the realization concept.
+  - Applies the matching concept.
+  - Applies the concept of historical cost concept.
+  - Applies the prudence concept.
+  - Applies the materiality concept.
+  - Applies the substance over form concept.
+  - Applies the disclosure concept.
+  - Applies consistency concept.
+- Unit 6: Unit 6: Prepares financial statements of a sole proprietorship
+  - Explains the importance of Financial Statements of a sole proprietorship business.
+  - Prepares Income Statement and Statement of Financial Position of a sole proprietorship
+- Unit 7: Unit 7: Prepares Financial Statements of manufacturing
+  - Calculates cost of production of a manufacturing business.
+  - Takes decisions in accordance with financial statements of a manufacturing business.
+- Unit 8: Unit 8: Prepares Financial Statements of a  “not for
+  - Explains importance of maintaining accounts of a not for profit making organization.
+  - Reveals financial position and performance of a “not for profit making’’
+- Unit 9: Unit 9: Prepares Financial Statements of a business
+  - Explains Incomplete records and presents the reasons for that.
+  - Prepares the financial statements by converting incomplete records to double entries.
+- Unit 10: Unit 10: Prepares financial statements of a partnership busi-
+  - Explains legal environment of a partnership business.
+  - Evaluates special transactions of partnership businesses.
+  - Reveals the partners equity.
+  - Prepares the income statement of the partnership and appropriates the profits or losses
+  - Accounting for the transactions and events that occur at the admission and retirement of
+- Unit 11: Unit 11: Prepares Financial Statements of a Limited liability
+  - Analyses legal background of a limited liability company.
+  - Analyses the conceptual framework of Financial Accounting.
+  - Records and discloses “Accounting Policies, changes in accounting estimates and errors”.
+  - Accounting and analysing main concepts relevant to stocks.
+  - Analyses the basic concepts relevant to Property, Plant and equipment and its
+  - Records and disclosures of “Provisions, contingent assets and
+  - Acquire basic understanding of accounting for leases.
+  - Accounting and disclosure of events taking place after the end of the reporting
+  - Accounting for and recognition of “Revenue”.
+- Unit 12: Unit 12: Makes use of Sri Lanka Accounting Standards in the
+  - Identifies the legal background of a Limited Liability Company.
+  - Records the transactions for the issue of shares for full consideration.
+  - Accounting for the transactions relating to the capitalization of reserves and rights
+  - Prepares Income Financial Statements of a Limited Liability Company according to
+- Unit 13: Unit 13: Contributes to managerial decisions by analyzing
+  - Analyses the needs and importance of interpreting financial statements.
+  - Explains Calculates and interprets liquidity ratios.
+  - Explains, Calculates and interprets financial stability ratios.
+  - Explain calculates and interprets profitability ratios.
+  - Calculates and interprets efficiency ratios.
+  - Calculates and interprets investing ratios.
+- Unit 14: Unit 14: Evaluates basic concepts of Management
+  - Relates management accounting to decision making process.
+  - Analyses the basic concepts of management accounting.
+  - Uses the procedures of material control.
+  - Records the labour cost.
+  - Calculates salaries based on time and out put.
+  - Prepares the pay sheet.
+  - Absorbs over head cost to a product.
+- Unit 15: Unit 15: Contributes to managerial decision making
+  - Analyses the behaviour of cost.
+  - Contributes to the decision making using cost volume profit analysis
+- Unit 16: Unit 16: Contributes to capital investment
+  - Plans long term decision making process.
+  - Makes investment decisions using different capital investment appraisal
+
+### Business Studies (`business-studies`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 32
+- Streams: Commerce
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Business Studies Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: YES — 18 unit(s), 115 topics, 0 subtopics, 115 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Introduction
+  - Analyses the concept of business.
+  - Studies the trends in business and the evolution of business.
+  - Classifies businesses on different criteria.
+  - Analyses the businesses as a process of inputs and outputs.
+  - Examines the reasons for the interest of stakeholders in
+  - Classifies the business environment which influences the
+  - Analyses the influences of internal environmental forces on busineses.
+  - Analyses the influences of task environmental forces on businesses.
+  - Analyses the influences of macro environmental forces on businesses.
+- Unit 2: Unit 2: Inquires how businesses consider the social responsibilities and business ethics to adapt to the business environment.
+  - Evaluates the importance of fulfilling social responsibilities by businesses.
+  - Evalutaes the contribution of businesses to the
+  - Confirms the necessity of a code of ethics for the success of busi-
+- Unit 3: Unit 3: Confims the necessity of maintaining businesses having relationships with the government.
+  - Investigates how the government intervenes in businesses.
+  - shows how businesses contribute to the achievement of economic
+  - Evaluates the importance of conducting businesses according to the fiscal
+  - Evaluates the importance of conducting businesses
+  - Shows the necessity of conducting businesses adapting to the
+  - Inquires the role of government institutions working for consumer
+- Unit 4: Unit 4: Confirms the necessity of various types of business organizations and also commence and conduct formally.
+  - Explains the concept of organization and classifies the
+  - Inquires about the advantages and limitations of sole-proprietorship exam-
+  - Investigates the advantages and limitations of
+  - Compares the various types of incoperated companies and their
+  - Analyses the trends of co-operatives inquiring about the characteristics
+  - Investigates the advantages and limitations and
+  - Shows the importance of public sector businesses verifying their specific
+- Unit 5: Unit 5: Evaluates the contribution of entrepreneurship in social, economic and personal development.
+  - Exhibits the interest of being an entrepreneur by studying the importance,
+  - Studies the process of entrepreneurship.
+  - Exhibits the ability to act as an entrepreneur by developing the
+- Unit 6: Unit 6: Evaluates the contribution of small and medium businesses for economic development.
+  - Evaluates the importance of small and medium businesses inquring there
+  - investigates the incentives available for the success of small and
+- Unit 7: Unit 7: Evaluates the contribution of money and financial institutions for the existence and growth of businesses.
+  - Confirms the importance of the money to facilitate transactions.
+  - Studies the financial system that helps to the growth of the businesses
+  - Examines the role of the Central Bank of Sri Lanka.
+  - Shows the impact of various deposits and lendings of commercial
+  - Shows the impact of other services provided by commercial banks on the
+  - Shows how transactions can be made easy by using cheques.
+  - Shows how transactions can be made easy by
+- Unit 8: Unit 8: confirms the necessity of insurance for the existence of businesses.
+  - Examines the importance of insurance which supports the existence of
+  - Investigates the principles of insurance which help the practical use of insurance.
+  - Examines the types of insurance policies which covers various risks in
+- Unit 9: Unit 9: Confirms the necessity of using communication effectively for the success of business activities.
+  - Inquires about the factors that enhance the success of the communication
+  - Engages in effective communication inquiring various communication
+- Unit 10: Unit 10: Investigates the contribution of logistics for the success of businesses.
+  - Inquries the contribution of transportation for the success of businesses.
+  - Selects a suitable mode and method of transportation.
+  - Investigates how warehousing is used effectively for the success
+  - Studies about the logistics.
+- Unit 11: Unit 11: Inquiries the contribution of trade in distributing the products. No. of
+  - Inquires the types of trade.
+  - Inquires how retail trade takes place.
+  - Inquires how whole sale trade takes place.
+  - Examines international trade and the benefits and barriers related to it.
+  - Exhibits the readiness to enter international trade examining the import and
+  - Inquires how the performance of trade blocs, trade agreements
+  - Shows how electronic commerce contributes to the advancement of
+- Unit 12: Unit 12: Shows the necessity and importance of management in the achievement of the goals of individuals and organizations.
+  - Confirms the necessity and importance of management.
+  - Examines the management process.
+  - Analyses various management roles of a manager.
+  - Studies the management skills needed for various management levels.
+  - Follows a formal method in making decisions.
+  - prepares plans to achieve goals effectively.
+  - Confirms the necessity of organizing for successful management.
+  - Analyses the concepts to be considered for successful organizing.
+  - Analyses the characteristics of leadership while inquring
+  - Shows how motivation helps to the success of process of leading.
+  - Shows how communication helps to the success of leading
+  - Examines the necessity and importance
+- Unit 13: Unit 13: Evaluates the contribution of operational management for the success of businesses.
+  - Examines the importance and funtions of operational management.
+  - Suggests a suitable method of production by examining the goods
+  - Calculates the Break Even Point comparsing the total revenue and total cost.
+  - Shows the facts to be considered for the success of purchase of
+  - Examines suitable methods for stock controlling.
+  - Decides the necessary stock levels to maintain an optimum stock.
+  - Caluclates the Economic Order Quantity considering the costs of
+  - Examines the quality control methods
+- Unit 14: Unit 14: Evaluates the contribution of marketing management for the success of businesses.
+  - Examines basic concepts on which marketing is based.
+  - Compares the various marketing concepts
+  - Examines the target marketing process.
+  - Examines the marketing mix and its variables from the point of view of
+  - Shows there are various marketable products.
+  - Creates a suitable brand for a product.
+  - Designs an attractive package and a label for a product.
+  - Examines how setting a suitable price for a product.
+  - Selects suitable distribution channels to distribute products to
+  - Proposes appropriate promotion strategies to market the products.
+- Unit 15: Unit 15: Examines the ways of using financial management for the success of businesses.
+  - Examines the role of financial management in a business.
+  - Evaluates alternative sources of finance available to fulfil the
+  - Studies the alternative sources of investments.
+  - Analyses the financial position of a business using financial ratios.
+  - Studies the participation of a financial market in relation to financial
+  - Studies the performance of the financial market in Sri Lanka.
+  - Examines the activities of Colombo Stocks Exchange.
+  - Studies the securities exchange in the share market and benefits of
+  - Evaluates the performance of the Colombo Stocks
+- Unit 16: Unit 16: Examines the way of using human resource effectively for the success of businessess.
+  - Examines the importance and functions of human
+  - Evaluates the necessity of job designing and job analysis.
+  - Prepares the human resource plan necessary for the existence of an
+  - Studies the ways of attracting suitable people for employment
+  - Prepares the job advertisement to recruit employees.
+  - Suggests suitable methods to select suitable applicants from the
+  - Studies the procedure of hiring.
+  - Suggests the procedures can be taken to develop and retain human
+  - Examines the evaluating criteria of the success of human resource
+- Unit 17: Unit 17: Inquires how information systems contribute for the success of businesses.
+  - Classifies information examining the data processing.
+  - Examines the importance and the role of the information system of a busi-
+  - Clssifies information systems according to the level of their usage
+  - Classifies information systems according to usage.
+  - Classifies information systems according to management functions.
+  - Reveals the benefits of information technology by enquiring about it.
+  - Uses internet to communicate information.
+- Unit 18: Unit 18: Prerpares a business plan  to start and expand a
+  - Exhibits the readiness to prepare a business plan suitable to the business
+  - Prepares the marketing plan that suitable to the business idea.
+  - Prepares the operational plan according to the marketing plan.
+  - Prepares the human resources plan of the business.
+  - Prepares the financial plan of the business.
+  - Evaluates the feasibility of the business idea according to the business
+  - Prepares the executive summary.
+
+### Economics (`economics`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 21
+- Streams: Commerce, Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Economics Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: YES — 12 unit(s), 83 topics, 0 subtopics, 83 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Comparatively analyses the alternative ways of
+  - Examines the foundation of Economics.
+  - Emphasizes the utilization of goods and services to fulfill human needs and wants.
+  - Identifies the characteristics of factors of production and analyses the determinants
+  - Analyses the central problem of economics, logically.
+  - .Inquires the Basic Economic Problems.
+  - .Analyses the ways of organizing to solve basic economic problems.
+  - .Classifies economic systems using various criteria.
+  - .Analyses the behaviour of opportunity cost using the Production Possibility Frontier.
+  - Represents basic concepts of economic change of production capacity using Production
+- Unit 2: Unit 2: Analyses  demand, supply,   elasticity and
+  - Analyses the Theory of Demand and The Law of Demand using determinants of demand.
+  - .Compares the difference between change in the quantity demanded and the change in demand.
+  - . Analyses the price elasticity of demand with defining elasticity of demand.
+  - Inquires rational decision making based on price elasticity of demand.
+  - . Inquires rational decision making based on cross price elasticity of
+  - Inquires rational decision making based on income elasticity of demand.
+  - Analyses the Theory of Supply and the Law of Supply based on determinants of supply.
+  - Compares the difference between change in quantity supplied and change in
+  - Analyses the importance of price elasticity of supply with estimating its value.
+  - Analyses market economically.
+  - . Examines how market equilibrium is determined.
+  - Analyses change in market equilibrium.
+- Unit 3: Unit 3: Investigates  government intervention  in the
+  - Analyses the way of intervention by the government to the market.
+  - Analyses government intervention to the free market through a unit tax.
+  - Analyses the distribution of incidence of tax after the unit tax impose on supplier.
+  - Analyses the government intervention to the market with providing of a unit subsidy ever
+  - Examines the effects of price control and price stabilization on market operations.
+- Unit 4: Unit 4: Explores the  rational behaviour of production
+  - Analyses the behaviour of short term and long term production process of a business firm.
+  - Makes a comparative analysis of basic concepts related to the production process.
+  - Analyses the behaviour of cost in the production process. .
+  - Compares basic features of the market structures.
+  - Investigates the short run behaviour of a perfectly competitive firm and industry.
+  - Investigates the behaviour of the factor market.
+- Unit 5: Unit 5: Demonstrates the readiness of preparing the
+  - Inquires the macro economic objectives, macroeconomic problems and
+  - Analyses the different approaches of national accounting by circular flow of Income.
+  - Demonstrates the preparedness for national accounting on output approach.
+  - Analyses the way of estimating the gross domestic production on output approach and
+  - Inquires estimation of gross domestic product using income approach and investigates related
+  - Inquires the way of estimating the Gross Domestic Product on expenditure approach
+  - Analyses the importance and limitations of national accounting.
+- Unit 6: Unit 6: Analysis of the determination of macro economic
+  - Analyses the macro economic equilibrium and disequilibrium.
+  - Analyses the components of aggregate expenditure.
+  - Analyses the macroeconomic equilibrium through different approaches
+  - Demonstrates the changes of macroeconomic equilibrium with the changes of the components
+- Unit 7: Unit 7: Investigates the behaviour of money and price levels that affects economic activities and banking system.
+  - Inquires money, types of money and functions of money.
+  - Inquires the reasons for money demand and the factors affecting to determines the money
+  - Presents money supply analytically.
+  - Analyses concepts related to price level, theory and measures.
+  - Inquires the functions of financial system in Sri Lanka.
+  - Inquires the objectives and functions of the Central Bank of Sri Lanka.
+  - Inquires the functions of the Commercial Bank.
+- Unit 8: Unit 8: Investigates government intervention to
+  - Inquires reasons for market failure.
+  - Examines effects of the externalities for market failure.
+  - Investigates the functions of Government in a market economy.
+  - Analyses Government revenue in Sri Lanka by examines the tax principles and tax
+  - Analyses the composition of Government Expenditure and its
+  - Analyses the nature of Government Budget and budgetary policy.
+  - Inquires financing budget deficit and composition of government debt.
+  - Inquires supply promotion policies and steps related to Sri Lanka.
+- Unit 9: Unit 9: Analyses the theoretical   basis
+  - Investigates the basis of International trade.
+  - Analyses Protectionist policies and its impact on Free trade.
+  - Analyses reasons for change and consequences of foreign Terms of Trade,
+  - Inquires globalization, regionalization and bilateral .
+  - Investigates the nature of foreign trade and foreign trade polices in Sri Lanka.
+- Unit 10: Unit 10: Explores  foreign finance affects the Sri
+  - Analyses items of Balance of Payments.
+  - Proposes strategies and solutions for the imbalances of Balance of Payments in Sri Lanka
+  - Analyses the foreign resources gap and change of import possibility of foreign
+  - Investigates how foreign investments affect a the economy of a country.
+  - Analyses the determination of Foreign Exchange Rate.
+  - Comparatively analyses of Foreign Exchange Rate Systems.
+  - Analyses the changes of Foreign Exchange Rate and its consequences.
+  - Inquires the functions of Multilateral Financial Institutions.
+- Unit 11: Unit 11: Exhibits the interest of contribution to
+  - Analyses factors of economic growth by realizing the importance of
+  - Analyses various concepts related to development.
+  - Investigates the composite indices by listing out the indices used to measure the
+  - Examines standard methods to measure income inequalities.
+  - States the way of measuring Poverty by analyzing the concept of Poverty .
+  - Investigates poverty in Sri Lanka.
+  - Analyses changes of population distribution and its effects in Sri Lanka.
+  - Analyses Labour Force in Sri Lanka and the ways of computing.
+  - Inquires structural changes of employment and unemployment in Sri Lanka.
+- Unit 12: Unit 12: Investigates the Sri Lankan economic structure and economic policies Competency
+  - Investigates the changes after the independence of Sri Lanka.
+  - Explores the new trends of Sri Lanka economy.
+  - . Inquires the contemporary economic issues and policies.
+
+### Business Statistics (`business-statistics`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 31
+- Streams: Commerce
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Business Statistics Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: NO
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+## A/L Technology (stream assignment: 5 of 28 unique A/L subjects)
+
+### Information and Communication Technology (`ict-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 20
+- Streams: Physical Science, Technology
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L ICT Syllabus 2017; NIE textbooks G12–13 (2/3 extracted)
+- Official-syllabus structure: YES — 13 unit(s), 21 topics, 0 subtopics, 21 trackable leaves
+- Textbook layer: 3 book(s), 2 extracted, 1 pending · 10 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Concept of ICT
+  - Basic building blocks of information (1.1)
+  - Need of technology to create and manage information (1.2)
+  - Abstract model of information creation (1.3)
+  - Basic components of a computer system (1.4)
+  - Activities of data processing (1.5)
+  - Applications of ICT in different domains (1.6)
+  - Impact of ICT on society (1.7)
+- Unit 2: Unit 2: Introduction to Computer
+  - Evolution of computing devices and generations (2.1)
+  - Computer hardware and interfaces (2.2)
+- Unit 3: Unit 3: Data Representation
+  - Data representation
+- Unit 4: Unit 4: Fundamentals of Digital Circuits
+  - Fundamentals of digital circuits
+- Unit 5: Unit 5: Computer Operating System
+  - Computer operating system
+- Unit 6: Unit 6: Data Communication and Networking
+  - Data communication and networking
+- Unit 7: Unit 7: System Analysis and Design
+  - System analysis and design
+- Unit 8: Unit 8: Database Management
+  - Database management
+- Unit 9: Unit 9: Programming
+  - Programming
+- Unit 10: Unit 10: Web Development
+  - Web development
+- Unit 11: Unit 11: Internet of Things
+  - Internet of Things
+- Unit 12: Unit 12: ICT in Business
+  - ICT in business
+- Unit 13: Unit 13: New Trends and Future Directions of ICT
+  - New trends and future directions of ICT
+  - Project
+
+**Textbook topics (complete list, extracted books only):**
+
+- *ICT Resource Book (G.C.E. A/L)* — G12-13, English, nie.lk (https://nie.lk/pdffiles/other/eOMAL%20ICT%20Resource%20book.pdf)
+  - Ch : Python Programming
+  - Ch : Website Development
+  - Ch : E-Commerce
+  - Ch : Trends and Future Directions of ICT
+- *තොරතුරු හා සන්නිවේදන තාක්ෂණය (ICT) - සම්පත් පොත (අ.පො.ස. උසස් පෙළ)* — G12-13, Sinhala, nie.lk (https://nie.lk/pdffiles/other/sOMAL%20ICT%20Resource%20book.pdf)
+  - Ch : විෂයමොලො කමිටුව 5. ි හි  පේධ්‍ති
+  - Ch : පයි න්න ක්‍රමතල්ඛකරණය
+  - Ch : තවබ් අඩවි  සංවර්ධ්‍නය
+  - Ch : විදුත් වොණිජයය (E-Commerce)
+  - Ch : විමර්ශන
+  - Ch : පොරිභොික ශබ්දමොලොව
+
+### Engineering Technology (`engineering-technology`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 65
+- Streams: Technology
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Engineering Technology Syllabus; NIE textbooks G12–13 (0/4 extracted) — pending
+- Official-syllabus structure: NO
+- Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Bio Systems Technology (`bio-systems-technology`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 66
+- Streams: Technology
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Bio Systems Technology Syllabus; NIE textbooks G12–13 (2/6 extracted)
+- Official-syllabus structure: YES — 1 unit(s), 8 topics, 11 subtopics, 14 trackable leaves
+- Textbook layer: 6 book(s), 2 extracted, 4 pending · 2 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE AL Biosystems Technology Syllabus
+  - Interprets weather conditions suitable for biological
+  - Determines the quality of water.
+    - Inquires into impact of polluted water.
+    - Inquires into the treatment of waste water .
+  - Exhibits readiness to produce quality plants commercially.
+  - Investigates the post harvest techniques for a high quality
+    - Inquires into the techniques for minimizing post harvest losses of perishables.
+  - Investigates the technology of controlled
+    - Inquires into importance of crop cultivation under controlled conditions.
+    - Inquires into way of constructing protective structures.
+    - Inquires into tech niques of measuring and controlling   en-
+    - Inquires into soilless culture techniques applied in protected houses.
+  - Exhibits readiness for mechanization.
+  - Exhibits readiness to utilize sustainable timber and non-
+    - Inquires into economically important timber species in Sri
+    - Inquires into method of timber seasoning and preservation.
+    - Performs some important measurements used in forest mensuration.
+  - Investigates different techniques to produce
+    - Inquires into different techniques used to process minor export crops based
+
+**Textbook topics (complete list, extracted books only):**
+
+- *ජෛව පද්ධති තාක්ෂණවේදය - ප්‍රායෝගික ක්‍රියාකාරකම් සංග්‍රහය (12 ශ්‍රේණිය)* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/other/sGr12OM%20BST%20PracticalGuideNew.pdf)
+  - Ch : Server Error
+- *ජෛව පද්ධති තාක්ෂණවේදය - ප්‍රායෝගික ක්‍රියාකාරකම් සංග්‍රහය (13 ශ්‍රේණිය)* — G13, Sinhala, nie.lk (https://nie.lk/pdffiles/other/sGr13OM%20BST%20PractacalGuideNew.pdf)
+  - Ch : Server Error
+
+### Science for Technology (`science-for-technology`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 67
+- Streams: Technology
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Science for Technology Syllabus; NIE textbooks G12–13 (1/3 extracted)
+- Official-syllabus structure: YES — 1 unit(s), 21 topics, 40 subtopics, 42 trackable leaves
+- Textbook layer: 3 book(s), 1 extracted, 2 pending · 1 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE AL Science for Technology Syllabus
+  - Uses a limited space optimally investigating into area and volume.
+    - Investigates area of geometric shapes and surface area of solid
+    - Investigates the volume of solid objects
+  - Uses measuring units and measuring instruments suitable for various measurements
+    - Uses measuring units and measuring instruments suitable
+  - Utilizes organisms with cellular organization for technology
+    - Identifies the structure and functions of living
+    - Investigates the characteristics of micro-organisms
+    - Identifies the structure, function and economic value
+    - Inquires into the structure of natural forests and practices
+    - Identifies tissue culture as an efficient method of plant
+    - Briefly introduces vertebrate and invertebrate animals
+  - Applies knowledge of force and effects for day-to- day life requirements
+    - Describes the nature of force and its influences through
+    - Investigates the resultant of a system of forces.
+    - Quantifies the rotational effect of a force
+  - Applies knowledge of work, energy and power for practical needs appropriately
+  - Applies knowledge on rotational motion for practical needs
+    - Uses the knowledge in rotational motion for practical needs
+  - Applies knowledge on electricity to maintain electrical appliances and design electrical circuits
+  - Applies knowledge of heat for day-to-day activities and scientific tasks
+    - Investigates expansion of solids and liquids
+  - Explores fundamental concepts relating to thermochemistry
+    - Uses basic concepts of thermochemistry
+    - Determines heat of reaction experimentally
+  - Controls the rate of reactions applying basic concepts of chemical kinetics
+    - Determines experimentally the factors affecting
+  - Explores organic compounds, structure of biomolecules and their importance and applications
+    - Identifies organic compounds and functional groups
+    - Explores the structure of carbohydrates
+    - Explores the structure of amino acids and proteins
+    - Explores the structure of lipids
+  - Solves problems easily using Pythagoras
+    - Deduces whether a triangle is right angled or not looking
+  - Facilitates day to day tasks using trigonometric
+    - describes trigonometric ratios
+    - Uses trigonometric ratios
+    - Finds the length of an arc and the area of a sector
+  - Inquires into the chemical industries in Sri
+    - Develops skills required to increase the productivity of a
+    - Displays advance preparation for engaging in a
+  - Investigates natural products and the methods
+    - Inquires into various types of natural products, their
+  - Investigates linear function and quadratic
+    - Funds the coordinates of the mid point of the segment of line
+    - Describes the equation of a straight line
+  - Analyses the meaning of descriptive
+    - Uses measures of central tendency to make correct
+    - Interprets data through graphical illustrations
+  - Acts effectively with the computer
+    - Introduces the computer operation system and describes
+    - Uses a computer operating system
+  - Uses application software to solve problems in day-
+    - Uses word processing software for writing
+    - Uses a presentation software for an electronic
+  - Uses internet effectively for obtaining
+    - Uses internet to access information
+    - Uses e-mail for exchanges of messages
+  - Explores how development in technology
+    - Investigates natural cycles in our environment
+    - Inquires into climatic changes and their impacts
+
+**Textbook topics (complete list, extracted books only):**
+
+- *තාක්ෂණවේදය සඳහා විද්‍යාව - සම්පත් පොත (12 ශ්‍රේණිය)* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/other/sGr12OM%20SFT%20ResourceBookNew.pdf)
+  - Ch : Server Error
+
+### Civil Technology (`civil-technology`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 14
+- Streams: Technology
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Civil Technology Syllabus (Grades 12-13); NIE textbook G12 (1/2 extracted)
+- Official-syllabus structure: NO
+- Textbook layer: 2 book(s), 1 extracted, 1 pending · 1 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: textbook chapters/topics completable
+
+**Textbook topics (complete list, extracted books only):**
+
+- *දෘඪ තාක්ෂණවේදය පරිශීලන ග්‍රන්ථය* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/other/s12oth82.pdf)
+  - Ch : Server Error
+
+## A/L Arts (stream assignment: 15 of 28 unique A/L subjects)
+
+### Economics (`economics`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 21
+- Streams: Commerce, Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Economics Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: YES — 12 unit(s), 83 topics, 0 subtopics, 83 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Comparatively analyses the alternative ways of
+  - Examines the foundation of Economics.
+  - Emphasizes the utilization of goods and services to fulfill human needs and wants.
+  - Identifies the characteristics of factors of production and analyses the determinants
+  - Analyses the central problem of economics, logically.
+  - .Inquires the Basic Economic Problems.
+  - .Analyses the ways of organizing to solve basic economic problems.
+  - .Classifies economic systems using various criteria.
+  - .Analyses the behaviour of opportunity cost using the Production Possibility Frontier.
+  - Represents basic concepts of economic change of production capacity using Production
+- Unit 2: Unit 2: Analyses  demand, supply,   elasticity and
+  - Analyses the Theory of Demand and The Law of Demand using determinants of demand.
+  - .Compares the difference between change in the quantity demanded and the change in demand.
+  - . Analyses the price elasticity of demand with defining elasticity of demand.
+  - Inquires rational decision making based on price elasticity of demand.
+  - . Inquires rational decision making based on cross price elasticity of
+  - Inquires rational decision making based on income elasticity of demand.
+  - Analyses the Theory of Supply and the Law of Supply based on determinants of supply.
+  - Compares the difference between change in quantity supplied and change in
+  - Analyses the importance of price elasticity of supply with estimating its value.
+  - Analyses market economically.
+  - . Examines how market equilibrium is determined.
+  - Analyses change in market equilibrium.
+- Unit 3: Unit 3: Investigates  government intervention  in the
+  - Analyses the way of intervention by the government to the market.
+  - Analyses government intervention to the free market through a unit tax.
+  - Analyses the distribution of incidence of tax after the unit tax impose on supplier.
+  - Analyses the government intervention to the market with providing of a unit subsidy ever
+  - Examines the effects of price control and price stabilization on market operations.
+- Unit 4: Unit 4: Explores the  rational behaviour of production
+  - Analyses the behaviour of short term and long term production process of a business firm.
+  - Makes a comparative analysis of basic concepts related to the production process.
+  - Analyses the behaviour of cost in the production process. .
+  - Compares basic features of the market structures.
+  - Investigates the short run behaviour of a perfectly competitive firm and industry.
+  - Investigates the behaviour of the factor market.
+- Unit 5: Unit 5: Demonstrates the readiness of preparing the
+  - Inquires the macro economic objectives, macroeconomic problems and
+  - Analyses the different approaches of national accounting by circular flow of Income.
+  - Demonstrates the preparedness for national accounting on output approach.
+  - Analyses the way of estimating the gross domestic production on output approach and
+  - Inquires estimation of gross domestic product using income approach and investigates related
+  - Inquires the way of estimating the Gross Domestic Product on expenditure approach
+  - Analyses the importance and limitations of national accounting.
+- Unit 6: Unit 6: Analysis of the determination of macro economic
+  - Analyses the macro economic equilibrium and disequilibrium.
+  - Analyses the components of aggregate expenditure.
+  - Analyses the macroeconomic equilibrium through different approaches
+  - Demonstrates the changes of macroeconomic equilibrium with the changes of the components
+- Unit 7: Unit 7: Investigates the behaviour of money and price levels that affects economic activities and banking system.
+  - Inquires money, types of money and functions of money.
+  - Inquires the reasons for money demand and the factors affecting to determines the money
+  - Presents money supply analytically.
+  - Analyses concepts related to price level, theory and measures.
+  - Inquires the functions of financial system in Sri Lanka.
+  - Inquires the objectives and functions of the Central Bank of Sri Lanka.
+  - Inquires the functions of the Commercial Bank.
+- Unit 8: Unit 8: Investigates government intervention to
+  - Inquires reasons for market failure.
+  - Examines effects of the externalities for market failure.
+  - Investigates the functions of Government in a market economy.
+  - Analyses Government revenue in Sri Lanka by examines the tax principles and tax
+  - Analyses the composition of Government Expenditure and its
+  - Analyses the nature of Government Budget and budgetary policy.
+  - Inquires financing budget deficit and composition of government debt.
+  - Inquires supply promotion policies and steps related to Sri Lanka.
+- Unit 9: Unit 9: Analyses the theoretical   basis
+  - Investigates the basis of International trade.
+  - Analyses Protectionist policies and its impact on Free trade.
+  - Analyses reasons for change and consequences of foreign Terms of Trade,
+  - Inquires globalization, regionalization and bilateral .
+  - Investigates the nature of foreign trade and foreign trade polices in Sri Lanka.
+- Unit 10: Unit 10: Explores  foreign finance affects the Sri
+  - Analyses items of Balance of Payments.
+  - Proposes strategies and solutions for the imbalances of Balance of Payments in Sri Lanka
+  - Analyses the foreign resources gap and change of import possibility of foreign
+  - Investigates how foreign investments affect a the economy of a country.
+  - Analyses the determination of Foreign Exchange Rate.
+  - Comparatively analyses of Foreign Exchange Rate Systems.
+  - Analyses the changes of Foreign Exchange Rate and its consequences.
+  - Inquires the functions of Multilateral Financial Institutions.
+- Unit 11: Unit 11: Exhibits the interest of contribution to
+  - Analyses factors of economic growth by realizing the importance of
+  - Analyses various concepts related to development.
+  - Investigates the composite indices by listing out the indices used to measure the
+  - Examines standard methods to measure income inequalities.
+  - States the way of measuring Poverty by analyzing the concept of Poverty .
+  - Investigates poverty in Sri Lanka.
+  - Analyses changes of population distribution and its effects in Sri Lanka.
+  - Analyses Labour Force in Sri Lanka and the ways of computing.
+  - Inquires structural changes of employment and unemployment in Sri Lanka.
+- Unit 12: Unit 12: Investigates the Sri Lankan economic structure and economic policies Competency
+  - Investigates the changes after the independence of Sri Lanka.
+  - Explores the new trends of Sri Lanka economy.
+  - . Inquires the contemporary economic issues and policies.
+
+### Sinhala (`sinhala-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 71
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Sinhala Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: NO
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Tamil (`tamil-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 72
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Tamil Syllabus; NIE resource books (0/3 extracted — legacy-font pending)
+- Official-syllabus structure: NO
+- Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### English (`english-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 73
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L English Syllabus; NIE resource book G12–13 (1/1 extracted) — COMPLETE
+- Official-syllabus structure: YES — 1 unit(s), 8 topics, 2 subtopics, 8 trackable leaves
+- Textbook layer: 1 book(s), 1 extracted, 0 pending · 8 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE AL English Syllabus
+  - Recognizes the main features of prose and poetry.
+  - Recognizes the basic characteristics of different literary
+  - Presents relevant aspects/ issues
+  - Discusses, substantiates and 9.1
+  - Students will be able to organize and present their
+  - Paraphrases where necessary in his/her own words.
+    - Recognizes words and word groups that
+  - Students will be able to write the main ideas and organize their writing
+  - Identifies, analyses and responds to literary
+    - Evaluates the technique within the process
+
+**Textbook topics (complete list, extracted books only):**
+
+- *G.C.E. A/L English Resource Book* — G12-13, English, nie.lk (https://nie.lk/pdffiles/other/eALOM%20EnglishResoB.pdf)
+  - Ch : Identifies and analyses themes, literary techniques and the use of language in creating different levels of meaning.
+  - Ch : Recognizes the main features of prose and poetry.
+  - Ch : Recognizes the basic characteristics of different literary genres.
+  - Ch : Makes inferences correctly, and reads insightfully.
+  - Ch : Responds to and engages with the texts in relation to imagery, ideas, emotions, attitudes, context etc.
+  - Ch : Develops a personal response to texts through critical thinking and analysis.
+  - Ch : Presents a personal critical response to the literary texts using appropriate conventions of academic/formal essay writing.
+  - Ch : Presents relevant aspects/ issues /episodes connected to the topic.
+
+### Buddhism (`buddhism-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 41
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Buddhism Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: NO
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Hinduism (`hinduism-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 42
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Hinduism Syllabus (Grades 12-13); NIE textbook G12 Tamil (0/1 extracted — pending)
+- Official-syllabus structure: NO
+- Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### History of Sri Lanka (`history-sri-lanka`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: NIE A/L History Syllabus (25A/25B/25C); NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: NO
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Geography (`geography-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 22
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Geography Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: NO
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Political Science (`political-science`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 23
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Political Science Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: YES — 1 unit(s), 8 topics, 8 subtopics, 10 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE AL Political Science Syllabus
+  - Act as a citizen with an understanding of the nature of politics and political science
+  - Political Ideologies
+    - Identify different political ideologies.
+  - Demonstrate the importance of  conflict resolution and 5.1   Identify different political
+  - Identify the transformation of political, economic and social spheres of Ceylon
+    - Economic and social changes
+  - Demonstrate the understanding of democratic governance
+    - Conceptual foundation of democratic governance
+    - Democratic governance and its characteristics.
+  - Contemporary models of government.
+    - Unitary and centralized state structures
+  - Display the understanding that public policy making is
+    - Define public policy and identify the importance of  the  study of public policy.
+  - Sri Lanka & the world
+    - Speciaa features of post independent foreign policy.
+    - Current trends of the Sri
+
+### Logic and Scientific Method (`logic-scientific-method`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 24
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Logic Syllabus; NIE textbook G12–13 Sinhala (0/1 extracted — legacy-font pending)
+- Official-syllabus structure: YES — 1 unit(s), 4 topics, 5 subtopics, 8 trackable leaves
+- Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE AL Logic & Scientific Method Syllabus
+  - Indicates by means of different method of analysis, correct logi cal meaning
+  - Application of basic features of measurement in scientific research
+  - Utilizes statistical methods for increasing desicion making skills
+    - Monitoring samples for collecting data and information.
+    - Utilizes the eligible central tendencies for arriving accurate desicion of a statistical distribution. .
+    - Enunciate the expansion of a statistical distribution by the means of dispersion
+    - Correlational measures
+    - Explain the errors of statistical usage.
+  - Faces future challenges by means of sceintific concept which were nutured before
+
+### Communication and Media Studies (`communication-media-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 29
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Communication & Media Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: YES — 1 unit(s), 12 topics, 42 subtopics, 42 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE AL Communication and Media Studies Syllabus
+  - Communication skills
+    - Identifies and presents the beginning, expansion and importance of studying
+    - Understands the introduction of the subject Communication
+    - Explains the necessity of learning Communication and Media Studies as an
+  - Media literacy
+    - Uses communication, its nature, basics, function and role
+    - Introduces what
+    - Explains the nature of communication with understanding.
+    - Explains the fundamentals of  the process of communication.
+    - Defines the term
+  - Rationality
+    - Explains the forms of communication and utilises them.
+    - Analyses with understanding the theoretical facts relating
+  - Language use
+    - Interprets what traditional media is and explains their
+    - Recognizes different types of mass media and analyses the special
+    - Recognizes new media and social media and explains their social
+    - Displays practical skills in new media and social media.
+  - Use of information
+    - With an understanding of the basics and the importance of creative
+    - Explains that creative communication is a more effective communication
+    - Explains with understanding that folklore and folk art can
+  - Development
+    - Uses public relations and event management in one’s day today
+    - Analyses the beginning, the importance and the necessity of public
+    - Describes with understanding the public relation situations.
+    - Recognizes and uses instruments and strategies of public
+    - The Public relations officer: describes his role with understanding.
+    - Interprets event management.
+    - Recognizes the stages of event management and gains practice on event
+  - Monitoring
+    - Recognizing the origins, the expansion, necessity and trends,
+    - Analyses development and opinions on development.
+    - Identifies and explains the current nature of development.
+    - Explains rationally communication needs for development.
+  - Being a democratic citizen who respects the right of expression and its limitations
+    - Explains the nature and significance of culture with understanding.
+    - Presents facts analytically on the impact of media on culture.
+  - Media literacy and media criticism
+    - Analyses the basic elements of media literacy with an understanding of what
+    - Recognizes media
+    - Acts rationally with an understanding of media message analysis.
+  - Communication policies and media monitoring
+    - Works rationally understanding that media boundaries
+    - explains with understanding communication policies.
+    - Interprets media monitoring and analyses its need, significance,
+  - Contemporary media trends
+    - Works with understanding of the expansion of media
+    - Recognizes and comments on the expansion of media at
+    - Analyses the contemporary trends in media.
+    - Recognizes and Explains trends in media specific to Sri
+  - Communication investigations
+    - Interprets surveys in media and communication.
+    - Follows the survey process and conducts a simple survey.
+
+### Home Economics (`home-economics-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 28
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Home Economics Syllabus (Grades 12-13); NIE textbook G12 Tamil (0/1 extracted — pending)
+- Official-syllabus structure: YES — 1 unit(s), 9 topics, 28 subtopics, 28 trackable leaves
+- Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: GCE AL Home Economics Syllabus
+  - Overcomes challenges by strenghning human relationships and commiunication skills
+    - Exhibits the correct skills of communication.
+    - Exhibits the talents of appearing in various occasions appropriately.
+    - Develops the skills of interpersonal relationships.
+    - Identifies social ethics and practices the skills appropriately
+    - Practices the skill of facing an interview successfully.
+  - Manages services for daily needs
+    - manages water efficiently and hygenically.
+    - Investigates the domestic electrical supply system and its utilization.
+    - Uses electrical energy efficiently  for domestic purposes.
+  - Exhibits readiness to a eco-friendly life style by optimizing the usage of resources
+    - Encourage to consume quality foods.
+    - Manages wastes to maintain the healthy living environment
+  - Helps to personality development inquire into the development of adolescence
+    - Investigate the development during adolescence.
+    - Finds solutions to the problems emerging during adolescence successfully.
+    - Inquires  how personality development occurs.
+    - Faces mental problems successfully.
+  - Contributes to the creation of textiles for various needs while
+    - proposes suggestions for the future reviewing the evolution of Textile and apprel
+    - Engages in designing pre- preparations for house hold garments
+  - Exhibits ability to produce high quality garments by selecting
+    - Identifies suitable types of fibre according to their qualities.
+    - Reviews various methods used in producing fabrics.
+    - Reviews the technological methods which promote the quality of fabrics and ready
+    - Creates the skirt and the shirt by preparing the blocks correctly.
+    - Exhibits the competene for decorating garments and clothes for individual needs.
+  - Preserves food qualita- tively using appropriate technology
+    - Investigate the factors affecting food spoilage
+    - Involves in preserving food using appropriate methods of preservation.
+    - Inquires the technological methods used to improve the quality of preserved food
+  - Manages   services for daily needs.
+    - Introduction
+  - Illustrate the intrepreneurial skills for planning successful
+    - Plans a small scale business through entrepreneurial development.
+    - Elaborate strategies to increase the productivity in a small scale business.
+    - Elaborate the quality control of the products of a small scale business.
+
+### Art (`art-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 51
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Art Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: NO
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+### Music (Western) (`music-western-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 56
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Western Music Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: YES — 8 unit(s), 22 topics, 0 subtopics, 22 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Appreciates valuesand reproduces creatively sounds in the environment
+  - Exhibits knowledge of Descriptive music based on the environment
+  - Selects appropriate music
+- Unit 2: Unit 2: Exhibits ,values and respects the cultural heritage of Sri Lanka.
+  - Reads, writes and performs oriental notation
+- Unit 3: Unit 3: Identifies the types and styles and characteristics of the different
+  - Exhibits knowledge of the Composers of various periods Environmental Music
+  - Exhibits the knowledge of the types and styles, dance forms and the musical instruments used during various
+- Unit 4: Unit 4: Performs music on Recorder and piano using proper tech-
+  - Presents and instrumental Performance Western Music Syllabus - Grade 12
+  - Sight Reads the instrumental notation
+  - Plays scales on Piano and Recorder
+- Unit 5: Unit 5: Exhibits awareness of the structure sound production and quality of
+  - Exhibits awareness of the structure and category of various instruments
+- Unit 6: Unit 6: .Applies theoretical and practical knowledge of the Rudiments of Music
+  - Transposition of a short melody
+  - Transcription of a short passage from short score to open score or vice-versa)
+  - Writes, reads & perform different types of Scale sand Modes used in music Instruments
+  - Exhibits awareness of intervals and their inversions
+  - Arranges music as required
+  - . Exhibits the ability of using various rhythms
+  - Analyses the structure of music Western Music Syllabus - Grade 12
+  - Uses the terms and marks of expression when performing
+- Unit 7: Unit 7: Interprets what is heard, creates and reacts to music
+  - Creates rhythmic and melodic patterns
+- Unit 8: Unit 8: Present satisfactory performances using vocal techniques
+  - Exibits awareness of different types of voices and techniques used.
+  - Sight sings a melody
+  - Presents vocal performance
+  - . Presents a vocal performance with correct technique
+
+### Dancing (Indigenous) (`dancing-indigenous`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 52
+- Streams: Arts
+- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
+- Source: NIE A/L Indigenous Dancing Syllabus; NIE resource books (no textbook identified — official syllabus only)
+- Official-syllabus structure: NO
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+
+## Shared / cross-stream subjects
+
+- `physics` Physics — streams: physical, biological (counted ONCE in the 28 unique A/L subjects)
+- `chemistry` Chemistry — streams: physical, biological (counted ONCE in the 28 unique A/L subjects)
+- `ict-al` Information and Communication Technology — streams: physical, technology (counted ONCE in the 28 unique A/L subjects)
+- `economics` Economics — streams: commerce, arts (counted ONCE in the 28 unique A/L subjects)
+
+## Subjects without topics (no trackable topics in either layer)
+
+- `buddhism` Buddhism
+- `sinhala-lang-lit` Sinhala Language and Literature
+- `tamil-lang-lit` Tamil Language and Literature
+- `civic-education` Civic Education
+- `apprec-sinhala-lit` Appreciation of Sinhala Literary Texts
+- `agriculture-food-tech` Agriculture and Food Technology
+- `home-economics` Home Economics
+- `business-statistics` Business Statistics
+- `engineering-technology` Engineering Technology
+- `sinhala-al` Sinhala
+- `tamil-al` Tamil
+- `buddhism-al` Buddhism
+- `hinduism-al` Hinduism
+- `history-sri-lanka` History of Sri Lanka
+- `geography-al` Geography
+- `art-al` Art
+- `dancing-indigenous` Dancing (Indigenous)
+
+## Topics without source verification
+
+Textbook-layer titles flagged ⚠legacy-font are mojibake (legacy Sinhala/Tamil font bytes decoded as Latin-1) — the underlying textbook is official (edupub.gov.lk) but the extracted title text is NOT faithful and must not be presented as verified topic names. Pending books (204) contribute no topics. Subjects whose only layer is textbook TOC are textbook-verified, NOT official-syllabus-verified.
+

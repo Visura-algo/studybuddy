@@ -307,3 +307,32 @@ python scripts\generate-textbook-curriculum.py  # -> js/textbook-curriculum.js
 node scripts\generate-coverage.js               # -> reports/textbook-coverage.json
 node tests\textbook-curriculum.test.js          # gate before any deploy
 ```
+
+## 10. Update — grade-aware phase (2026-12-19, `feat/grade-aware-system`)
+
+The totals in section 2 reflect the earlier pass and are superseded by the
+latest regeneration. Current live numbers (see `textbook-coverage.json` and
+`reports/ARROWSTUDY_ZERO_EMPTY_SUBJECTS_REPORT.md`):
+
+| Metric | Count |
+| --- | --- |
+| Subjects with ≥1 identified textbook | 55 |
+| Subjects with ≥1 extracted textbook | 25 |
+| Chapters imported | 484 |
+| Topics imported | 669 |
+| Subjects with no textbook identified yet | 62 (down from 65) |
+| NIE inventory records (incl. 15 "Other Materials") | 120 |
+| Newly complete subjects | `music-western` (24 ch, G10), `english-al` (8 ch, 12-13) |
+New in this phase, layered on top of everything in sections 1–8:
+
+- **Garbage filter** in `extract-nie-al.py` (`garbage_title()` + `quality_filter()`,
+  all 3 parse paths): 79 garbage titles removed, 0 real titles lost.
+- **Central grade context** (Grades 9–13) wired through hub, textbook library,
+  paper hub, daily revision and planner/analytics stamps — full surface table and
+  isolation guarantees in `reports/ARROWSTUDY_GRADE_AWARE_SYSTEM_AUDIT.md`.
+- `gradeIncludes()` in `js/store.js` is the single grade-matching rule (strict:
+  no-verified-grade values match nothing); question bank entries carry verified
+  `grade` values; progress keys unchanged — no migration, nothing lost.
+- Test gates now: grade-context 22, core 33, upgrade 23, cloud-read-safety 13,
+  textbook-curriculum 11 — all green.
+

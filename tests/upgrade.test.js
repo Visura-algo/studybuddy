@@ -106,8 +106,11 @@ check('catalogue: O/L and A/L never mix in subjectsFor', () => {
   assert.ok(CAT.subjectsFor('OL', '').every(s => s.level === 'OL'));
   assert.ok(CAT.subjectsFor('AL', '').every(s => s.level === 'AL'));
   assert.ok(CAT.subjectsFor('AL', 'physical').every(s => s.level === 'AL' && (s.streams || []).includes('physical')));
-  // GE / CGT exist as separate general components, not stream mains
-  assert.ok(CAT.byId['general-english'] && CAT.byId['common-general-test']);
+  // Final verified catalogue (46 subjects): GE/CGT are NOT catalogue subjects
+  // and can never be selected as mains (store validator rejects them).
+  assert.strictEqual(CAT.byId['general-english'], undefined);
+  assert.strictEqual(CAT.byId['common-general-test'], undefined);
+  assert.strictEqual(CAT.ALL.length, 46);
 });
 
 check('saved resources: toggle saves/removes, defaults exist on blank+legacy states', () => {
@@ -409,7 +412,7 @@ check('platform: zero auto-assigned subjects, legacy confirmation flag, foundati
   assert.deepStrictEqual(C.dailyEligibleSubjects(st, bank), ['Physics']);
   // catalogue: foundation group exists, compulsory/core language gone from app code
   const CAT = require('../js/curriculum-data.js');
-  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation').length, 11);
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation').length, 7); // final verified catalogue
   assert.ok(!CAT.ALL.some(s => s.cat === 'compulsory'));
   const appJs = fs.readFileSync('js/app.js', 'utf8');
   assert.ok(!appJs.includes('Core subject'), 'app.js must not present core subjects');
@@ -425,20 +428,19 @@ check('national registry: DoE codes unique/complete, grades by level, textbook c
   const CAT = require('../js/curriculum-data.js');
   const ol = CAT.ALL.filter(s => s.level === 'OL');
   const al = CAT.ALL.filter(s => s.level === 'AL');
-  assert.strictEqual(ol.length, 53);
-  assert.strictEqual(al.length, 64);
+  assert.strictEqual(ol.length, 18); // final verified catalogue
+  assert.strictEqual(al.length, 28);
   assert.ok(ol.every(s => /^[0-9]{2}$/.test(s.code)), 'every O/L subject needs a 2-digit DoE code');
-  assert.strictEqual(new Set(ol.map(s => s.code)).size, 53);
+  assert.strictEqual(new Set(ol.map(s => s.code)).size, 18);
   const alCoded = al.filter(s => s.code);
-  assert.strictEqual(alCoded.length, 63); // History of Sri Lanka: no standalone code (25A/25B/25C)
-  assert.strictEqual(new Set(alCoded.map(s => s.code)).size, 63);
+  assert.strictEqual(alCoded.length, 27); // History of Sri Lanka: no standalone code (25A/25B/25C)
+  assert.strictEqual(new Set(alCoded.map(s => s.code)).size, 27);
   assert.strictEqual(CAT.byId['history-sri-lanka'].code, null);
   assert.strictEqual(CAT.byId['combined-mathematics'].code, '10');
-  assert.strictEqual(CAT.byId['shorthand-english'].code, '94');
-  assert.ok(ol.every(s => JSON.stringify(s.grades) === '[9,10,11]'));
-  assert.ok(al.every(s => JSON.stringify(s.grades) === '[12,13]'));
+  assert.ok(ol.every(s => s.grades.every(g => [9, 10, 11].includes(g)) && s.grades.length >= 1), 'O/L grades within 9-11');
+  assert.ok(al.every(s => JSON.stringify(s.grades) === '[12,13]'), 'every A/L subject spans Grades 12-13');
   assert.ok(CAT.ALL.every(s => s.curriculumVersion === 'current'));
-  assert.ok(CAT.verification.status.startsWith('verified'), 'registry verification status');
+  assert.ok(CAT.verification.status.startsWith('final-verified-catalogue'), 'registry verification status');
   // Textbook coverage: only the 6 verified NIE records exist; nothing invented
   const TB = require('../js/textbook-data.js');
   assert.strictEqual(TB.books.length, 6);

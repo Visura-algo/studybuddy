@@ -458,25 +458,40 @@ check('official syllabus structures + progress: leaves counted once, derived com
   assert.ok(s.officialProgress['combined-mathematics']['cm1/cm-real-numbers']); // record preserved
 });
 
-check('catalogue audit: 53 O/L + 64 A/L, stream split, textbook library verified files', () => {
+check('catalogue audit: 18 O/L + 28 A/L, verified subjects only', () => {
   const CAT = require('../js/curriculum-data.js');
-  assert.strictEqual(CAT.ALL.length, 117);
-  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL').length, 53);
-  assert.strictEqual(CAT.ALL.filter(s => s.level === 'AL').length, 64);
-  ['mathematics-al', 'korean-al', 'civil-technology', 'mechanical-technology', 'electrical-electronic-it', 'food-technology', 'agro-technology', 'bio-resource-technology'].forEach(id =>
-    assert.ok(CAT.byId[id], 'missing ' + id));
-  const phys = CAT.byId['combined-mathematics'];
-  assert.ok(phys.streams.includes('physical') && !phys.streams.includes('biological'));
-  assert.ok(CAT.byId['biology'].streams.includes('biological'));
-  // O/L foundation group (organising category only — never auto-selected) + A/L common stream
+  assert.strictEqual(CAT.ALL.length, 46);
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL').length, 18);
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'AL').length, 28);
+  // Core verified A/L subjects across 5 streams
+  assert.ok(CAT.byId['chemistry'], 'missing chemistry');
+  assert.ok(CAT.byId['physics'], 'missing physics');
+  assert.ok(CAT.byId['biology'], 'missing biology');
+  assert.ok(CAT.byId['combined-mathematics'], 'missing combined-mathematics');
+  assert.ok(CAT.byId['ict-al'], 'missing ict-al');
+  assert.ok(CAT.byId['accounting'], 'missing accounting');
+  assert.ok(CAT.byId['business-studies'], 'missing business-studies');
+  assert.ok(CAT.byId['economics'], 'missing economics');
+  // O/L foundation group
   const core = CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation');
-  assert.strictEqual(core.length, 11, 'foundation subjects: ' + core.length);
+  assert.strictEqual(core.length, 7, 'foundation subjects');
   assert.ok(!CAT.ALL.some(s => s.cat === 'compulsory'), 'compulsory category must not exist');
-  ['general-english', 'common-general-test'].forEach(id => {
-    assert.ok(CAT.byId[id].streams.includes('common'), id + ' must be in Common stream');
-    assert.ok(CAT.byId[id].streams.includes('physical') && CAT.byId[id].streams.includes('biological'), id + ' in every science stream');
+  // A/L subjects in multiple streams (economics: commerce+arts, chemistry: physical+biological)
+  const multiStream = CAT.ALL.filter(s => s.level === 'AL' && (s.streams || []).length > 1);
+  assert.ok(multiStream.length >= 1, 'should have A/L subjects in multiple streams');
+  // Economics is in commerce + arts streams
+  assert.ok(CAT.byId['economics'].streams.includes('commerce'), 'economics should be in commerce stream');
+  assert.ok(CAT.byId['economics'].streams.includes('arts'), 'economics should be in arts stream');
+  // Chemistry is in physical + biological streams
+  assert.ok(CAT.byId['chemistry'].streams.includes('physical'), 'chemistry should be in physical stream');
+  assert.ok(CAT.byId['chemistry'].streams.includes('biological'), 'chemistry should be in biological stream');
+  // A/L subjects for each of the 5 official streams
+  const streams = ['physical', 'biological', 'commerce', 'arts', 'technology'];
+  streams.forEach(s => {
+    const subjIds = CAT.ALL.filter(x => x.level === 'AL' && (x.streams || []).includes(s)).map(x => x.id);
+    assert.ok(subjIds.length > 0, 'A/L ' + s + ' stream has ' + subjIds.length + ' subjects: ' + subjIds.join(', '));
   });
-  assert.ok(CAT.subjectsFor('AL', 'common').length >= 2);
+  // A/L: science-profile subjects (physics, chemistry, biology, combined maths should resolve)
   assert.ok(CAT.subjectsFor('AL', 'science').length >= 4, 'legacy science profiles still resolve');
   const TB = require('../js/textbook-data.js');
   assert.ok(TB.books.length >= 4);

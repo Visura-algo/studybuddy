@@ -18,101 +18,13 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/English/10/Health%20&%20physical%20Education%20G%2010%20-%20E/chap%20-%201.pdf",
     "bookId": "653",
     "kind": "textbook",
-    "status": "extracted",
+    "status": "pending",
     "counts": {
-     "chapters": 4,
-     "topics": 8,
+     "chapters": 0,
+     "topics": 0,
      "subtopics": 0
     },
-    "volumes": [
-     {
-      "file": "653_4.pdf",
-      "pages": 30,
-      "status": "toc-numbered",
-      "chapters": [
-       {
-        "no": "4",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "4.00",
-          "title": "0kg",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.00",
-          "title": "0kg Under 17 years",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.00",
-          "title": "0kg Under 19 years",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.00",
-          "title": "0kg Under 21 years and open",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.00",
-          "title": "0kg The throwing circle for shot put Figure 5.27 - Follow through white lines - The throwing circle for shot put Figure 5.28",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "5",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "5.00",
-          "title": "0kg",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "6",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "6.00",
-          "title": "0kg",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "7",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "7.26",
-          "title": "0kg",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       }
-      ]
-     }
-    ]
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "health-pe__g10__si__d91ac73a",
@@ -462,181 +374,141 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 5,
-     "topics": 21,
+     "chapters": 18,
+     "topics": 0,
      "subtopics": 0
     },
     "volumes": [
      {
       "file": "1578.pdf",
       "pages": 198,
-      "status": "toc-numbered",
+      "status": "toc-flat",
       "chapters": [
        {
-        "no": "2",
-        "title": "×",
-        "page": "22",
+        "no": "1",
+        "title": "Perimeter",
+        "page": "1",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "2.1",
-          "title": "× 2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.1",
-          "title": "2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.2",
-          "title": "× 2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.2",
-          "title": "2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.3",
-          "title": "× 2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.3",
-          "title": "2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.4",
-          "title": "× 2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.4",
-          "title": "2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.5",
-          "title": "× 2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.5",
-          "title": "2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.6",
-          "title": "× 2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.6",
-          "title": "2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.7",
-          "title": "× 2",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.7",
-          "title": "2",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
+       },
+       {
+        "no": "2",
+        "title": "Square Root",
+        "page": "14",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "Fractions",
+        "page": "23",
+        "pageEnd": null,
+        "topics": []
        },
        {
         "no": "4",
-        "title": "",
-        "page": null,
+        "title": "Binomial Expressions",
+        "page": "40",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "4.4",
-          "title": "1",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.8",
-          "title": "4",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
        },
        {
         "no": "5",
-        "title": "",
-        "page": null,
+        "title": "Congruence of Triangles",
+        "page": "48",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "5.2",
-          "title": "9",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.7",
-          "title": "6",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
        },
        {
         "no": "6",
-        "title": "",
-        "page": null,
+        "title": "Area",
+        "page": "65",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "6.2",
-          "title": "5",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "6.7",
-          "title": "6",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
        },
        {
         "no": "7",
-        "title": "",
-        "page": null,
+        "title": "Factors of Quadratic Expressions",
+        "page": "74",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "7.2",
-          "title": "9 From the values in the right hand side column, the two values that are closest to 5 are 4.84 and 5.29. They are the squares of 2.2 and 2.3 respectively. According to the above table, the square roots of 4.84 and 5.29 are respectively 2.2 and 2.3. This can be written symbolically as and ' Now let us examine which value from 4.84 and 5.29 is closer to 5. The difference between 4.84 and 5 = 5 – 4.84 = 0.16 The difference between 5.29 and 5 = 5.29 – 5 = 0.29 Accordingly, the value that is closer to 5 is 4.84. Therefore, 2.2 can be taken as an approximate value for the square root of 5. The value that is obtained for the square root of a positive integer which is correct to the first decimal place is called the",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
+       },
+       {
+        "no": "8",
+        "title": "Triangles I",
+        "page": "85",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "9",
+        "title": "Triangles II",
+        "page": "98",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "10",
+        "title": "Inverse Proportions",
+        "page": "111",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "11",
+        "title": "Data Representation",
+        "page": "119",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "12",
+        "title": "Least Common Multiple of Algebraic Expressions",
+        "page": "129",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "13",
+        "title": "Algebraic Fractions",
+        "page": "134",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "14",
+        "title": "Percentages",
+        "page": "138",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "15",
+        "title": "Equations",
+        "page": "150",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "16",
+        "title": "Parallelograms I",
+        "page": "160",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "17",
+        "title": "Parallelograms II",
+        "page": "169",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "18",
+        "title": "Sets",
+        "page": "177",
+        "pageEnd": null,
+        "topics": []
        }
       ]
      }
@@ -654,80 +526,111 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 4,
-     "topics": 6,
+     "chapters": 14,
+     "topics": 0,
      "subtopics": 0
     },
     "volumes": [
      {
       "file": "1085.pdf",
       "pages": 215,
-      "status": "toc-numbered",
+      "status": "toc-flat",
       "chapters": [
        {
-        "no": "1",
-        "title": "Find the logarithm of each of the following numbers using the logarithms table, and write the numbers in index form too. (i) 59.1       (ii) 100.2 (iii) 95.41        (iv) 1412       (v) 592.1      (vi) 890",
-        "page": null,
+        "no": "19",
+        "title": "Logarithms I",
+        "page": "1",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "1.93",
-          "title": "37",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
        },
        {
-        "no": "2",
-        "title": "If 100.8939 = 7.832, find each of the following values (i) lg 7.832        (ii) lg 78.32       (iii) lg 7832",
-        "page": null,
+        "no": "20",
+        "title": "Logarithms II",
+        "page": "10",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "2.93",
-          "title": "37",
-          "page": "0",
-          "subtopics": []
-         }
-        ]
+        "topics": []
        },
        {
-        "no": "8",
-        "title": "",
-        "page": null,
+        "no": "21",
+        "title": "Graphs",
+        "page": "20",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "8.58",
-          "title": "3",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "8.58",
-          "title": "3 ×",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "8.58",
-          "title": "3 ×",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "8.58",
-          "title": "3 ×",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
        },
        {
-        "no": "14",
-        "title": "For free distribution (The decimal part of these logarithms remains the same since what is obtained from the table in each instance is the value in the 85th row, the 8th column and the 3rd mean difference column). In the logarithm 1.9337 of 85.83 in the above example, the decimal part of the logarithm is called the mantissa and the whole number 1 which is on the left of the decimal point is called the characteristic of the logarithm. Observe the following table. Number Number of digits in the integral part Scientific Notation Logarithm Characteristic of the logarithm",
-        "page": null,
+        "no": "22",
+        "title": "Rate",
+        "page": "43",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "23",
+        "title": "Formulae",
+        "page": "56",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "24",
+        "title": "Arithmetic Progressions",
+        "page": "61",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "Algebraic Inequalities",
+        "page": "78",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "26",
+        "title": "Frequency Distributions",
+        "page": "87",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "27",
+        "title": "Chords of a Circle",
+        "page": "101",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "28",
+        "title": "Constructions",
+        "page": "114",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "29",
+        "title": "Surface Area and Volume",
+        "page": "128",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "30",
+        "title": "Probability",
+        "page": "143",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "31",
+        "title": "Angles in a Circle",
+        "page": "164",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "32",
+        "title": "Scale Diagrams",
+        "page": "189",
         "pageEnd": null,
         "topics": []
        }
@@ -745,13 +648,42 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Sinhala/10/maths%20g-10%20p-I%20s/maths%20g-10%20p-I%20S.pdf",
     "bookId": "1579",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 2,
+     "topics": 1,
      "subtopics": 0
     },
-    "pendingReason": "source-unavailable-legacy-font"
+    "volumes": [
+     {
+      "file": "1579.pdf",
+      "pages": 200,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "4",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.84",
+          "title": ";a 5;a w;r fjki = 5 − 4.84 = 0",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "16",
+        "title": "ys j¾.uQ,h 4 nj;a",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g10__si__9e71995b",
@@ -799,13 +731,77 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/10/maths%20g-10%20p-I%20T/Maths%20Gr%2010%20P%20I%20(T).pdf",
     "bookId": "1601",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
-     "topics": 0,
+     "chapters": 6,
+     "topics": 2,
      "subtopics": 0
     },
-    "pendingReason": "source-unavailable-legacy-font"
+    "volumes": [
+     {
+      "file": "1601.pdf",
+      "pages": 216,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "1",
+        "title": "Cß ÁºUP‰»®",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "4",
+        "title": "Cß ÁºUP‰»®",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "4.84",
+          "title": "E® 5.29 E® 5 CØSU Qmi¯ ö£Ö©õÚ[PÒ BS®",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "7",
+        "title": "",
+        "page": null,
+        "pageEnd": null,
+        "topics": [
+         {
+          "no": "7.2",
+          "title": "9 AmhÁøn°ß  4 BÁx {µ¼À EÒÍ ö£Ö©õÚ[PÎÀ Cµsk ö£Ö©õÚ[PÒ",
+          "page": null,
+          "subtopics": []
+         }
+        ]
+       },
+       {
+        "no": "9",
+        "title": "Cß ÁºUP‰»®",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "16",
+        "title": "Cß ÁºUP‰»®",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "25",
+        "title": "Cß ÁºUP‰»® ÁºUP‰»® Gß£x “      ’’  GßÓ SÔ±miÚõÀ SÔUP¨£k®. BP÷Á |õ®",
+        "page": "25",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g11__en__a74e2d3b",
@@ -819,128 +815,69 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 10,
-     "topics": 7,
+     "chapters": 8,
+     "topics": 0,
      "subtopics": 0
     },
     "volumes": [
      {
       "file": "1580.pdf",
       "pages": 122,
-      "status": "toc-numbered",
+      "status": "toc-flat",
       "chapters": [
        {
         "no": "1",
-        "title": "For each of the following rational numbers state whether it is a finite decimal or a recurring decimal. Express the fractions which are recurring decimals in decimal form and then write them in a concise form. a. 3",
-        "page": null,
+        "title": "Real Numbers",
+        "page": "1",
         "pageEnd": null,
         "topics": []
        },
        {
         "no": "2",
-        "title": "\" 4 and",
-        "page": null,
+        "title": "Indices and Logarithms -I",
+        "page": "15",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "2.13",
-          "title": "1313",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.1",
-          "title": "3",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
+       },
+       {
+        "no": "3",
+        "title": "Indices and Logarithms -II",
+        "page": "27",
+        "pageEnd": null,
+        "topics": []
        },
        {
         "no": "4",
-        "title": "b",
-        "page": null,
+        "title": "Surface Area of Solids",
+        "page": "50",
         "pageEnd": null,
         "topics": []
        },
        {
         "no": "5",
-        "title": "c",
-        "page": null,
+        "title": "Volume of Solids",
+        "page": "63",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "5.11",
-          "title": "333",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.11",
-          "title": "3",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.28",
-          "title": "5714285714285714",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.28",
-          "title": "5714 Exercise 1.1",
-          "page": null,
-          "subtopics": []
-         }
-        ]
+        "topics": []
+       },
+       {
+        "no": "6",
+        "title": "Binomial Expressions",
+        "page": "74",
+        "pageEnd": null,
+        "topics": []
        },
        {
         "no": "7",
-        "title": "d",
-        "page": null,
+        "title": "Algebraic Fractions",
+        "page": "80",
         "pageEnd": null,
         "topics": []
        },
        {
         "no": "8",
-        "title": "in the above example are finite decimals while the rest are recurring decimals. The above discussion leads to the following statement. Every rational number can be written as a finite decimal or a recurring decimal. Let us now learn a marvelous result regarding rational numbers. Suppose the rational number  a b has a finite decimal representation. Let us assume that a and b have no common factors.  Then the denominator (that is, b) has only powers of",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "9",
-        "title": "e",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "12",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "12.44",
-          "title": "44",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "18",
-        "title": "k",
-        "page": "128",
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "21",
-        "title": "f",
-        "page": "32",
+        "title": "Areas of Plane Figures between  Parallel Lines",
+        "page": "87",
         "pageEnd": null,
         "topics": []
        }
@@ -960,7 +897,7 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 6,
+     "chapters": 5,
      "topics": 0,
      "subtopics": 0
     },
@@ -1004,13 +941,6 @@ window.SB_TextbookCurriculum = {
         "page": null,
         "pageEnd": null,
         "topics": []
-       },
-       {
-        "no": "33",
-        "title": "275 _ According to the above statement the depositor has earned Rs 2 500 as interest in the year 2013. It is clear that the interest earned is 10% of the principal deposit. The sum of the money deposited in 2013 and the interest earned in the year 2013 that amounts to 27 500 is considered as the total in the account on 2014.01.01. Furthermore, the interest earned in the year 2014 is 2750 and it is 10% of the total Rs 27500. It is apparent that the interest earned at the end of the year is added to the account balance and the interest for the next year is calculate on the new balance. In this manner, when the interest is calculated every year, not only the principal but the previously earned interest also earns interest. The addition of interest to the principal is called compounding and the interest calculation on the compounded amount is called the compound interest method. The compound interest method can be used when calculating interest on a loan as well as on a deposit. Example 1 If a person takes a loan of Rs 10 000 at a compound interest rate of   10% per  year, calculate the total amount required to repay the entire loan in two years. Loan amount \t = Rs 10 000 Compound interest rate \t= 10% Interest for the first year\t = Rs 10 000    10",
-        "page": "100",
-        "pageEnd": null,
-        "topics": []
        }
       ]
      }
@@ -1044,13 +974,28 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Sinhala/11/maths%20g-11%20p-I%20S/maths%20g-11%20p-I%20S.pdf",
     "bookId": "1581",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 1,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "source-unavailable-legacy-font"
+    "volumes": [
+     {
+      "file": "1581.pdf",
+      "pages": 120,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "2",
+        "title": "ys w.h oYuia:dk 60la olajd .Kkh l< úg fufia ,efí'",
+        "page": null,
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "mathematics__g11__si__ca089978",
@@ -1064,7 +1009,7 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 6,
+     "chapters": 5,
      "topics": 0,
      "subtopics": 0
     },
@@ -1108,13 +1053,6 @@ window.SB_TextbookCurriculum = {
         "page": null,
         "pageEnd": null,
         "topics": []
-       },
-       {
-        "no": "33",
-        "title": "275 _ by; jd¾;dj wkqj uqo,a ;ekam;alreg 2013 j¾Ih i`oyd remsh,a 2 500l fmd,S uqo,la ,eî we;' tu fmd,S uqo, remsh,a 25 000la jQ ;ekam;= uqo,ska 10%la nj meyeÈ,s h' tu jd¾;djg wkqj 2014.01.01 Èkg .sKqfï ;ekam;a j we;s uq¿ uqo, f,i i,ld we;af;a uq,ska ;ekam;a l< uqo, yd 2013 j¾Ihg ,enqKq fmd,S uqof,a tl;=j jQ remsh,a 27 500ls' ;j o\" 2014 j¾Ih i`oyd ,eî we;s fmd,sh remsh,a 2 750la jk w;r\" th remsh,a 27 500la jQ uq¿ uqo,ska 10%la nj meyeÈ,s h' fï wdldrhg iEu j¾Ihla wjidkfha u ,efnk fmd,sh\" fmd,sh .Kkh flfrk uqo,g tl;= lr ,efnk w.h uq¿ uqo, f,i i,ld\" B<`. j¾Ih i`oyd fmd,sh .Kkh lr we;s nj fmfka' fï wdldrhg iEu jirl § u fmd,sh .Kkh lsÍfï § uq,a uqo,g muKla fkd j jd¾Isl j tl;= ù we;s fmd,shg o fmd,shla ,nd § we;' tu ksid fuu l%uhg fmd,sh .Kkh lsÍfï l%uh je,a fmd,S l%uh f,i ye`Èkafõ' ;ekam;a uqo,a i`oyd fmd,sh .Kkh lsÍfï § fuka u Kh uqo,la ,nd .ekSfï § o\" Kh uqo, i`oyd fmd,sh .Kkh lsÍu je,a fmd,S l%uhg isÿ lrkq ,efí' ksoiqk 1 10%l jd¾Isl je,a fmd,S wkqmd;slhla hgf;a remsh,a 10 000la Khg .;a mqoa.,hl=g wjqreÿ 2la wjidkfha § Kfhka ksoyia ùu i`oyd f.úh hq;= uq¿ uqo, fidhkak' Khg .;a uqo, = re 10 000 jd¾Isl je,a fmd,S wkqmd;slh = 10% m<uq wjqreoao i`oyd fmd,sh\t = re 10 000    10",
-        "page": "100",
-        "pageEnd": null,
-        "topics": []
        }
       ]
      }
@@ -1150,8 +1088,8 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 6,
-     "topics": 7,
+     "chapters": 2,
+     "topics": 0,
      "subtopics": 0
     },
     "volumes": [
@@ -1165,80 +1103,7 @@ window.SB_TextbookCurriculum = {
         "title": "Cß u\\© ÁøPUSÔ¨¤À Gs SÔ  C»UP® 0 BÚx Cµshõ® u\\© uõÚzv¼¸¢x «ÐQßÓx. 4 Cß u\\© ÁøPUSÔ¨¤À Gs SÔ C»UP® 0 öuõhUPzv¼¸¢x «ÐQßÓx. 211",
         "page": "99",
         "pageEnd": null,
-        "topics": [
-         {
-          "no": "2.13",
-          "title": "1313",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "2.1",
-          "title": "3",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "5",
-        "title": "BQ¯ Cµsk®& Cß Á¾UPÒ ©õzvµ® PõµoPÍõP EÒÍÚ. J¸ ©h[S u\\©©õQ¯ J¸ ÂQu•Ö® Gsoß  2, 5 BQ¯Ú uÂº¢u ÷ÁöÓõ¸ •ußø© Gs £Sv°À J¸ Põµo¯õP C¸zuÀ ÷Ásk®. ©h[S u\\©[PøÍ GÊx®÷£õx ¤ßÁ¸® SÔ±mk •øÓU÷PØ£ GÊu¨£k®. ©h[S  u\\©® _¸UQU PõmhÀ",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "5.11",
-          "title": "333",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.28",
-          "title": "5714285714285714",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.11",
-          "title": "3",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.28",
-          "title": "5714",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "7",
-        "title": "CÀ Gs SÔUS® C»UPz öuõSv 285714 öuõhUPzv¼¸¢x «ÐQßÓx. CÆÂ¯À¦, AuõÁx J¸ SÔzu Gs SÔUS® C»UPz öuõSv öuõhºa]¯õP «ÐuÀ JÆöÁõ¸ ÂQu•Ö® GsqUS® ö£õxÁõÚ C¯À£õS®. CÆÁõÖ «Ð® £Sv  0 GÛß  AzuøP¯ u\\©® •iÄÖ u\\©® (Finite decimal) GÚ¨£k®. A÷u ÷ÁøÍ AÆÁõÖ CµõÂmhõÀ AøÁ ©h[S (Recurring /«Ð®) u\\©®  GÚ¨£k®. CuØ÷PØ£ SÔzu EuõµnzvÀ   1",
-        "page": null,
-        "pageEnd": null,
         "topics": []
-       },
-       {
-        "no": "8",
-        "title": "BQ¯Ú •iÄÖ u\\©[PÍõP C¸US® A÷u ÷ÁøÍ ©ØøÓ¯ GÀ»õ® ©h[S u\\©[PÍõS®. CuØ÷PØ£ |õ® ¤ßÁ¸©õÖ GkzxøµUP»õ®. JÆöÁõ¸ ÂQu•Ö® Gsøn²® •iÄÖ u\\©©õP AÀ»x ©h[S u\\©©õP GÊu»õ®. ÂQu•Ö® GsPÒ £ØÔ¯ Kº A§ºÁ ÷£øÓ¨£ØÔU PØ÷£õ®. J¸ SÔzu ÂQu•Ö® Gsoß u\\©zøu ÁøPSÔUS® •iÄÖ u\\©® £ØÔa ]¢v¨÷£õ®.  a b GßÝ® ÂQu•Ö® GsoÀ u\\© ÁøPUSÔ¨¦ •iÄÖ u\\©® GÚÄ®  a, b BQ¯ÁØÔÀ ö£õxU PõµoPÒ CÀø»ö¯ÚÄ® öPõÒ÷Áõ®. A¨÷£õx £Sv°À ^AuõÁx b °À& 2 AÀ»x 5 ^AÀ»x 2,",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "12",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "12.44",
-          "title": "44",
-          "page": null,
-          "subtopics": []
-         }
-        ]
        },
        {
         "no": "13",
@@ -1263,8 +1128,8 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 8,
-     "topics": 1,
+     "chapters": 3,
+     "topics": 0,
      "subtopics": 0
     },
     "volumes": [
@@ -1273,41 +1138,6 @@ window.SB_TextbookCurriculum = {
       "pages": 168,
       "status": "toc-numbered",
       "chapters": [
-       {
-        "no": "2",
-        "title": "500 2014.01.01 «v",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "3",
-        "title": "025 2016.01.01 «v",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "9",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "9.2",
-          "title": "Tmk Ámi PhÝUPõÚ AÀ»x øÁ¨¦¨ £nzxUPõÚ Ámi PoUP¨£k® ÷ÁöÓõ¸ •øÓ¯õPU Tmk Ámi •øÓø¯ AÔ•Pgö\\´¯»õ®. C®•øÓ°ß RÌ Ámi PoUP¨£k® Âuzøu Kº EuõµnzøuU öPõsk Bµõ´÷Áõ®.",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "10",
-        "title": "% Bsk Ámiø¯a ö\\¾zx® J¸ Á[Q°À 3 Bsk Põ»zvØS ¹ {ø»¯õÚ øÁ¨ø£¨ ÷£q® J¸Á¸US 3 BskPÎß CÖv°À Á[Q°ß ‰»® ÁÇ[P¨£mh PnUS AÔUøP R÷Ç Põn¨£kQßÓx. vPv ÂÁµ® øÁ¨¦a ö\\´u £n® ¹. Ámi (¹.) 2013.01.01 £n øÁ¨¦",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
        {
         "no": "25",
         "title": "000 _ 2013.12.31 Ámi _",
@@ -1325,13 +1155,6 @@ window.SB_TextbookCurriculum = {
        {
         "no": "30",
         "title": "250 _ 2015.12.31 Ámi _",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "33",
-        "title": "275 _ ÷©ØSÔzu AÔUøPU÷PØ£ £n øÁ¨£õÍ¸US 2013 B® BskUPõP ¹. 2 500 Ámi QøhzxÒÍx. AÆÁmi ¹. 25 000 BÚ øÁ¨¦¨ £nzvÀ 10% Gß£x öuÎÁõS®. AÆÁÔUøPU÷PØ£ 2014.01.01 B¢ vPv PnUQÀ øÁ¨¤À C¸¢u ö©õzu¨ £n©õP P¸u¨£kÁx •u¼À øÁ¨¦a ö\\´u £nzvÚx® 2013 B® BsiØPõPU Qøhzu Ámi°Úx® ö©õzu©õQ¯ ¹. 27 500 BS®. ÷©¾® 2014 B® BsiØPõPU QøhzxÒÍ Ámi ¹. 2 750 BP C¸US® A÷u ÷ÁøÍ Ax ¹. 27 500 BÚ ö©õzu¨ £nzvÀ 10% Gß£x öuÎÁõS®. CÆÁõÖ JÆ÷Áõº Bsiß CÖv°¾® QøhUS® Ámiø¯ ö©õzu¨ £nzxhß ÷\\ºzx¨ ö£Ó¨£k® ö£Ö©õÚzøu øÁ¨¦a ö\\´u £n©õPU P¸v Akzu BskUPõÚ Ámi PoUP¨£mkÒÍx öu›QßÓx. CÆÁõÖ JÆ÷Áõº Bsi¾® Ámiø¯U PoUøP°À öuõhUP¨ £nzvØS ©õzvµ©À» Bsk÷uõÖ® ö£Ó¨£mkÒÍ ÁmiUS® Ámi ÁÇ[P¨£mkÒÍx. BP÷Á C®•øÓ°À Ámiø¯U PoUS® •øÓ TmkÁmi•øÓ GÚ¨£k®. øÁ¨¦¨ £nzxUPõÚ Ámiø¯U Po¨£x ÷£õßÖ PhøÚ¨ ö£Ö®÷£õx® PhÝUPõÚ Ámiø¯U PozuÀ Tmk Ámi •øÓUS ÷©ØöPõÒÍ¨£kQßÓx.",
         "page": null,
         "pageEnd": null,
         "topics": []
@@ -1459,8 +1282,8 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 3,
-     "topics": 3,
+     "chapters": 2,
+     "topics": 2,
      "subtopics": 0
     },
     "volumes": [
@@ -1492,20 +1315,6 @@ window.SB_TextbookCurriculum = {
          {
           "no": "2.2",
           "title": "6 Saudi Arabia Saudi Riyal",
-          "page": null,
-          "subtopics": []
-         }
-        ]
-       },
-       {
-        "no": "40",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "40.3",
-          "title": "2 Singapore Singapore Dollar 107.30 ^From the internet on 2017-03-05& Now let us consider how to solve problems related to exchange rates using proportions. Example 1 On a day that the exchange rate is Rs 151 for an American dollar, how many Sri Lankan rupees will a person who converts 50 American dollars receive? Value of 1 American dollar  = Rs 151 Value of 50 American dollars = Rs 151 × 50 = Rs 7550 Therefore, the person will receive Rs 7550. Example 2 A person visiting England, converted Rs 74 000 into sterling pounds on a day when the exchange rate was Rs 185 for a sterling pound. How many sterling pounds did he receive? The value of 185 Sri Lankan rupees  = 1 sterling pound The value of 1 Sri Lankan rupee =  1 185 sterling pounds The value of 74 000 Sri Lankan rupees = 1 185 × 74 000 sterling pounds =  400 sterling pounds ^ It is easy to simplify this if we keep 1 185 as a fraction without converting it into a decimal number&. Therefore, the amount of sterling pounds he received is 400.",
           "page": null,
           "subtopics": []
          }
@@ -1755,7 +1564,7 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 5,
+     "chapters": 4,
      "topics": 2,
      "subtopics": 0
     },
@@ -1782,13 +1591,6 @@ window.SB_TextbookCurriculum = {
        {
         "no": "3",
         "title": "Illustrate the structure of the lithosphere using a diagram and name its parts.",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
-       },
-       {
-        "no": "4",
-        "title": "Write three uses of the lithosphere Prepare a leaflet including the followings. ² Unfavourable effects caused to the environment through human activities. ² The steps that could be taken to minimize them. Activities Assignment Atmosphere The atmosphere is the thin blanket of air around the earth that consists of various gases. The atmosphere is held by the earth due to its gravitational pull. The most important layer of the atmosphere is the area that extends up to 120km from the surface of the earth. 50% of the total air content of the atmosphere is present in the region that extends up to 5-6km from the earth’s surface. (David Waugh-2000) The atmosphere is immensely important for the existence of living beings and plant life as it provides oxygen for respiration of living beings and the necessary carbon dioxide for the process of photosynthesis. Argon",
         "page": null,
         "pageEnd": null,
         "topics": []
@@ -2417,7 +2219,7 @@ window.SB_TextbookCurriculum = {
     "kind": "textbook",
     "status": "extracted",
     "counts": {
-     "chapters": 4,
+     "chapters": 3,
      "topics": 6,
      "subtopics": 0
     },
@@ -2429,7 +2231,7 @@ window.SB_TextbookCurriculum = {
       "chapters": [
        {
         "no": "1",
-        "title": "In order to prepare specifications for a computer you wish to purchase, complete the given table on the next page using the relevant data from the following table. Device Type Speed Price Processor",
+        "title": "",
         "page": null,
         "pageEnd": null,
         "topics": [
@@ -2486,13 +2288,6 @@ window.SB_TextbookCurriculum = {
           "subtopics": []
          }
         ]
-       },
-       {
-        "no": "4",
-        "title": "GB 6000.00 Video Graphic Adapter (VGA) Onboard VGA No extra cost DIV No extra cost HDMI No extra cost Separate VGA 1000.00 DIV with VGA 1500.00 HDMI with VGA and DVI 2000.00 Sound card Onboard No extra cost Separate 800.00 Item Specifications Price Processor Capacity of main memory Hard disk capacity Size of monitor Video Graphic Adapter Sound card Warranty Total",
-        "page": null,
-        "pageEnd": null,
-        "topics": []
        }
       ]
      }
@@ -2585,7 +2380,7 @@ window.SB_TextbookCurriculum = {
     "status": "extracted",
     "counts": {
      "chapters": 12,
-     "topics": 62,
+     "topics": 61,
      "subtopics": 0
     },
     "volumes": [
@@ -3052,12 +2847,6 @@ window.SB_TextbookCurriculum = {
           "no": "12.3",
           "title": "Equilibrium of a body under three coplanar parallel forces",
           "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "12.4",
-          "title": "Equilibrium of a body under three forces that are not parallel Access for knowledge with joy and leisure For free distribution",
-          "page": "2",
           "subtopics": []
          }
         ]
@@ -4612,222 +4401,13 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/9/science%20G-9%20PII%20T/cha%204.pdf",
     "bookId": "514",
     "kind": "textbook",
-    "status": "extracted",
+    "status": "pending",
     "counts": {
-     "chapters": 2,
-     "topics": 20,
-     "subtopics": 16
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
     },
-    "volumes": [
-     {
-      "file": "514_0.pdf",
-      "pages": 78,
-      "status": "toc-numbered",
-      "chapters": [
-       {
-        "no": "4",
-        "title": "",
-        "page": null,
-        "pageEnd": null,
-        "topics": [
-         {
-          "no": "4.1",
-          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.1",
-          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.1",
-          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.1",
-          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.1",
-          "title": ",urhadj; jhf;fk; epfo;e;jikf;fhd rhd;Wfs; ,ytr tpepNahfj;jpw;fhf",
-          "page": "6",
-          "subtopics": []
-         },
-         {
-          "no": "4.2",
-          "title": "mZf;fspd; elj;ij",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.2",
-          "title": "mZf;fspd; elj;ij",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.2",
-          "title": "mZf;fspd; elj;ij",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.2",
-          "title": "mZf;fspd; elj;ij",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.2",
-          "title": "mZf;fspd; elj;ij",
-          "page": null,
-          "subtopics": [
-           {
-            "no": "4.2.1",
-            "title": "jpzpTf; fhg;G tpjp"
-           },
-           {
-            "no": "4.2.1",
-            "title": "jpzpTf; fhg;G tpjp"
-           },
-           {
-            "no": "4.2.1",
-            "title": "jpzpTf; fhg;G tpjp"
-           },
-           {
-            "no": "4.2.1",
-            "title": "jpzpTf; fhg;G tpjp"
-           },
-           {
-            "no": "4.2.1",
-            "title": "jpzpTf; fhg;G tpjp ,urhadj; jhf;fq;fspd;NghJ mtw;wpy; gq;Fnfhs;Sk; gjhu;j;jq;fspd; nkhj;jj; jpzptpy; vt;thwhd khw;wq;fs; Vw;gLfpd;wd vd;gijg; gw;wp ePq;fs; rpe;jpj;Jg; ghu;j;jJz;lh? ,it gw;wpa mDgtq;fisg; ngw;Wf;nfhs;sg; gpd;tUk; nraw;ghLfspy; <LgLNthk;. nraw;ghL 4.2.1 nraw;ghL 4.2.1 nraw;ghL 4.2.1 nraw;ghL 4.2.1 nraw;ghL 4.2.1 xNu jpzpitf; nfhz;l nky;ypa ,Uk;G ehu; cUz;ilfs; ,uz;ilg; glj;jpy; fhl;bathW rPuhd Nfhy; xd;wpy; fl;bj; njhq;f tpLq;fs;. Nfhiyf; fpilahfr; rkepiyg; gLj;jp xU ,Uk;G ehu; cUz;ilia Neubahfr; Rthiyapy; gpbj;J ntg;gNkw;Wq;fs;. • cq;fs; mtjhdpg;ig mwpf;ifg;gLj;Jq;fs;. ,q;F ,Uk;G ehu; cUz;il nre;epwr; RthiyAld; vupAk;. mNj Ntis> Nfhy; rkepiyia ,oe;J gbg;gbahf vupAk; cUz;ilapd; gf;fk; fPo;Nehf;fpr; nry;tij mtjhdpf;fyhk;. ,q;F ,Uk;G ehu; cUz;il vupAk;NghJ mjd; jpzpT (tpisnghUspd; jpzpT) mjpfhpj;Js;sJ. nraw;ghL 4.2.2 nraw;ghL 4.2.2 nraw;ghL 4.2.2 nraw;ghL 4.2.2 nraw;ghL 4.2.2 jPf;Fr;rpfs; rpytw;iw mtw;wpd; jiyg; gFjpfs; fPo;Nehf;fpapUf;FkhW nfhjpFohapDs; ,l;L> nfhjpFohapd; jpzpit mse;Jnfhs;Sq;fs;. gpd; nfhjpFohiar; Rthiyapy; gpbj;Jj; jPf;Fr;rpapd; jiyg; gFjp vhpAk;tiu ntg;gNkw;Wq;fs;. nfhjpFoha; Fsph;r;rpaile;j gpd;> kWgbAk; nfhjpFohapd; jpzpit mse;Jnfhs;Sq;fs;. nfhjpFohapd; Muk;gj; jpzpTf;Fk; ,Wjpj; jpzpTf;Fk; ,ilapy; fhzg;gLk; NtWghl;ilf; fzpj;Jf;nfhs;Sq;fs;. ,q;F ntg;gNkw;W Kd; fhzg;gl;l jpzptpYk; ghu;f;f ntg;gNkw;wpa gpd; jpzpT Fiwtile;J ,Ug;gij mtjhdpf;fyhk;.,q;F ,U nraw;ghLfspYk; gjhu;j;jq;fs; jpwe;j #oypy; (jpwe;j njhFjp) jhf;fkile;Js;sd. ,q;F jhf;fj;jpd; gpd; nraw;ghL 4.2.1 ,y; jpzpT mjpfupj;jikf;Fk; nraw;ghL 4.2.2 ,y; jpzpT Fiwe;jikf;Fk; fhuzk; vd;d? nraw;ghL 4.2.1 ,y; epfo;e;j ,urhadj; jhf;fj;jpd;NghJ #oypYs;s ,ytr tpepNahfj;jpw;fhf"
-           }
-          ]
-         },
-         {
-          "no": "4.3",
-          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.3",
-          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.3",
-          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.3",
-          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.3",
-          "title": "%yfq;fSf;fhd ,urhadf; FwpaPLfs; ,ytr tpepNahfj;jpw;fhf",
-          "page": "22",
-          "subtopics": []
-         },
-         {
-          "no": "4.5",
-          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.5",
-          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.5",
-          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.5",
-          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.5",
-          "title": "fyg;GNyhfq;fSk; gad;ghLfSk;",
-          "page": null,
-          "subtopics": [
-           {
-            "no": "4.5.1",
-            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
-           },
-           {
-            "no": "4.5.1",
-            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
-           },
-           {
-            "no": "4.5.1",
-            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
-           },
-           {
-            "no": "4.5.1",
-            "title": "fyg;GNyhfq;fs; vd;why; vd;d?"
-           },
-           {
-            "no": "4.5.1",
-            "title": "fyg;GNyhfq;fs; vd;why; vd;d? %yfq;fis cNyhfq;fs;> my;YNyhfq;fs; vd ,Utifg;gLj;jyhk;. vkJ md;whlj; NjitfSf;fhf mit gy topfspy; gad;gLj;jg;gLfpd;wd. %yfq;fs; J}a gjhu;j;jq;fs; MFk;. %yfk; xj;j tifahd mZf;fshy; Mf;fg;gl;Ls;sJ. nghJthfg; gad;gLk; %yfq;fshd  ,Uk;G (mad;)> nrk;G (nfhg;gu;) Mfpad J}a cNyhfq;fshfg; gad;gLk; re;ju;g;gq;fs; tiuaWf;fg;gl;ldthFk;. ,Uk;G cUf;fhfTk; nrk;G gpj;jisahfTk; khw;wg;gl;Lg; gad;gLj;jg;gLfpd;wd. gy;NtWgl;l epu;khzq;fs;> cgfuzq;fs;> fUtpfs; vd;gtw;wpd; Mf;fj;jpw;Fg; gad;gLk; cUf;F> gpj;jis kw;Wk; ntz;fyk; Nghd;wd fyg;GNyhfq;fshFk;. Mguzf; ifj;njhopypy; gad;gLk;"
-           },
-           {
-            "no": "4.5.3",
-            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
-           },
-           {
-            "no": "4.5.3",
-            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
-           },
-           {
-            "no": "4.5.3",
-            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
-           },
-           {
-            "no": "4.5.3",
-            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs;"
-           },
-           {
-            "no": "4.5.3",
-            "title": ",Uk;ig nfhz;l rpy fyg;GNyhfq;fs; ,Uk;G mlq;fpa fyg;GNyhfq;fs; gy fhzg;gLfpd;wd. ehk; gad;gLj;Jk; ,f;fyg;GNyhfq;fspy; kpfTk; Kf;fpakhdJk; ngUksT gad;gLj;jg;gLtJk; cUf;F MFk;. epu;khzg; gzpfSf;Fk; gy;NtW ,ae;jpuq;fs;> cgfuzq;fs;> MAjq;fs;> tPl;by; gad;gLk; nghUs;fs; vd;gtw;iwr; nra;tjw;Fk; cUf;F gad;gLj;jg;gLfpd;wJ. ,Uk;Gld; ntt;NtW msTfspy; fhgidr; Nru;g;gjd; %yk; gytifahd cUf;F tiffs; jahupf;fg;gLfpd;wd. fhgd; fye;j rpy cUf;Ffisg; gw;wpg; ghu;g;Nghk;. nky;YUf;F nky;YUf;F nky;YUf;F nky;YUf;F nky;YUf;F  (Mild steel) :-  nky;YUf;F> ,Uk;Gld; kpff; Fiwe;j msT fhgd; fye;J ngwg;gl;ljhFk;. ,J cWjpahdJ@ thl;lj;jf;fJ@ ghyq;fs;> cau;e;j NfhGuq;fs;> fl;llq;fs;> thfdj;jpd; ntspg;Gwr; rl;lfk; Nghd;wtw;iw cUthf;fg; gad;gLk;. ty;YUf;F ty;YUf;F ty;YUf;F ty;YUf;F ty;YUf;F (Hard steel) :- ty;YUf;F> ,Uk;Gld; nky;YUf;iftplf; $ba msT fhgd; fye;J ngwg;gl;ljhFk;. ,J typikahdJ (cWjpahdJ)@ Nja;khdk; FiwthdJ@ thl;lj;jFkpay;G> ePl;lj;jFkpay;G vd;gd FiwthdJ@ ntl;Lths;> csp> rPTsp Nghd;w MAjq;fs; nra;ag; gad;gLk;. thu;g;gpUk;G thu;g;gpUk;G thu;g;gpUk;G thu;g;gpUk;G thu;g;gpUk;G (Cast iron) :- thu;g;gpUk;G ,Uk;Gld; mjpf msT fhgd; fyf;fg;gl;Lg; ngwg;gl;ljhFk;. ,J kpfTk; cWjpahdJ@ thl;lj;jFkpay;G kpff; FiwthdJ. vQ;rpd; rl;lfq;fisj; jahupf;fg; gad;gLk;. fiwapy; cUf;F fiwapy; cUf;F fiwapy; cUf;F fiwapy; cUf;F fiwapy; cUf;F (Stainless steel) :- ,Uk;Gld; fhgd; kw;Wk; FNuhkpak; (Cr),  epf;fy; (Ni) fye;J ngwg;gl;l xU fyg;GNyhfkhFk;. JUg;gpbf;fhJ@ gsgsg;ghdJ@ typikahdJ@ fj;jp> Ks;Sf; fuz;b> ePu;j; jpUFgpb> ePu;j;jhop> mWitr; rpfpr;ir cgfuzq;fs; vd;gtw;iw cw;gj;jp nra;ag; gad;gLk;. cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; cU 4.5.3 bA+uYkpdhy; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; Mfhatpkhdk; Mf;fg;gLk; cU 4.5.4 cU 4.5.4 cU 4.5.4 cU 4.5.4 cU 4.5.4 ntz;fyr; rpiy ntz;fyr; rpiy ntz;fyr; rpiy ntz;fyr; rpiy ntz;fyr; rpiy cU cU cU cU cU 4.5.5"
-           },
-           {
-            "no": "4.5.5",
-            "title": "gpj;jisapdhyhd gpj;jisapdhyhd gpj;jisapdhyhd gpj;jisapdhyhd gpj;jisapdhyhd nghUs;fs; nghUs;fs; nghUs;fs; nghUs;fs; nghUs;fs;"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "no": "22",
-        "title": "ful; jq;fk;> J}a nghd; cNyhfj;jpw;Fr; nrk;G fye;J ngwg;gLk; fyg;GNyhfkhFk;. jw;NghJ fyg;GNyhfq;fNs nghJthf cNyhfq;fSf;Fg; gjpyhfg; gad;gLj;jg;gLfpd;wd. vkJ gy;NtW Njitfisg; G+u;j;jp nra;tjw;fhf ntt;NtW ,ay;GfisAk; gz;igAk; nfhz;l mbg;gilg; nghUs;fis cw;gj;jp nra;tjw;Ff; fyg;GNyhfq;fs; gad;gLj;jg;gLfpd;wd. ,it xU cNyhfj;Jld; NtW cNyhfj;ij my;yJ cNyhfj;jd;ikaw;w jputpaq;fisf; fye;J ngwg;gLk; Vftpd cNyhff; fyitfshFk;. fyg;GNyhfq;fspd; ,ay;Gfs; mtw;wpid Mf;Fk; J}a cNyhfq;fspd; ,ay;GfspypUe;J NtWgl;litahFk;. cNyhfq;fSf;F NtW cNyhfq;fis my;yJ cNyhfq;fs; my;yhj gjhu;j;jq;fisf; fye;J ngwg;gLk; cNyhf ,ay;Gs;s gjhu;j;jq;fs; fyg;GNyhfq;fs; (alloys) vd;wiof;fg;gLk;. gy;NtW NjitfSf;Fg; nghUj;jkhd tifapy; ntt;NtW rpwg;gpay;Gfisf; nfhz;l E}w;Wf;fzf;fhd fyg;GNyhfq;fs; Mf;fg;gl;Ls;sd. mt;thW nghJthfg; gad;gLj;jg;gLk; fyg;GNyhfq;fs; rpytw;iwg; gw;wpg; ghu;g;Nghk;. cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs cU 4.5.1 gpj;jisapdhyhd nghUs;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; cU 4.5.2 jq;f Mguzq;fs; ,ytr tpepNahfj;jpw;fhf",
-        "page": "24",
-        "pageEnd": null,
-        "topics": []
-       }
-      ]
-     }
-    ]
+    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
    },
    {
     "key": "science__g9__ta__76a3c28d",
@@ -5572,7 +5152,7 @@ window.SB_TextbookCurriculum = {
     "status": "extracted",
     "counts": {
      "chapters": 8,
-     "topics": 139,
+     "topics": 126,
      "subtopics": 0
     },
     "volumes": [
@@ -5587,12 +5167,6 @@ window.SB_TextbookCurriculum = {
         "page": null,
         "pageEnd": null,
         "topics": [
-         {
-          "no": "1.1",
-          "title": ", 1.2, 1.3, 1.4, 1",
-          "page": "1",
-          "subtopics": []
-         },
          {
           "no": "1.1",
           "title": ",1.2,1.3,1 Activity   1",
@@ -5626,12 +5200,6 @@ window.SB_TextbookCurriculum = {
          {
           "no": "1.2",
           "title": ", 5.6, 7.1, 7 Activity 11",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "1.1",
-          "title": ", 1.2, 1.5, 4.7,",
           "page": null,
           "subtopics": []
          },
@@ -5680,18 +5248,6 @@ window.SB_TextbookCurriculum = {
         "pageEnd": null,
         "topics": [
          {
-          "no": "2.1",
-          "title": ", 2.2, 2.3, 2.4, 2.5, 2.6, 2",
-          "page": "2",
-          "subtopics": []
-         },
-         {
-          "no": "2.2",
-          "title": ", 2.3, 2.4, 2.5,",
-          "page": null,
-          "subtopics": []
-         },
-         {
           "no": "2.6",
           "title": ", 2 Activity   2",
           "page": null,
@@ -5729,12 +5285,6 @@ window.SB_TextbookCurriculum = {
         "page": null,
         "pageEnd": null,
         "topics": [
-         {
-          "no": "3.1",
-          "title": ", 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3",
-          "page": "3",
-          "subtopics": []
-         },
          {
           "no": "3.2",
           "title": ", 5.3, 7 Activity   9",
@@ -5803,12 +5353,6 @@ window.SB_TextbookCurriculum = {
         "page": null,
         "pageEnd": null,
         "topics": [
-         {
-          "no": "4.1",
-          "title": ", 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4",
-          "page": "4",
-          "subtopics": []
-         },
          {
           "no": "4.4",
           "title": "Activity",
@@ -5920,12 +5464,6 @@ window.SB_TextbookCurriculum = {
         "pageEnd": null,
         "topics": [
          {
-          "no": "5.1",
-          "title": ", 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5",
-          "page": "5",
-          "subtopics": []
-         },
-         {
           "no": "5.3",
           "title": "Activity",
           "page": null,
@@ -5982,12 +5520,6 @@ window.SB_TextbookCurriculum = {
          {
           "no": "5.1",
           "title": "Activity",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.1",
-          "title": ", 7.2, 8.3, 8.4, 8",
           "page": null,
           "subtopics": []
          },
@@ -6114,12 +5646,6 @@ window.SB_TextbookCurriculum = {
         "pageEnd": null,
         "topics": [
          {
-          "no": "6.1",
-          "title": ", 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6",
-          "page": "6",
-          "subtopics": []
-         },
-         {
           "no": "6.3",
           "title": "Activity",
           "page": null,
@@ -6236,12 +5762,6 @@ window.SB_TextbookCurriculum = {
         "pageEnd": null,
         "topics": [
          {
-          "no": "7.1",
-          "title": ", 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7",
-          "page": "7",
-          "subtopics": []
-         },
-         {
           "no": "7.7",
           "title": "Activity",
           "page": null,
@@ -6256,12 +5776,6 @@ window.SB_TextbookCurriculum = {
          {
           "no": "7.3",
           "title": "Activity",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "7.1",
-          "title": ", 7.2, 8.3, 8.13,",
           "page": null,
           "subtopics": []
          },
@@ -6375,18 +5889,6 @@ window.SB_TextbookCurriculum = {
         "page": null,
         "pageEnd": null,
         "topics": [
-         {
-          "no": "8.1",
-          "title": ", 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13, 8.14,",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "8.15",
-          "title": ", 8.16, 8.17, 8",
-          "page": "8",
-          "subtopics": []
-         },
          {
           "no": "8.2",
           "title": ", 8.6, 8 Activity   3",
@@ -6578,7 +6080,7 @@ window.SB_TextbookCurriculum = {
     "status": "extracted",
     "counts": {
      "chapters": 8,
-     "topics": 165,
+     "topics": 156,
      "subtopics": 0
     },
     "volumes": [
@@ -6609,12 +6111,6 @@ window.SB_TextbookCurriculum = {
           "no": "1.3",
           "title": "Pronounces English words and phrases properly 2. Uses mechanics of writing with understanding",
           "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "1.1",
-          "title": ", 1.2, 1",
-          "page": "1",
           "subtopics": []
          },
          {
@@ -6779,12 +6275,6 @@ window.SB_TextbookCurriculum = {
          },
          {
           "no": "3.3",
-          "title": ", 3.4, 3",
-          "page": "3",
-          "subtopics": []
-         },
-         {
-          "no": "3.3",
           "title": "Activity",
           "page": "2",
           "subtopics": []
@@ -6867,12 +6357,6 @@ window.SB_TextbookCurriculum = {
           "no": "4.8",
           "title": "Uses collective nouns and compound nouns properly 5. Extracts necessary information from various types of texts",
           "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "4.3",
-          "title": ", 4.4, 4.5, 4.7, 4",
-          "page": "4",
           "subtopics": []
          },
          {
@@ -6989,12 +6473,6 @@ window.SB_TextbookCurriculum = {
           "no": "5.9",
           "title": "Recognizes the organization of a text 6. Uses English grammar for the purpose of accurate and effective communication",
           "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "5.1",
-          "title": ", 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5",
-          "page": "5",
           "subtopics": []
          },
          {
@@ -7119,12 +6597,6 @@ window.SB_TextbookCurriculum = {
          },
          {
           "no": "5.2",
-          "title": ", 5",
-          "page": "8",
-          "subtopics": []
-         },
-         {
-          "no": "5.2",
           "title": "Activity",
           "page": null,
           "subtopics": []
@@ -7243,12 +6715,6 @@ window.SB_TextbookCurriculum = {
           "no": "6.11",
           "title": "Uses reported speech accurately",
           "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "6.1",
-          "title": ", 6.2, 6.6, 6.7, 6.8, 6.9, 6.10,6",
-          "page": "6",
           "subtopics": []
          },
          {
@@ -7387,12 +6853,6 @@ window.SB_TextbookCurriculum = {
          },
          {
           "no": "7.1",
-          "title": ", 7.2, 7.3, 7.4, 7.5, 7.6, 7",
-          "page": "7",
-          "subtopics": []
-         },
-         {
-          "no": "7.1",
           "title": "Activity",
           "page": null,
           "subtopics": []
@@ -7442,12 +6902,6 @@ window.SB_TextbookCurriculum = {
          {
           "no": "7.7",
           "title": "Activity",
-          "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "7.1",
-          "title": ", 7",
           "page": null,
           "subtopics": []
          },
@@ -7541,12 +6995,6 @@ window.SB_TextbookCurriculum = {
           "no": "8.15",
           "title": "Engages in telephone conversations No. of Competency Levels Competency",
           "page": null,
-          "subtopics": []
-         },
-         {
-          "no": "8.3",
-          "title": ", 8.4, 8.8, 8.9, 8.11, 8.12, 8.13, 8.14, 8",
-          "page": "8",
           "subtopics": []
          },
          {
@@ -7963,7 +7411,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "source-unavailable-legacy-font"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "design-electrical__g10__ta__ab43bdfa",
@@ -9144,13 +8592,28 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Sinhala/11/design%20machani%2011%20S/design%20mahanic%2011%20S.pdf",
     "bookId": "1736",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 1,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "source-unavailable-legacy-font"
+    "volumes": [
+     {
+      "file": "1736.pdf",
+      "pages": 160,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "10",
+        "title": "B.G =  1''",
+        "page": "8",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    },
    {
     "key": "design-mechanical__g11__ta__93881db2",
@@ -9162,13 +8625,28 @@ window.SB_TextbookCurriculum = {
     "sourceUrl": "http://edupub.gov.lk/Administrator/Tamil/11/Mechanical%20G-11T/mechanical%20G-11%20T.pdf",
     "bookId": "852",
     "kind": "textbook",
-    "status": "pending",
+    "status": "extracted",
     "counts": {
-     "chapters": 0,
+     "chapters": 1,
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "source-unavailable-legacy-font"
+    "volumes": [
+     {
+      "file": "852.pdf",
+      "pages": 163,
+      "status": "toc-numbered",
+      "chapters": [
+       {
+        "no": "10",
+        "title": "B.G = 1",
+        "page": "8",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    }
   ],
   "communication-media": [
@@ -9262,7 +8740,7 @@ window.SB_TextbookCurriculum = {
      "topics": 0,
      "subtopics": 0
     },
-    "pendingReason": "no-toc-in-part;source-unavailable-legacy-font"
+    "pendingReason": "no-toc-in-part"
    },
    {
     "key": "home-economics__g11__ta__5c94f509",
@@ -11100,6 +10578,42 @@ window.SB_TextbookCurriculum = {
     ]
    },
    {
+    "key": "biology__g12__si__bc08b1a1",
+    "grade": "12",
+    "language": "Sinhala",
+    "title": "Biology Resource Book Grade 12 (Sinhala)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/sGr12OM%20BioResoBook.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "unresolved-no-toc"
+   },
+   {
+    "key": "biology__g12__ta__611e7822",
+    "grade": "12",
+    "language": "Tamil",
+    "title": "Biology Resource Book Grade 12 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/tGr12OM%20BioResoBook.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
     "key": "biology__g13__en__21f6711f",
     "grade": "13",
     "language": "English",
@@ -12446,6 +11960,62 @@ window.SB_TextbookCurriculum = {
     "pendingReason": "source-unavailable-legacy-font"
    }
   ],
+  "dancing-bharata": [
+   {
+    "key": "dancing-bharata__g10__ta__64417ef2",
+    "grade": "10",
+    "language": "Tamil",
+    "title": "Bharatha Natyam Resource Book Grade 10 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/tGr10OM%20Bharata%20Reso.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
+    "key": "dancing-bharata__g11__ta__bdda5f00",
+    "grade": "11",
+    "language": "Tamil",
+    "title": "Bharatha Natyam Resource Book Grade 11 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/tGr11OM%20Bharata%20Reso.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
+    "key": "dancing-bharata__g9__ta__b5d07e9c",
+    "grade": "9",
+    "language": "Tamil",
+    "title": "Bharatha Natyam Resource Book Grade 9 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/tGr09OM%20Bharata%20Reso.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   }
+  ],
   "dancing-bharatha-al": [
    {
     "key": "dancing-bharatha-al__g12__ta__1a545cf5",
@@ -12884,6 +12454,62 @@ window.SB_TextbookCurriculum = {
     "pendingReason": "source-unavailable-legacy-font"
    }
   ],
+  "mathematics-al": [
+   {
+    "key": "mathematics-al__g12-13__en__a06008da",
+    "grade": "12-13",
+    "language": "English",
+    "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (English)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/resobk03.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "unresolved-no-toc"
+   },
+   {
+    "key": "mathematics-al__g12-13__si__e229b306",
+    "grade": "12-13",
+    "language": "Sinhala",
+    "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Sinhala)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/resobk02sin.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
+    "key": "mathematics-al__g12-13__ta__486c8f5f",
+    "grade": "12-13",
+    "language": "Tamil",
+    "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/resobk02.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   }
+  ],
   "mechanical-technology": [
    {
     "key": "mechanical-technology__g13__si__9a059dac",
@@ -12902,6 +12528,202 @@ window.SB_TextbookCurriculum = {
      "subtopics": 0
     },
     "pendingReason": "source-unavailable-legacy-font"
+   }
+  ],
+  "music-western": [
+   {
+    "key": "music-western__g10__en__b02ed6af",
+    "grade": "10",
+    "language": "English",
+    "title": "Western Music Grade 10 (English, 2015)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/other/eGr10OM%20Western%20Music.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "extracted",
+    "counts": {
+     "chapters": 24,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "volumes": [
+     {
+      "file": "music-western_g10_En_Western_Music_Grade_10_2015.pdf",
+      "pages": 102,
+      "status": "toc-flat",
+      "chapters": [
+       {
+        "no": "",
+        "title": "Chapter 2 Sri Lankan Music - Nurthi & Nadagam",
+        "page": "3",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 3 Composers of the Romantic & Late Romantic Periods in Western Classical Music from 1830 – 1900",
+        "page": "6",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Types and Styles of Music",
+        "page": "11",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 4 Let’s Play the Recorder",
+        "page": "15",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Let’s  play music of the  Great Masters",
+        "page": "19",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter  5 Brass Wind Instruments of the Orchestra",
+        "page": "23",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Tone Production of Brass Wind Instruments",
+        "page": "27",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Enjoy Western Classical Music Concert",
+        "page": "30",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chapter 6 Alto & Tenor Clefs (C clefs)",
+        "page": "33",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Transposition",
+        "page": "37",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Ornaments or Graces",
+        "page": "40",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Advance Exercises on Time  and  Note  Values",
+        "page": "42",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Melodic Minor Scales",
+        "page": "44",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Intervals & their Inversions",
+        "page": "47",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Inversions of Intervals",
+        "page": "48",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Sing, listen and identifying Intervals",
+        "page": "50",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Triads - Major & Minor",
+        "page": "52",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Form in Music- Variation Form",
+        "page": "55",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Chords",
+        "page": "57",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Cadences",
+        "page": "60",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Arranging notes of the chords as Short Score",
+        "page": "61",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Arranging notes in Open Score",
+        "page": "64",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Arrange Cadences in Four Parts",
+        "page": "66",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Irregular note Groups",
+        "page": "71",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
    }
   ],
   "physics": [
@@ -13179,6 +13001,85 @@ window.SB_TextbookCurriculum = {
     ]
    },
    {
+    "key": "physics__g12__si__9b6c4539",
+    "grade": "12",
+    "language": "Sinhala",
+    "title": "Physics Resource Book Grade 12 - Unit 1 Measurement, Unit 2 Mechanics (Sinhala)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2012%20Physics%20Unit%201%202%20si.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font"
+   },
+   {
+    "key": "physics__g12__ta__03dd7d27",
+    "grade": "12",
+    "language": "Tamil",
+    "title": "Physics Resource Book Grade 12 - Units 1-4 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2012%20Physics%20Unit%201-4%20ta.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "extracted",
+    "counts": {
+     "chapters": 5,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "volumes": [
+     {
+      "file": "physics_g12_Ta_Physics_Resource_Book_Grade_12_-_Units_1-4.pdf",
+      "pages": 297,
+      "status": "pdf-outline",
+      "chapters": [
+       {
+        "no": "",
+        "title": "Tamil Physics Front Pages draft",
+        "page": "2",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Tamil Physics Chapter 1 draft 3",
+        "page": "10",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Tamil Physics Chapter 2 draft 3",
+        "page": "44",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Tamil Physics Chapter 3 draft 3",
+        "page": "119",
+        "pageEnd": null,
+        "topics": []
+       },
+       {
+        "no": "",
+        "title": "Tamil Physics Chapter 4 draft 3",
+        "page": "223",
+        "pageEnd": null,
+        "topics": []
+       }
+      ]
+     }
+    ]
+   },
+   {
     "key": "physics__g13__en__fd1be048",
     "grade": "13",
     "language": "English",
@@ -13231,6 +13132,42 @@ window.SB_TextbookCurriculum = {
       ]
      }
     ]
+   },
+   {
+    "key": "physics__g13__si__86f05907",
+    "grade": "13",
+    "language": "Sinhala",
+    "title": "Physics Resource Book Grade 13 - Units 5-8 (Sinhala)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2013%20Physics%20Unit%205-8%20si.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font;unresolved-no-toc"
+   },
+   {
+    "key": "physics__g13__ta__3d7a4664",
+    "grade": "13",
+    "language": "Tamil",
+    "title": "Physics Resource Book Grade 13 - Units 5-8 (Tamil)",
+    "edition": "",
+    "source": "nie.lk",
+    "sourceUrl": "https://nie.lk/pdffiles/Physics%20Resource%20Book/Grade%2013%20Physics%20Unit%205-8%20ta.pdf",
+    "bookId": "",
+    "kind": "resource-book",
+    "status": "pending",
+    "counts": {
+     "chapters": 0,
+     "topics": 0,
+     "subtopics": 0
+    },
+    "pendingReason": "source-unavailable-legacy-font;unresolved-no-toc"
    }
   ],
   "science-for-technology": [
@@ -13512,7 +13449,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Sinhala",
    "title": "නිර්මාණකරණය විදුලිය හා ඉලෙක්ට්‍රරො‍නික තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "source-unavailable-legacy-font"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "entrepreneurship__g10__si__68fc7dcc",
@@ -13795,22 +13732,6 @@ window.SB_TextbookCurriculum = {
    "reason": "no-toc-in-part"
   },
   {
-   "key": "mathematics__g10__si__e666abaf",
-   "subjectId": "mathematics",
-   "grade": "10",
-   "language": "Sinhala",
-   "title": "ගණිතය - I කොටස - නව විෂය නිර්දේශය",
-   "reason": "source-unavailable-legacy-font"
-  },
-  {
-   "key": "mathematics__g11__si__7f2c771a",
-   "subjectId": "mathematics",
-   "grade": "11",
-   "language": "Sinhala",
-   "title": "ගණිතය I කොටස - නව විෂය නිර්දේශය",
-   "reason": "source-unavailable-legacy-font"
-  },
-  {
    "key": "mathematics__g10__si__9e71995b",
    "subjectId": "mathematics",
    "grade": "10",
@@ -13857,14 +13778,6 @@ window.SB_TextbookCurriculum = {
    "language": "Sinhala",
    "title": "බුද්ධ ධර්මය - නව විෂය නිර්දේශය",
    "reason": "no-toc-in-part"
-  },
-  {
-   "key": "mathematics__g10__ta__e298c3e6",
-   "subjectId": "mathematics",
-   "grade": "10",
-   "language": "Tamil",
-   "title": "கணிதம் I - புதிய பாடத் திட்டம்",
-   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "mathematics__g11__ta__2ea9ee41",
@@ -14211,14 +14124,6 @@ window.SB_TextbookCurriculum = {
    "reason": "no-toc-in-part"
   },
   {
-   "key": "design-mechanical__g11__si__a92b634f",
-   "subjectId": "design-mechanical",
-   "grade": "11",
-   "language": "Sinhala",
-   "title": "නිර්මාණකරණය හා යාන්ත්‍රික තාක්ෂණවේදය - නව විෂය නිර්දේශය",
-   "reason": "source-unavailable-legacy-font"
-  },
-  {
    "key": "ict__g10__si__45ccce4a",
    "subjectId": "ict",
    "grade": "10",
@@ -14371,6 +14276,14 @@ window.SB_TextbookCurriculum = {
    "reason": "no-toc-in-part"
   },
   {
+   "key": "science__g9__ta__47212a90",
+   "subjectId": "science",
+   "grade": "9",
+   "language": "Tamil",
+   "title": "விஞ்ஞானம் II",
+   "reason": "no-toc-in-part;source-unavailable-legacy-font"
+  },
+  {
    "key": "science__g9__ta__07d32f17",
    "subjectId": "science",
    "grade": "9",
@@ -14427,6 +14340,14 @@ window.SB_TextbookCurriculum = {
    "reason": "no-toc-in-part"
   },
   {
+   "key": "health-pe__g10__en__2aa58f04",
+   "subjectId": "health-pe",
+   "grade": "10",
+   "language": "English",
+   "title": "Health and Physical Education - New Syllabus",
+   "reason": "no-toc-in-part"
+  },
+  {
    "key": "english-lang__g10__en__3b12c4be",
    "subjectId": "english-lang",
    "grade": "10",
@@ -14448,7 +14369,7 @@ window.SB_TextbookCurriculum = {
    "grade": "10",
    "language": "Tamil",
    "title": "மனைப் பொருளியல் - புதிய பாடத்திட்டம்",
-   "reason": "no-toc-in-part;source-unavailable-legacy-font"
+   "reason": "no-toc-in-part"
   },
   {
    "key": "design-electrical__g10__ta__ab43bdfa",
@@ -14513,14 +14434,6 @@ window.SB_TextbookCurriculum = {
    "language": "Sinhala",
    "title": "இரண்டாம் மொழி தமிழ் – புதிய பாடத்திட்டம்",
    "reason": "no-toc-in-part"
-  },
-  {
-   "key": "design-mechanical__g11__ta__93881db2",
-   "subjectId": "design-mechanical",
-   "grade": "11",
-   "language": "Tamil",
-   "title": "வடிவமைப்பும் இயந்திரத் தொழினுட்பவியலும் - 2016 புதிய பாடத்திட்டம்",
-   "reason": "source-unavailable-legacy-font"
   },
   {
    "key": "geography__g11__ta__d8e23701",
@@ -14747,6 +14660,22 @@ window.SB_TextbookCurriculum = {
    "reason": "source-unavailable-legacy-font"
   },
   {
+   "key": "biology__g12__si__bc08b1a1",
+   "subjectId": "biology",
+   "grade": "12",
+   "language": "Sinhala",
+   "title": "Biology Resource Book Grade 12 (Sinhala)",
+   "reason": "unresolved-no-toc"
+  },
+  {
+   "key": "biology__g12__ta__611e7822",
+   "subjectId": "biology",
+   "grade": "12",
+   "language": "Tamil",
+   "title": "Biology Resource Book Grade 12 (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
    "key": "chemistry__g12__ta__7879df03",
    "subjectId": "chemistry",
    "grade": "12",
@@ -14784,6 +14713,30 @@ window.SB_TextbookCurriculum = {
    "grade": "12-13",
    "language": "Tamil",
    "title": "சேர்ப்புக் கணிதம் - நிலையியல் கூடுதல் வாசிப்பு நூல் I",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "dancing-bharata__g10__ta__64417ef2",
+   "subjectId": "dancing-bharata",
+   "grade": "10",
+   "language": "Tamil",
+   "title": "Bharatha Natyam Resource Book Grade 10 (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "dancing-bharata__g11__ta__bdda5f00",
+   "subjectId": "dancing-bharata",
+   "grade": "11",
+   "language": "Tamil",
+   "title": "Bharatha Natyam Resource Book Grade 11 (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "dancing-bharata__g9__ta__b5d07e9c",
+   "subjectId": "dancing-bharata",
+   "grade": "9",
+   "language": "Tamil",
+   "title": "Bharatha Natyam Resource Book Grade 9 (Tamil)",
    "reason": "source-unavailable-legacy-font"
   },
   {
@@ -14883,12 +14836,60 @@ window.SB_TextbookCurriculum = {
    "reason": "source-unavailable-legacy-font"
   },
   {
+   "key": "mathematics-al__g12-13__en__a06008da",
+   "subjectId": "mathematics-al",
+   "grade": "12-13",
+   "language": "English",
+   "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (English)",
+   "reason": "unresolved-no-toc"
+  },
+  {
+   "key": "mathematics-al__g12-13__si__e229b306",
+   "subjectId": "mathematics-al",
+   "grade": "12-13",
+   "language": "Sinhala",
+   "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Sinhala)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "mathematics-al__g12-13__ta__486c8f5f",
+   "subjectId": "mathematics-al",
+   "grade": "12-13",
+   "language": "Tamil",
+   "title": "A Basic Course for Beginners in G.C.E. A/L Mathematics (Tamil)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
    "key": "mechanical-technology__g13__si__9a059dac",
    "subjectId": "mechanical-technology",
    "grade": "13",
    "language": "Sinhala",
    "title": "යාන්ත්‍රික තාක්ෂණවේදය ආශ්‍රය පොත (13 ශ්‍රේණිය)",
    "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "physics__g12__si__9b6c4539",
+   "subjectId": "physics",
+   "grade": "12",
+   "language": "Sinhala",
+   "title": "Physics Resource Book Grade 12 - Unit 1 Measurement, Unit 2 Mechanics (Sinhala)",
+   "reason": "source-unavailable-legacy-font"
+  },
+  {
+   "key": "physics__g13__si__86f05907",
+   "subjectId": "physics",
+   "grade": "13",
+   "language": "Sinhala",
+   "title": "Physics Resource Book Grade 13 - Units 5-8 (Sinhala)",
+   "reason": "source-unavailable-legacy-font;unresolved-no-toc"
+  },
+  {
+   "key": "physics__g13__ta__3d7a4664",
+   "subjectId": "physics",
+   "grade": "13",
+   "language": "Tamil",
+   "title": "Physics Resource Book Grade 13 - Units 5-8 (Tamil)",
+   "reason": "source-unavailable-legacy-font;unresolved-no-toc"
   },
   {
    "key": "science-for-technology__g12-13__ta__542263fb",
@@ -14932,10 +14933,10 @@ window.SB_TextbookCurriculum = {
   }
  ],
  "totals": {
-  "subjectsWithBooks": 52,
-  "chapters": 443,
-  "topics": 760,
-  "subtopics": 79,
-  "pendingBooks": 196
+  "subjectsWithBooks": 55,
+  "chapters": 484,
+  "topics": 669,
+  "subtopics": 63,
+  "pendingBooks": 204
  }
 };

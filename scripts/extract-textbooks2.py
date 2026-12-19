@@ -52,6 +52,53 @@ def clean(title):
     return t.strip(" .…·•-–")
 
 
+# Exercise/body-text markers: a numbered body page (exercise sheet, summary
+# table) can masquerade as a contents page. Such "titles" must never be
+# imported as topics — better an honest pending book than garbage items.
+MEAS_RE = re.compile(r"^\d+(\.\d+)?\s*(kg|cm|mm|km|m|g|ml|l|s|ha)\b", re.I)
+ROMAN_PAREN_RE = re.compile(r"\(\s*[ivx]+\s*\)", re.I)
+EXERCISE_RE = re.compile(r"\bexercise\s*\d", re.I)
+LEAD_QUOTE_FRAG_RE = re.compile(r"^['\"“”].{0,30}$")
+
+
+def garbage_title(t):
+    if not t:
+        return True
+    if len(t) > 140:  # body paragraphs, not headings
+        return True
+    if sum(1 for c in t if c.isalpha()) < 2:  # "2", "× 2", "37", "1313"
+        return True
+    if t.count(". ") >= 3:  # multi-sentence prose
+        return True
+    low = t.lower()
+    if ("for free distribution" in low or ROMAN_PAREN_RE.search(t)
+            or EXERCISE_RE.search(t) or MEAS_RE.match(t)):  # "0kg …"
+        return True
+    if (LEAD_QUOTE_FRAG_RE.match(t) and any(c.isdigit() for c in t)
+            and len(t.split()) <= 4):  # '" 4 and' fragments
+        return True
+    return False
+
+
+def quality_filter(chapters):
+    """Drop garbage topics/chapters from a parsed contents page."""
+    out = []
+    for c in chapters:
+        g = garbage_title(c["title"])
+        topics = [t for t in c["topics"] if not garbage_title(t["title"])]
+        for t in topics:
+            t["subtopics"] = [s for s in t.get("subtopics", [])
+                              if not garbage_title(s["title"])]
+        if g and not topics:
+            continue
+        if g:
+            c["title"] = ""
+        c["topics"] = topics
+        if c["title"] or c["topics"]:
+            out.append(c)
+    return out
+
+
 def parse_entries(text):
     """Flatten TOC text into entries: {depth, no, title, page}."""
     entries = []
@@ -262,7 +309,7 @@ def extract_part(path, language):
         return {"file": os.path.basename(path), "pages": 0, "status": "incomplete-download",
                 "chapters": []}
     texts = toc_texts(doc)
-    chapters = group_entries(parse_entries("\n".join(texts))) if texts else []
+    chapters = quality_filter(group_entries(parse_entries("\n".join(texts)))) if texts else []
     status = "toc-numbered" if chapters else "no-toc-in-part"
     if chapters:
         good = [c for c in chapters if script_ok(c["title"], language) or
@@ -270,7 +317,7 @@ def extract_part(path, language):
         if len(good) < len(chapters) * 0.5:
             chapters, status = [], "source-unavailable-legacy-font"
     if not chapters:
-        cand = flat_parse("\n".join(flat_candidate_pages(doc)))
+        cand = quality_filter(flat_parse("\n".join(flat_candidate_pages(doc))))
         cand = [c for c in cand if c["title"]]
         # Writers-panel/body pages can mimic flat lists: if most entries carry
         # a printed page, drop the page-less residue; if most lack pages, the
@@ -293,7 +340,7 @@ def extract_part(path, language):
                 n += 1
                 entries.append({"depth": 1, "no": str(n), "title": t.strip(),
                                 "page": str(p) if p else None, "pageEnd": None})
-        oc = group_entries(entries)
+        oc = quality_filter(group_entries(entries))
         if oc and all(script_ok(c["title"], language) for c in oc):
             chapters, status = oc, "pdf-outline"
     return {"file": os.path.basename(path), "pages": doc.page_count, "status": status,
