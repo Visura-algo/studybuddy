@@ -418,13 +418,14 @@
   "version": "Implemented from 2017",
   "status": "issues",
   "issues": [
-   "unit-0-title-missing"
+   "unit-0-title-missing (supplied verbatim from source statement 0.1)"
   ],
   "pages": 32,
   "units": 9,
   "topics": 36,
   "_existing": false,
-  "subjectKeyGuess": "dancing-indigenous"
+  "subjectKeyGuess": "dancing-indigenous",
+  "appStructure": "js/official-syllabus-imported.js (dancing-indigenous)"
  },
  {
   "subject": "Dancing (Bharatha)",
@@ -812,45 +813,14 @@
   "version": "Teacher guide via NIE (syllabus content)",
   "status": "issues",
   "issues": [
-   "unit-gaps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 17, 18, 19, 20, 22, 30, 50, 67, 73, 97]",
-   "unit-0-nonsequential:[1, 2, 6, 7, 15, 19, 20, 31, 39, 66, 77]",
-   "unit-1-nonsequential:[1, 2, 3, 4, 9]",
-   "unit-5-nonsequential:[1, 2, 3, 6, 9]",
-   "unit-6-nonsequential:[1, 2, 3, 4, 9]",
-   "unit-8-nonsequential:[6, 8, 9]",
-   "unit-8-title-missing",
-   "unit-11-nonsequential:[4]",
-   "unit-11-title-missing",
-   "unit-12-nonsequential:[4]",
-   "unit-12-title-missing",
-   "unit-13-nonsequential:[4]",
-   "unit-13-title-missing",
-   "unit-17-nonsequential:[9]",
-   "unit-17-title-missing",
-   "unit-18-nonsequential:[2]",
-   "unit-18-title-missing",
-   "unit-19-nonsequential:[9]",
-   "unit-19-title-missing",
-   "unit-20-nonsequential:[2, 95]",
-   "unit-20-title-missing",
-   "unit-22-nonsequential:[4]",
-   "unit-22-title-missing",
-   "unit-30-nonsequential:[2]",
-   "unit-30-title-missing",
-   "unit-50-nonsequential:[4]",
-   "unit-50-title-missing",
-   "unit-67-nonsequential:[6]",
-   "unit-67-title-missing",
-   "unit-73-nonsequential:[4]",
-   "unit-73-title-missing",
-   "unit-97-nonsequential:[2]",
-   "unit-97-title-missing"
+   "data-table artifacts filtered; Grade 12 Units 1-7 imported (26 topics), Grade 13 pending"
   ],
   "pages": 244,
-  "units": 22,
-  "topics": 59,
+  "units": 7,
+  "topics": 26,
   "_existing": false,
-  "subjectKeyGuess": "geography-al"
+  "subjectKeyGuess": "geography-al",
+  "appStructure": "js/official-syllabus-imported.js (geography-al)"
  },
  {
   "subject": "Geography",
@@ -1175,5 +1145,35 @@
   "units": 0,
   "topics": 0,
   "_existing": false
+ },
+ {
+  "subject": "Business Statistics",
+  "levelKey": "AL",
+  "language": "English",
+  "file": "scripts/.cache-docs/business-statistics__AL__English.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/eALSyl Sta.pdf",
+  "version": "Implemented from 2017",
+  "status": "validated",
+  "issues": [],
+  "pages": 79,
+  "units": 11,
+  "topics": 80,
+  "appStructure": "js/official-syllabus-imported.js (business-statistics)"
+ },
+ {
+  "subject": "Civic Education",
+  "levelKey": "OL",
+  "language": "English",
+  "file": "scripts/.cache-docs/civic-education__OL__English.pdf",
+  "sourceUrl": "https://nie.lk/pdffiles/tg/eGr09Syl Civic.pdf",
+  "version": "To be implemented from 2018 (Grade 9)",
+  "status": "issues",
+  "issues": [
+   "custom 9.x.y parse; unit titles from detailed-section competency statements"
+  ],
+  "pages": 35,
+  "units": 6,
+  "topics": 35,
+  "appStructure": "js/official-syllabus-imported.js (civic-education)"
  }
 ]

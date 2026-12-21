@@ -25,6 +25,12 @@ scripts/.cache/
 # Downloaded NIE syllabus PDFs (extracted structures are committed as data;
 # originals remain at their official nie.lk URLs)
 scripts/.cache-docs/
+scripts/.cache-syllabi-probe/*.pdf
+scripts/.cache-syllabi-probe/*-out.txt
+scripts/.cache-syllabi-probe/extract-results.json
+scripts/.cache-syllabi-probe/final-structures.json
+scripts/.cache-syllabi-probe/geo13-results.json
+scripts/.cache-textbooks/
 __pycache__/
 
 # Android signing material — NEVER commit (see ANDROID_BUILD_GUIDE.md)
