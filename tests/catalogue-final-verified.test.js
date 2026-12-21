@@ -1,6 +1,7 @@
-/* FINAL VERIFIED CURRICULUM CATALOGUE tests — validates the 18 O/L + 28 A/L
-   subject catalogue against the FINAL VERIFIED CURRICULUM CATALOGUE spec.
-   Run: node tests/catalogue-final-verified.test.js */
+/* CURRICULUM CATALOGUE tests — validates the owner-directed PDF-compilation
+   catalogue (35 O/L + 23 A/L = 58 subjects, replaced 2026-12-21: see
+   js/curriculum-data.js header). Topics are checked against
+   js/official-syllabus-pdf.js. Run: node tests/catalogue-final-verified.test.js */
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,68 +29,31 @@ const ALL = registry.ALL || [];
 const byId = registry.byId || {};
 
 /* ---- Test 1: subject-count ---- */
-check('subject-count: exactly 46 subjects (18 O/L + 28 A/L)', () => {
+check('subject-count: exactly 58 subjects (35 O/L + 23 A/L) per owner PDF', () => {
   const ol = ALL.filter(s => s.level === 'OL');
   const al = ALL.filter(s => s.level === 'AL');
-  
-  // Note: Spec lists 19 O/L but "Commerce" and "Business & Accounting Studies" 
-  // are the same subject (DoE code 60). Actual verified catalogue has 18 unique O/L subjects.
-  // A/L: 28 unique subjects across 5 streams (some subjects shared across streams).
-  assert.strictEqual(ol.length, 18, `Expected 18 O/L subjects, got ${ol.length}: ${ol.map(s => s.id).join(', ')}`);
-  assert.strictEqual(al.length, 28, `Expected 28 A/L subjects, got ${al.length}: ${al.map(s => s.id).join(', ')}`);
-  assert.strictEqual(ALL.length, 46, `Expected 46 total subjects, got ${ALL.length}`);
+  assert.strictEqual(ol.length, 35, `Expected 35 O/L subjects, got ${ol.length}: ${ol.map(s => s.id).join(', ')}`);
+  assert.strictEqual(al.length, 23, `Expected 23 A/L subjects, got ${al.length}: ${al.map(s => s.id).join(', ')}`);
+  assert.strictEqual(ALL.length, 58, `Expected 58 total subjects, got ${ALL.length}`);
   
   console.log(`    O/L (${ol.length}): ${ol.map(s => s.id).join(', ')}`);
   console.log(`    A/L (${al.length}): ${al.map(s => s.id).join(', ')}`);
 });
 
-/* ---- Test 2: zero-empty - every subject has ≥1 verified curriculum topic ---- */
-check('zero-empty: every subject has at least one verified curriculum topic', () => {
-  if (!coverage) {
-    console.log('    SKIPPED: textbook-coverage.json not available');
-    return;
-  }
-  
-  const emptySubjects = [];
-  const subjectsWithNoData = [];
-  
+/* ---- Test 2: zero-empty - every catalogue subject has >=1 tickable topic in the PDF layer ---- */
+check('zero-empty: every subject has at least one tickable topic (PDF layer)', () => {
+  delete require.cache[require.resolve(path.join(ROOT, 'js/official-syllabus-pdf.js'))];
+  const pdfMod = require(path.join(ROOT, 'js/official-syllabus-pdf.js'));
+  const pdfSubjects = (pdfMod && pdfMod.SB_OfficialSyllabus && pdfMod.SB_OfficialSyllabus.subjects) || {};
+  const missing = [];
   ALL.forEach(s => {
-    const cov = coverage[s.id];
-    if (!cov) {
-      subjectsWithNoData.push(s.id);
-      return;
-    }
-    
-    // Check for official syllabus topics (grade 9-13) or textbook chapters/topics
-    let hasVerifiedContent = false;
-    
-    // Check official syllabus progress
-    if (cov.official && cov.official.totalTopics > 0) {
-      hasVerifiedContent = true;
-    }
-    
-    // Check textbook chapters/topics
-    if (cov.textbook && cov.textbook.length > 0) {
-      const hasChapters = cov.textbook.some(tb => tb.chapters && tb.chapters.length > 0);
-      if (hasChapters) hasVerifiedContent = true;
-    }
-    
-    if (!hasVerifiedContent) {
-      emptySubjects.push(s.id);
-    }
+    const st = pdfSubjects[s.id];
+    let n = 0;
+    if (st) (st.units || []).forEach(u => (u.topics || []).forEach(t => { n++; assert.ok(t.title && t.title.length > 2, s.id + ' topic title'); }));
+    if (!st || n === 0) missing.push(s.id);
   });
-  
-  // Some subjects may have only official syllabus (no textbook) - that's OK
-  // We just need at least ONE verified curriculum topic source
-  
-  assert.strictEqual(emptySubjects.length, 0, 
-    `Subjects with ZERO verified curriculum topics: ${emptySubjects.join(', ')}`);
-  
-  if (subjectsWithNoData.length > 0) {
-    console.log(`    WARNING: ${subjectsWithNoData.length} subjects not in coverage.json: ${subjectsWithNoData.join(', ')}`);
-  }
-  
-  console.log(`    All ${ALL.length} subjects have ≥1 verified curriculum topic`);
+  assert.strictEqual(missing.length, 0, `Catalogue subjects without PDF topics: ${missing.join(', ')}`);
+  console.log(`    All ${ALL.length} subjects have >=1 tickable topic in js/official-syllabus-pdf.js`);
 });
 
 /* ---- Test 3: grade-isolation - gradeIncludes prevents cross-grade leakage ---- */
@@ -172,37 +136,18 @@ check('stream-filter: A/L subjects correctly assigned to 5 streams', () => {
     assert.ok(streamSubjects[stream].length > 0, `Stream ${stream} should have at least 1 subject`);
   });
   
-  // Verify Physical Science stream (4 subjects per spec)
-  const physical = streamSubjects.physical;
-  assert.strictEqual(physical.length, 4, `Physical Science stream should have 4 subjects, got ${physical.length}`);
-  const physicalIds = physical.map(s => s.id).sort();
-  assert.deepStrictEqual(physicalIds, ['chemistry', 'combined-mathematics', 'ict-al', 'physics'].sort(),
-    `Physical Science subjects mismatch: ${physicalIds.join(', ')}`);
-  
-  // Verify Biological Science stream (4 subjects: biology, chemistry, physics, agricultural-science)
-  const biological = streamSubjects.biological;
-  assert.strictEqual(biological.length, 4, `Biological Science stream should have 4 subjects, got ${biological.length}`);
-  const bioIds = biological.map(s => s.id).sort();
-  assert.deepStrictEqual(bioIds, ['agricultural-science', 'biology', 'chemistry', 'physics'].sort(),
-    `Biological Science subjects mismatch: ${bioIds.join(', ')}`);
-  
-  // Verify Commerce stream (4 subjects)
-  const commerce = streamSubjects.commerce;
-  assert.strictEqual(commerce.length, 4, `Commerce stream should have 4 subjects, got ${commerce.length}`);
-  const commerceIds = commerce.map(s => s.id).sort();
-  assert.deepStrictEqual(commerceIds, ['accounting', 'business-statistics', 'business-studies', 'economics'].sort(),
-    `Commerce subjects mismatch: ${commerceIds.join(', ')}`);
-  
-  // Verify Technology stream (5 subjects)
-  const technology = streamSubjects.technology;
-  assert.strictEqual(technology.length, 5, `Technology stream should have 5 subjects, got ${technology.length}`);
-  const techIds = technology.map(s => s.id).sort();
-  assert.deepStrictEqual(techIds, ['bio-systems-technology', 'civil-technology', 'engineering-technology', 'ict-al', 'science-for-technology'].sort(),
-    `Technology subjects mismatch: ${techIds.join(', ')}`);
-  
-  // Verify Arts stream (15 core subjects)
+  // PDF streams: common subjects (General English, GIT, CGT) belong to every stream.
+  const COMMON = ['common-general-test', 'general-english', 'git'];
+  const streamIds = st => streamSubjects[st].map(s => s.id).sort();
+  assert.deepStrictEqual(streamIds('physical'), ['chemistry', 'combined-mathematics', 'common-general-test', 'general-english', 'git', 'ict-al', 'physics'].sort(), 'Physical mismatch');
+  assert.deepStrictEqual(streamIds('biological'), ['agricultural-science', 'biology', 'chemistry', 'common-general-test', 'general-english', 'git', 'physics'].sort(), 'Biological mismatch');
+  // PDF Commerce has NO Business Statistics subject.
+  assert.deepStrictEqual(streamIds('commerce'), ['accounting', 'business-studies', 'common-general-test', 'economics', 'general-english', 'git'].sort(), 'Commerce mismatch');
+  assert.deepStrictEqual(streamIds('technology'), ['bio-systems-technology', 'common-general-test', 'engineering-technology', 'general-english', 'git', 'ict-al', 'science-for-technology'].sort(), 'Technology mismatch');
   const arts = streamSubjects.arts;
-  assert.ok(arts.length >= 15, `Arts stream should have at least 15 subjects, got ${arts.length}`);
+  assert.deepStrictEqual(streamIds('arts'), ['aesthetics-al', 'common-general-test', 'economics', 'general-english', 'geography-al', 'git', 'history-al', 'home-economics-al', 'literature-al', 'logic-scientific-method', 'communication-media-al', 'political-science'].sort(), 'Arts mismatch');
+  assert.ok(!ALL.some(s => s.id === 'business-statistics'), 'PDF has no Business Statistics subject');
+  assert.ok(COMMON.every(id => byId[id]), 'common subjects present');
   
   // Check for duplicates across streams (a subject can belong to multiple streams, but that's intentional)
   // Just verify all A/L subjects are in at least one stream
@@ -211,11 +156,11 @@ check('stream-filter: A/L subjects correctly assigned to 5 streams', () => {
     assert.ok((s.streams || []).length > 0, `A/L subject ${s.id} should have at least one stream`);
   });
   
-  console.log(`    Physical Science: ${physical.length} subjects`);
-  console.log(`    Biological Science: ${biological.length} subjects`);
-  console.log(`    Commerce: ${commerce.length} subjects`);
-  console.log(`    Technology: ${technology.length} subjects`);
-  console.log(`    Arts: ${arts.length} subjects`);
+  console.log(`    Physical Science: ${streamSubjects.physical.length} subjects`);
+  console.log(`    Biological Science: ${streamSubjects.biological.length} subjects`);
+  console.log(`    Commerce: ${streamSubjects.commerce.length} subjects`);
+  console.log(`    Technology: ${streamSubjects.technology.length} subjects`);
+  console.log(`    Arts: ${streamSubjects.arts.length} subjects`);
 });
 
 /* ---- Test 5: archive-reversible - archiveSubjectFull / restoreSubjectFull roundtrip ---- */
@@ -350,7 +295,7 @@ check('archive-reversible: archiveSubjectFull + restoreSubjectFull preserves all
 });
 
 /* ---- Test 6: source-verified - all subjects have valid source references ---- */
-check('source-verified: all 46 subjects cite NIE/DoE official sources', () => {
+check('source-labelled: all 58 subjects cite the owner PDF compilation honestly', () => {
   const sourceIssues = [];
   
   ALL.forEach(s => {
@@ -360,24 +305,20 @@ check('source-verified: all 46 subjects cite NIE/DoE official sources', () => {
     }
     
     const sourceLower = s.source.toLowerCase();
-    const hasOfficialSource = 
-      sourceLower.includes('nie') ||
-      sourceLower.includes('doe') ||
-      sourceLower.includes('dept of exam') ||
-      sourceLower.includes('edupub') ||
-      sourceLower.includes('educational publications') ||
-      sourceLower.includes('syllabus') ||
-      sourceLower.includes('textbook');
-    
-    if (!hasOfficialSource) {
-      sourceIssues.push(`${s.id}: source "${s.source}" does not reference NIE/DoE/official gov`);
+    // Owner-directed PDF catalogue: every source must honestly label the
+    // user-provided compilation and state it is not NIE-verified.
+    const honestlyLabelled =
+      sourceLower.includes('user-provided compilation') &&
+      sourceLower.includes('not nie-verified');
+    if (!honestlyLabelled) {
+      sourceIssues.push(`${s.id}: source "${s.source}" does not honestly label the PDF compilation`);
     }
   });
   
   assert.strictEqual(sourceIssues.length, 0, 
     `Subjects with missing or non-official sources:\n  ${sourceIssues.join('\\n  ')}`);
   
-  console.log(`    All ${ALL.length} subjects reference NIE/DoE/official government sources`);
+  console.log(`    All ${ALL.length} subjects honestly cite the user-provided PDF compilation`);
 });
 
 /* ---- Test 7: grade-label - gradeLabel produces correct labels ---- */

@@ -106,11 +106,11 @@ check('catalogue: O/L and A/L never mix in subjectsFor', () => {
   assert.ok(CAT.subjectsFor('OL', '').every(s => s.level === 'OL'));
   assert.ok(CAT.subjectsFor('AL', '').every(s => s.level === 'AL'));
   assert.ok(CAT.subjectsFor('AL', 'physical').every(s => s.level === 'AL' && (s.streams || []).includes('physical')));
-  // Final verified catalogue (46 subjects): GE/CGT are NOT catalogue subjects
-  // and can never be selected as mains (store validator rejects them).
-  assert.strictEqual(CAT.byId['general-english'], undefined);
-  assert.strictEqual(CAT.byId['common-general-test'], undefined);
-  assert.strictEqual(CAT.ALL.length, 46);
+  // Owner PDF catalogue (58 subjects): GE/CGT ARE catalogue subjects now
+  // (PDF lists them as common A/L subjects) but still cannot be mains
+  // (store validator rejects them — see A/L selection check above).
+  assert.ok(CAT.byId['general-english'] && CAT.byId['common-general-test']);
+  assert.strictEqual(CAT.ALL.length, 58);
 });
 
 check('saved resources: toggle saves/removes, defaults exist on blank+legacy states', () => {
@@ -412,7 +412,7 @@ check('platform: zero auto-assigned subjects, legacy confirmation flag, foundati
   assert.deepStrictEqual(C.dailyEligibleSubjects(st, bank), ['Physics']);
   // catalogue: foundation group exists, compulsory/core language gone from app code
   const CAT = require('../js/curriculum-data.js');
-  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation').length, 7); // final verified catalogue
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation').length, 11); // owner PDF catalogue
   assert.ok(!CAT.ALL.some(s => s.cat === 'compulsory'));
   const appJs = fs.readFileSync('js/app.js', 'utf8');
   assert.ok(!appJs.includes('Core subject'), 'app.js must not present core subjects');
@@ -428,19 +428,21 @@ check('national registry: DoE codes unique/complete, grades by level, textbook c
   const CAT = require('../js/curriculum-data.js');
   const ol = CAT.ALL.filter(s => s.level === 'OL');
   const al = CAT.ALL.filter(s => s.level === 'AL');
-  assert.strictEqual(ol.length, 18); // final verified catalogue
-  assert.strictEqual(al.length, 28);
-  assert.ok(ol.every(s => /^[0-9]{2}$/.test(s.code)), 'every O/L subject needs a 2-digit DoE code');
-  assert.strictEqual(new Set(ol.map(s => s.code)).size, 18);
+  assert.strictEqual(ol.length, 35); // owner PDF catalogue
+  assert.strictEqual(al.length, 23);
+  const olCoded = ol.filter(s => s.code);
+  assert.ok(olCoded.every(s => /^[0-9]{2}$/.test(s.code)), 'coded O/L subjects need 2-digit DoE codes');
+  assert.strictEqual(olCoded.length, 17);
+  assert.strictEqual(new Set(olCoded.map(s => s.code)).size, 17);
   const alCoded = al.filter(s => s.code);
-  assert.strictEqual(alCoded.length, 27); // History of Sri Lanka: no standalone code (25A/25B/25C)
-  assert.strictEqual(new Set(alCoded.map(s => s.code)).size, 27);
-  assert.strictEqual(CAT.byId['history-sri-lanka'].code, null);
+  assert.strictEqual(alCoded.length, 17); // PDF-only A/L subjects (common subjects, History, literature, aesthetics) have no verified code
+  assert.strictEqual(new Set(alCoded.map(s => s.code)).size, 17);
+  assert.strictEqual(CAT.byId['history-al'].code, null);
   assert.strictEqual(CAT.byId['combined-mathematics'].code, '10');
   assert.ok(ol.every(s => s.grades.every(g => [9, 10, 11].includes(g)) && s.grades.length >= 1), 'O/L grades within 9-11');
   assert.ok(al.every(s => JSON.stringify(s.grades) === '[12,13]'), 'every A/L subject spans Grades 12-13');
   assert.ok(CAT.ALL.every(s => s.curriculumVersion === 'current'));
-  assert.ok(CAT.verification.status.startsWith('final-verified-catalogue'), 'registry verification status');
+  assert.ok(CAT.verification.status.startsWith('user-pdf-compilation'), 'registry verification status');
   // Textbook coverage: only the 6 verified NIE records exist; nothing invented
   const TB = require('../js/textbook-data.js');
   assert.strictEqual(TB.books.length, 6);
@@ -456,23 +458,30 @@ check('syllabus expansion: imported structures merge-safe, sequential topics, pr
   assert.ok(fs.existsSync('js/official-syllabus-imported.js'), 'imported syllabus data missing');
   assert.ok(fs.existsSync('scripts/extract-syllabus.py'), 'extractor missing');
   assert.ok(fs.existsSync('data/syllabus-extraction-status.json'), 'extraction status missing');
+  // Runtime merge semantics (app.html order): manual -> PDF (overwrite) ->
+  // generated (merge-if-absent) -> imported (merge-if-absent).
   const merged = {};
-  for (const f of ['../js/official-syllabus-data.js', '../js/official-syllabus-generated.js', '../js/official-syllabus-imported.js']) {
+  const loadSubs = f => {
     delete require.cache[require.resolve(f)];
     const m = require(f);
-    const subs = (m && m.SB_OfficialSyllabus && m.SB_OfficialSyllabus.subjects) || (m && m.subjects) || {};
-    Object.assign(merged, subs);
+    return (m && m.SB_OfficialSyllabus && m.SB_OfficialSyllabus.subjects) || (m && m.subjects) || {};
+  };
+  Object.assign(merged, loadSubs('../js/official-syllabus-data.js'));
+  Object.assign(merged, loadSubs('../js/official-syllabus-pdf.js'));
+  for (const f of ['../js/official-syllabus-generated.js', '../js/official-syllabus-imported.js']) {
+    const subs = loadSubs(f);
+    Object.keys(subs).forEach(k => { if (!merged[k]) merged[k] = subs[k]; });
   }
-  // reference subjects intact with their known shapes
-  assert.ok(merged['physics'] && merged['physics'].units.length >= 10, 'physics reference structure lost');
-  assert.ok(merged['combined-mathematics'] && merged['combined-mathematics'].units.length >= 2, 'CM reference structure lost');
-  assert.ok(merged['ict-al'], 'ICT reference structure lost');
-  // newly imported subjects
+  // Owner PDF structures win where defined (Grade 12 / Grade 13 units).
+  assert.ok(merged['physics'] && merged['physics'].units.length === 2, 'physics PDF structure (G12+G13 units)');
+  assert.ok(merged['combined-mathematics'] && merged['combined-mathematics'].units.length === 2, 'CM PDF structure');
+  assert.ok(merged['ict-al'], 'ICT PDF structure present');
   for (const k of ['accounting', 'economics', 'business-studies']) {
-    assert.ok(merged[k], k + ' imported structure missing');
-    assert.ok(merged[k].units.length >= 8, k + ' units');
+    assert.ok(merged[k], k + ' PDF structure missing');
+    assert.ok(merged[k].units.length >= 2, k + ' units');
   }
-  assert.ok(Object.keys(merged).length >= 20, 'expected >=20 subjects with official structures, got ' + Object.keys(merged).length);
+  assert.ok(merged['civic-education'] && merged['civic-education'].units.length === 3, 'civic PDF structure (per-grade units)');
+  assert.ok(Object.keys(merged).length >= 58, 'expected >=58 subjects with structures, got ' + Object.keys(merged).length);
   // every structure: topic ids unique per subject, progress math reconciles via store engine
   const st = C.blankState({ name: 'T', email: 't@x.y' });
   for (const [key, struct] of Object.entries(merged)) {

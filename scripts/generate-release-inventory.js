@@ -18,12 +18,19 @@ require(path.join(ROOT, 'js/textbook-curriculum.js'));
 const TB = window.SB_TextbookCurriculum;
 const CAT = require(path.join(ROOT, 'js/curriculum-data.js'));
 
-// Browser merge order (app.html): manual -> generated -> imported (later wins)
+// Browser merge order (app.html): manual -> PDF (overwrite) ->
+// generated (merge-if-absent) -> imported (merge-if-absent).
 const official = {};
-for (const f of ['js/official-syllabus-data.js', 'js/official-syllabus-generated.js', 'js/official-syllabus-imported.js']) {
+function loadSubs(f) {
   delete require.cache[require.resolve(path.join(ROOT, f))];
   const m = require(path.join(ROOT, f));
-  Object.assign(official, (m && m.SB_OfficialSyllabus && m.SB_OfficialSyllabus.subjects) || (m && m.subjects) || {});
+  return (m && m.SB_OfficialSyllabus && m.SB_OfficialSyllabus.subjects) || (m && m.subjects) || {};
+}
+Object.assign(official, loadSubs('js/official-syllabus-data.js'));
+Object.assign(official, loadSubs('js/official-syllabus-pdf.js'));
+for (const f of ['js/official-syllabus-generated.js', 'js/official-syllabus-imported.js']) {
+  const subs = loadSubs(f);
+  Object.keys(subs).forEach(k => { if (!official[k]) official[k] = subs[k]; });
 }
 const extStatus = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/syllabus-extraction-status.json'), 'utf8'));
 

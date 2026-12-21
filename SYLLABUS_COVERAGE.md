@@ -1,4 +1,4 @@
-# StudyBuddy — National Syllabus Coverage (117 catalogue entries)
+# StudyBuddy — National Syllabus Coverage (117 catalogue entries, historical — superseded 2026-12-21 by the owner PDF catalogue; current inventory: reports/curriculum/ARROWSTUDY_COMPLETE_SUBJECT_AND_TOPIC_INVENTORY.md)
 
 Generated from the harvest of official NIE selector pages (English/Sinhala/Tamil, Grades 10–13) on 2026-12-10.
 Statuses: **Verified** = current-edition official PDF hosted/verified + hierarchy extracted; **Partially Verified** = official PDF found (hosted or NIE-linked) but hierarchy pending, or non-English medium only; **Pending** = no separate current-edition syllabus PDF found on the NIE selector (syllabus embedded in Teachers Guides or not published separately) — nothing invented.
