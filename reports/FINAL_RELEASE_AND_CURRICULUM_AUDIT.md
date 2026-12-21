@@ -100,6 +100,10 @@ Cross-stream subjects appear in each of their streams above, once in the 28 uniq
 
 None of these conditions affect the integrity of what was deployed; they are documented here rather than silently passed over.
 
+## 9. Addendum — tickable-topics release (2026-12-21)
+
+PR #21 (merge `57fa4e7`, cleanup `87829da`): official-syllabus topics extracted from NIE PDFs for four subjects that previously had none — Business Statistics (11u/80t, extractor-validated), Dancing Indigenous (9u/36t), Civic Education O/L (6u/35t, custom 9.x.y parse), Geography A/L Grade 12 Units 1–7 (26t, data-table artifacts filtered; Grade 13 extraction attempted and rejected for topic/unit misalignment). Service worker `arrowstudy-v55` live-verified in production (in-browser structure counts correct, tick simulation via `setOfficialProgress`/`completedTopicsFor`/`officialProgressSummary` confirmed, 0 console errors). Zero-trackable-topic subjects: **13 remain** — Buddhism (O/L), Sinhala Language & Literature, Tamil Language & Literature, Appreciation of Sinhala Literary Texts, Agriculture & Food Technology (O/L), Home Economics (O/L), Engineering Technology, Sinhala (A/L), Tamil (A/L), Buddhism (A/L), Hinduism (A/L), History of Sri Lanka, Art (A/L). For these, NIE publishes no English syllabus/Teacher's Guide (verified against the NIE English indexes, Grades 9–13) and their Sinhala/Tamil PDFs use legacy non-Unicode fonts (garbled text extraction verified by probe); OCR is unavailable in the release environment (tesseract not installed), so no topics were fabricated. Home Economics (A/L) fuller extraction deliberately not adopted (would orphan existing progress keys). Release decision for this addendum: **CONDITIONAL PASS** (same conditions as §8, plus the 13 subjects above).
+
 ## Report paths
 
 - `reports/curriculum/ARROWSTUDY_COMPLETE_SUBJECT_AND_TOPIC_INVENTORY.md`
