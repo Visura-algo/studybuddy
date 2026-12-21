@@ -14,10 +14,10 @@ Topic counts below count BOTH layers separately. "Official leaves" = official to
 
 | Level | Unique subjects | With official-syllabus structure | With ≥1 extracted textbook | With neither |
 |---|---|---|---|---|
-| O/L (Grades 9–11) | 18 | 3 | 10 | 6 |
-| A/L (Grades 12–13) | 28 | 19 | 10 | 7 |
+| O/L (Grades 9–11) | 35 | 35 | 10 | 0 |
+| A/L (Grades 12–13) | 23 | 23 | 9 | 0 |
 
-Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 365, topics 669, subtopics 63 (catalogue subjects only; textbook layer also holds non-catalogue slugs — see gap analysis).
+Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 416, topics 669, subtopics 63 (catalogue subjects only; textbook layer also holds non-catalogue slugs — see gap analysis).
 
 ## 1. O/L subjects (Grades 9–11)
 
@@ -26,40 +26,417 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 11
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Buddhism Syllabus; edupub textbooks G9–11 (legacy-font pending)
-- Official-syllabus structure: NO
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
 - Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
 
-### Sinhala Language and Literature (`sinhala-lang-lit`)
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Life and Teachings of the Buddha
+  - The Four Noble Truths and the Noble Eightfold Path
+  - Buddhist Ethics and Moral Conduct (Panchasila & Dasa Kusala)
+  - History of Buddhism in Sri Lanka
+  - Buddhist Culture, Festivals, and Sacred Places
+  - Meditation (Samatha & Vipassana) and Mental Development
+- Unit 2: Grade 10
+  - Life of the Buddha and His Mission
+  - The Three Characteristics (Tilakkhana) and Four Noble Truths
+  - Buddhist Ethics, Social Philosophy, and Sigalovada Sutta
+  - History of Buddhism and the Three Councils
+  - Buddhist Literature, Culture, and Art in Sri Lanka
+  - Mental Development and Meditation Practices
+- Unit 3: Grade 11
+  - Fundamental Doctrines: Dependent Origination (Paticcasamuppada) and Kamma
+  - The Noble Eightfold Path and Mental Culture
+  - Buddhist Social Ethics, Governance, and Economic Philosophy
+  - History of Buddhism in Sri Lanka: Anuradhapura to Modern Era
+  - Buddhist Literature, Stupas, Art, and Architecture
+  - Buddhism and Contemporary Global Challenges
+
+### Catholicism (`catholicism`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: foundation
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
+- Textbook layer: 9 book(s), 3 extracted, 6 pending · 75 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Sacred Scripture and the Old Testament
+  - Life, Teachings, and Parables of Jesus Christ
+  - The Sacraments and Liturgical Worship
+  - The Church, History, and the Lives of Saints
+  - Christian Ethics, Conscience, and Social Justice
+  - Prayer, Fasting, and Living the Gospel Values
+- Unit 2: Grade 10
+  - Divine Revelation and the Old Testament Covenants
+  - The Gospel Accounts and the Ministry of Jesus Christ
+  - The Paschal Mystery and Resurrection
+  - The Seven Sacraments and Liturgical Life
+  - Christian Morality, Commandments, and Social Teaching
+  - History of the Catholic Church in Sri Lanka
+- Unit 3: Grade 11
+  - The Mystery of the Holy Trinity and the Church
+  - New Testament Epistles and Apostolic Tradition
+  - Sacraments of Vocation and Christian Mission
+  - Christian Moral Theology, Human Dignity, and Bioethics
+  - Ecumenism and Inter-Religious Dialogue
+  - Catholic Social Doctrine and Justice in Society
+
+**Textbook topics (complete list, extracted books only):**
+
+- *Catholicism* — G10, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/10/Catholicism%2010%20E/katholika%20G-10%20E.pdf)
+  - Ch 1: Classification of Biblical Books of the old Testament
+  - Ch 2: Classification of Biblical Books of the New Testament
+  - Ch 3: Classification of Epistles
+  - Ch 4: Apocalyptic Literature
+  - Ch 5: Wisdom Literature
+  - Ch 6: Paschal Mystery
+  - Ch 7: The Early Christian Community
+  - Ch 8: St. Paul
+  - Ch 9: St. Peter
+  - Ch 10: Characteristics of the Holy Church
+  - Ch 11: Sri Lankan Catholic Church
+  - Ch 12: The Holy Eucharist
+  - Ch 13: Paschal Meal
+  - Ch 14: Sacrifice of Calvary
+  - Ch 15: Generous and Exemplary Lives
+  - Ch 16: Love of God
+  - Ch 17: A Society of Love
+  - Ch 18: Let Us Protect Precious Human Life
+  - Ch 19: Pure Heart and Chaste Life
+  - Ch 20: Material Possessions are in view of Treasures in Heaven
+  - Ch 21: Let Us Live Truthfully
+  - Ch 22: Liturgical Year
+  - Ch 23: Holy Mass
+  - Ch 24: The High Priestly Prayer
+  - Ch 25: Prayer at Gethsemane
+- *Catholicism* — G11, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/11/Catholicism%2011%20E/katholika%20G-11%20E.pdf)
+  - Ch 1: Pentatuech
+  - Ch 2: The Deuterocanonical Books
+  - Ch 3: The Prophets of Israel
+  - Ch 4: Gospels
+  - Ch 5: Creation
+  - Ch 6: Fall of man into sin
+  - Ch 7: Exodus
+  - Ch 8: The Covenant of Sinai
+  - Ch 9: St. John the Baptist
+  - Ch 10: The Mission of Jesus Christ
+  - Ch 11: Kingdom of God
+  - Ch 12: Baptism and Confirmation
+  - Ch 13: The Sacraments of  Healing
+  - Ch 14: Holy Orders
+  - Ch 15: Sacrament of Matrimony
+  - Ch 16: Religious  Life
+  - Ch 17: Missionary Activity of Laity
+  - Ch 18: Protecting the Environment
+  - Ch 19: Peace
+  - Ch 20: Spiritual and Corporal Works of Mercy
+  - Ch 21: Precepts of the Church
+  - Ch 22: The Lord's Prayer
+  - Ch 23: Marian Devotion
+  - Ch 24: Liturgy of Hours (Divine Office)
+  - Ch 25: Meditation
+- *Catholicism* — G9, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/9/Catholicism%20G-9%20E/catholicism%20G-9.pdf)
+  - Ch 1: Classification of the Old Testament Books
+  - Ch 2: Classification of the New Testament Books
+  - Ch 3: The Book of Psalms
+  - Ch 4: Synoptic Gospels
+  - Ch 5: The Gospel of St. John
+  - Ch 6: Fall of Man to Sin
+  - Ch 7: Cain and Abel
+  - Ch 8: Flood and the Covenant with Noah
+  - Ch 9: The Judges
+  - Ch 10: The Kings
+  - Ch 11: Righteous Life
+  - Ch 12: Conversion
+  - Ch 13: Sacrament of Reconciliation
+  - Ch 14: Sacrament of the Anointing of the sick
+  - Ch 15: The Rite of the Anointing of the Sick
+  - Ch 16: Protect One’s life
+  - Ch 17: Protecting the Lives of Others
+  - Ch 18: Do Not Commit Adultery
+  - Ch 19: You shall not Covet Your Neighbour’s Wife
+  - Ch 20: Exemplary Lives
+  - Ch 21: What is Asked in Prayer will be given
+  - Ch 22: Ask Good Things in Prayer
+  - Ch 23: The Canticles
+  - Ch 24: Types of Prayer
+  - Ch 25: AsIPA
+
+### Christianity (`christianity`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: foundation
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
+- Textbook layer: 7 book(s), 0 extracted, 7 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Introduction to the Bible (Old and New Testaments)
+  - The Ministry, Miracles, and Teachings of Jesus
+  - The Early Church and Missionary Journeys
+  - Christian Worship, Festivals, and Sacraments
+  - Moral Living, Forgiveness, and Service to Others
+  - Faith in Daily Life and Community Harmony
+- Unit 2: Grade 10
+  - Old Testament Prophets and Key Figures
+  - Life, Teachings, and Parables of Jesus
+  - The Acts of the Apostles and the Early Church
+  - Epistles of St. Paul and Christian Doctrine
+  - Christian Ethics, Worship, and Social Service
+  - Church History and Ecumenism in Sri Lanka
+- Unit 3: Grade 11
+  - The Sermon on the Mount and Kingdom Values
+  - The Passion, Death, and Resurrection of Christ
+  - Growth of the Early Church and Key Epistles
+  - Christian Responsibility, Stewardship, and Social Ethics
+  - Reformation, Modern Church History, and Sri Lankan Context
+  - Living Christian Faith in a Pluralistic Society
+
+### Islam (`islam-ol`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: foundation
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
+- Textbook layer: 7 book(s), 0 extracted, 7 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Al-Quran and Hadith: Primary Sources of Guidance
+  - Articles of Faith (Iman) and Pillars of Islam
+  - Life and Character of Prophet Muhammad (PBUH)
+  - Islamic Worship (Salah, Zakah, Sawm, Hajj)
+  - Islamic Ethics, Family Values, and Social Responsibility
+  - History of Islam and Contributions to Civilization
+- Unit 2: Grade 10
+  - Al-Quran and Sunnah: Foundations of Islamic Law
+  - Aqeedah (Beliefs) and Articles of Faith
+  - Fiqh: Salah, Zakah, Sawm, and Hajj
+  - Seerah: Life of Prophet Muhammad (PBUH) and the Rightly Guided Caliphs
+  - Akhlaq: Islamic Moral Conduct and Family Law
+  - History of Muslims in Sri Lanka
+- Unit 3: Grade 11
+  - Tafsir (Quranic Exegesis) and Sciences of Hadith
+  - Islamic Jurisprudence (Fiqh): Transactions and Social Laws
+  - Islamic History: Umayyad, Abbasid, and Golden Age
+  - Islamic Ethics, Human Rights, and Social Harmony
+  - Economic Principles in Islam (Zakah, Charity, Prohibition of Riba)
+  - Contemporary Issues and Muslim Contributions in Sri Lanka
+
+### Saivanery (`saivanery`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: foundation
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
+- Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Foundations of Saivism and Sacred Texts (Vedas, Agamas, Thirumurai)
+  - The Concept of God, Soul, and Bondage (Pati, Pasu, Pasa)
+  - Lives and Teachings of the Nayanmars (Saints)
+  - Temple Worship, Rituals, and Sacred Symbols
+  - Hindu Festivals, Traditions, and Cultural Practices
+  - Ethics, Dharma, and Yoga for Daily Living
+- Unit 2: Grade 10
+  - Vedas, Agamas, and the Twelve Thirumurai
+  - Saiva Siddhanta Philosophy (Pati, Pasu, Pasa)
+  - The Four Paths (Charya, Kriya, Yoga, Jnana)
+  - Lives and Works of the Nayanmars
+  - Temple Architecture, Festivals, and Rituals
+  - Saiva Ethics and Cultural Heritage in Sri Lanka
+- Unit 3: Grade 11
+  - Philosophical Texts: Sivagnana Bodham and Meykanda Sastras
+  - Thirumurai, Thevaram, and Thiruvasagam Appreciation
+  - Karma, Rebirth, and Liberation (Mukti)
+  - Temple Worship, Agamic Rituals, and Festivals
+  - Saiva Saints and Reformers in Sri Lanka (Arumuga Navalar)
+  - Saiva Ethics, Vegetarianism, and Environmental Care
+
+### Sinhala Language & Literature (`sinhala-lang-lit`)
 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 21
 - Category: foundation
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L Sinhala Syllabus; edupub textbooks G9–11 (legacy-font pending)
-- Official-syllabus structure: NO
+- Languages (catalogue): Sinhala English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 59 topics, 0 subtopics, 59 trackable leaves
 - Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
 
-### Tamil Language and Literature (`tamil-lang-lit`)
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Appreciation of Poetry
+  - Sinhala Alphabet and Spelling
+  - Ancient Prose Literature
+  - Word Division and Grammar Rules
+  - Appreciation of Short Stories and Novels
+  - Sandhi and Samasa / Compound Words
+  - Letters and Practical Writing
+  - Folk Literature and Folk Poetry
+  - Sentence Rules and Voices
+  - Essay and Report Writing
+- Unit 2: Grade 10
+  - A Story from the Past
+  - The Sinhala Alphabet
+  - Regional Idioms / Usage
+  - The Creation of the Monastery
+  - Dr. C. W. W. Kannangara
+  - Road Builders
+  - Literature that Creates Taste through Language
+  - This is Our Noble Motherland
+  - Active Voice and Passive Voice Sentences
+  - Newspaper Feature Articles
+  - Customs Associated with Ancient Livelihoods
+  - Poetry Creation
+  - Dr. T. B. Jayah
+  - Torokkova
+  - Lande Nisaru No Karan Apa Siyala
+  - Ethepul Ama Hallen
+  - Professor Senaka Bibile
+  - Disaster Management
+  - Sandhi / Word Joining
+  - Ancient Houses of Sri Lanka
+  - Mini Gana Sandes Vaenumin
+  - Deepavali Festival
+  - Criticism of Literary Works
+- Unit 3: Grade 11
+  - Dalada Perahera
+  - Folk Poems Expressing Sorrow
+  - Alphabet and Spelling
+  - The Encyclopedia
+  - The Glory of Language
+  - Sentence Rules
+  - Sentence / Essay Writing
+  - Literary Appreciation and Criticism
+  - Diyawara Sirisara
+  - Sir Ivor Jennings
+  - Inflections / Cases
+  - Details on How the Language Was Born
+  - Use of Multimedia
+  - Regional Word Patterns
+  - Samasa / Compound Words
+  - A Man Who Made Grief a Taste
+  - Prathyartha Nouns
+  - Mihiliya Nalale Anjana Tilake
+  - Balangodin Gaelu Paenasara Meth Gangula
+  - Language in Contemporary Literary Works
+  - The Water Flower / Fountain
+  - Newspaper Reports, Notices, and Practical Writing
+  - Subhashithaya
+  - Recreating Experiences
+  - The Jurassic Era of Sri Lanka
+  - Thala Mala Pipila
+
+### Tamil Language & Literature (`tamil-lang-lit`)
 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 22
 - Category: foundation
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L Tamil Syllabus; edupub textbooks G9–11 (legacy-font pending)
-- Official-syllabus structure: NO
+- Languages (catalogue): Tamil English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 25 topics, 0 subtopics, 25 trackable leaves
 - Textbook layer: 5 book(s), 0 extracted, 5 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Appreciation of Poetry
+  - Orthography and Phonology
+  - Prose Literature
+  - Morphology and Sandhi
+  - Short Stories and Novels
+  - Syntax and Sentence Types
+  - Practical Writing & Letters
+  - Folk Literature
+  - Essay and Report Writing
+- Unit 2: Grade 10
+  - Classical and Modern Poetry Appreciation
+  - Prose Essays and Literary Comprehension
+  - Phonology, Orthography, and Sandhi Rules
+  - Morphology, Noun/Verb Conjugation, and Cases
+  - Syntax, Active/Passive Voice, and Sentence Transformation
+  - Short Stories, Novels, and Folk Literature
+  - Formal Letters, Reports, and Practical Writing
+  - Creative Essay Writing and Literary Criticism
+- Unit 3: Grade 11
+  - Classical Poetry, Devotional Literature, and Modern Verse
+  - Prose Essays, Biographies, and Critical Reading
+  - Advanced Grammar: Sandhi, Word Formation, and Inflections
+  - Syntax, Transformation of Sentences, and Punctuation
+  - Literary Devices, Figures of Speech, and Appreciation
+  - Short Stories, Novels, and Folk Literature Analysis
+  - Formal Correspondence, Reports, Notices, and Precis Writing
+  - Creative Essay Writing and Exam-Oriented Comprehension
 
 ### English Language (`english-lang`)
 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 31
 - Category: foundation
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L English Syllabus 2017; edupub textbooks G9–11 (4/6 extracted)
-- Official-syllabus structure: NO
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 34 topics, 0 subtopics, 34 trackable leaves
 - Textbook layer: 6 book(s), 4 extracted, 2 pending · 34 chapters, 282 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Let's Explore
+  - May I Help You?
+  - Meeting People
+  - Be Happy, Be Healthy
+  - Friends
+  - Great Expectations
+  - Leisure
+  - Inventions
+  - People Who Changed the World
+  - Beyond the Horizon
+- Unit 2: Grade 10
+  - People
+  - On Your Way
+  - Travel
+  - Let's Talk
+  - Best Practices
+  - Information
+  - Learning Is Fun
+  - Healthy Food
+  - Nature
+  - Personality
+  - The Right Career
+  - Success
+  - Future
+  - Sports
+- Unit 3: Grade 11
+  - Our Responsibilities
+  - Fables
+  - Great Lanka
+  - For a Better Tomorrow
+  - Best Use of Time
+  - A Moment of Fun
+  - A Simple Living
+  - Reading is Fun
+  - Enigma
+  - Choices in Life
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -389,10 +766,100 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 32
 - Category: foundation
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L Maths Syllabus 2017; edupub textbooks G9–11 (13/26 extracted)
-- Official-syllabus structure: NO
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 84 topics, 0 subtopics, 84 trackable leaves
 - Textbook layer: 26 book(s), 13 extracted, 13 pending · 83 chapters, 5 topics, 0 subtopics · ⚠ 4 legacy-font mojibake title(s)
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Number Patterns
+  - Binary Numbers
+  - Fractions
+  - Percentages
+  - Algebraic Expressions
+  - Factors of Algebraic Expressions
+  - Axioms
+  - Angles Related to Straight Lines and Parallel Lines
+  - Liquid Measurements
+  - Direct Proportion
+  - Calculator
+  - Indices
+  - Rounding Off and Scientific Notation
+  - Loci and Constructions
+  - Equations
+  - Angles of a Triangle
+  - Formulae
+  - Circumference of a Circle
+  - Pythagorean Relation
+  - Graphs
+  - Inequalities
+  - Sets
+  - Area
+  - Probability
+  - Angles of Polygons
+  - Algebraic Fractions
+  - Scale Diagrams
+- Unit 2: Grade 10
+  - Perimeter
+  - Square Root
+  - Fractions
+  - Binomial Expressions
+  - Congruence of Triangles
+  - Area
+  - Factors of Quadratic Expressions
+  - Triangles I
+  - Inverse Proportion
+  - Data Representation
+  - Least Common Multiple of Algebraic Expressions
+  - Algebraic Fractions
+  - Percentages
+  - Equations
+  - Parallelograms I
+  - Parallelograms II
+  - Sets
+  - Logarithms I
+  - Logarithms II
+  - Graphs
+  - Rate
+  - Formulae
+  - Arithmetic Progressions
+  - Algebraic Inequalities
+  - Frequency Distributions
+  - Chords of a Circle
+  - Constructions
+  - Surface Area and Volume
+  - Probability
+  - Angles in a Circle
+  - Scale Diagrams
+  - Triangles II (Midpoint Theorem)
+- Unit 3: Grade 11
+  - Real Numbers
+  - Indices and Logarithms I
+  - Indices and Logarithms II
+  - Surface Area of Solids
+  - Volume of Solids
+  - Binomial Expressions
+  - Algebraic Fractions
+  - Areas of Plane Figures between Parallel Lines
+  - Percentages
+  - Stock Market
+  - Equations
+  - Equiangular Triangles
+  - Data Representation and Interpretation
+  - Geometric Progressions
+  - Pythagoras' Theorem
+  - Trigonometry
+  - Matrices
+  - Inequalities
+  - Cyclic Quadrilaterals
+  - Tangents
+  - Constructions
+  - Sets
+  - Probability
+  - Graphs of Functions
+  - Scale Diagrams and Bearings
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -502,11 +969,39 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 33
 - Category: foundation
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L History Syllabus; edupub textbooks G9–11 (3/10 extracted)
-- Official-syllabus structure: NO
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 22 topics, 0 subtopics, 22 trackable leaves
 - Textbook layer: 10 book(s), 3 extracted, 7 pending · 24 chapters, 33 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Decline of the Kandyan Kingdom and the Establishment of British Power in Sri Lanka
+  - Social and Economic Changes in Sri Lanka under British Rule
+  - National Revival in Sri Lanka
+  - Struggle for Independence in Sri Lanka
+  - Europe in the Modern Era
+- Unit 2: Grade 10
+  - Sources for Studying History
+  - Ancient Settlements in Sri Lanka
+  - Political Power in Sri Lanka
+  - Ancient Society of Sri Lanka
+  - Ancient Science and Technology of Sri Lanka
+  - Historical Knowledge of Ancient Sri Lanka
+  - Kandyan Kingdom
+  - Renaissance in Europe
+  - Arrival of Europeans to Asia and Sri Lanka
+  - Sri Lanka under British Rule
+- Unit 3: Grade 11
+  - Industrial Revolution
+  - Establishment of British Power in Sri Lanka
+  - National Revival in Sri Lanka
+  - Political Changes in Sri Lanka under British Rule
+  - Social Changes in Sri Lanka under British Rule
+  - Independence of Sri Lanka
+  - Major Revolutions in the World
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -576,10 +1071,71 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 34
 - Category: foundation
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L Science Syllabus 2017; edupub textbooks G9–11 (9/25 extracted)
-- Official-syllabus structure: NO
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 55 topics, 0 subtopics, 55 trackable leaves
 - Textbook layer: 25 book(s), 8 extracted, 17 pending · 66 chapters, 172 topics, 0 subtopics · ⚠ 1 legacy-font mojibake title(s)
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Microorganisms
+  - Eye and Ear
+  - Nature and Properties of Matter
+  - Basic Concepts Associated with Force
+  - Pressure in Solids
+  - Human Circulatory System
+  - Plant Growth Substances
+  - Support and Movement of Organisms
+  - Evolutionary Process
+  - Electrolysis
+  - Density
+  - Biodiversity
+  - Artificial Environment and Green Concept
+  - Reflection and Refraction of Waves
+  - Simple Machines
+  - Nanotechnologies and Their Applications
+  - Lightning Accidents
+  - Natural Disasters
+  - Sustainable Use of Natural Resources
+  - Space Exploration
+- Unit 2: Grade 10
+  - Chemical Basis of Life
+  - Motion in a Straight Line
+  - Structure of Matter
+  - Newton's Laws of Motion
+  - Friction
+  - Structure and Functions of the Plant and Animal Cell
+  - Quantification of Elements and Compounds
+  - Characteristics of Organisms
+  - Resultant Force
+  - Chemical Bonds
+  - Turning Effect of a Force
+  - Equilibrium of Forces
+  - World of Life
+  - Continuity of Life
+  - Hydrostatic Pressure and Its Applications
+  - Changes in Matter
+  - Rate of Reaction
+  - Work, Energy, and Power
+  - Current Electricity
+  - Inheritance
+- Unit 3: Grade 11
+  - Living Tissues
+  - Photosynthesis
+  - Mixtures
+  - Waves and Their Applications
+  - Geometrical Optics
+  - Biological Processes in Human Body
+  - Acids, Bases, and Salts
+  - Heat Changes Associated with Chemical Reactions
+  - Heat
+  - Power and Energy of Electric Appliances
+  - Electronics
+  - Electrochemistry
+  - Electromagnetism and Electromagnetic Induction
+  - Hydrocarbons and Their Derivatives
+  - Biosphere
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -830,15 +1386,36 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
   - Ch 19: Sustainable Use of Natural Resources
     - Water Minerals and rocks Trees
 
-### Business and Accounting Studies (`business-accounting`)
+### Business & Accounting Studies (`business-accounting`)
 
 - Level: O/L · Grades: 10, 11 · DoE code: 60
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Business & Accounting Syllabus; edupub textbooks G10–11 (1/6 extracted)
-- Official-syllabus structure: NO
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 16 topics, 0 subtopics, 16 trackable leaves
 - Textbook layer: 6 book(s), 1 extracted, 5 pending · 13 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Background of Business and Human Needs
+  - Business Environment
+  - Business Organizations (Sole Proprietorships, Partnerships, Companies)
+  - Accounting Equation and Double-Entry System
+  - Books of Prime Entry (Journals and Cash Book)
+  - Ledger Accounts and Trial Balance
+  - Bank Reconciliation Statements
+  - Control Accounts and Financial Statements
+- Unit 2: Grade 11
+  - Financial Statements of Sole Proprietorships (Adjustments)
+  - Non-Profit Organizations (Receipts & Payments, Income & Expenditure)
+  - Manufacturing Accounts and Cost Concepts
+  - Rectification of Errors and Suspense Accounts
+  - Incomplete Records (Single Entry System)
+  - Partnership Accounts Basics
+  - Marketing, Human Resource, and Operations Management
+  - Banking, Insurance, and Business Communication
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -862,10 +1439,33 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 61
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Geography Syllabus; edupub textbooks G9–11 (2/7 extracted)
-- Official-syllabus structure: NO
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 17 topics, 0 subtopics, 17 trackable leaves
 - Textbook layer: 7 book(s), 2 extracted, 5 pending · 14 chapters, 2 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Asia Region
+  - Development of Sri Lanka
+  - Natural Hazards and Disasters
+  - Maps (Reading Topographical Maps)
+  - Weather and Climate
+- Unit 2: Grade 10
+  - The Earth and Its Movements
+  - Structure of the Earth and Internal Processes
+  - Weather, Climate, and Climatic Regions
+  - Hydrosphere and Natural Resources
+  - World Population and Settlement Patterns
+  - Topographical Map Reading (1:50,000 Metric Maps)
+- Unit 3: Grade 11
+  - Economic Activities: Agriculture, Industry, and Services
+  - Development Patterns and Regional Disparities in Sri Lanka
+  - Environmental Issues, Climate Change, and Conservation
+  - Natural Hazards and Disaster Management
+  - World Trade, Transport, and Globalization
+  - Topographical Map Analysis and Statistical Graphs
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -893,64 +1493,58 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 62
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Civic Education Syllabus Grade 9 (2018) — 35 competency levels extracted; edupub textbooks G9–11 (legacy-font pending)
-- Official-syllabus structure: YES — 6 unit(s), 35 topics, 0 subtopics, 35 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 15 topics, 0 subtopics, 15 trackable leaves
 - Textbook layer: 11 book(s), 0 extracted, 11 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Works actively for the existance of social security.
-  - Inquires the institutions that contribute towards social security.
-  - Works cooperatively as a good citizen with the institutions contributing to social security.
-- Unit 2: Unit 2: Acts according to the technological, economic and social changes that contribute to the social well-being
-  - Inquires how contemporary changes influence the individual and social development
-  - Acts according to the economic changes.
-  - Inquires the new trends related to job market.
-  - Acts coexistingly developing qualities of social well - being in a competitive world.
-  - Join the cooperative movement, and acts as an individual who value coexistance.
-  - Acts as a memeber of a global village preserving traditions.
-- Unit 3: Unit 3: Acts as a good citizen in a democratic society.
-  - Analyses basic characteristics of democractic governance.
-  - Inquires the duties bound by the rights of a citizen in a democratic society.
-  - Appreciates the tasks the political parties should do to establish social unity.
-  - Inquires about the elections and franchise of a democratic society.
-  - Acts as a democratic citizen.
-  - Dedicates to nation building as a democratic citizen.
-- Unit 4: Unit 4: Assists the activities offered by local government institutions for common well-being.
-  - Inquires the structure of Local Government Institutions.
-  - Inquires the services rendered by the local government institutions of one's area
-  - Fulfils public duties related to the services of Local Government Institutions.
-  - Inquires the need of providing services of Local Government Institutions effectively.
-  - Inquires the contribution towards national development by Local Government Institutions.
-- Unit 5: Unit 5: Exhibits the competencies required for conflict resolution.
-  - Analyses the conflicts.
-  - Follows suitable methods for conflict resolution.
-  - Resolves conflicts positively.
-- Unit 6: Unit 6: Gets ready for the world of work.
-  - Appreciates the importance of having a well-planned personal profile.
-  - Analyses professions / occupations.
-  - Explores different job / career pathways.
-  - Inquires necessary qualifications and experiences for jobs / careers.
-  - Appreciates the importance of having well prepared CV.
-  - Understands how to complete a job application form in the correct manner.
-  - Analyses steps involved in writing a correct letter in response to a job advert.
-  - Internalises important interview skills.
-  - Appreciates the importance of facing an interview well.
-  - Appreciates the importance of managing available time well.
-  - Appreciates the importance of conducting oneself well at all times.
-  - Explores how to manage personal finances well.
-  - Appreciates the importance of having a balance between work and personal life.
+- Unit 1: Grade 9
+  - Democratic Society
+  - Governance of Sri Lanka
+  - Human Rights and Fundamental Rights
+  - Contemporary Global Issues
+  - Conflict Resolution and Peacebuilding
+- Unit 2: Grade 10
+  - Democratic Governance and Systems of Government
+  - Decentralization and Devolution of Power
+  - Multicultural Society and Social Harmony
+  - Contemporary Economic Systems and Development
+  - Conflict Resolution and Rule of Law
+- Unit 3: Grade 11
+  - Constitutional Law and the Constitution of Sri Lanka
+  - International Organizations (UN, Commonwealth, SAARC)
+  - Human Rights Protection Mechanisms
+  - Sustainable Development and Environmental Policy
+  - Electoral Systems and Democratic Participation
 
 ### Entrepreneurship Studies (`entrepreneurship`)
 
 - Level: O/L · Grades: 10, 11 · DoE code: 63
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Entrepreneurship Syllabus; edupub textbooks G10–11 (2/6 extracted)
-- Official-syllabus structure: NO
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 6 book(s), 2 extracted, 4 pending · 4 chapters, 30 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Foundations of Entrepreneurship
+  - Identifying Business Opportunities and Innovation
+  - Preparing a Business Plan
+  - Marketing and Customer Relations
+  - Financial Management and Record Keeping
+  - Legal and Ethical Aspects of Business
+- Unit 2: Grade 11
+  - Managing a Small Enterprise
+  - Production Management and Quality Control
+  - Financial Analysis, Budgeting, and Cash Flow
+  - Market Research and Digital Marketing Strategies
+  - Business Growth, Risk Management, and Sustainability
+  - Social Entrepreneurship and Business Ethics
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -991,126 +1585,332 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
     - Marketing fixed assets
     - Preparing a marketing plan
 
-### Music (Western) (`music-western`)
+### Second Language — Sinhala (`second-language-sinhala`)
 
-- Level: O/L · Grades: 10 · DoE code: 41
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: cat1
+- Languages (catalogue): Sinhala English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Everyday Conversations and Greetings
+  - Family, School, and Environment
+  - Reading and Comprehension
+  - Basic Grammar and Sentence Patterns
+  - Simple Letters and Short Notes
+  - Sri Lankan Culture and Festivals
+- Unit 2: Grade 10
+  - Second Language — Sinhala (Conversation, Grammar, Reading, Practical Writing)
+- Unit 3: Grade 11
+  - Second Language — Sinhala (Advanced Comprehension, Grammar, Essays, Letters)
+
+### Second Language — Tamil (`second-language-tamil`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: cat1
+- Languages (catalogue): Tamil English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Everyday Conversations and Greetings
+  - Family, School, and Environment
+  - Reading and Comprehension
+  - Basic Grammar and Sentence Structures
+  - Simple Letters and Short Notes
+  - Sri Lankan Culture and Festivals
+- Unit 2: Grade 10
+  - Second Language — Tamil (Conversation, Grammar, Reading, Practical Writing)
+- Unit 3: Grade 11
+  - Second Language — Tamil (Advanced Comprehension, Grammar, Essays, Letters)
+
+### Foreign Languages (`foreign-languages-ol`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
+- Category: cat1
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Foreign Languages — French, German, Hindi, Japanese, Arabic, Chinese
+- Unit 2: Grade 11
+  - Foreign Languages — French, German, Hindi, Japanese, Arabic, Chinese
+
+### Classical Languages (`classical-languages-ol`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
+- Category: cat1
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Classical Languages — Pali and Sanskrit (Grammar, Texts, Translation)
+- Unit 2: Grade 11
+  - Classical Languages — Pali and Sanskrit (Syntax, Literature, Translation)
+
+### Art (`art-ol`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat2
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L Western Music Syllabus; edupub textbook G10 (1/1 extracted) — COMPLETE
-- Official-syllabus structure: NO
-- Textbook layer: 1 book(s), 1 extracted, 0 pending · 24 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Languages (catalogue): Sinhala English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
 
-**Textbook topics (complete list, extracted books only):**
+**Official-syllabus topics (complete list):**
 
-- *Western Music Grade 10 (English, 2015)* — G10, English, nie.lk (https://nie.lk/pdffiles/other/eGr10OM%20Western%20Music.pdf)
-  - Ch : Chapter 2 Sri Lankan Music - Nurthi & Nadagam
-  - Ch : Chapter 3 Composers of the Romantic & Late Romantic Periods in Western Classical Music from 1830 – 1900
-  - Ch : Types and Styles of Music
-  - Ch : Chapter 4 Let’s Play the Recorder
-  - Ch : Let’s  play music of the  Great Masters
-  - Ch : Chapter  5 Brass Wind Instruments of the Orchestra
-  - Ch : Tone Production of Brass Wind Instruments
-  - Ch : Enjoy Western Classical Music Concert
-  - Ch : Chapter 6 Alto & Tenor Clefs (C clefs)
-  - Ch : Transposition
-  - Ch : Ornaments or Graces
-  - Ch : Advance Exercises on Time  and  Note  Values
-  - Ch : Melodic Minor Scales
-  - Ch : Intervals & their Inversions
-  - Ch : Inversions of Intervals
-  - Ch : Sing, listen and identifying Intervals
-  - Ch : Triads - Major & Minor
-  - Ch : Form in Music- Variation Form
-  - Ch : Chords
-  - Ch : Cadences
-  - Ch : Arranging notes of the chords as Short Score
-  - Ch : Arranging notes in Open Score
-  - Ch : Arrange Cadences in Four Parts
-  - Ch : Irregular note Groups
+- Unit 1: Grade 9
+  - Elements and Principles of Design
+  - Still Life Drawing and Shading Techniques
+  - Perspective Drawing and Landscape Composition
+  - Traditional Sri Lankan Art (Temple Paintings & Motifs)
+  - Color Theory and Decorative Pattern Design
+  - Appreciation of World and Local Artists
+- Unit 2: Grade 10
+  - History of Sri Lankan Art (Anuradhapura, Polonnaruwa, Sigiriya, Kandyan Era)
+  - World Art Movements and Masters
+  - Still Life, Figure Drawing, and Pictorial Composition
+  - Decorative Design, Textile Patterns, and Color Theory
+- Unit 3: Grade 11
+  - Comparative History of Sri Lankan, Indian, and Western Art
+  - Advanced Pictorial Composition and Perspective
+  - Still Life and Human Figure Studies
+  - Applied Design, Posters, and Commercial Art
 
-### Dancing (Bharata) (`dancing-bharata`)
+### Eastern Music (`eastern-music`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: cat2
+- Languages (catalogue): Sinhala English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Swara, Sapthaka, and Pitch Theory
+  - Introduction to Ragas (Yaman, Bilawal, Khamaj, Kafi)
+  - Tala and Rhythm Systems (Teental, Dadra, Kaharwa)
+  - Traditional Sri Lankan Folk Songs (Jana Gee)
+  - Musical Instruments Classification (Tat, Vitata, Sushira, Ghana)
+  - Practical Singing and Notation Writing
+- Unit 2: Grade 10
+  - Eastern Music: Ragas, Talas, Folk Music, and Swara Notation
+- Unit 3: Grade 11
+  - Eastern Music: Advanced Ragas, Tala Variations, and Vocal/Instrumental Recitals
+
+### Western Music (`western-music`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: 41
+- Category: cat2
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Staff Notation, Clefs, and Time Signatures
+  - Major and Minor Scales and Key Signatures
+  - Intervals, Triads, and Basic Harmony
+  - Rhythm, Syncopation, and Musical Terms
+  - Orchestral Instruments and Voice Types
+  - Listening, Sight-Reading, and Music Appreciation
+- Unit 2: Grade 10
+  - Western Music: Scales, Harmony, Intervals, Forms, and Music History
+  - Practical Performance and Instrument Classification
+- Unit 3: Grade 11
+  - Western Music: Four-Part Harmony, Modulation, Musical Forms, and Composers
+  - Notation, Acoustics, and Practical Performance Preparation
+
+### Carnatic Music (`carnatic-music`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: cat2
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Sruthi, Swara, and Sapta Swaras Fundamentals
+  - Sarali, Janta, and Alankara Exercises
+  - Introduction to Ragas and Melakarta System
+  - Tala System (Sapta Talas and Rhythmic Cycles)
+  - Geethams, Varnams, and Devotional Compositions
+  - Classical Composers and Musical Instruments
+- Unit 2: Grade 10
+  - Carnatic Music: Melakarta Ragas, Sapta Talas, Varnams, and Krithis
+- Unit 3: Grade 11
+  - Carnatic Music: Manodharma Sangeetham, Krithis, and Musicology
+
+### Eastern Dancing (`eastern-dancing`)
+
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: cat2
+- Languages (catalogue): Sinhala English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Kandyan Dance Basics (Saramba and Footwork)
+  - Low Country and Sabaragamuwa Dance Traditions
+  - Vannam (Traditional Rhythmic Compositions)
+  - Traditional Percussion Instruments (Geta Bera, Yak Bera, Dawula)
+  - Dance Costumes, Ornaments, and Stage Presentation
+  - Ritual Dances and Cultural Heritage of Sri Lanka
+- Unit 2: Grade 10
+  - Eastern Dancing: Kandyan, Low Country, and Sabaragamuwa Traditions
+  - Vannam, Traditional Percussion, and Ritual Dances
+- Unit 3: Grade 11
+  - Eastern Dancing: Advanced Vannam, Geta Bera/Yak Bera Rhythms, and Choreography
+  - Traditional Dance Dramas and Folk Dance Forms
+
+### Bharatha Natyam (`dancing-bharata`)
 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 45
 - Category: cat2
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Bharata Dancing Syllabus; edupub textbooks G9–11 Tamil (legacy-font pending)
-- Official-syllabus structure: YES — 5 unit(s), 16 topics, 0 subtopics, 16 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 9 topics, 0 subtopics, 9 trackable leaves
 - Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Appreciates environment critically
-  - The candidates are expected to describe numerous side accompaniments
-  - The students are expected to describe the vocational dances which were seen and
-  - The students are expected to depict and imitate numerous scenes
-- Unit 2: Unit 2: Gesticulates the various songs appreciated by
-  - The creative Abhinaya of the candidate is expected depict excellent verses of
-  - The candidates are expected to create appropriateAdavuKorvaies
-  - Creating a folk dance based On their surroundings.  Professional dances  Identifying the dances which
-- Unit 3: Unit 3: Presents by Abinaya the basic excersices, Adavu,Various Anga
-  - Describe the BharathaNatya Adavus in a proper systematic sequence
-  - Perform the basic
-  - Second item of
-- Unit 4: Unit 4: Describes
-  - The basic concept
-  - Adavus in BharathaNatyam, Symbols of Thala scale, folk Musical instruments
-  - The basic concept of BharathaNatyam, Lakshana of dance
-  - Identify the folk instruments  folk musical instruments
-- Unit 5: Unit 5: Identifies the cultural and historical
-  - Explain the contribution and background of the artistes. Explain the
-  - Dance in relations to the historical religious
-  - Analyze the historical
+- Unit 1: Grade 9
+  - Adavus (Basic Rhythmic Footwork Sequences)
+  - Asamyuta and Samyuta Hastas (Hand Gestures)
+  - Abhinaya and Navarasa (Facial Expressions and Emotions)
+  - Alarippu and Jatiswaram Fundamentals
+  - Tala System and Rhythmic Recitation (Nattuvangam)
+  - History, Costumes, and Traditional Repertoire
+- Unit 2: Grade 10
+  - Bharatha Natyam: Adavus, Hastas, Abhinaya, and Alarippu / Jatiswaram
+- Unit 3: Grade 11
+  - Bharatha Natyam: Shabdam, Varnam, Padam, and Tillana
+  - Abhinaya Theory, Aesthetics (Rasa), and Stage Performance
 
-### Appreciation of Sinhala Literary Texts (`apprec-sinhala-lit`)
+### Drama & Theatre (`drama-theatre`)
 
-- Level: O/L · Grades: 10 · DoE code: 47
+- Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
+- Category: cat2
+- Languages (catalogue): Sinhala English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Elements of Drama and Theatre
+  - Voice Modulation, Movement, and Body Language
+  - Improvisation and Character Development
+  - Sri Lankan Traditional Theatre (Kolam, Sokari, Nadagam)
+  - Scriptwriting and Stage Direction Basics
+  - Stagecraft, Lighting, Sound, and Costume Design
+- Unit 2: Grade 10
+  - Principles of Drama, Plot, and Character Analysis
+  - Traditional Sri Lankan Theatre (Kolam, Sokari, Nadagam)
+  - Acting, Voice, Movement, and Improvisation
+  - Stagecraft, Direction, Lighting, Sound, and Set Design
+- Unit 3: Grade 11
+  - World Theatre History: Greek, Elizabethan, and Modern Drama
+  - Contemporary Sri Lankan Theatre and Playwrights
+  - Play Production, Directing, and Acting Techniques
+  - Critical Analysis of Scripts and Live Performances
+
+### Appreciation of Literary Texts (`apprec-literary-texts`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
 - Category: cat2
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Sinhala Literature Syllabus; edupub textbook G10 (pending)
-- Official-syllabus structure: NO
-- Textbook layer: 2 book(s), 0 extracted, 2 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
 
-### Information and Communication Technology (`ict`)
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Poetry: Prescribed Anthology Poems and Poetic Devices
+  - Prose: Short Stories, Characterization, and Narrative Techniques
+  - Drama: Prescribed Play and Theatrical Analysis
+  - Novel: Themes, Plot Structure, and Critical Appreciation
+- Unit 2: Grade 11
+  - Poetry: Thematic and Stylistic Analysis of Prescribed Poems
+  - Prose: Short Stories, Context Questions, and Critical Essays
+  - Drama: Dramatic Irony, Stagecraft, and Character Development
+  - Novel: Narrative Voice, Symbolism, and Exam-Oriented Essays
+
+### Information & Communication Technology — ICT (`ict`)
 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 80
 - Category: cat3
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE O/L ICT Syllabus 2017; edupub textbooks G9–11 (1/12 extracted)
-- Official-syllabus structure: YES — 1 unit(s), 7 topics, 18 subtopics, 20 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 21 topics, 0 subtopics, 21 trackable leaves
 - Textbook layer: 12 book(s), 1 extracted, 11 pending · 3 chapters, 6 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: GCE OL Syllabus — Grade 11
-  - Introduction
-  - Aims of the Information and Communication Technology Curriculum
-  - Writes programs to solve problems
-    - Uses data types in programming.
-    - Uses operators in programming
-    - Develops programs involving selection control  structure
-    - Develops programs involving basic iterations.
-    - Develops programs with nested control structures
-    - Develops programs using one dimensional arrays.
-    - Structures programs through the use of sub- programs.
-    - Explores the evolution of programming languages.
-  - Explores the Systems
-    - Describes the concept of information system.
-    - Explains the Systems
-  - Uses the Internet for information search and communication
-    - Uses the Internet to access information
-    - Uses the Internet for communication
-  - Develops Multimedia contents to express ideas effectively.
-    - Creates effective still graphics using suitable graphic
-    - Edit Audio and video contents using suitable software
-    - Effectively integrates multimedia contents
-  - Develops websites incorporating multimedia
-    - Structures information for development of websites.
-    - Develops web sites using web development tools
-    - Demonstrates preparedness to publish web sites
+- Unit 1: Grade 9
+  - Computer Architecture and Operating Systems
+  - Spreadsheets (Advanced Formulas, Functions & Charts)
+  - Programming Using Scratch / Flowcharts & Pseudocode
+  - Computer Networks and Communication
+  - Internet, Email and Cyber Safety
+  - Multimedia and Basic Web Design (HTML)
+- Unit 2: Grade 10
+  - Information and Communication Technology
+  - Introduction to Computers
+  - Data Representation Methods in Computer Systems
+  - Fundamental Concepts of Digital Circuits (Logic Gates)
+  - Operating Systems
+  - Word Processing
+  - Electronic Spreadsheets
+  - Electronic Presentations
+  - Database Management Systems (DBMS)
+- Unit 3: Grade 11
+  - Programming (Algorithms, Flowcharts, Pseudocode, and Pascal / Python)
+  - System Development Life Cycle (SDLC)
+  - Internet and Electronic Mail
+  - Use of Multimedia
+  - Web Designing Using HTML
+  - Information and Communication Technology and Society
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -1125,35 +1925,74 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
   - Ch 3: 
     - GHz 6000.00
 
-### Agriculture and Food Technology (`agriculture-food-tech`)
+### Practical & Technical Skills — PTS (`pts`)
 
-- Level: O/L · Grades: 10, 11 · DoE code: 81
+- Level: O/L · Grades: 9 · DoE code: — (none assigned)
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Agriculture Syllabus; edupub textbooks G10–11 (pending)
-- Official-syllabus structure: NO
-- Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 1 unit(s), 6 topics, 0 subtopics, 6 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
 
-### Home Economics (`home-economics`)
+**Official-syllabus topics (complete list):**
 
-- Level: O/L · Grades: 10, 11 · DoE code: 85
-- Category: cat3
-- Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Home Economics Syllabus; edupub textbooks G10–11 Tamil (pending)
-- Official-syllabus structure: NO
-- Textbook layer: 2 book(s), 0 extracted, 2 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Unit 1: Grade 9
+  - Home Gardening and Sustainable Agriculture
+  - Food Preservation and Healthy Preparation
+  - Basic Electrical Circuits and Domestic Wiring Safety
+  - Woodwork, Metalwork and Basic Construction Tools
+  - Entrepreneurship and Simple Business Planning
+  - Design Process and Creative Product Development
 
-### Health and Physical Education (`health-pe`)
+### Health & Physical Education (`health-pe`)
 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 86
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Health & PE Syllabus; edupub textbooks G9–11 (2/10 extracted)
-- Official-syllabus structure: NO
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 3 unit(s), 33 topics, 0 subtopics, 33 trackable leaves
 - Textbook layer: 10 book(s), 1 extracted, 9 pending · 10 chapters, 6 topics, 0 subtopics · ⚠ 13 legacy-font mojibake title(s)
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 9
+  - Let's Build a Healthy Society
+  - Let's Enjoy Our Adolescence
+  - Let's Maintain Correct Posture
+  - Let's Participate in Track and Field Events
+  - Let's Engage in Organized Games
+  - Let's Develop Health-Related Physical Fitness
+  - Let's Live with Balanced Nutrition
+  - Let's Prevent Non-Communicable Diseases
+  - Let's Face Challenges Successfully
+  - Let's Understand the Functioning of Our Body Systems
+  - Let's Be Safe from Accidents and First Aid
+- Unit 2: Grade 10
+  - Let's Build a Healthy Society
+  - Let's Achieve Targets in Life
+  - Let's Respect Sports Ethics
+  - Let's Enjoy Outdoor Activities
+  - Let's Maintain Correct Posture
+  - Let's Develop Physical Fitness
+  - Let's Follow Athletic Rules and Events
+  - Let's Engage in Organized Team Games
+  - Let's Maintain Proper Nutrition
+  - Let's Study Human Body Systems
+  - Let's Manage Challenges and First Aid
+- Unit 3: Grade 11
+  - Let's Build a Healthy Society
+  - Let's Face Challenges in Life
+  - Let's Participate in Outdoor Activities
+  - Let's Engage in Track and Field Events
+  - Let's Follow Rules and Regulations in Games
+  - Let's Develop Health-Related Physical Fitness
+  - Let's Prevent Non-Communicable Diseases
+  - Let's Ensure Food Safety and Nutrition
+  - Let's Understand Human Body Systems
+  - Let's Maintain Mental and Social Well-being
+  - Let's Manage Sports Injuries and First Aid
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -1175,100 +2014,157 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
     - EÍ, \‰P B÷µõUQ¯® ⚠legacy-font
   - Ch 10: AßÓõh ÁõÌÂÀ Gvº÷|õUS® \ÁõÀPÐUS öÁØÔPµ©õP •P[öPõkzx ©QÌa]¯õÚ ÁõÌUøPø¯ ÷©ØöPõÒ÷Áõ®         209 ⚠legacy-font
 
-## A/L Physical Science (stream assignment: 4 of 28 unique A/L subjects)
+### Agriculture & Food Technology (`agriculture-food-tech`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: 81
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
+- Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Importance of Agriculture and Agro-Climatic Zones of Sri Lanka
+  - Soil Science, Plant Nutrition, and Fertilizer Use
+  - Crop Cultivation and Plant Propagation
+  - Pest, Disease, and Weed Management
+  - Animal Husbandry Basics
+  - Food Preservation and Post-Harvest Technology
+- Unit 2: Grade 11
+  - Protected Agriculture and Irrigation Systems
+  - Farm Machinery and Agricultural Engineering
+  - Livestock Management (Poultry, Dairy, Goat Farming)
+  - Agro-Industries and Value Addition
+  - Food Processing, Packaging, and Quality Standards
+  - Sustainable Agriculture and Farm Economics
+
+### Home Economics (`home-economics`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: 85
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
+- Textbook layer: 2 book(s), 0 extracted, 2 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Food, Nutrition, and Balanced Diet Planning
+  - Food Preparation, Preservation, and Hygiene
+  - Textiles, Clothing Construction, and Garment Care
+  - Home Management, Interior Design, and Family Budgeting
+  - Child Development and Family Welfare
+- Unit 2: Grade 11
+  - Advanced Nutrition, Therapeutic Diets, and Meal Planning
+  - Food Preservation, Safety Standards, and Catering
+  - Pattern Drafting, Tailoring, and Textile Science
+  - Consumer Education, Family Finance, and Home Design
+  - Maternal Care, Early Childhood Development, and Elder Care
+
+### Communication & Media Studies (`communication-media-ol`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Foundations and Models of Communication
+  - Print Media: Newspapers, Magazines, and Editing
+  - Electronic Media: Radio and Television Production
+  - New Media, Digital Journalism, and Media Ethics
+  - Public Relations and Advertising
+- Unit 2: Grade 11
+  - Media Literacy and Critical Analysis of Messages
+  - News Writing, Feature Articles, and Investigative Journalism
+  - Broadcast Scriptwriting and Audio-Visual Production
+  - Media Law, Censorship, Ethics, and Social Responsibility
+  - Cinema Appreciation and Documentary Filmmaking
+
+### Design & Technology (`design-technology`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Design Process, Technical Drawing, and Workshop Safety
+  - Construction Technology (Materials, Masonry, Carpentry)
+  - Mechanical Technology (Tools, Joining, Mechanisms, Engines)
+  - Electrical & Electronic Technology (Circuits, Components, Wiring)
+- Unit 2: Grade 11
+  - Advanced Engineering Drawing and CAD Concepts
+  - Construction Technology (Surveying, Concrete, Roofing, Plumbing)
+  - Mechanical Technology (Power Transmission, Hydraulics, Welding, Engines)
+  - Electrical & Electronic Technology (Digital Logic, Power Supply, Motors, House Wiring)
+
+### Aquatic Bioresources Technology & Arts & Crafts (`aquatic-bioresources-arts-crafts`)
+
+- Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
+- Category: cat3
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 10
+  - Aquatic Bioresources: Freshwater & Marine Ecosystems, Aquaculture, Fisheries
+  - Arts & Crafts: Traditional Weaving, Pottery, Wood Carving, Batik, Handicrafts
+- Unit 2: Grade 11
+  - Aquatic Bioresources: Ornamental Fish, Shrimp/Crab Farming, Processing & Conservation
+  - Arts & Crafts: Advanced Handicrafts, Export Designs, Finishing, and Entrepreneurship
+
+## A/L Physical Science (stream assignment: 7 of 28 unique A/L subjects)
 
 ### Combined Mathematics (`combined-mathematics`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 10
 - Streams: Physical Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Combined Maths Syllabus 2017; NIE resource books (1/3 extracted)
-- Official-syllabus structure: YES — 2 unit(s), 40 topics, 38 subtopics, 65 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 16 topics, 0 subtopics, 16 trackable leaves
 - Textbook layer: 3 book(s), 1 extracted, 2 pending · 5 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Combined Mathematics I
-  - Real numbers
-    - Classifies the set of real numbers (1.1)
-    - Surds and decimal representations (1.2)
-  - Functions
-    - Review of functions (2.1)
-    - Types of functions (2.2)
-  - Quadratic functions and quadratic equations
-    - Properties of quadratic functions (3.1)
-    - Roots of a quadratic equation (3.2)
-  - Polynomials
-    - Explores polynomials of a single variable (4.1)
-    - Algebraic operations (4.2)
-    - Remainder and factor theorems (4.3)
-  - Rational functions
-    - Partial fractions (5.1)
-  - Index laws and logarithmic laws
-    - Index and logarithmic laws (6.1)
-  - Inequalities
-    - Basic properties of inequalities (7.1)
-    - Analyses inequalities (7.2)
-    - Modulus inequalities (7.3)
-  - Angular measurements
-    - Radians and degrees (8.1)
-    - Arc length and sector area (8.2)
-  - Circular functions
-    - Basic trigonometric functions (9.1)
-    - Values at standard angles (9.2)
-    - Angles differing by multiples of π/2 and π (9.3)
-    - Graphical behaviour of circular functions (9.4)
-    - General solutions of trigonometric equations (9.5)
-  - Trigonometric identities
-    - Pythagorean identities (10.1)
-    - Sum and difference formulae (10.2)
-    - Product-sum and sum-product formulae (10.3)
-    - Double, triple and half angle formulae (10.4)
-  - Sine rule and cosine rule
-    - States sine rule and cosine rule (11.1)
-    - Proves and applies the rules (11.2)
-  - Inverse trigonometric functions
-    - Inverse trigonometric functions (12.1)
-    - Graphical representation (12.2)
-    - Solving problems (12.3)
-  - Limits
-    - Meaning of a limit (13.1)
-    - Limit theorems (13.2)
-    - Standard limit (xⁿ−aⁿ)/(x−a) (13.3)
-    - Limit sin x/x (13.4)
-    - One-sided limits (13.5)
-    - Limits at infinity (13.6)
-    - Infinite limits (13.7)
-    - Continuity at a point (13.8)
-  - Derivatives
-  - Applications of derivatives
-  - Integration
-  - Straight line
-  - Circle
-  - Permutations and combinations
-  - Principle of mathematical induction
-  - Series
-  - Binomial expansion
-  - Complex numbers
-  - Matrices
-- Unit 2: Combined Mathematics II
-  - Vectors
-  - Systems of coplanar forces acting at a point
-  - Systems of coplanar forces acting on a rigid body
-  - Motion in a straight line
-  - Projectiles
-  - Friction
-  - Relative motion
-  - Newton's laws of motion
-  - Work, power and energy
-  - Impulse and collision
-  - Circular motion
-  - Jointed rods and frameworks
-  - Simple harmonic motion
-  - Centre of mass
-  - Probability
-  - Statistics
+- Unit 1: Grade 12
+  - Real Numbers, Polynomials, and Rational Expressions
+  - Inequalities, Absolute Value, and Quadratic Functions
+  - Trigonometry (Identities, Equations, Inverse Functions)
+  - Coordinate Geometry (Straight Line and Circle)
+  - Limits and Continuity
+  - Differentiation and Applications of Derivatives
+  - Vectors and Coplanar Forces (Equilibrium & Statics)
+  - Rectilinear Motion, Projectiles, and Relative Velocity
+- Unit 2: Grade 13
+  - Sequences, Series, Binomial Theorem, and Mathematical Induction
+  - Complex Numbers
+  - Matrices and Determinants
+  - Integration and Applications (Areas, Volumes, Differential Equations)
+  - Probability and Random Variables
+  - Center of Gravity, Frameworks, and Friction
+  - Circular Motion, Impulse, Momentum, and Simple Harmonic Motion
+  - Statistical Distributions (Binomial, Poisson, Normal)
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -1284,44 +2180,26 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 01
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Physics Syllabus 2017; NIE textbooks G12–13 (2/2 extracted, Eng) — COMPLETE
-- Official-syllabus structure: YES — 11 unit(s), 18 topics, 2 subtopics, 19 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 6 book(s), 3 extracted, 3 pending · 23 chapters, 22 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Measurement
-  - Scope of physics and scientific method (1.1)
-  - Physical quantities, units and dimensions
-    - Uses units appropriately (1.2)
-    - Investigates quantities using dimensions (1.3)
-  - Measuring instruments and errors (1.4)
-  - Scalars and vectors (1.5)
-- Unit 2: Unit 2: Mechanics
-  - Kinematics and projectile motion (2.1)
-  - Resultant forces, moments and centre of gravity (2.2)
-  - Newton's laws, momentum and friction (2.3)
-  - Equilibrium (2.4)
-  - Work, energy and power (2.5)
-- Unit 3: Unit 3: Oscillations and Waves
-  - Oscillations and waves
-- Unit 4: Unit 4: Thermal Physics
-  - Thermal physics
-- Unit 5: Unit 5: Gravitational Field
-  - Gravitational field
-- Unit 6: Unit 6: Electrostatic Field
-  - Electrostatic field
-- Unit 7: Unit 7: Magnetic Field
-  - Magnetic field
-- Unit 8: Unit 8: Current Electricity
-  - Current electricity
-- Unit 9: Unit 9: Electronics
-  - Electronics
-- Unit 10: Unit 10: Mechanical Properties of Matter
-  - Mechanical properties of matter
-- Unit 11: Unit 11: Matter and Radiation
-  - Matter and radiation
+- Unit 1: Grade 12
+  - Measurement (Dimensions, Errors, Measuring Instruments)
+  - Mechanics (Kinematics, Newton's Laws, Work/Energy, Rotational Motion, Hydrostatics)
+  - Oscillations and Waves (SHM, Sound Waves, Geometrical Optics)
+  - Thermal Physics (Thermometry, Expansion, Gas Laws, Heat Transfer)
+  - Gravitational Field
+  - Electrostatic Field (Introduction & Gauss's Law Foundations)
+- Unit 2: Grade 13
+  - Electrostatics (Capacitance, Electric Potential, Capacitors in Circuits)
+  - Current Electricity (DC Circuits, Kirchhoff's Laws, Potentiometer, Wheatstone Bridge)
+  - Electromagnetism (Magnetic Fields, Forces on Currents/Charges, Electromagnetic Induction, AC)
+  - Electronics (Semiconductors, Diodes, Transistors, Logic Gates, Operational Amplifiers)
+  - Properties of Matter (Elasticity, Surface Tension, Viscosity) & Modern Physics (Quantum, X-Rays, Radioactivity)
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -1379,96 +2257,29 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 02
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Chemistry Syllabus 2017; NIE textbooks G12–13 (4/6 extracted)
-- Official-syllabus structure: YES — 14 unit(s), 69 topics, 0 subtopics, 69 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
 - Textbook layer: 6 book(s), 4 extracted, 2 pending · 18 chapters, 59 topics, 63 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Atomic Structure models of atomic
-  - Reviews the models of atomic structure
-  - Investigates the different types of electromagnetic radiation
-  - States the evidence for electronic energy levels of atoms Variation of successive ionization
-  - States the ground state electronic configuration of isolated (gaseous)
-  - Analyses the electronic configuration of elements to verify
-- Unit 2: Unit 2: Bonding and Structure bonding and
-  - Analyses the primary interactions of polyatomic systems by means of
-  - Analyses the shapes of covalent and polar covalent molecules and
-  - Analyses the secondary interactions existing in various systems
-- Unit 3: Unit 3: Chemical calculations Periods 37
-  - Determines chemical formulae using physical quantities related to
-  - Uses different kind of methods to balance the equations Concentration (molarity), mol/volume
-  - Carries out calculations associated with stoichiometry and
-- Unit 4: Unit 4: State of matter; Gaseous State the behavior
-  - Uses organization of particles in three principal states of matter to explain
-  - Uses the model of ideal gas as a means of describing the behavioral patterns
-  - Uses molecular kinetic theory of gases as a means of explaining the
-  - Uses Dalton law of partial pressures to explain the behavior of a gaseous mixture
-  - Analyses amendments to the ideal gas equation for applying it to real
-- Unit 5: Unit 5: Predicts the stability of chemical
-  - Explores concepts related to enthalpy Extensive and intensive properties System, surroundings and boundary
-  - Defines the enthalpy changes and calculates enthalpy changes
-  - Calculates the lattice enthalpy or enthalpy of formation of an ionic
-  - Predicts the spontaneity of chemical reactions Experimental determination of the
-- Unit 6: Unit 6: Chemistry of s, p and d block elements the
-  - Investigates the properties of elements in the s block
-  - Investigates the properties of elements and compounds of p
-  - Investigates the properties of compounds and their trends associated
-  - Investigates properties of elements of d block and their variation
-  - Investigates properties of compounds of the d block.
-  - Investigates properties of complex compounds of the d block
-- Unit 7: Unit 7: Basic concepts of organic chemistry the variety of
-  - Investigates the importance of organic chemistry as a special field of
-  - Investigates the variety of organic compounds in terms of the
-  - Names simple aliphatic organic compounds. Trivial names of common organic
-  - Investigates the different possible arrangements of atoms in molecules
-- Unit 8: Unit 8: Hydrocarbons and halohydrocarbons the
-  - Investigates the structure,physical properties and nature of bonds of aliphatic
-  - Investigates and compares the chemical reactions of alkanes, alkenes and
-  - Investigates the nature of bonding in benzene
-  - Analyses the stability of benzene in terms of its characteristic
-  - Recognizes the directing abilityof substituent groups of monosubstituted
-  - Investigates the structure and polar nature of C-X bond and reactions of
-  - Analyses the nucleophilic substitution reactions of alkylhalides in
-- Unit 9: Unit 9: Oxygen containing organic compounds the
-  - Investigates the structure, polar nature of carbonoxygen bond and
-  - Analyses the reactions of phenol in terms of its carbon-oxygen bond
-  - Investigates the effect of the -OH group on the reactivity of the
-  - Investigates the polar nature and unsaturated nature of > C=O bond in
-  - Compares the structure and properties of carboxylic acids
-  - Investigates the characteristic reactions of acid derivatives
-- Unit 10: Unit 10: Nitrogen containing organic compounds 10. Investigates the
-  - Analyses amines and aniline in terms of their characteristic
-  - Compares and contrasts the basicity of amines with other organic
-  - Investigates the reactions of diazonium salts Reactions in which the diazonium
-- Unit 11: Unit 11: Chemical kinetics principles of
-  - Introduces reaction rate and determines the factors affecting the rate of chemical
-  - Uses molecular kinetic theory to explain the effect of factors affecting the
-  - Controls the rate of a reaction by appropriately manipulating the
-  - Investigates the effect of physical nature and catalysts on reaction rate
-  - Uses reaction mechanisms to describe the rate of chemical reactions.
-- Unit 12: Unit 12: Uses the concept of equilibrium
-  - Quantitatively determines the macroscopic properties of systems
-  - Quantifies properties of ionic equilibrium systems related to weak
-  - Prepares buffer solutions according to the requirements
-  - Quantifies properties of equilibrium systems related to
-  - Investigates how liquid - vapour equilibrium varies in single component
-  - Investigates the variation of liquid -
-  - Investigates the distribution of substances between two immiscible
-- Unit 13: Unit 13: Electrochemistry Competency Competency level Contents
-  - Uses conductivity to understand the nature of solutes and their concentration in
-  - Investigates electrodes in equilibrium and electrode reactions
-  - Determines the properties of electrochemical cells.
-  - Identifies the requirements to be fulfilled in the process of
-- Unit 14: Unit 14: Industrial chemistry and Environmental pollution Periods 65 the selected
-  - Investigates the production and uses of elements and compounds of s
-  - Investigates the production and uses of the compounds and elements of p
-  - Investigates production and uses of d-block elements and their compounds
-  - Investigates the chemistry of polymeric substances
-  - Investigates some chemical industries based on plant materials
-  - Chemistry of the air pollution by industrial emissions. Air quality parameters
-  - Chemistry of water pollution by industrial discharges
+- Unit 1: Grade 12
+  - Atomic Structure (Quantum Numbers, Orbitals, Electron Configuration)
+  - Structure and Bonding (VSEPR, Hybridization, Intermolecular Forces)
+  - Chemical Calculations (Moles, Stoichiometry, Titrations, Redox)
+  - Gaseous State of Matter (Ideal Gas Equation, Real Gases)
+  - Energetics (Enthalpy Changes, Hess's Law, Born-Haber Cycle)
+  - Chemistry of s, p, and d Block Elements (Selected Groups)
+- Unit 2: Grade 13
+  - Chemical Kinetics (Rate Laws, Order of Reaction, Activation Energy, Catalysis)
+  - Chemical Equilibrium (Le Chatelier's Principle, Kc, Kp, Phase Equilibria)
+  - Ionic Equilibrium (Acids/Bases, pH, Buffers, Solubility Product Ksp)
+  - Electrochemistry (Electrode Potentials, Galvanic & Electrolytic Cells, Nernst Equation)
+  - Transition Elements and Coordination Chemistry
+  - Hydrocarbons and Halogenated Hydrocarbons
+  - Oxygen and Nitrogen Containing Organic Compounds
+  - Industrial Chemistry and Environmental Chemistry
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -1617,52 +2428,31 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - *රසායන විද්‍යාව සම්පත් පොත - 11,12,13 ඒකක (13 ශ්‍රේණිය)* — G13, Sinhala, nie.lk (https://nie.lk/pdffiles/Chemistry%20Resource%20Books/Grade%2013-%20Chemistry%20Resource%20Book-%20Physical%20Chemistry-%20Part%20II%20(Unit%2011,%2012%20&%2013)-%20Sinhala.pdf)
   - Ch : Physical Chemistry- Part 2-  Correction Edit 2020.12.01
 
-### Information and Communication Technology (`ict-al`)
+### Information & Communication Technology — ICT (`ict-al`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 20
 - Streams: Physical Science, Technology
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L ICT Syllabus 2017; NIE textbooks G12–13 (2/3 extracted)
-- Official-syllabus structure: YES — 13 unit(s), 21 topics, 0 subtopics, 21 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 3 book(s), 2 extracted, 1 pending · 10 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Concept of ICT
-  - Basic building blocks of information (1.1)
-  - Need of technology to create and manage information (1.2)
-  - Abstract model of information creation (1.3)
-  - Basic components of a computer system (1.4)
-  - Activities of data processing (1.5)
-  - Applications of ICT in different domains (1.6)
-  - Impact of ICT on society (1.7)
-- Unit 2: Unit 2: Introduction to Computer
-  - Evolution of computing devices and generations (2.1)
-  - Computer hardware and interfaces (2.2)
-- Unit 3: Unit 3: Data Representation
-  - Data representation
-- Unit 4: Unit 4: Fundamentals of Digital Circuits
-  - Fundamentals of digital circuits
-- Unit 5: Unit 5: Computer Operating System
-  - Computer operating system
-- Unit 6: Unit 6: Data Communication and Networking
-  - Data communication and networking
-- Unit 7: Unit 7: System Analysis and Design
-  - System analysis and design
-- Unit 8: Unit 8: Database Management
-  - Database management
-- Unit 9: Unit 9: Programming
-  - Programming
-- Unit 10: Unit 10: Web Development
-  - Web development
-- Unit 11: Unit 11: Internet of Things
-  - Internet of Things
-- Unit 12: Unit 12: ICT in Business
-  - ICT in business
-- Unit 13: Unit 13: New Trends and Future Directions of ICT
-  - New trends and future directions of ICT
-  - Project
+- Unit 1: Grade 12
+  - Concept of ICT and Evolution of Computers
+  - Data Representation (Number Systems, Binary Arithmetic, Character Coding)
+  - Fundamentals of Digital Circuits (Logic Gates, Boolean Algebra, K-Maps)
+  - Operating Systems (Processes, Memory, File Management)
+  - Data Communication and Computer Networking (OSI Model, TCP/IP, IP Addressing)
+  - Database Management Systems (ER Diagrams, Normalization, SQL)
+- Unit 2: Grade 13
+  - System Development Life Cycle (SDLC, Analysis, Design, Testing, Maintenance)
+  - Programming (Algorithms, Flowcharts, Pseudocode, Data Structures, Python / Pascal)
+  - Web Development (HTML5, CSS3, Client-Side Scripting, Web Hosting)
+  - Internet of Things (IoT) and Emerging ICT Trends
+  - ICT in Business, E-Commerce, Security, and Legal/Ethical Issues
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -1679,51 +2469,97 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
   - Ch : විමර්ශන
   - Ch : පොරිභොික ශබ්දමොලොව
 
-## A/L Biological Science (stream assignment: 4 of 28 unique A/L subjects)
+### General English (`general-english`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Reading Comprehension, Grammar, Vocabulary, Formal Writing, and Dialogue Skills
+- Unit 2: Grade 13
+  - Advanced Reading, Essay & Report Writing, Summary Skills, Grammar in Context, Oral/Listening
+
+**Textbook topics (complete list, extracted books only):**
+
+- *General English* — G12-13, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/17/general%20E%2012/general%20english.pdf)
+  - Ch 01: SRI LANKAN ACHIEVERS
+  - Ch 02: LIVING IN HARMONY
+  - Ch 03: RELATIONSHIPS
+  - Ch 04: ENGLISH AS A LOCAL AND GLOBAL LANGUAGE
+  - Ch 05: CRIME AND SOCIAL RESPONSIBILITY
+  - Ch 06: THE CYBER WORLD
+  - Ch 07: CONTINUING EDUCATION
+  - Ch 08: EMPLOYMENT
+  - Ch 09: LISTENING ACTIVITIES
+
+### General Information Technology (GIT) (`git`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - General Information Technology: Computer Basics, Office Suite, Internet, Web Basics
+- Unit 2: Grade 13
+  - General Information Technology: Practical Applications, Information Systems, Network & Web Basics
+
+### Common General Test (`common-general-test`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Analytical Reasoning, Quantitative Aptitude, General Knowledge, Current Affairs
+- Unit 2: Grade 13
+  - Critical Thinking, Problem Solving, Data Interpretation, Science/Social/Economic Awareness
+
+## A/L Biological Science (stream assignment: 7 of 28 unique A/L subjects)
 
 ### Physics (`physics`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 01
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Physics Syllabus 2017; NIE textbooks G12–13 (2/2 extracted, Eng) — COMPLETE
-- Official-syllabus structure: YES — 11 unit(s), 18 topics, 2 subtopics, 19 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 6 book(s), 3 extracted, 3 pending · 23 chapters, 22 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Measurement
-  - Scope of physics and scientific method (1.1)
-  - Physical quantities, units and dimensions
-    - Uses units appropriately (1.2)
-    - Investigates quantities using dimensions (1.3)
-  - Measuring instruments and errors (1.4)
-  - Scalars and vectors (1.5)
-- Unit 2: Unit 2: Mechanics
-  - Kinematics and projectile motion (2.1)
-  - Resultant forces, moments and centre of gravity (2.2)
-  - Newton's laws, momentum and friction (2.3)
-  - Equilibrium (2.4)
-  - Work, energy and power (2.5)
-- Unit 3: Unit 3: Oscillations and Waves
-  - Oscillations and waves
-- Unit 4: Unit 4: Thermal Physics
-  - Thermal physics
-- Unit 5: Unit 5: Gravitational Field
-  - Gravitational field
-- Unit 6: Unit 6: Electrostatic Field
-  - Electrostatic field
-- Unit 7: Unit 7: Magnetic Field
-  - Magnetic field
-- Unit 8: Unit 8: Current Electricity
-  - Current electricity
-- Unit 9: Unit 9: Electronics
-  - Electronics
-- Unit 10: Unit 10: Mechanical Properties of Matter
-  - Mechanical properties of matter
-- Unit 11: Unit 11: Matter and Radiation
-  - Matter and radiation
+- Unit 1: Grade 12
+  - Measurement (Dimensions, Errors, Measuring Instruments)
+  - Mechanics (Kinematics, Newton's Laws, Work/Energy, Rotational Motion, Hydrostatics)
+  - Oscillations and Waves (SHM, Sound Waves, Geometrical Optics)
+  - Thermal Physics (Thermometry, Expansion, Gas Laws, Heat Transfer)
+  - Gravitational Field
+  - Electrostatic Field (Introduction & Gauss's Law Foundations)
+- Unit 2: Grade 13
+  - Electrostatics (Capacitance, Electric Potential, Capacitors in Circuits)
+  - Current Electricity (DC Circuits, Kirchhoff's Laws, Potentiometer, Wheatstone Bridge)
+  - Electromagnetism (Magnetic Fields, Forces on Currents/Charges, Electromagnetic Induction, AC)
+  - Electronics (Semiconductors, Diodes, Transistors, Logic Gates, Operational Amplifiers)
+  - Properties of Matter (Elasticity, Surface Tension, Viscosity) & Modern Physics (Quantum, X-Rays, Radioactivity)
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -1781,96 +2617,29 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 02
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Chemistry Syllabus 2017; NIE textbooks G12–13 (4/6 extracted)
-- Official-syllabus structure: YES — 14 unit(s), 69 topics, 0 subtopics, 69 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
 - Textbook layer: 6 book(s), 4 extracted, 2 pending · 18 chapters, 59 topics, 63 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Atomic Structure models of atomic
-  - Reviews the models of atomic structure
-  - Investigates the different types of electromagnetic radiation
-  - States the evidence for electronic energy levels of atoms Variation of successive ionization
-  - States the ground state electronic configuration of isolated (gaseous)
-  - Analyses the electronic configuration of elements to verify
-- Unit 2: Unit 2: Bonding and Structure bonding and
-  - Analyses the primary interactions of polyatomic systems by means of
-  - Analyses the shapes of covalent and polar covalent molecules and
-  - Analyses the secondary interactions existing in various systems
-- Unit 3: Unit 3: Chemical calculations Periods 37
-  - Determines chemical formulae using physical quantities related to
-  - Uses different kind of methods to balance the equations Concentration (molarity), mol/volume
-  - Carries out calculations associated with stoichiometry and
-- Unit 4: Unit 4: State of matter; Gaseous State the behavior
-  - Uses organization of particles in three principal states of matter to explain
-  - Uses the model of ideal gas as a means of describing the behavioral patterns
-  - Uses molecular kinetic theory of gases as a means of explaining the
-  - Uses Dalton law of partial pressures to explain the behavior of a gaseous mixture
-  - Analyses amendments to the ideal gas equation for applying it to real
-- Unit 5: Unit 5: Predicts the stability of chemical
-  - Explores concepts related to enthalpy Extensive and intensive properties System, surroundings and boundary
-  - Defines the enthalpy changes and calculates enthalpy changes
-  - Calculates the lattice enthalpy or enthalpy of formation of an ionic
-  - Predicts the spontaneity of chemical reactions Experimental determination of the
-- Unit 6: Unit 6: Chemistry of s, p and d block elements the
-  - Investigates the properties of elements in the s block
-  - Investigates the properties of elements and compounds of p
-  - Investigates the properties of compounds and their trends associated
-  - Investigates properties of elements of d block and their variation
-  - Investigates properties of compounds of the d block.
-  - Investigates properties of complex compounds of the d block
-- Unit 7: Unit 7: Basic concepts of organic chemistry the variety of
-  - Investigates the importance of organic chemistry as a special field of
-  - Investigates the variety of organic compounds in terms of the
-  - Names simple aliphatic organic compounds. Trivial names of common organic
-  - Investigates the different possible arrangements of atoms in molecules
-- Unit 8: Unit 8: Hydrocarbons and halohydrocarbons the
-  - Investigates the structure,physical properties and nature of bonds of aliphatic
-  - Investigates and compares the chemical reactions of alkanes, alkenes and
-  - Investigates the nature of bonding in benzene
-  - Analyses the stability of benzene in terms of its characteristic
-  - Recognizes the directing abilityof substituent groups of monosubstituted
-  - Investigates the structure and polar nature of C-X bond and reactions of
-  - Analyses the nucleophilic substitution reactions of alkylhalides in
-- Unit 9: Unit 9: Oxygen containing organic compounds the
-  - Investigates the structure, polar nature of carbonoxygen bond and
-  - Analyses the reactions of phenol in terms of its carbon-oxygen bond
-  - Investigates the effect of the -OH group on the reactivity of the
-  - Investigates the polar nature and unsaturated nature of > C=O bond in
-  - Compares the structure and properties of carboxylic acids
-  - Investigates the characteristic reactions of acid derivatives
-- Unit 10: Unit 10: Nitrogen containing organic compounds 10. Investigates the
-  - Analyses amines and aniline in terms of their characteristic
-  - Compares and contrasts the basicity of amines with other organic
-  - Investigates the reactions of diazonium salts Reactions in which the diazonium
-- Unit 11: Unit 11: Chemical kinetics principles of
-  - Introduces reaction rate and determines the factors affecting the rate of chemical
-  - Uses molecular kinetic theory to explain the effect of factors affecting the
-  - Controls the rate of a reaction by appropriately manipulating the
-  - Investigates the effect of physical nature and catalysts on reaction rate
-  - Uses reaction mechanisms to describe the rate of chemical reactions.
-- Unit 12: Unit 12: Uses the concept of equilibrium
-  - Quantitatively determines the macroscopic properties of systems
-  - Quantifies properties of ionic equilibrium systems related to weak
-  - Prepares buffer solutions according to the requirements
-  - Quantifies properties of equilibrium systems related to
-  - Investigates how liquid - vapour equilibrium varies in single component
-  - Investigates the variation of liquid -
-  - Investigates the distribution of substances between two immiscible
-- Unit 13: Unit 13: Electrochemistry Competency Competency level Contents
-  - Uses conductivity to understand the nature of solutes and their concentration in
-  - Investigates electrodes in equilibrium and electrode reactions
-  - Determines the properties of electrochemical cells.
-  - Identifies the requirements to be fulfilled in the process of
-- Unit 14: Unit 14: Industrial chemistry and Environmental pollution Periods 65 the selected
-  - Investigates the production and uses of elements and compounds of s
-  - Investigates the production and uses of the compounds and elements of p
-  - Investigates production and uses of d-block elements and their compounds
-  - Investigates the chemistry of polymeric substances
-  - Investigates some chemical industries based on plant materials
-  - Chemistry of the air pollution by industrial emissions. Air quality parameters
-  - Chemistry of water pollution by industrial discharges
+- Unit 1: Grade 12
+  - Atomic Structure (Quantum Numbers, Orbitals, Electron Configuration)
+  - Structure and Bonding (VSEPR, Hybridization, Intermolecular Forces)
+  - Chemical Calculations (Moles, Stoichiometry, Titrations, Redox)
+  - Gaseous State of Matter (Ideal Gas Equation, Real Gases)
+  - Energetics (Enthalpy Changes, Hess's Law, Born-Haber Cycle)
+  - Chemistry of s, p, and d Block Elements (Selected Groups)
+- Unit 2: Grade 13
+  - Chemical Kinetics (Rate Laws, Order of Reaction, Activation Energy, Catalysis)
+  - Chemical Equilibrium (Le Chatelier's Principle, Kc, Kp, Phase Equilibria)
+  - Ionic Equilibrium (Acids/Bases, pH, Buffers, Solubility Product Ksp)
+  - Electrochemistry (Electrode Potentials, Galvanic & Electrolytic Cells, Nernst Equation)
+  - Transition Elements and Coordination Chemistry
+  - Hydrocarbons and Halogenated Hydrocarbons
+  - Oxygen and Nitrogen Containing Organic Compounds
+  - Industrial Chemistry and Environmental Chemistry
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -2024,132 +2793,25 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 09
 - Streams: Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Biology Syllabus 2017; NIE textbooks G12–13 (2/2 extracted, Eng) — COMPLETE
-- Official-syllabus structure: YES — 9 unit(s), 110 topics, 0 subtopics, 110 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
 - Textbook layer: 4 book(s), 2 extracted, 2 pending · 14 chapters, 52 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 2: Chemical and cellular basis of life (80 Periods) Competency Competency level
-  - 1.1 Inquires in to the elemental composition of organisms
-  - 1.2 Investigates the physical and chemical properties of water important for life
-  - 1.3 Examines the chemical nature and functions of main
-  - 2.0 Examines cell as the basic functioning unit of life
-  - 2.1 Elaborates on the contribution of microscopes to the expansion of
-  - 2.2 Describes the historical background of the cell and analyses the structure and functions of the sub
-  - 3.0 Investigates the importance of cell division
-  - 4.0 Investigates energy relationships in the metabolic
-  - 4.2 Investigates the role of Enzymes in regulating metabolic reactions Enzymes
-  - 4.3 Examines photosynthesis as an energy fixing mechanism
-  - 4.4 Examines cellular respiration as a process of obtaining energy Cellular respiration
-- Unit 2: Unit 3: Evolution and diversity of organisms (60 periods) energy for living organisms Competency
-  - 1.0 Explores evolution of life
-  - 1.1 Uses the theories of origin of life and natural selection to analyze the process of evolution of life
-  - 2.0 Explores the diversity of organisms
-  - 2.1 Constructs hierarchy of taxa on scientific basis Identification of organisms, classification and nomenclature
-  - 2.7 Uses the characteristic features to study organisms belonging to phylum Chordata
-- Unit 3: Unit 4: Plant form and function (80 Periods) structure,
-  - 1.0 Explores structure, growth and development of plants
-  - 1.1 Examines different types of tissues and relates the structure of plant tissues to their functions Meristems- locations and role
-  - 1.2 Examines the changes taking place in the growth and development process of a plant
-  - 2.0 Examines resource acquisition and transport in vascular plants
-  - 2.1 Investigates the shoot architecture and light capture Structure and functional adaptations of leaf for efficient photosynthesis
-  - 2.2 Investigates the process of gaseous exchange in plants Anatomy of typical dicot and monocot leaves
-  - 2.3 Investigates the concepts of acquisition of water and minerals concepts and principles underlying
-  - 2.4 Investigates the process involved in transport of materials in phloem Basic characteristics of phloem transport
-  - 2.5 Investigates the processes of water loss in plants Transpiration Routes of transpiration
-  - 3.0 Explores the diversity of nutritional processes in plants
-  - 3.1 Investigates the modes of nutrition of plants Nutrition and its importance for plants Autotrophic nutrition
-  - 3.2 Investigates nutritional requirements for the optimal growth of plants Form of absorption, functions and
-  - 4.0 Inquires into reproductive process in plants
-  - 4.1 Uses the trends in life cycles, to relate the adaptations of plants for a terrestrial life
-  - 4.2 Examines structures and functions associated with sexual reproduction in flowering plants Sexual reproduction in flowering plants
-  - 5.0 Explores plant responses to internal
-  - 5.1 Investigates responses of plants to different stimuli Responses to light
-  - 5.2 Investigates the role of plant growth substances/regulators/hormones in response to different stimuli
-  - 5.3 Investigates response of plants to some biotic and abiotic stresses Abiotc stress- drought, flooding, cold
-- Unit 4: Unit 5: Animal form and function (195 periods) Competency Competency level
-  - 1.0 Explores structure, and growth of animals
-  - 1.1 Relates the structure of animal tissues to their functions Types of animal tissues, their
-  - 2.0 Explores nutrition in animals
-  - 2.1 Explores heterotrophic nutrition in animals Heterotrophic nutrition Holozoic nutrition
-  - 2.2 Relates the structure of the human digestive system to its functions Structure and functions of the
-  - 3.0 Investigates circulation and gas exchange of
-  - 3.1 Investigates the organization of circulatory systems in animals Need of a circulatory system in
-  - 3.2 Relates the structure of the human circulatory system to its functions Structure and functions of the
-  - 3.4 Explores the diversity of respiratory structures in the animal kingdom Respiratory structures of animals
-  - 4.0 Explores immunity Explores types of immunity Immunity
-  - 5.0 Explores osmo regulation and excretion
-  - 5.1 Examines the relationship between metabolism and excretory substances Importance and need of osmo
-  - 5.2 Investigates the diversity of excretory structures of organisms Different excretory structures in
-  - 5.3 Investigates the gross structure and functioning of the human urinary system Human urinary system
-  - 6.0 Investigates the structures and functions involved in
-  - 6.2 Investigates the gross structure and functions of the human nervous system Organization and main parts of the
-  - 6.3 Explores how nerve impulses are generated and transmitted Transmission of nerve impulses
-  - 6.4 Explores the injuries and common disorders of the nervous system Common disorders of nervous
-  - 6.5 Explores the functions of different sensory structures in human Human sensory structures
-  - 6.6 Relates the structures of the eye and ear to their functions Basic structure and functions of the human eye
-  - 6.7 Investigates the basic structure and functions of the human skin Basic layers of the human skin-
-  - 7.0 Explores endocrinal regulation and homeostasis
-  - 7.2 Investigates how a constant Internal environment is maintained within a range in the body
-  - 8.0 Inquires in to the reproductive process in
-  - 8.1 Inquires into different types of reproduction in animals Different types of reproduction Asexual, sexual reproduction
-  - 8.2 Inquires into structure and functions of the
-  - 8.3 Inquires in to structure and functions of the female reproductive system Structure and function of the female
-  - 8.4 Inquires into the processes involved in fertilization up to birth Fertilization
-  - 8.5 Develops an awareness on reproductive health Early signs of pregnancy Pregnancy tests
-  - 9.0 Inquires into the types of supporting systems and
-  - 9.1 Inquires into the structure and functions of the skeletal systems and movement of animals
-  - 9.2 .Investigates the structure and functions of the axial skeleton of man Organization of the human skeletal
-  - 9.3 . Investigates the structure and functions of
-- Unit 5: Unit 6: Genetics (25Periods) Competency Competency level
-  - 1.1 Inquires the scientific basis experiments Mendelian heredity ( Mendelism) xperiments
-  - 1.2 Examines the patterns of inheritance of Mendelian characters in humans Common human Mendelian
-  - 1.3 Uses concepts and principles to explain genetic patterns that laws
-  - 1.4 Investigates evolution of life using changes in gene frequencies Population genetics
-  - 1.5 Explores the basic concepts in plant and animal breeding Plant and animal breeding
-- Unit 6: Unit 7: Molecular Biology and Recombinant DNA Technology (40Periods) Competency Competency Level
-  - 1.0 Investigates the molecular basis of
-  - 1.1 Examines the structures and functions of genetic materials Structure of DNA and RNA
-  - 1.2 Examines genes and how they work The nature of genes- Prokaryotic and Eukaryotic
-  - 1.3 Examine the molecular basis of mutations Mutation and mutagens Types of mutations;
-  - 2.0 Gets updated on gene technology
-  - 2.1 Gets updated on tools, techniques and methods of gene technology DNA manipulation and in vitro
-  - 2.2 Gets updated on DNA analysis Various techniques used in DNA analysis (methods are not expected for
-  - 2.3 Updates on the applications of gene technology Genetically modified organisms and their uses in;
-- Unit 7: Unit 8: Environmental Biology (40 periods) Competency Competency Level
-  - 1.0 Engages in a biological analysis on relationships
-  - 1.1 Investigates components of an ecosystem Introduction to Environmental Biology : Importance
-  - 1.2 Investigates major processes of an ecosystem Structure and function of ecosystems:
-  - 2.0 Explores the heterogeneous nature of the biotic
-  - 2.1 Investigates main biomes of the world Biomes Main terrestrial biomes of the
-  - 2.2 Investigates ecosystems of Sri Lanka Major ecosystems in Sri Lanka Terrestrial
-  - 3.0 Explore biodiversity as a component of
-  - 4.0 Explores global issues related to environment
-  - 4.1 Gets updated on the global environmental problems Contributory factors and Impacts of
-  - 5.0 Explores methods of biodiversity and
-  - 5.1 Investigates how biodiversity and environment can be conserved at global and
-- Unit 8: Unit 9: Microbiology (50 periods) Competency Competency Level
-  - 1.0 Investigates diversity and handling of microorganisms
-  - 1.2 Eexplores some basic laboratory techniques in microbiology Methods of sterilization-
-  - 2.0 Investigates microorganisms as human pathogens
-  - 2.1 Explores the concepts, principles relevant to infectious diseases Microorganisms and diseases
-  - 2.2 Explores the methods of controlling microbial population Methods of controlling microbial
-  - 3.0 Investigates the use of micro organisms in
-  - 3.1 Investigates and explores the use of micro - organisms in industry, agriculture
-  - 3.2 Explores the functions of soil microorganisms to maintain soil health
-  - 4.1 Uses the microbiological concepts and principles in potable
-  - 4.2 Explores the environmental and sanitary importance of recycling of solid
-  - 5.0 Explores the impact of microbes on food
-  - 5.1 Contributes to the prevention of diseases that are caused by spoilt
-- Unit 9: Unit 10: Applied Biology (25 periods) Competency Competency Level
-  - 1.0 Uses biological concepts and principles to
-  - 1.1 Investigates ornamental fish culture systems Aquaculture
-  - 1.2 Investigates into opportunities related to horticultural practices
-  - 1.3 Uses biological knowledge for understanding and minimizing damage
-  - 1.4 Utilizes the knowledge on food preservation and postharvest losses
-  - 1.5 Gets updated in applications of emerging technologies related
+- Unit 1: Grade 12
+  - Introduction to Biology
+  - Chemical and Cellular Basis of Life (Biomolecules, Cell Organelles, Division)
+  - Evolution and Diversity of Organisms (Classification, Kingdoms)
+  - Plant Form and Function (Anatomy, Transport, Nutrition, Photosynthesis)
+  - Animal Form and Function (Tissues, Digestion, Circulation, Respiration, Excretion)
+- Unit 2: Grade 13
+  - Genetics (Mendelian Inheritance, Linkage, Gene Expression, Mutations)
+  - Molecular Biology and Recombinant DNA Technology
+  - Environmental Biology (Ecology, Ecosystems, Biodiversity, Conservation)
+  - Microbiology (Bacteria, Viruses, Fungi, Applied & Industrial Microbiology)
+  - Applied Biology (Plant & Animal Tissue Culture, Biotechnology, Bioethics)
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -2226,11 +2888,25 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 
 - Level: A/L · Grades: 12, 13 · DoE code: 08
 - Streams: Biological Science
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Agricultural Science Syllabus; NIE textbooks G12–13 (3/6 extracted)
-- Official-syllabus structure: NO
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 9 topics, 0 subtopics, 9 trackable leaves
 - Textbook layer: 6 book(s), 3 extracted, 3 pending · 8 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Agriculture and Agro-Climatic Zones of Sri Lanka
+  - Soil Science and Plant Nutrition
+  - Plant Physiology, Propagation, and Crop Production
+  - Pest, Disease, and Weed Management
+  - Irrigation, Drainage, and Agricultural Meteorology
+- Unit 2: Grade 13
+  - Livestock Production (Anatomy, Physiology, Nutrition, Breeding, Health)
+  - Agricultural Machinery, Farm Power, and Post-Harvest Technology
+  - Agricultural Economics, Farm Management, and Marketing
+  - Applied Biotechnology and Sustainable Farming Systems
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -2246,518 +2922,244 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - *කෘෂි විද්‍යාව පරිශීලන ග්‍රන්ථය - 13 ශ්‍රේණිය* — G13, Sinhala, nie.lk (https://nie.lk/pdffiles/Other/s13oth81.pdf)
   - Ch : Server Error
 
-## A/L Commerce (stream assignment: 4 of 28 unique A/L subjects)
+### General English (`general-english`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Reading Comprehension, Grammar, Vocabulary, Formal Writing, and Dialogue Skills
+- Unit 2: Grade 13
+  - Advanced Reading, Essay & Report Writing, Summary Skills, Grammar in Context, Oral/Listening
+
+**Textbook topics (complete list, extracted books only):**
+
+- *General English* — G12-13, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/17/general%20E%2012/general%20english.pdf)
+  - Ch 01: SRI LANKAN ACHIEVERS
+  - Ch 02: LIVING IN HARMONY
+  - Ch 03: RELATIONSHIPS
+  - Ch 04: ENGLISH AS A LOCAL AND GLOBAL LANGUAGE
+  - Ch 05: CRIME AND SOCIAL RESPONSIBILITY
+  - Ch 06: THE CYBER WORLD
+  - Ch 07: CONTINUING EDUCATION
+  - Ch 08: EMPLOYMENT
+  - Ch 09: LISTENING ACTIVITIES
+
+### General Information Technology (GIT) (`git`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - General Information Technology: Computer Basics, Office Suite, Internet, Web Basics
+- Unit 2: Grade 13
+  - General Information Technology: Practical Applications, Information Systems, Network & Web Basics
+
+### Common General Test (`common-general-test`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Analytical Reasoning, Quantitative Aptitude, General Knowledge, Current Affairs
+- Unit 2: Grade 13
+  - Critical Thinking, Problem Solving, Data Interpretation, Science/Social/Economic Awareness
+
+## A/L Commerce (stream assignment: 6 of 28 unique A/L subjects)
 
 ### Accounting (`accounting`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 33
 - Streams: Commerce
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Accounting Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: YES — 16 unit(s), 75 topics, 0 subtopics, 75 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Analyses Accounting and its need.
-  - Evaluates the importance of providing accounting information to the parties who are
-  - Analyses the changes and trends in accounting based on changes in accounting environmen-
-  - Analyses Accounting as a process.
-- Unit 2: Unit 2: Presents transactions and events of a
-  - Evaluates how the total assets of a business agrees with its total of liabilities and equity.
-  - Discloses the changes in equity through the transactions and events of a
-  - Prepares Income Statement and Statementof Financial position
-- Unit 3: Unit 3: Records business transactions and events
-  - Disclose the importance of following double entry principle when recording transactions
-  - Records transactions of a business.
-- Unit 4: Unit 4: Posts transactions to the ledger using prime
-  - Evaluates the importance of maintaining prime entry books.
-  - Records cash transaction of a business.
-  - Maintains the petty cash book to record petty cash expenses.
-  - Prepares bank reconciliation statement.
-  - Maintains records related to trade goods purchased on credit.
-  - Maintains information related to trade stocks sold on credit.
-  - Records transactions in the General journal.
-  - Details connection between control accounts and Subsidiary Ledgers.
-  - Prepares financial statements after balancing ledger
-  - Rectifies the errors that occur in recording transactions.
-- Unit 5: Unit 5: Uses accounting concepts by analysing the basis
-  - Analyses Accounting concepts.
-  - Analyses the accounting entity and the entity concept.
-  - Applies the going concern concept.
-  - Applies the money measurement concept.
-  - Applies the periodicity concept.
-  - Applies the accrual concept.
-  - Applies the realization concept.
-  - Applies the matching concept.
-  - Applies the concept of historical cost concept.
-  - Applies the prudence concept.
-  - Applies the materiality concept.
-  - Applies the substance over form concept.
-  - Applies the disclosure concept.
-  - Applies consistency concept.
-- Unit 6: Unit 6: Prepares financial statements of a sole proprietorship
-  - Explains the importance of Financial Statements of a sole proprietorship business.
-  - Prepares Income Statement and Statement of Financial Position of a sole proprietorship
-- Unit 7: Unit 7: Prepares Financial Statements of manufacturing
-  - Calculates cost of production of a manufacturing business.
-  - Takes decisions in accordance with financial statements of a manufacturing business.
-- Unit 8: Unit 8: Prepares Financial Statements of a  “not for
-  - Explains importance of maintaining accounts of a not for profit making organization.
-  - Reveals financial position and performance of a “not for profit making’’
-- Unit 9: Unit 9: Prepares Financial Statements of a business
-  - Explains Incomplete records and presents the reasons for that.
-  - Prepares the financial statements by converting incomplete records to double entries.
-- Unit 10: Unit 10: Prepares financial statements of a partnership busi-
-  - Explains legal environment of a partnership business.
-  - Evaluates special transactions of partnership businesses.
-  - Reveals the partners equity.
-  - Prepares the income statement of the partnership and appropriates the profits or losses
-  - Accounting for the transactions and events that occur at the admission and retirement of
-- Unit 11: Unit 11: Prepares Financial Statements of a Limited liability
-  - Analyses legal background of a limited liability company.
-  - Analyses the conceptual framework of Financial Accounting.
-  - Records and discloses “Accounting Policies, changes in accounting estimates and errors”.
-  - Accounting and analysing main concepts relevant to stocks.
-  - Analyses the basic concepts relevant to Property, Plant and equipment and its
-  - Records and disclosures of “Provisions, contingent assets and
-  - Acquire basic understanding of accounting for leases.
-  - Accounting and disclosure of events taking place after the end of the reporting
-  - Accounting for and recognition of “Revenue”.
-- Unit 12: Unit 12: Makes use of Sri Lanka Accounting Standards in the
-  - Identifies the legal background of a Limited Liability Company.
-  - Records the transactions for the issue of shares for full consideration.
-  - Accounting for the transactions relating to the capitalization of reserves and rights
-  - Prepares Income Financial Statements of a Limited Liability Company according to
-- Unit 13: Unit 13: Contributes to managerial decisions by analyzing
-  - Analyses the needs and importance of interpreting financial statements.
-  - Explains Calculates and interprets liquidity ratios.
-  - Explains, Calculates and interprets financial stability ratios.
-  - Explain calculates and interprets profitability ratios.
-  - Calculates and interprets efficiency ratios.
-  - Calculates and interprets investing ratios.
-- Unit 14: Unit 14: Evaluates basic concepts of Management
-  - Relates management accounting to decision making process.
-  - Analyses the basic concepts of management accounting.
-  - Uses the procedures of material control.
-  - Records the labour cost.
-  - Calculates salaries based on time and out put.
-  - Prepares the pay sheet.
-  - Absorbs over head cost to a product.
-- Unit 15: Unit 15: Contributes to managerial decision making
-  - Analyses the behaviour of cost.
-  - Contributes to the decision making using cost volume profit analysis
-- Unit 16: Unit 16: Contributes to capital investment
-  - Plans long term decision making process.
-  - Makes investment decisions using different capital investment appraisal
+- Unit 1: Grade 12
+  - Introduction to Accounting and Accounting Concepts
+  - Accounting Equation, Double Entry, and Books of Prime Entry
+  - Ledger Accounts, Trial Balance, and Bank Reconciliation
+  - Control Accounts, Rectification of Errors, and Depreciation
+  - Financial Statements of Sole Proprietorships (LKAS 1 / Adjustments)
+  - Accounting for Non-Profit Organizations and Incomplete Records
+- Unit 2: Grade 13
+  - Partnership Accounts (Admission, Retirement, Dissolution, Appropriation)
+  - Company Accounts (Share Capital, Reserves, Financial Statements under LKAS/SLFRS)
+  - Analysis and Interpretation of Financial Statements (Ratios)
+  - Cash Flow Statements (LKAS 7)
+  - Cost and Management Accounting (Costing, Marginal Costing, Break-Even, Budgeting)
+  - Computerized Accounting and Governance/Ethics
 
 ### Business Studies (`business-studies`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 32
 - Streams: Commerce
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Business Studies Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: YES — 18 unit(s), 115 topics, 0 subtopics, 115 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Introduction
-  - Analyses the concept of business.
-  - Studies the trends in business and the evolution of business.
-  - Classifies businesses on different criteria.
-  - Analyses the businesses as a process of inputs and outputs.
-  - Examines the reasons for the interest of stakeholders in
-  - Classifies the business environment which influences the
-  - Analyses the influences of internal environmental forces on busineses.
-  - Analyses the influences of task environmental forces on businesses.
-  - Analyses the influences of macro environmental forces on businesses.
-- Unit 2: Unit 2: Inquires how businesses consider the social responsibilities and business ethics to adapt to the business environment.
-  - Evaluates the importance of fulfilling social responsibilities by businesses.
-  - Evalutaes the contribution of businesses to the
-  - Confirms the necessity of a code of ethics for the success of busi-
-- Unit 3: Unit 3: Confims the necessity of maintaining businesses having relationships with the government.
-  - Investigates how the government intervenes in businesses.
-  - shows how businesses contribute to the achievement of economic
-  - Evaluates the importance of conducting businesses according to the fiscal
-  - Evaluates the importance of conducting businesses
-  - Shows the necessity of conducting businesses adapting to the
-  - Inquires the role of government institutions working for consumer
-- Unit 4: Unit 4: Confirms the necessity of various types of business organizations and also commence and conduct formally.
-  - Explains the concept of organization and classifies the
-  - Inquires about the advantages and limitations of sole-proprietorship exam-
-  - Investigates the advantages and limitations of
-  - Compares the various types of incoperated companies and their
-  - Analyses the trends of co-operatives inquiring about the characteristics
-  - Investigates the advantages and limitations and
-  - Shows the importance of public sector businesses verifying their specific
-- Unit 5: Unit 5: Evaluates the contribution of entrepreneurship in social, economic and personal development.
-  - Exhibits the interest of being an entrepreneur by studying the importance,
-  - Studies the process of entrepreneurship.
-  - Exhibits the ability to act as an entrepreneur by developing the
-- Unit 6: Unit 6: Evaluates the contribution of small and medium businesses for economic development.
-  - Evaluates the importance of small and medium businesses inquring there
-  - investigates the incentives available for the success of small and
-- Unit 7: Unit 7: Evaluates the contribution of money and financial institutions for the existence and growth of businesses.
-  - Confirms the importance of the money to facilitate transactions.
-  - Studies the financial system that helps to the growth of the businesses
-  - Examines the role of the Central Bank of Sri Lanka.
-  - Shows the impact of various deposits and lendings of commercial
-  - Shows the impact of other services provided by commercial banks on the
-  - Shows how transactions can be made easy by using cheques.
-  - Shows how transactions can be made easy by
-- Unit 8: Unit 8: confirms the necessity of insurance for the existence of businesses.
-  - Examines the importance of insurance which supports the existence of
-  - Investigates the principles of insurance which help the practical use of insurance.
-  - Examines the types of insurance policies which covers various risks in
-- Unit 9: Unit 9: Confirms the necessity of using communication effectively for the success of business activities.
-  - Inquires about the factors that enhance the success of the communication
-  - Engages in effective communication inquiring various communication
-- Unit 10: Unit 10: Investigates the contribution of logistics for the success of businesses.
-  - Inquries the contribution of transportation for the success of businesses.
-  - Selects a suitable mode and method of transportation.
-  - Investigates how warehousing is used effectively for the success
-  - Studies about the logistics.
-- Unit 11: Unit 11: Inquiries the contribution of trade in distributing the products. No. of
-  - Inquires the types of trade.
-  - Inquires how retail trade takes place.
-  - Inquires how whole sale trade takes place.
-  - Examines international trade and the benefits and barriers related to it.
-  - Exhibits the readiness to enter international trade examining the import and
-  - Inquires how the performance of trade blocs, trade agreements
-  - Shows how electronic commerce contributes to the advancement of
-- Unit 12: Unit 12: Shows the necessity and importance of management in the achievement of the goals of individuals and organizations.
-  - Confirms the necessity and importance of management.
-  - Examines the management process.
-  - Analyses various management roles of a manager.
-  - Studies the management skills needed for various management levels.
-  - Follows a formal method in making decisions.
-  - prepares plans to achieve goals effectively.
-  - Confirms the necessity of organizing for successful management.
-  - Analyses the concepts to be considered for successful organizing.
-  - Analyses the characteristics of leadership while inquring
-  - Shows how motivation helps to the success of process of leading.
-  - Shows how communication helps to the success of leading
-  - Examines the necessity and importance
-- Unit 13: Unit 13: Evaluates the contribution of operational management for the success of businesses.
-  - Examines the importance and funtions of operational management.
-  - Suggests a suitable method of production by examining the goods
-  - Calculates the Break Even Point comparsing the total revenue and total cost.
-  - Shows the facts to be considered for the success of purchase of
-  - Examines suitable methods for stock controlling.
-  - Decides the necessary stock levels to maintain an optimum stock.
-  - Caluclates the Economic Order Quantity considering the costs of
-  - Examines the quality control methods
-- Unit 14: Unit 14: Evaluates the contribution of marketing management for the success of businesses.
-  - Examines basic concepts on which marketing is based.
-  - Compares the various marketing concepts
-  - Examines the target marketing process.
-  - Examines the marketing mix and its variables from the point of view of
-  - Shows there are various marketable products.
-  - Creates a suitable brand for a product.
-  - Designs an attractive package and a label for a product.
-  - Examines how setting a suitable price for a product.
-  - Selects suitable distribution channels to distribute products to
-  - Proposes appropriate promotion strategies to market the products.
-- Unit 15: Unit 15: Examines the ways of using financial management for the success of businesses.
-  - Examines the role of financial management in a business.
-  - Evaluates alternative sources of finance available to fulfil the
-  - Studies the alternative sources of investments.
-  - Analyses the financial position of a business using financial ratios.
-  - Studies the participation of a financial market in relation to financial
-  - Studies the performance of the financial market in Sri Lanka.
-  - Examines the activities of Colombo Stocks Exchange.
-  - Studies the securities exchange in the share market and benefits of
-  - Evaluates the performance of the Colombo Stocks
-- Unit 16: Unit 16: Examines the way of using human resource effectively for the success of businessess.
-  - Examines the importance and functions of human
-  - Evaluates the necessity of job designing and job analysis.
-  - Prepares the human resource plan necessary for the existence of an
-  - Studies the ways of attracting suitable people for employment
-  - Prepares the job advertisement to recruit employees.
-  - Suggests suitable methods to select suitable applicants from the
-  - Studies the procedure of hiring.
-  - Suggests the procedures can be taken to develop and retain human
-  - Examines the evaluating criteria of the success of human resource
-- Unit 17: Unit 17: Inquires how information systems contribute for the success of businesses.
-  - Classifies information examining the data processing.
-  - Examines the importance and the role of the information system of a busi-
-  - Clssifies information systems according to the level of their usage
-  - Classifies information systems according to usage.
-  - Classifies information systems according to management functions.
-  - Reveals the benefits of information technology by enquiring about it.
-  - Uses internet to communicate information.
-- Unit 18: Unit 18: Prerpares a business plan  to start and expand a
-  - Exhibits the readiness to prepare a business plan suitable to the business
-  - Prepares the marketing plan that suitable to the business idea.
-  - Prepares the operational plan according to the marketing plan.
-  - Prepares the human resources plan of the business.
-  - Prepares the financial plan of the business.
-  - Evaluates the feasibility of the business idea according to the business
-  - Prepares the executive summary.
+- Unit 1: Grade 12
+  - Foundations of Business and Human Needs
+  - Business Environment (Internal, Task, and Macro Environment)
+  - Social Responsibility and Business Ethics
+  - Business Organizations (Private and Public Sector)
+  - Entrepreneurship and Small & Medium Enterprises (SMEs)
+  - Money, Banking, Insurance, and Trade
+- Unit 2: Grade 13
+  - Management Process (Planning, Organizing, Leading, Controlling)
+  - Marketing Management (Marketing Mix, Market Research, Consumer Behavior)
+  - Human Resource Management (Recruitment, Training, Motivation, Appraisal)
+  - Operations Management (Production Systems, Inventory, Quality Control)
+  - Financial Management (Sources of Finance, Working Capital, Investment Appraisal)
+  - Project Management and Globalization of Business
 
 ### Economics (`economics`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 21
 - Streams: Commerce, Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Economics Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: YES — 12 unit(s), 83 topics, 0 subtopics, 83 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Comparatively analyses the alternative ways of
-  - Examines the foundation of Economics.
-  - Emphasizes the utilization of goods and services to fulfill human needs and wants.
-  - Identifies the characteristics of factors of production and analyses the determinants
-  - Analyses the central problem of economics, logically.
-  - .Inquires the Basic Economic Problems.
-  - .Analyses the ways of organizing to solve basic economic problems.
-  - .Classifies economic systems using various criteria.
-  - .Analyses the behaviour of opportunity cost using the Production Possibility Frontier.
-  - Represents basic concepts of economic change of production capacity using Production
-- Unit 2: Unit 2: Analyses  demand, supply,   elasticity and
-  - Analyses the Theory of Demand and The Law of Demand using determinants of demand.
-  - .Compares the difference between change in the quantity demanded and the change in demand.
-  - . Analyses the price elasticity of demand with defining elasticity of demand.
-  - Inquires rational decision making based on price elasticity of demand.
-  - . Inquires rational decision making based on cross price elasticity of
-  - Inquires rational decision making based on income elasticity of demand.
-  - Analyses the Theory of Supply and the Law of Supply based on determinants of supply.
-  - Compares the difference between change in quantity supplied and change in
-  - Analyses the importance of price elasticity of supply with estimating its value.
-  - Analyses market economically.
-  - . Examines how market equilibrium is determined.
-  - Analyses change in market equilibrium.
-- Unit 3: Unit 3: Investigates  government intervention  in the
-  - Analyses the way of intervention by the government to the market.
-  - Analyses government intervention to the free market through a unit tax.
-  - Analyses the distribution of incidence of tax after the unit tax impose on supplier.
-  - Analyses the government intervention to the market with providing of a unit subsidy ever
-  - Examines the effects of price control and price stabilization on market operations.
-- Unit 4: Unit 4: Explores the  rational behaviour of production
-  - Analyses the behaviour of short term and long term production process of a business firm.
-  - Makes a comparative analysis of basic concepts related to the production process.
-  - Analyses the behaviour of cost in the production process. .
-  - Compares basic features of the market structures.
-  - Investigates the short run behaviour of a perfectly competitive firm and industry.
-  - Investigates the behaviour of the factor market.
-- Unit 5: Unit 5: Demonstrates the readiness of preparing the
-  - Inquires the macro economic objectives, macroeconomic problems and
-  - Analyses the different approaches of national accounting by circular flow of Income.
-  - Demonstrates the preparedness for national accounting on output approach.
-  - Analyses the way of estimating the gross domestic production on output approach and
-  - Inquires estimation of gross domestic product using income approach and investigates related
-  - Inquires the way of estimating the Gross Domestic Product on expenditure approach
-  - Analyses the importance and limitations of national accounting.
-- Unit 6: Unit 6: Analysis of the determination of macro economic
-  - Analyses the macro economic equilibrium and disequilibrium.
-  - Analyses the components of aggregate expenditure.
-  - Analyses the macroeconomic equilibrium through different approaches
-  - Demonstrates the changes of macroeconomic equilibrium with the changes of the components
-- Unit 7: Unit 7: Investigates the behaviour of money and price levels that affects economic activities and banking system.
-  - Inquires money, types of money and functions of money.
-  - Inquires the reasons for money demand and the factors affecting to determines the money
-  - Presents money supply analytically.
-  - Analyses concepts related to price level, theory and measures.
-  - Inquires the functions of financial system in Sri Lanka.
-  - Inquires the objectives and functions of the Central Bank of Sri Lanka.
-  - Inquires the functions of the Commercial Bank.
-- Unit 8: Unit 8: Investigates government intervention to
-  - Inquires reasons for market failure.
-  - Examines effects of the externalities for market failure.
-  - Investigates the functions of Government in a market economy.
-  - Analyses Government revenue in Sri Lanka by examines the tax principles and tax
-  - Analyses the composition of Government Expenditure and its
-  - Analyses the nature of Government Budget and budgetary policy.
-  - Inquires financing budget deficit and composition of government debt.
-  - Inquires supply promotion policies and steps related to Sri Lanka.
-- Unit 9: Unit 9: Analyses the theoretical   basis
-  - Investigates the basis of International trade.
-  - Analyses Protectionist policies and its impact on Free trade.
-  - Analyses reasons for change and consequences of foreign Terms of Trade,
-  - Inquires globalization, regionalization and bilateral .
-  - Investigates the nature of foreign trade and foreign trade polices in Sri Lanka.
-- Unit 10: Unit 10: Explores  foreign finance affects the Sri
-  - Analyses items of Balance of Payments.
-  - Proposes strategies and solutions for the imbalances of Balance of Payments in Sri Lanka
-  - Analyses the foreign resources gap and change of import possibility of foreign
-  - Investigates how foreign investments affect a the economy of a country.
-  - Analyses the determination of Foreign Exchange Rate.
-  - Comparatively analyses of Foreign Exchange Rate Systems.
-  - Analyses the changes of Foreign Exchange Rate and its consequences.
-  - Inquires the functions of Multilateral Financial Institutions.
-- Unit 11: Unit 11: Exhibits the interest of contribution to
-  - Analyses factors of economic growth by realizing the importance of
-  - Analyses various concepts related to development.
-  - Investigates the composite indices by listing out the indices used to measure the
-  - Examines standard methods to measure income inequalities.
-  - States the way of measuring Poverty by analyzing the concept of Poverty .
-  - Investigates poverty in Sri Lanka.
-  - Analyses changes of population distribution and its effects in Sri Lanka.
-  - Analyses Labour Force in Sri Lanka and the ways of computing.
-  - Inquires structural changes of employment and unemployment in Sri Lanka.
-- Unit 12: Unit 12: Investigates the Sri Lankan economic structure and economic policies Competency
-  - Investigates the changes after the independence of Sri Lanka.
-  - Explores the new trends of Sri Lanka economy.
-  - . Inquires the contemporary economic issues and policies.
+- Unit 1: Grade 12
+  - Basic Economic Concepts (Scarcity, Opportunity Cost, PPC)
+  - Market Mechanism: Demand, Supply, and Equilibrium
+  - Elasticity of Demand and Supply
+  - Government Intervention in the Market (Price Controls, Taxes, Subsidies)
+  - Production, Costs, and Market Structures
+  - National Income Accounting (GDP, GNP, Circular Flow)
+- Unit 2: Grade 13
+  - Macroeconomic Equilibrium, Consumption, Savings, and Investment
+  - Money, Banking, and Monetary Policy
+  - Fiscal Policy and Government Budget
+  - Inflation, Unemployment, and Business Cycles
+  - International Trade, Balance of Payments, and Exchange Rates
+  - Economic Growth, Development, and Sri Lankan Economy
 
-### Business Statistics (`business-statistics`)
+### General English (`general-english`)
 
-- Level: A/L · Grades: 12, 13 · DoE code: 31
-- Streams: Commerce
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Business Statistics Syllabus 2017 — 80 competency levels extracted (11 units)
-- Official-syllabus structure: YES — 11 unit(s), 80 topics, 0 subtopics, 80 trackable leaves
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Reading Comprehension, Grammar, Vocabulary, Formal Writing, and Dialogue Skills
+- Unit 2: Grade 13
+  - Advanced Reading, Essay & Report Writing, Summary Skills, Grammar in Context, Oral/Listening
+
+**Textbook topics (complete list, extracted books only):**
+
+- *General English* — G12-13, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/17/general%20E%2012/general%20english.pdf)
+  - Ch 01: SRI LANKAN ACHIEVERS
+  - Ch 02: LIVING IN HARMONY
+  - Ch 03: RELATIONSHIPS
+  - Ch 04: ENGLISH AS A LOCAL AND GLOBAL LANGUAGE
+  - Ch 05: CRIME AND SOCIAL RESPONSIBILITY
+  - Ch 06: THE CYBER WORLD
+  - Ch 07: CONTINUING EDUCATION
+  - Ch 08: EMPLOYMENT
+  - Ch 09: LISTENING ACTIVITIES
+
+### General Information Technology (GIT) (`git`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Studies the scope and the nature  of the subject
-  - Reviews Business Statistics and its limitations.
-  - Analyses the contribution of Statistics to the business field.
-- Unit 2: Unit 2: Organises and presents business data.
-  - Studies various sources of collecting data. .
-  - Constructs the instruments required to collect data.
-  - Organises business data.
-  - Presents business data using charts.
-  - Presents business data using graphs.
-  - Constructs specific graphs for presentation of business data.
-- Unit 3: Unit 3: Analyses business data using the   techniques of
-  - Uses the measures of central tendency for data analysis.
-  - Analyses data using specific measures of central tendency.
-  - Uses the measures of relative location to analyse the location of
-  - Uses the measures of dispersion for data analysis.
-  - Uses the measures of skewness and kurtosis for data analysis.
-- Unit 4: Unit 4: Forecasts, having studied the
-  - Classifies the variables in accordance with the nature of relations.
-  - Studies the linear correlation concept between two variables.
-  - Quantifies the Product Moment Correlative Co-efficient.
-  - Quantifies the Rank Correlative Co-efficient.
-  - Studies the concept of regression.
-  - Uses the Free Hand Method to fit a simple regression Line.
-  - Uses the Least Square Method to fit a simple regression line.
-  - Tests the goodness of fit of a regression line.
-- Unit 5: Unit 5: Demonstrates the preparedness to face business risk.
-  - Analyses the concept of probability related to business uncertainty.
-  - Seperates the random experiments.  Probability
-  - Uses sets notations to combine events. Events
-  - Prepares and chooses a set of materials.
-  - Expands a binomial expression. Counting techniques
-  - Uses the classical approach as an approach to probability.
-  - Uses the relative frequency approach as an approach to probability.
-  - Uses the subjective approach as an approach to probability.
-  - Uses the axiomatic approach as an approach to probability.
-  - Uses the techniques of conditional probability to solve the probability based
-  - Uses the probability theorems of independence to solve problems.
-  - Apportions sample space correctly to use the total probability theorem and
-  - Builds up probability distributions interpreting the random variables.
-  - Apportionment of the sample space Total probability theorem
-  - Solves probability based problems using the binomial distribution.
-  - Solves the probability based problems using the poisson model.
-  - Studies the normal distribution as a probability model.
-  - Uses the standard normal distribution to solve the probability related prob-
-- Unit 6: Unit 6: Uses appropriate sampling techniques for collecting data to make business decisions.
-  - Plans a sample survey for statistical inference. Statistical inference
-  - Uses probabilistic sampling techniques for alternative sampling.
-  - Uses non-probabilistic sampling techniques for sampling.
-- Unit 7: Unit 7: Uses statistical estimation for
-  - Constructs sampling distributions for statistical inference.
-  - Constructs the sampling distribution of the sample mean for statisctical
-  - Constructs the sampling distributions of the difference between two
-  - Constructs the sampling distributions of sample proportions, for satistical
-  - Constructs the sampling distribution of the difference between two
-  - Uses the point estimation for estimating population parameters.
-  - Uses the interval estimation for estimating the population
-  - Uses the confidence interval to estimate the population mean.
-  - Uses the confidence intervals for the difference between two
-  - Uses the confidence intervals for estimating the population proportion.
-  - Uses the confidence intervals to estimate the difference between the two
-- Unit 8: Unit 8: Uses statistical hypothesis testing for
-  - Studies the concepts related to statistical hypothesis testing.
-  - Uses hypothesis testing for population mean.  Hypothesis testing for the mean of a
-  - Uses hypothesis testing for the difference between two population means.
-  - Uses hypothesis testing for population proportion.
-  - Uses hypothesis testing for the difference between two population proportions.
-  - Uses the chi-square testing for making business decisions.
-  - Uses the techniques of analysis of variance in order to make decisions
-- Unit 9: Unit 9: Analyses the time dependent vari-
-  - Studies the variations in a time dependent variable.
-  - Studies the models used for time series analysis. Time series
-  - Uses the free hand method to estimate the trend.
-  - Uses the semi-average method to estimate the trend.
-  - Uses the Least Square Method to estimate the trend.
-  - Uses the moving average method to estimate the trend.
-  - Uses the general percentage method to estimate the seasonal indices.
-  - Uses the moving average method to estimate the seasonal indices.
-  - Makes appropriate decisions using the deseasonalised data.
-  - Forecasts using the analysis of time series components.  Forecasting
-- Unit 10: Unit 10: Uses  Statistical Quality Control
-  - Studies the quality of a product and the variations that affect on the quality.
-  - Uses the appropriate techniques to control the variables.
-  - Uses appropriate methodologies to control attributes.
-  - Uses the appropriate methodologies for product control.
-- Unit 11: Unit 11: Uses indices for making business
-  - Constructs the base for studying indices.
-  - Uses the simple relative indices to measure the relative change in a single
-  - Uses a single index to measure the relative change in several variables.
-  - Constructs the weighted aggregate indices for several variables using the weights.
-  - Computes an appropriate consumer price index to measure the cost of
-  - Studies the applications of indices.  Shifting the base period of the
+- Unit 1: Grade 12
+  - General Information Technology: Computer Basics, Office Suite, Internet, Web Basics
+- Unit 2: Grade 13
+  - General Information Technology: Practical Applications, Information Systems, Network & Web Basics
 
-## A/L Technology (stream assignment: 5 of 28 unique A/L subjects)
+### Common General Test (`common-general-test`)
 
-### Information and Communication Technology (`ict-al`)
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Analytical Reasoning, Quantitative Aptitude, General Knowledge, Current Affairs
+- Unit 2: Grade 13
+  - Critical Thinking, Problem Solving, Data Interpretation, Science/Social/Economic Awareness
+
+## A/L Technology (stream assignment: 7 of 28 unique A/L subjects)
+
+### Information & Communication Technology — ICT (`ict-al`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 20
 - Streams: Physical Science, Technology
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L ICT Syllabus 2017; NIE textbooks G12–13 (2/3 extracted)
-- Official-syllabus structure: YES — 13 unit(s), 21 topics, 0 subtopics, 21 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 3 book(s), 2 extracted, 1 pending · 10 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Concept of ICT
-  - Basic building blocks of information (1.1)
-  - Need of technology to create and manage information (1.2)
-  - Abstract model of information creation (1.3)
-  - Basic components of a computer system (1.4)
-  - Activities of data processing (1.5)
-  - Applications of ICT in different domains (1.6)
-  - Impact of ICT on society (1.7)
-- Unit 2: Unit 2: Introduction to Computer
-  - Evolution of computing devices and generations (2.1)
-  - Computer hardware and interfaces (2.2)
-- Unit 3: Unit 3: Data Representation
-  - Data representation
-- Unit 4: Unit 4: Fundamentals of Digital Circuits
-  - Fundamentals of digital circuits
-- Unit 5: Unit 5: Computer Operating System
-  - Computer operating system
-- Unit 6: Unit 6: Data Communication and Networking
-  - Data communication and networking
-- Unit 7: Unit 7: System Analysis and Design
-  - System analysis and design
-- Unit 8: Unit 8: Database Management
-  - Database management
-- Unit 9: Unit 9: Programming
-  - Programming
-- Unit 10: Unit 10: Web Development
-  - Web development
-- Unit 11: Unit 11: Internet of Things
-  - Internet of Things
-- Unit 12: Unit 12: ICT in Business
-  - ICT in business
-- Unit 13: Unit 13: New Trends and Future Directions of ICT
-  - New trends and future directions of ICT
-  - Project
+- Unit 1: Grade 12
+  - Concept of ICT and Evolution of Computers
+  - Data Representation (Number Systems, Binary Arithmetic, Character Coding)
+  - Fundamentals of Digital Circuits (Logic Gates, Boolean Algebra, K-Maps)
+  - Operating Systems (Processes, Memory, File Management)
+  - Data Communication and Computer Networking (OSI Model, TCP/IP, IP Addressing)
+  - Database Management Systems (ER Diagrams, Normalization, SQL)
+- Unit 2: Grade 13
+  - System Development Life Cycle (SDLC, Analysis, Design, Testing, Maintenance)
+  - Programming (Algorithms, Flowcharts, Pseudocode, Data Structures, Python / Pascal)
+  - Web Development (HTML5, CSS3, Client-Side Scripting, Web Hosting)
+  - Internet of Things (IoT) and Emerging ICT Trends
+  - ICT in Business, E-Commerce, Security, and Legal/Ethical Issues
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -2778,44 +3180,47 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 
 - Level: A/L · Grades: 12, 13 · DoE code: 65
 - Streams: Technology
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Engineering Technology Syllabus; NIE textbooks G12–13 (0/4 extracted) — pending
-- Official-syllabus structure: NO
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Engineering Drawing (Orthographic, Isometric, Sectional Views, CAD)
+  - Civil Technology: Construction Materials, Masonry, Concrete, Surveying
+  - Mechanical Technology: Workshop Safety, Tools, Joining, Mechanisms
+  - Electrical & Electronic Technology: DC Circuits, Components, Domestic Wiring
+- Unit 2: Grade 13
+  - Civil Technology: Structural Elements, Highway/Bridge Basics, Water Supply & Sanitation
+  - Mechanical Technology: Power Transmission, Thermodynamics/IC Engines, Pneumatics/Hydraulics
+  - Electrical & Electronic Technology: AC Circuits, Motors/Transformers, Digital & Microcontrollers
+  - Engineering Project Management, Safety Standards, and Sustainable Engineering
 
 ### Bio Systems Technology (`bio-systems-technology`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 66
 - Streams: Technology
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Bio Systems Technology Syllabus; NIE textbooks G12–13 (2/6 extracted)
-- Official-syllabus structure: YES — 1 unit(s), 8 topics, 11 subtopics, 14 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 6 book(s), 2 extracted, 4 pending · 2 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: GCE AL Biosystems Technology Syllabus
-  - Interprets weather conditions suitable for biological
-  - Determines the quality of water.
-    - Inquires into impact of polluted water.
-    - Inquires into the treatment of waste water .
-  - Exhibits readiness to produce quality plants commercially.
-  - Investigates the post harvest techniques for a high quality
-    - Inquires into the techniques for minimizing post harvest losses of perishables.
-  - Investigates the technology of controlled
-    - Inquires into importance of crop cultivation under controlled conditions.
-    - Inquires into way of constructing protective structures.
-    - Inquires into tech niques of measuring and controlling   en-
-    - Inquires into soilless culture techniques applied in protected houses.
-  - Exhibits readiness for mechanization.
-  - Exhibits readiness to utilize sustainable timber and non-
-    - Inquires into economically important timber species in Sri
-    - Inquires into method of timber seasoning and preservation.
-    - Performs some important measurements used in forest mensuration.
-  - Investigates different techniques to produce
-    - Inquires into different techniques used to process minor export crops based
+- Unit 1: Grade 12
+  - Introduction to Bio Systems and Soil-Water-Plant Relationships
+  - Agricultural Machinery, Irrigation Systems, and Protected Agriculture
+  - Food Processing, Preservation, and Post-Harvest Technology
+  - Microbiology and Biotechnology Applications in Bio Systems
+- Unit 2: Grade 13
+  - Crop Production, Livestock Systems, and Aquaculture/Aquatic Bioresources
+  - Food Technology, Quality Assurance, Packaging, and Value Addition
+  - Environmental Technology, Waste Management, and Bio-Energy
+  - Biotechnology Applications, Entrepreneurship, and Bio-Safety
 
 **Textbook topics (complete list, extracted books only):**
 
@@ -2824,648 +3229,348 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - *ජෛව පද්ධති තාක්ෂණවේදය - ප්‍රායෝගික ක්‍රියාකාරකම් සංග්‍රහය (13 ශ්‍රේණිය)* — G13, Sinhala, nie.lk (https://nie.lk/pdffiles/other/sGr13OM%20BST%20PractacalGuideNew.pdf)
   - Ch : Server Error
 
-### Science for Technology (`science-for-technology`)
+### Science for Technology (SFT) (`science-for-technology`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 67
 - Streams: Technology
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Science for Technology Syllabus; NIE textbooks G12–13 (1/3 extracted)
-- Official-syllabus structure: YES — 1 unit(s), 21 topics, 40 subtopics, 42 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 3 book(s), 1 extracted, 2 pending · 1 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: GCE AL Science for Technology Syllabus
-  - Uses a limited space optimally investigating into area and volume.
-    - Investigates area of geometric shapes and surface area of solid
-    - Investigates the volume of solid objects
-  - Uses measuring units and measuring instruments suitable for various measurements
-    - Uses measuring units and measuring instruments suitable
-  - Utilizes organisms with cellular organization for technology
-    - Identifies the structure and functions of living
-    - Investigates the characteristics of micro-organisms
-    - Identifies the structure, function and economic value
-    - Inquires into the structure of natural forests and practices
-    - Identifies tissue culture as an efficient method of plant
-    - Briefly introduces vertebrate and invertebrate animals
-  - Applies knowledge of force and effects for day-to- day life requirements
-    - Describes the nature of force and its influences through
-    - Investigates the resultant of a system of forces.
-    - Quantifies the rotational effect of a force
-  - Applies knowledge of work, energy and power for practical needs appropriately
-  - Applies knowledge on rotational motion for practical needs
-    - Uses the knowledge in rotational motion for practical needs
-  - Applies knowledge on electricity to maintain electrical appliances and design electrical circuits
-  - Applies knowledge of heat for day-to-day activities and scientific tasks
-    - Investigates expansion of solids and liquids
-  - Explores fundamental concepts relating to thermochemistry
-    - Uses basic concepts of thermochemistry
-    - Determines heat of reaction experimentally
-  - Controls the rate of reactions applying basic concepts of chemical kinetics
-    - Determines experimentally the factors affecting
-  - Explores organic compounds, structure of biomolecules and their importance and applications
-    - Identifies organic compounds and functional groups
-    - Explores the structure of carbohydrates
-    - Explores the structure of amino acids and proteins
-    - Explores the structure of lipids
-  - Solves problems easily using Pythagoras
-    - Deduces whether a triangle is right angled or not looking
-  - Facilitates day to day tasks using trigonometric
-    - describes trigonometric ratios
-    - Uses trigonometric ratios
-    - Finds the length of an arc and the area of a sector
-  - Inquires into the chemical industries in Sri
-    - Develops skills required to increase the productivity of a
-    - Displays advance preparation for engaging in a
-  - Investigates natural products and the methods
-    - Inquires into various types of natural products, their
-  - Investigates linear function and quadratic
-    - Funds the coordinates of the mid point of the segment of line
-    - Describes the equation of a straight line
-  - Analyses the meaning of descriptive
-    - Uses measures of central tendency to make correct
-    - Interprets data through graphical illustrations
-  - Acts effectively with the computer
-    - Introduces the computer operation system and describes
-    - Uses a computer operating system
-  - Uses application software to solve problems in day-
-    - Uses word processing software for writing
-    - Uses a presentation software for an electronic
-  - Uses internet effectively for obtaining
-    - Uses internet to access information
-    - Uses e-mail for exchanges of messages
-  - Explores how development in technology
-    - Investigates natural cycles in our environment
-    - Inquires into climatic changes and their impacts
+- Unit 1: Grade 12
+  - Basic Mathematics for Technology (Indices, Logarithms, Algebra, Geometry)
+  - Physics for Technology (Units, Mechanics, Work/Energy, Waves, Optics)
+  - Chemistry for Technology (Atomic Structure, Bonding, Acids/Bases, Solutions)
+  - Biology for Technology (Cell Biology, Microorganisms, Genetics Basics)
+- Unit 2: Grade 13
+  - Applied Mathematics & Statistics for Technology (Calculus Basics, Trigonometry, Probability)
+  - Applied Physics for Technology (Electricity, Magnetism, Electronics, Thermodynamics, Waves)
+  - Applied Chemistry for Technology (Equilibrium, Electrochemistry, Polymers, Industrial Processes)
+  - Applied Biology for Technology (Microorganisms, Ecology, Biotechnology, Health & Nutrition)
 
 **Textbook topics (complete list, extracted books only):**
 
 - *තාක්ෂණවේදය සඳහා විද්‍යාව - සම්පත් පොත (12 ශ්‍රේණිය)* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/other/sGr12OM%20SFT%20ResourceBookNew.pdf)
   - Ch : Server Error
 
-### Civil Technology (`civil-technology`)
+### General English (`general-english`)
 
-- Level: A/L · Grades: 12, 13 · DoE code: 14
-- Streams: Technology
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Civil Technology Syllabus (Grades 12-13); NIE textbook G12 (1/2 extracted)
-- Official-syllabus structure: NO
-- Textbook layer: 2 book(s), 1 extracted, 1 pending · 1 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: textbook chapters/topics completable
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Reading Comprehension, Grammar, Vocabulary, Formal Writing, and Dialogue Skills
+- Unit 2: Grade 13
+  - Advanced Reading, Essay & Report Writing, Summary Skills, Grammar in Context, Oral/Listening
 
 **Textbook topics (complete list, extracted books only):**
 
-- *දෘඪ තාක්ෂණවේදය පරිශීලන ග්‍රන්ථය* — G12, Sinhala, nie.lk (https://nie.lk/pdffiles/other/s12oth82.pdf)
-  - Ch : Server Error
+- *General English* — G12-13, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/17/general%20E%2012/general%20english.pdf)
+  - Ch 01: SRI LANKAN ACHIEVERS
+  - Ch 02: LIVING IN HARMONY
+  - Ch 03: RELATIONSHIPS
+  - Ch 04: ENGLISH AS A LOCAL AND GLOBAL LANGUAGE
+  - Ch 05: CRIME AND SOCIAL RESPONSIBILITY
+  - Ch 06: THE CYBER WORLD
+  - Ch 07: CONTINUING EDUCATION
+  - Ch 08: EMPLOYMENT
+  - Ch 09: LISTENING ACTIVITIES
 
-## A/L Arts (stream assignment: 15 of 28 unique A/L subjects)
+### General Information Technology (GIT) (`git`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - General Information Technology: Computer Basics, Office Suite, Internet, Web Basics
+- Unit 2: Grade 13
+  - General Information Technology: Practical Applications, Information Systems, Network & Web Basics
+
+### Common General Test (`common-general-test`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Analytical Reasoning, Quantitative Aptitude, General Knowledge, Current Affairs
+- Unit 2: Grade 13
+  - Critical Thinking, Problem Solving, Data Interpretation, Science/Social/Economic Awareness
+
+## A/L Arts (stream assignment: 12 of 28 unique A/L subjects)
 
 ### Economics (`economics`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 21
 - Streams: Commerce, Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Economics Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: YES — 12 unit(s), 83 topics, 0 subtopics, 83 trackable leaves
-- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: official topics completable
-
-**Official-syllabus topics (complete list):**
-
-- Unit 1: Unit 1: Comparatively analyses the alternative ways of
-  - Examines the foundation of Economics.
-  - Emphasizes the utilization of goods and services to fulfill human needs and wants.
-  - Identifies the characteristics of factors of production and analyses the determinants
-  - Analyses the central problem of economics, logically.
-  - .Inquires the Basic Economic Problems.
-  - .Analyses the ways of organizing to solve basic economic problems.
-  - .Classifies economic systems using various criteria.
-  - .Analyses the behaviour of opportunity cost using the Production Possibility Frontier.
-  - Represents basic concepts of economic change of production capacity using Production
-- Unit 2: Unit 2: Analyses  demand, supply,   elasticity and
-  - Analyses the Theory of Demand and The Law of Demand using determinants of demand.
-  - .Compares the difference between change in the quantity demanded and the change in demand.
-  - . Analyses the price elasticity of demand with defining elasticity of demand.
-  - Inquires rational decision making based on price elasticity of demand.
-  - . Inquires rational decision making based on cross price elasticity of
-  - Inquires rational decision making based on income elasticity of demand.
-  - Analyses the Theory of Supply and the Law of Supply based on determinants of supply.
-  - Compares the difference between change in quantity supplied and change in
-  - Analyses the importance of price elasticity of supply with estimating its value.
-  - Analyses market economically.
-  - . Examines how market equilibrium is determined.
-  - Analyses change in market equilibrium.
-- Unit 3: Unit 3: Investigates  government intervention  in the
-  - Analyses the way of intervention by the government to the market.
-  - Analyses government intervention to the free market through a unit tax.
-  - Analyses the distribution of incidence of tax after the unit tax impose on supplier.
-  - Analyses the government intervention to the market with providing of a unit subsidy ever
-  - Examines the effects of price control and price stabilization on market operations.
-- Unit 4: Unit 4: Explores the  rational behaviour of production
-  - Analyses the behaviour of short term and long term production process of a business firm.
-  - Makes a comparative analysis of basic concepts related to the production process.
-  - Analyses the behaviour of cost in the production process. .
-  - Compares basic features of the market structures.
-  - Investigates the short run behaviour of a perfectly competitive firm and industry.
-  - Investigates the behaviour of the factor market.
-- Unit 5: Unit 5: Demonstrates the readiness of preparing the
-  - Inquires the macro economic objectives, macroeconomic problems and
-  - Analyses the different approaches of national accounting by circular flow of Income.
-  - Demonstrates the preparedness for national accounting on output approach.
-  - Analyses the way of estimating the gross domestic production on output approach and
-  - Inquires estimation of gross domestic product using income approach and investigates related
-  - Inquires the way of estimating the Gross Domestic Product on expenditure approach
-  - Analyses the importance and limitations of national accounting.
-- Unit 6: Unit 6: Analysis of the determination of macro economic
-  - Analyses the macro economic equilibrium and disequilibrium.
-  - Analyses the components of aggregate expenditure.
-  - Analyses the macroeconomic equilibrium through different approaches
-  - Demonstrates the changes of macroeconomic equilibrium with the changes of the components
-- Unit 7: Unit 7: Investigates the behaviour of money and price levels that affects economic activities and banking system.
-  - Inquires money, types of money and functions of money.
-  - Inquires the reasons for money demand and the factors affecting to determines the money
-  - Presents money supply analytically.
-  - Analyses concepts related to price level, theory and measures.
-  - Inquires the functions of financial system in Sri Lanka.
-  - Inquires the objectives and functions of the Central Bank of Sri Lanka.
-  - Inquires the functions of the Commercial Bank.
-- Unit 8: Unit 8: Investigates government intervention to
-  - Inquires reasons for market failure.
-  - Examines effects of the externalities for market failure.
-  - Investigates the functions of Government in a market economy.
-  - Analyses Government revenue in Sri Lanka by examines the tax principles and tax
-  - Analyses the composition of Government Expenditure and its
-  - Analyses the nature of Government Budget and budgetary policy.
-  - Inquires financing budget deficit and composition of government debt.
-  - Inquires supply promotion policies and steps related to Sri Lanka.
-- Unit 9: Unit 9: Analyses the theoretical   basis
-  - Investigates the basis of International trade.
-  - Analyses Protectionist policies and its impact on Free trade.
-  - Analyses reasons for change and consequences of foreign Terms of Trade,
-  - Inquires globalization, regionalization and bilateral .
-  - Investigates the nature of foreign trade and foreign trade polices in Sri Lanka.
-- Unit 10: Unit 10: Explores  foreign finance affects the Sri
-  - Analyses items of Balance of Payments.
-  - Proposes strategies and solutions for the imbalances of Balance of Payments in Sri Lanka
-  - Analyses the foreign resources gap and change of import possibility of foreign
-  - Investigates how foreign investments affect a the economy of a country.
-  - Analyses the determination of Foreign Exchange Rate.
-  - Comparatively analyses of Foreign Exchange Rate Systems.
-  - Analyses the changes of Foreign Exchange Rate and its consequences.
-  - Inquires the functions of Multilateral Financial Institutions.
-- Unit 11: Unit 11: Exhibits the interest of contribution to
-  - Analyses factors of economic growth by realizing the importance of
-  - Analyses various concepts related to development.
-  - Investigates the composite indices by listing out the indices used to measure the
-  - Examines standard methods to measure income inequalities.
-  - States the way of measuring Poverty by analyzing the concept of Poverty .
-  - Investigates poverty in Sri Lanka.
-  - Analyses changes of population distribution and its effects in Sri Lanka.
-  - Analyses Labour Force in Sri Lanka and the ways of computing.
-  - Inquires structural changes of employment and unemployment in Sri Lanka.
-- Unit 12: Unit 12: Investigates the Sri Lankan economic structure and economic policies Competency
-  - Investigates the changes after the independence of Sri Lanka.
-  - Explores the new trends of Sri Lanka economy.
-  - . Inquires the contemporary economic issues and policies.
-
-### Sinhala (`sinhala-al`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: 71
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Sinhala Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: NO
-- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
-
-### Tamil (`tamil-al`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: 72
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Tamil Syllabus; NIE resource books (0/3 extracted — legacy-font pending)
-- Official-syllabus structure: NO
-- Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
-
-### English (`english-al`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: 73
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L English Syllabus; NIE resource book G12–13 (1/1 extracted) — COMPLETE
-- Official-syllabus structure: YES — 1 unit(s), 8 topics, 2 subtopics, 8 trackable leaves
-- Textbook layer: 1 book(s), 1 extracted, 0 pending · 8 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: official topics completable + textbook chapters/topics completable
-
-**Official-syllabus topics (complete list):**
-
-- Unit 1: GCE AL English Syllabus
-  - Recognizes the main features of prose and poetry.
-  - Recognizes the basic characteristics of different literary
-  - Presents relevant aspects/ issues
-  - Discusses, substantiates and 9.1
-  - Students will be able to organize and present their
-  - Paraphrases where necessary in his/her own words.
-    - Recognizes words and word groups that
-  - Students will be able to write the main ideas and organize their writing
-  - Identifies, analyses and responds to literary
-    - Evaluates the technique within the process
-
-**Textbook topics (complete list, extracted books only):**
-
-- *G.C.E. A/L English Resource Book* — G12-13, English, nie.lk (https://nie.lk/pdffiles/other/eALOM%20EnglishResoB.pdf)
-  - Ch : Identifies and analyses themes, literary techniques and the use of language in creating different levels of meaning.
-  - Ch : Recognizes the main features of prose and poetry.
-  - Ch : Recognizes the basic characteristics of different literary genres.
-  - Ch : Makes inferences correctly, and reads insightfully.
-  - Ch : Responds to and engages with the texts in relation to imagery, ideas, emotions, attitudes, context etc.
-  - Ch : Develops a personal response to texts through critical thinking and analysis.
-  - Ch : Presents a personal critical response to the literary texts using appropriate conventions of academic/formal essay writing.
-  - Ch : Presents relevant aspects/ issues /episodes connected to the topic.
-
-### Buddhism (`buddhism-al`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: 41
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Buddhism Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: NO
-- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
-
-### Hinduism (`hinduism-al`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: 42
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Hinduism Syllabus (Grades 12-13); NIE textbook G12 Tamil (0/1 extracted — pending)
-- Official-syllabus structure: NO
-- Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
-
-### History of Sri Lanka (`history-sri-lanka`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
-- Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE A/L History Syllabus (25A/25B/25C); NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: NO
-- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
-
-### Geography (`geography-al`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: 22
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Geography Teachers' Guide G12 (2017) incl. syllabus — Units 1–7 extracted (26 topics); Grade 13 competencies pending
-- Official-syllabus structure: YES — 7 unit(s), 26 topics, 0 subtopics, 26 trackable leaves
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Acts with an understanding of the basic concepts of Geography.
-  - Introduces Geography.
-  - Examines the spatial diversity of human landscape
-  - Examines the temporal changes in human landscape
-- Unit 2: Unit 2: Reviews the characteristics of population and acts with an understanding of the importance of minimizing population problems
-  - Explains the physical basis of Geography  Scope of Geography
-  - Analyzes the factors that contribute to world population dynamics
-  - Explains the characteristics, trends and problems of Sri Lanka's population
-  - Examines the dynamics of population of Sri Lanka
-- Unit 3: Unit 3: Identifies the main settlement types and examines their characteristics
-  - Explains the geo-system
-  - Explains the nature and importance of the atmosphere
-  - Explains the structure and importance of the lithosphere
-  - Explains the nature and importance of the hydrosphere
-  - Explains the nature and importance of the biosphere
-  - Explains the importance of maintaining the balance of the geo-
-- Unit 4: Unit 4: Studies the nature of world urbanization and examines problems
-  - Describes the Earth's structure and its characteristics
-  - Examines rocks, minerals and soils of Sri Lanka
-- Unit 5: Unit 5: Reviews the processes of and behaves sensitively to the physical landscape
-  - illustrates with examples endogenic forces influencing Geomorphic forces
-  - Illustrates with examples the exogenic forces influencing geomorphic processes
-  - Describes the process of the hydrological cycle
-- Unit 6: Unit 6: Describes the basic concepts and methodologies that help understand the physical and human landscape
-  - Defines weather and climate
-  - Explains the elements of weather  Exogenic forces
-  - Explains with examples factors controlling climate
-  - With reference to Koppen's climatic classification explains tropical humid types
-- Unit 7: Unit 7: Explains the uniqueness of Sri Lanka's climate.
-  - Studies the nature of Sri Lanka's climate  Factors controlling Climate
-  - Reviews the distribution of temperature in Sri Lanka and its
-  - Studies the manner in which Sri Lanka receives its rainfall and its distribution
-  - Explains the differences in climatic zones of Sri Lanka
+- Unit 1: Grade 12
+  - Basic Economic Concepts (Scarcity, Opportunity Cost, PPC)
+  - Market Mechanism: Demand, Supply, and Equilibrium
+  - Elasticity of Demand and Supply
+  - Government Intervention in the Market (Price Controls, Taxes, Subsidies)
+  - Production, Costs, and Market Structures
+  - National Income Accounting (GDP, GNP, Circular Flow)
+- Unit 2: Grade 13
+  - Macroeconomic Equilibrium, Consumption, Savings, and Investment
+  - Money, Banking, and Monetary Policy
+  - Fiscal Policy and Government Budget
+  - Inflation, Unemployment, and Business Cycles
+  - International Trade, Balance of Payments, and Exchange Rates
+  - Economic Growth, Development, and Sri Lankan Economy
 
 ### Political Science (`political-science`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 23
 - Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Political Science Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: YES — 1 unit(s), 8 topics, 8 subtopics, 10 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: GCE AL Political Science Syllabus
-  - Act as a citizen with an understanding of the nature of politics and political science
-  - Political Ideologies
-    - Identify different political ideologies.
-  - Demonstrate the importance of  conflict resolution and 5.1   Identify different political
-  - Identify the transformation of political, economic and social spheres of Ceylon
-    - Economic and social changes
-  - Demonstrate the understanding of democratic governance
-    - Conceptual foundation of democratic governance
-    - Democratic governance and its characteristics.
-  - Contemporary models of government.
-    - Unitary and centralized state structures
-  - Display the understanding that public policy making is
-    - Define public policy and identify the importance of  the  study of public policy.
-  - Sri Lanka & the world
-    - Speciaa features of post independent foreign policy.
-    - Current trends of the Sri
+- Unit 1: Grade 12
+  - Political Science: Nature of Politics, State, Sovereignty, and Ideologies
+  - Political Science: Systems of Government, Constitutions, and Rights
+- Unit 2: Grade 13
+  - Political Science: Constitutional History and Governance of Sri Lanka
+  - Political Science: International Relations, Foreign Policy, and Global Institutions
 
-### Logic and Scientific Method (`logic-scientific-method`)
+### Logic & Scientific Method (`logic-scientific-method`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 24
 - Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Logic Syllabus; NIE textbook G12–13 Sinhala (0/1 extracted — legacy-font pending)
-- Official-syllabus structure: YES — 1 unit(s), 4 topics, 5 subtopics, 8 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: GCE AL Logic & Scientific Method Syllabus
-  - Indicates by means of different method of analysis, correct logi cal meaning
-  - Application of basic features of measurement in scientific research
-  - Utilizes statistical methods for increasing desicion making skills
-    - Monitoring samples for collecting data and information.
-    - Utilizes the eligible central tendencies for arriving accurate desicion of a statistical distribution. .
-    - Enunciate the expansion of a statistical distribution by the means of dispersion
-    - Correlational measures
-    - Explain the errors of statistical usage.
-  - Faces future challenges by means of sceintific concept which were nutured before
+- Unit 1: Grade 12
+  - Logic: Propositions, Categorical Syllogisms, and Venn Diagrams
+  - Logic: Symbolic Logic, Truth Tables, and Informal Fallacies
+- Unit 2: Grade 13
+  - Logic: Analogical, Inductive, and Causal Reasoning (Mill's Methods)
+  - Logic: Scientific Method, Hypotheses, Probability, and Validity
 
-### Communication and Media Studies (`communication-media-al`)
+### Geography (`geography-al`)
 
-- Level: A/L · Grades: 12, 13 · DoE code: 29
+- Level: A/L · Grades: 12, 13 · DoE code: 22
 - Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Communication & Media Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: YES — 1 unit(s), 12 topics, 42 subtopics, 42 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: GCE AL Communication and Media Studies Syllabus
-  - Communication skills
-    - Identifies and presents the beginning, expansion and importance of studying
-    - Understands the introduction of the subject Communication
-    - Explains the necessity of learning Communication and Media Studies as an
-  - Media literacy
-    - Uses communication, its nature, basics, function and role
-    - Introduces what
-    - Explains the nature of communication with understanding.
-    - Explains the fundamentals of  the process of communication.
-    - Defines the term
-  - Rationality
-    - Explains the forms of communication and utilises them.
-    - Analyses with understanding the theoretical facts relating
-  - Language use
-    - Interprets what traditional media is and explains their
-    - Recognizes different types of mass media and analyses the special
-    - Recognizes new media and social media and explains their social
-    - Displays practical skills in new media and social media.
-  - Use of information
-    - With an understanding of the basics and the importance of creative
-    - Explains that creative communication is a more effective communication
-    - Explains with understanding that folklore and folk art can
-  - Development
-    - Uses public relations and event management in one’s day today
-    - Analyses the beginning, the importance and the necessity of public
-    - Describes with understanding the public relation situations.
-    - Recognizes and uses instruments and strategies of public
-    - The Public relations officer: describes his role with understanding.
-    - Interprets event management.
-    - Recognizes the stages of event management and gains practice on event
-  - Monitoring
-    - Recognizing the origins, the expansion, necessity and trends,
-    - Analyses development and opinions on development.
-    - Identifies and explains the current nature of development.
-    - Explains rationally communication needs for development.
-  - Being a democratic citizen who respects the right of expression and its limitations
-    - Explains the nature and significance of culture with understanding.
-    - Presents facts analytically on the impact of media on culture.
-  - Media literacy and media criticism
-    - Analyses the basic elements of media literacy with an understanding of what
-    - Recognizes media
-    - Acts rationally with an understanding of media message analysis.
-  - Communication policies and media monitoring
-    - Works rationally understanding that media boundaries
-    - explains with understanding communication policies.
-    - Interprets media monitoring and analyses its need, significance,
-  - Contemporary media trends
-    - Works with understanding of the expansion of media
-    - Recognizes and comments on the expansion of media at
-    - Analyses the contemporary trends in media.
-    - Recognizes and Explains trends in media specific to Sri
-  - Communication investigations
-    - Interprets surveys in media and communication.
-    - Follows the survey process and conducts a simple survey.
+- Unit 1: Grade 12
+  - Geography: Geomorphology, Climatology, and Biogeography
+  - Geography: 1:50,000 Topographical Maps, GIS, and Cartography
+- Unit 2: Grade 13
+  - Geography: Regional & Economic Geography, Development, and Resource Management
+  - Geography: Environmental Hazards, Sustainable Development, and Applied Cartography
+
+### History (`history-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - History: Ancient & Medieval Sri Lanka (Anuradhapura, Polonnaruwa, Kandyan Era)
+  - History: European History (Renaissance, Reformation, Industrial Revolution)
+- Unit 2: Grade 13
+  - History: Modern History of Sri Lanka (British Rule, Independence, Post-1948)
+  - History: Modern World History (Revolutions, World Wars, Cold War, Asia)
+
+### Sinhala / Tamil / English Literature (`literature-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Sinhala / Tamil / English Literature: Classical & Modern Prose, Poetry, Drama, Criticism
+- Unit 2: Grade 13
+  - Sinhala / Tamil / English Literature: Prescribed Texts, Comparative Criticism, and Essays
+
+### Communication & Media Studies (`communication-media-al`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: 29
+- Streams: Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Communication & Media Studies: Communication Theory, Print & Broadcast Media, Ethics
+- Unit 2: Grade 13
+  - Communication & Media Studies: Media Law, Journalism, Cinema, New Media Production
 
 ### Home Economics (`home-economics-al`)
 
 - Level: A/L · Grades: 12, 13 · DoE code: 28
 - Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Home Economics Syllabus (Grades 12-13); NIE textbook G12 Tamil (0/1 extracted — pending)
-- Official-syllabus structure: YES — 1 unit(s), 9 topics, 28 subtopics, 28 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: GCE AL Home Economics Syllabus
-  - Overcomes challenges by strenghning human relationships and commiunication skills
-    - Exhibits the correct skills of communication.
-    - Exhibits the talents of appearing in various occasions appropriately.
-    - Develops the skills of interpersonal relationships.
-    - Identifies social ethics and practices the skills appropriately
-    - Practices the skill of facing an interview successfully.
-  - Manages services for daily needs
-    - manages water efficiently and hygenically.
-    - Investigates the domestic electrical supply system and its utilization.
-    - Uses electrical energy efficiently  for domestic purposes.
-  - Exhibits readiness to a eco-friendly life style by optimizing the usage of resources
-    - Encourage to consume quality foods.
-    - Manages wastes to maintain the healthy living environment
-  - Helps to personality development inquire into the development of adolescence
-    - Investigate the development during adolescence.
-    - Finds solutions to the problems emerging during adolescence successfully.
-    - Inquires  how personality development occurs.
-    - Faces mental problems successfully.
-  - Contributes to the creation of textiles for various needs while
-    - proposes suggestions for the future reviewing the evolution of Textile and apprel
-    - Engages in designing pre- preparations for house hold garments
-  - Exhibits ability to produce high quality garments by selecting
-    - Identifies suitable types of fibre according to their qualities.
-    - Reviews various methods used in producing fabrics.
-    - Reviews the technological methods which promote the quality of fabrics and ready
-    - Creates the skirt and the shirt by preparing the blocks correctly.
-    - Exhibits the competene for decorating garments and clothes for individual needs.
-  - Preserves food qualita- tively using appropriate technology
-    - Investigate the factors affecting food spoilage
-    - Involves in preserving food using appropriate methods of preservation.
-    - Inquires the technological methods used to improve the quality of preserved food
-  - Manages   services for daily needs.
-    - Introduction
-  - Illustrate the intrepreneurial skills for planning successful
-    - Plans a small scale business through entrepreneurial development.
-    - Elaborate strategies to increase the productivity in a small scale business.
-    - Elaborate the quality control of the products of a small scale business.
+- Unit 1: Grade 12
+  - Home Economics: Nutrition, Food Science, Textiles, Family Resource Management
+- Unit 2: Grade 13
+  - Home Economics: Clinical Nutrition, Food Preservation, Clothing Design, Child/Family Care
 
-### Art (`art-al`)
+### Art, Music, Dancing & Drama (Aesthetics) (`aesthetics-al`)
 
-- Level: A/L · Grades: 12, 13 · DoE code: 51
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Art Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: NO
-- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
-
-### Music (Western) (`music-western-al`)
-
-- Level: A/L · Grades: 12, 13 · DoE code: 56
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Western Music Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: YES — 8 unit(s), 22 topics, 0 subtopics, 22 trackable leaves
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 1: Appreciates valuesand reproduces creatively sounds in the environment
-  - Exhibits knowledge of Descriptive music based on the environment
-  - Selects appropriate music
-- Unit 2: Unit 2: Exhibits ,values and respects the cultural heritage of Sri Lanka.
-  - Reads, writes and performs oriental notation
-- Unit 3: Unit 3: Identifies the types and styles and characteristics of the different
-  - Exhibits knowledge of the Composers of various periods Environmental Music
-  - Exhibits the knowledge of the types and styles, dance forms and the musical instruments used during various
-- Unit 4: Unit 4: Performs music on Recorder and piano using proper tech-
-  - Presents and instrumental Performance Western Music Syllabus - Grade 12
-  - Sight Reads the instrumental notation
-  - Plays scales on Piano and Recorder
-- Unit 5: Unit 5: Exhibits awareness of the structure sound production and quality of
-  - Exhibits awareness of the structure and category of various instruments
-- Unit 6: Unit 6: .Applies theoretical and practical knowledge of the Rudiments of Music
-  - Transposition of a short melody
-  - Transcription of a short passage from short score to open score or vice-versa)
-  - Writes, reads & perform different types of Scale sand Modes used in music Instruments
-  - Exhibits awareness of intervals and their inversions
-  - Arranges music as required
-  - . Exhibits the ability of using various rhythms
-  - Analyses the structure of music Western Music Syllabus - Grade 12
-  - Uses the terms and marks of expression when performing
-- Unit 7: Unit 7: Interprets what is heard, creates and reacts to music
-  - Creates rhythmic and melodic patterns
-- Unit 8: Unit 8: Present satisfactory performances using vocal techniques
-  - Exibits awareness of different types of voices and techniques used.
-  - Sight sings a melody
-  - Presents vocal performance
-  - . Presents a vocal performance with correct technique
+- Unit 1: Grade 12
+  - Aesthetics (Art, Music, Dancing, Drama): Theory, History, and Practical Repertoire
+- Unit 2: Grade 13
+  - Aesthetics (Art, Music, Dancing, Drama): Advanced Theory, Criticism, and Performance
 
-### Dancing (Indigenous) (`dancing-indigenous`)
+### General English (`general-english`)
 
-- Level: A/L · Grades: 12, 13 · DoE code: 52
-- Streams: Arts
-- Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Dancing Syllabus 2017 — 36 competency levels extracted (9 units)
-- Official-syllabus structure: YES — 9 unit(s), 36 topics, 0 subtopics, 36 trackable leaves
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable + textbook chapters/topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Reading Comprehension, Grammar, Vocabulary, Formal Writing, and Dialogue Skills
+- Unit 2: Grade 13
+  - Advanced Reading, Essay & Report Writing, Summary Skills, Grammar in Context, Oral/Listening
+
+**Textbook topics (complete list, extracted books only):**
+
+- *General English* — G12-13, English, edupub.gov.lk (http://edupub.gov.lk/Administrator/English/17/general%20E%2012/general%20english.pdf)
+  - Ch 01: SRI LANKAN ACHIEVERS
+  - Ch 02: LIVING IN HARMONY
+  - Ch 03: RELATIONSHIPS
+  - Ch 04: ENGLISH AS A LOCAL AND GLOBAL LANGUAGE
+  - Ch 05: CRIME AND SOCIAL RESPONSIBILITY
+  - Ch 06: THE CYBER WORLD
+  - Ch 07: CONTINUING EDUCATION
+  - Ch 08: EMPLOYMENT
+  - Ch 09: LISTENING ACTIVITIES
+
+### General Information Technology (GIT) (`git`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
 
 **Official-syllabus topics (complete list):**
 
-- Unit 1: Unit 0: Exhibits practical skills following the principles associated with Dancing
-  - Exhibits practical skills following the principles associated with Dancing
-- Unit 2: Unit 1: Exhibits practical skills following the basic principles
-  - Uses different jumps turns twirls to exhibit performing proficiency
-  - Performs vannam exhibiting traditional features
-  - Performs Udarata Pahatharata , Sabaragamu traditional dance items which are
-  - Performs Kandyan, Low counry and Sabaragamu traditional dance items which are
-  - Presents dance items handling correctly the ritualistic accessories (puja bhaanda)
-  - Performs traditional dance items with singing Sabaragamu yakpada maathraya, gaman
-  - Performs two dance items belonging to a different dance tradition
-- Unit 3: Unit 2: Studies the theories related to dance and puts them into
-  - Examines facts related to the concept of rasa bhava /sentiments and moods
-  - Presents roles of different characters expressing emotion/ bhava prakashanaya
-  - Analyses the characteristics of rhythm/thala associated with the
-  - Examines the Karnata and Hindustani rhythms similar to the patterns of rhythm associated with
-  - Graphs sections of lines of poetry /kavi pada associated with the prescribed sections
-- Unit 4: Unit 3: Identifies the forms of traditional musical instruments and
-  - Presents information on the techniques of tuning/ preparing the prescribed musical instruments
-  - Plays bera,davul saramba pada displaying correct techniques
-  - Sings vannam in tune playing the drums/bera ,davul
-- Unit 5: Unit 4: Engages in creativity making use of different experiences
-  - Presents roles of characters making use of the experience gained through observations of
-  - Studies techniques in characterization (makeup) and developing character and presents
-  - Prepares ornaments so that the traditional motifs are exhibited making use of different
-  - Prepares creative ornaments using different materials and methods
-- Unit 6: Unit 5: Demonstrates singing skills through an understanding of
-  - Presents songs related to ritual
-  - Present songs associated with dance items Creation of ornaments for ear,
-  - Sings lyrics composed for dance for udekki,panther
-  - Presents folk songs and se gee
-- Unit 7: Unit 6: Studies the historical and cultural background related
-  - Describes the historicalcultural background of dance
-  - Reviews the origin and evolution of dance with reference to historical periods
-  - Critically examines the origins and evolution of the indigenous vannam
-  - Reviews information on the prescribed rituals belonging to indigenous dance traditions
-- Unit 8: Unit 7: Reviews value of multi-cultural events in develop ing
-  - Analyses specific characteristics of the prescribed Sinhala and Tamil folk dances
-  - Reviews the dramatic occasions in the rituals of kohombakankariya, rata yakuma and
-  - Describes the origin and evolution of Indian dance traditions
-  - Reviews the dance programs telecast on television
-  - Watches and reviews the barisil /Patachara dance drama
-- Unit 9: Unit 8: Presents information on examining the relationship between
-  - Presents ideas and opinions on the interrelationship between dance and music
-  - Subjects to scrutiny the especial relationship between dance and dramatic styles
-  - Critically explains the special features of the composition of art and dance (choreography)
+- Unit 1: Grade 12
+  - General Information Technology: Computer Basics, Office Suite, Internet, Web Basics
+- Unit 2: Grade 13
+  - General Information Technology: Practical Applications, Information Systems, Network & Web Basics
+
+### Common General Test (`common-general-test`)
+
+- Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
+- Streams: Physical Science, Biological Science, Commerce, Technology, Arts
+- Languages (catalogue): English (registry names si/ta where present)
+- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
+- Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Grade 12
+  - Analytical Reasoning, Quantitative Aptitude, General Knowledge, Current Affairs
+- Unit 2: Grade 13
+  - Critical Thinking, Problem Solving, Data Interpretation, Science/Social/Economic Awareness
 
 ## Shared / cross-stream subjects
 
 - `physics` Physics — streams: physical, biological (counted ONCE in the 28 unique A/L subjects)
 - `chemistry` Chemistry — streams: physical, biological (counted ONCE in the 28 unique A/L subjects)
-- `ict-al` Information and Communication Technology — streams: physical, technology (counted ONCE in the 28 unique A/L subjects)
+- `ict-al` Information & Communication Technology — ICT — streams: physical, technology (counted ONCE in the 28 unique A/L subjects)
 - `economics` Economics — streams: commerce, arts (counted ONCE in the 28 unique A/L subjects)
+- `general-english` General English — streams: physical, biological, commerce, technology, arts (counted ONCE in the 28 unique A/L subjects)
+- `git` General Information Technology (GIT) — streams: physical, biological, commerce, technology, arts (counted ONCE in the 28 unique A/L subjects)
+- `common-general-test` Common General Test — streams: physical, biological, commerce, technology, arts (counted ONCE in the 28 unique A/L subjects)
 
 ## Subjects without topics (no trackable topics in either layer)
 
-- `buddhism` Buddhism
-- `sinhala-lang-lit` Sinhala Language and Literature
-- `tamil-lang-lit` Tamil Language and Literature
-- `apprec-sinhala-lit` Appreciation of Sinhala Literary Texts
-- `agriculture-food-tech` Agriculture and Food Technology
-- `home-economics` Home Economics
-- `engineering-technology` Engineering Technology
-- `sinhala-al` Sinhala
-- `tamil-al` Tamil
-- `buddhism-al` Buddhism
-- `hinduism-al` Hinduism
-- `history-sri-lanka` History of Sri Lanka
-- `art-al` Art
+- None. Every catalogue subject has at least one trackable topic in at least one layer.
 
 ## Topics without source verification
 

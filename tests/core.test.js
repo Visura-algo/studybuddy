@@ -458,11 +458,11 @@ check('official syllabus structures + progress: leaves counted once, derived com
   assert.ok(s.officialProgress['combined-mathematics']['cm1/cm-real-numbers']); // record preserved
 });
 
-check('catalogue audit: 18 O/L + 28 A/L, verified subjects only', () => {
+check('catalogue audit: 35 O/L + 23 A/L per owner PDF compilation', () => {
   const CAT = require('../js/curriculum-data.js');
-  assert.strictEqual(CAT.ALL.length, 46);
-  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL').length, 18);
-  assert.strictEqual(CAT.ALL.filter(s => s.level === 'AL').length, 28);
+  assert.strictEqual(CAT.ALL.length, 58);
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'OL').length, 35);
+  assert.strictEqual(CAT.ALL.filter(s => s.level === 'AL').length, 23);
   // Core verified A/L subjects across 5 streams
   assert.ok(CAT.byId['chemistry'], 'missing chemistry');
   assert.ok(CAT.byId['physics'], 'missing physics');
@@ -474,7 +474,7 @@ check('catalogue audit: 18 O/L + 28 A/L, verified subjects only', () => {
   assert.ok(CAT.byId['economics'], 'missing economics');
   // O/L foundation group
   const core = CAT.ALL.filter(s => s.level === 'OL' && s.cat === 'foundation');
-  assert.strictEqual(core.length, 7, 'foundation subjects');
+  assert.strictEqual(core.length, 11, 'foundation subjects (7 core + 4 additional religions in PDF)');
   assert.ok(!CAT.ALL.some(s => s.cat === 'compulsory'), 'compulsory category must not exist');
   // A/L subjects in multiple streams (economics: commerce+arts, chemistry: physical+biological)
   const multiStream = CAT.ALL.filter(s => s.level === 'AL' && (s.streams || []).length > 1);
@@ -530,9 +530,11 @@ check('official syllabus load order: generated subjects merge into manual data (
   ctx.self = ctx;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-data.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-pdf.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-generated.js'), 'utf8'), ctx);
   const subjects = ctx.SB_OfficialSyllabus.subjects;
   assert.ok(subjects['combined-mathematics'], 'manual subject kept');
+  assert.ok(subjects['civic-education'] && subjects['civic-education'].units.length === 3, 'PDF subject loaded + overwrites (Grade 9/10/11 units)');
   assert.ok(subjects['mathematics-al'], 'generated subject merged');
   assert.ok(subjects['accounting'] === undefined || subjects['science-for-technology'], 'generated set present');
 });
