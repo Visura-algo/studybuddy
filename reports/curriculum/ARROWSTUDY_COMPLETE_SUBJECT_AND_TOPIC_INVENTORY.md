@@ -901,22 +901,22 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 **Official-syllabus topics (complete list):**
 
 - Unit 1: Unit 1: Works actively for the existance of social security.
-  - Inquires the institutions that contribute towards social security. • Social security
+  - Inquires the institutions that contribute towards social security.
   - Works cooperatively as a good citizen with the institutions contributing to social security.
 - Unit 2: Unit 2: Acts according to the technological, economic and social changes that contribute to the social well-being
   - Inquires how contemporary changes influence the individual and social development
-  - Acts according to the economic changes. • Explains the importance of working
+  - Acts according to the economic changes.
   - Inquires the new trends related to job market.
-  - Acts coexistingly developing qualities of social well - being in a competitive world. • Explains the new trends related to
+  - Acts coexistingly developing qualities of social well - being in a competitive world.
   - Join the cooperative movement, and acts as an individual who value coexistance.
-  - Acts as a memeber of a global village preserving traditions. • Explains the objectives of the
+  - Acts as a memeber of a global village preserving traditions.
 - Unit 3: Unit 3: Acts as a good citizen in a democratic society.
   - Analyses basic characteristics of democractic governance.
-  - Inquires the duties bound by the rights of a citizen in a democratic society. • Identification of new co-existance
+  - Inquires the duties bound by the rights of a citizen in a democratic society.
   - Appreciates the tasks the political parties should do to establish social unity.
-  - Inquires about the elections and franchise of a democratic society. • Defines briefly the term a political
+  - Inquires about the elections and franchise of a democratic society.
   - Acts as a democratic citizen.
-  - Dedicates to nation building as a democratic citizen. • Identification of assertiveness • Qualities to be built up for
+  - Dedicates to nation building as a democratic citizen.
 - Unit 4: Unit 4: Assists the activities offered by local government institutions for common well-being.
   - Inquires the structure of Local Government Institutions.
   - Inquires the services rendered by the local government institutions of one's area
@@ -926,21 +926,21 @@ Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 
 - Unit 5: Unit 5: Exhibits the competencies required for conflict resolution.
   - Analyses the conflicts.
   - Follows suitable methods for conflict resolution.
-  - Resolves conflicts positively. • Defining conflicts • Causes for conflicts • Parties conflicts occur
+  - Resolves conflicts positively.
 - Unit 6: Unit 6: Gets ready for the world of work.
   - Appreciates the importance of having a well-planned personal profile.
-  - Analyses professions / occupations. • Important information included in a personal profile
+  - Analyses professions / occupations.
   - Explores different job / career pathways.
-  - Inquires necessary qualifications and experiences for jobs / careers. • Different job/career pathways
+  - Inquires necessary qualifications and experiences for jobs / careers.
   - Appreciates the importance of having well prepared CV.
-  - Understands how to complete a job application form in the correct manner. • Important factors to be included in a
+  - Understands how to complete a job application form in the correct manner.
   - Analyses steps involved in writing a correct letter in response to a job advert.
-  - Internalises important interview skills. • Importance of preparing draft of the letter of application
-  - Appreciates the importance of facing an interview well. • Facing an interview * Personal appearance including
-  - Appreciates the importance of managing available time well. • Importance of using available time well
-  - Appreciates the importance of conducting oneself well at all times. • Personal behaviour
+  - Internalises important interview skills.
+  - Appreciates the importance of facing an interview well.
+  - Appreciates the importance of managing available time well.
+  - Appreciates the importance of conducting oneself well at all times.
   - Explores how to manage personal finances well.
-  - Appreciates the importance of having a balance between work and personal life. •
+  - Appreciates the importance of having a balance between work and personal life.
 
 ### Entrepreneurship Studies (`entrepreneurship`)
 
