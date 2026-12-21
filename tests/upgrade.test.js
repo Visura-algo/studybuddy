@@ -442,7 +442,7 @@ check('national registry: DoE codes unique/complete, grades by level, textbook c
   assert.ok(ol.every(s => s.grades.every(g => [9, 10, 11].includes(g)) && s.grades.length >= 1), 'O/L grades within 9-11');
   assert.ok(al.every(s => JSON.stringify(s.grades) === '[12,13]'), 'every A/L subject spans Grades 12-13');
   assert.ok(CAT.ALL.every(s => s.curriculumVersion === 'current'));
-  assert.ok(CAT.verification.status.startsWith('user-pdf-compilation'), 'registry verification status');
+  assert.ok(CAT.verification.status.startsWith('nie-textbooks-owner-compilation'), 'registry verification status');
   // Textbook coverage: only the 6 verified NIE records exist; nothing invented
   const TB = require('../js/textbook-data.js');
   assert.strictEqual(TB.books.length, 6);

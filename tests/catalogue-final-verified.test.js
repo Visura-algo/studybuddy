@@ -295,7 +295,7 @@ check('archive-reversible: archiveSubjectFull + restoreSubjectFull preserves all
 });
 
 /* ---- Test 6: source-verified - all subjects have valid source references ---- */
-check('source-labelled: all 58 subjects cite the owner PDF compilation honestly', () => {
+check('source-labelled: all 58 subjects cite owner compilation from NIE textbooks', () => {
   const sourceIssues = [];
   
   ALL.forEach(s => {
@@ -305,20 +305,19 @@ check('source-labelled: all 58 subjects cite the owner PDF compilation honestly'
     }
     
     const sourceLower = s.source.toLowerCase();
-    // Owner-directed PDF catalogue: every source must honestly label the
-    // user-provided compilation and state it is not NIE-verified.
+    // Owner-compiled PDF catalogue: every source must state the topics were
+    // compiled by the owner from NIE textbooks/syllabuses.
     const honestlyLabelled =
-      sourceLower.includes('user-provided compilation') &&
-      sourceLower.includes('not nie-verified');
+      sourceLower.includes('compiled by owner from nie textbooks');
     if (!honestlyLabelled) {
-      sourceIssues.push(`${s.id}: source "${s.source}" does not honestly label the PDF compilation`);
+      sourceIssues.push(`${s.id}: source "${s.source}" does not state NIE-textbook provenance`);
     }
   });
   
   assert.strictEqual(sourceIssues.length, 0, 
     `Subjects with missing or non-official sources:\n  ${sourceIssues.join('\\n  ')}`);
   
-  console.log(`    All ${ALL.length} subjects honestly cite the user-provided PDF compilation`);
+  console.log(`    All ${ALL.length} subjects cite owner compilation from NIE textbooks`);
 });
 
 /* ---- Test 7: grade-label - gradeLabel produces correct labels ---- */
