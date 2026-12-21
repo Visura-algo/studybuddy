@@ -14,10 +14,10 @@ Topic counts below count BOTH layers separately. "Official leaves" = official to
 
 | Level | Unique subjects | With official-syllabus structure | With ≥1 extracted textbook | With neither |
 |---|---|---|---|---|
-| O/L (Grades 9–11) | 18 | 2 | 10 | 7 |
-| A/L (Grades 12–13) | 28 | 16 | 10 | 10 |
+| O/L (Grades 9–11) | 18 | 3 | 10 | 6 |
+| A/L (Grades 12–13) | 28 | 19 | 10 | 7 |
 
-Totals: 46 unique subjects · official-syllabus leaves 767 · textbook chapters 365, topics 669, subtopics 63 (catalogue subjects only; textbook layer also holds non-catalogue slugs — see gap analysis).
+Totals: 46 unique subjects · official-syllabus leaves 944 · textbook chapters 365, topics 669, subtopics 63 (catalogue subjects only; textbook layer also holds non-catalogue slugs — see gap analysis).
 
 ## 1. O/L subjects (Grades 9–11)
 
@@ -893,10 +893,54 @@ Totals: 46 unique subjects · official-syllabus leaves 767 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 62
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: NIE O/L Civic Education Syllabus; edupub textbooks G9–11 (legacy-font pending)
-- Official-syllabus structure: NO
+- Source: NIE O/L Civic Education Syllabus Grade 9 (2018) — 35 competency levels extracted; edupub textbooks G9–11 (legacy-font pending)
+- Official-syllabus structure: YES — 6 unit(s), 35 topics, 0 subtopics, 35 trackable leaves
 - Textbook layer: 11 book(s), 0 extracted, 11 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Works actively for the existance of social security.
+  - Inquires the institutions that contribute towards social security. • Social security
+  - Works cooperatively as a good citizen with the institutions contributing to social security.
+- Unit 2: Unit 2: Acts according to the technological, economic and social changes that contribute to the social well-being
+  - Inquires how contemporary changes influence the individual and social development
+  - Acts according to the economic changes. • Explains the importance of working
+  - Inquires the new trends related to job market.
+  - Acts coexistingly developing qualities of social well - being in a competitive world. • Explains the new trends related to
+  - Join the cooperative movement, and acts as an individual who value coexistance.
+  - Acts as a memeber of a global village preserving traditions. • Explains the objectives of the
+- Unit 3: Unit 3: Acts as a good citizen in a democratic society.
+  - Analyses basic characteristics of democractic governance.
+  - Inquires the duties bound by the rights of a citizen in a democratic society. • Identification of new co-existance
+  - Appreciates the tasks the political parties should do to establish social unity.
+  - Inquires about the elections and franchise of a democratic society. • Defines briefly the term a political
+  - Acts as a democratic citizen.
+  - Dedicates to nation building as a democratic citizen. • Identification of assertiveness • Qualities to be built up for
+- Unit 4: Unit 4: Assists the activities offered by local government institutions for common well-being.
+  - Inquires the structure of Local Government Institutions.
+  - Inquires the services rendered by the local government institutions of one's area
+  - Fulfils public duties related to the services of Local Government Institutions.
+  - Inquires the need of providing services of Local Government Institutions effectively.
+  - Inquires the contribution towards national development by Local Government Institutions.
+- Unit 5: Unit 5: Exhibits the competencies required for conflict resolution.
+  - Analyses the conflicts.
+  - Follows suitable methods for conflict resolution.
+  - Resolves conflicts positively. • Defining conflicts • Causes for conflicts • Parties conflicts occur
+- Unit 6: Unit 6: Gets ready for the world of work.
+  - Appreciates the importance of having a well-planned personal profile.
+  - Analyses professions / occupations. • Important information included in a personal profile
+  - Explores different job / career pathways.
+  - Inquires necessary qualifications and experiences for jobs / careers. • Different job/career pathways
+  - Appreciates the importance of having well prepared CV.
+  - Understands how to complete a job application form in the correct manner. • Important factors to be included in a
+  - Analyses steps involved in writing a correct letter in response to a job advert.
+  - Internalises important interview skills. • Importance of preparing draft of the letter of application
+  - Appreciates the importance of facing an interview well. • Facing an interview * Personal appearance including
+  - Appreciates the importance of managing available time well. • Importance of using available time well
+  - Appreciates the importance of conducting oneself well at all times. • Personal behaviour
+  - Explores how to manage personal finances well.
+  - Appreciates the importance of having a balance between work and personal life. •
 
 ### Entrepreneurship Studies (`entrepreneurship`)
 
@@ -2567,10 +2611,104 @@ Totals: 46 unique subjects · official-syllabus leaves 767 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 31
 - Streams: Commerce
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Business Statistics Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: NO
+- Source: NIE A/L Business Statistics Syllabus 2017 — 80 competency levels extracted (11 units)
+- Official-syllabus structure: YES — 11 unit(s), 80 topics, 0 subtopics, 80 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Studies the scope and the nature  of the subject
+  - Reviews Business Statistics and its limitations.
+  - Analyses the contribution of Statistics to the business field.
+- Unit 2: Unit 2: Organises and presents business data.
+  - Studies various sources of collecting data. .
+  - Constructs the instruments required to collect data.
+  - Organises business data.
+  - Presents business data using charts.
+  - Presents business data using graphs.
+  - Constructs specific graphs for presentation of business data.
+- Unit 3: Unit 3: Analyses business data using the   techniques of
+  - Uses the measures of central tendency for data analysis.
+  - Analyses data using specific measures of central tendency.
+  - Uses the measures of relative location to analyse the location of
+  - Uses the measures of dispersion for data analysis.
+  - Uses the measures of skewness and kurtosis for data analysis.
+- Unit 4: Unit 4: Forecasts, having studied the
+  - Classifies the variables in accordance with the nature of relations.
+  - Studies the linear correlation concept between two variables.
+  - Quantifies the Product Moment Correlative Co-efficient.
+  - Quantifies the Rank Correlative Co-efficient.
+  - Studies the concept of regression.
+  - Uses the Free Hand Method to fit a simple regression Line.
+  - Uses the Least Square Method to fit a simple regression line.
+  - Tests the goodness of fit of a regression line.
+- Unit 5: Unit 5: Demonstrates the preparedness to face business risk.
+  - Analyses the concept of probability related to business uncertainty.
+  - Seperates the random experiments.  Probability
+  - Uses sets notations to combine events. Events
+  - Prepares and chooses a set of materials.
+  - Expands a binomial expression. Counting techniques
+  - Uses the classical approach as an approach to probability.
+  - Uses the relative frequency approach as an approach to probability.
+  - Uses the subjective approach as an approach to probability.
+  - Uses the axiomatic approach as an approach to probability.
+  - Uses the techniques of conditional probability to solve the probability based
+  - Uses the probability theorems of independence to solve problems.
+  - Apportions sample space correctly to use the total probability theorem and
+  - Builds up probability distributions interpreting the random variables.
+  - Apportionment of the sample space Total probability theorem
+  - Solves probability based problems using the binomial distribution.
+  - Solves the probability based problems using the poisson model.
+  - Studies the normal distribution as a probability model.
+  - Uses the standard normal distribution to solve the probability related prob-
+- Unit 6: Unit 6: Uses appropriate sampling techniques for collecting data to make business decisions.
+  - Plans a sample survey for statistical inference. Statistical inference
+  - Uses probabilistic sampling techniques for alternative sampling.
+  - Uses non-probabilistic sampling techniques for sampling.
+- Unit 7: Unit 7: Uses statistical estimation for
+  - Constructs sampling distributions for statistical inference.
+  - Constructs the sampling distribution of the sample mean for statisctical
+  - Constructs the sampling distributions of the difference between two
+  - Constructs the sampling distributions of sample proportions, for satistical
+  - Constructs the sampling distribution of the difference between two
+  - Uses the point estimation for estimating population parameters.
+  - Uses the interval estimation for estimating the population
+  - Uses the confidence interval to estimate the population mean.
+  - Uses the confidence intervals for the difference between two
+  - Uses the confidence intervals for estimating the population proportion.
+  - Uses the confidence intervals to estimate the difference between the two
+- Unit 8: Unit 8: Uses statistical hypothesis testing for
+  - Studies the concepts related to statistical hypothesis testing.
+  - Uses hypothesis testing for population mean.  Hypothesis testing for the mean of a
+  - Uses hypothesis testing for the difference between two population means.
+  - Uses hypothesis testing for population proportion.
+  - Uses hypothesis testing for the difference between two population proportions.
+  - Uses the chi-square testing for making business decisions.
+  - Uses the techniques of analysis of variance in order to make decisions
+- Unit 9: Unit 9: Analyses the time dependent vari-
+  - Studies the variations in a time dependent variable.
+  - Studies the models used for time series analysis. Time series
+  - Uses the free hand method to estimate the trend.
+  - Uses the semi-average method to estimate the trend.
+  - Uses the Least Square Method to estimate the trend.
+  - Uses the moving average method to estimate the trend.
+  - Uses the general percentage method to estimate the seasonal indices.
+  - Uses the moving average method to estimate the seasonal indices.
+  - Makes appropriate decisions using the deseasonalised data.
+  - Forecasts using the analysis of time series components.  Forecasting
+- Unit 10: Unit 10: Uses  Statistical Quality Control
+  - Studies the quality of a product and the variations that affect on the quality.
+  - Uses the appropriate techniques to control the variables.
+  - Uses appropriate methodologies to control attributes.
+  - Uses the appropriate methodologies for product control.
+- Unit 11: Unit 11: Uses indices for making business
+  - Constructs the base for studying indices.
+  - Uses the simple relative indices to measure the relative change in a single
+  - Uses a single index to measure the relative change in several variables.
+  - Constructs the weighted aggregate indices for several variables using the weights.
+  - Computes an appropriate consumer price index to measure the cost of
+  - Studies the applications of indices.  Shifting the base period of the
 
 ## A/L Technology (stream assignment: 5 of 28 unique A/L subjects)
 
@@ -2982,10 +3120,46 @@ Totals: 46 unique subjects · official-syllabus leaves 767 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 22
 - Streams: Arts
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Geography Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: NO
+- Source: NIE A/L Geography Teachers' Guide G12 (2017) incl. syllabus — Units 1–7 extracted (26 topics); Grade 13 competencies pending
+- Official-syllabus structure: YES — 7 unit(s), 26 topics, 0 subtopics, 26 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 1: Acts with an understanding of the basic concepts of Geography.
+  - Introduces Geography.
+  - Examines the spatial diversity of human landscape
+  - Examines the temporal changes in human landscape
+- Unit 2: Unit 2: Reviews the characteristics of population and acts with an understanding of the importance of minimizing population problems
+  - Explains the physical basis of Geography  Scope of Geography
+  - Analyzes the factors that contribute to world population dynamics
+  - Explains the characteristics, trends and problems of Sri Lanka's population
+  - Examines the dynamics of population of Sri Lanka
+- Unit 3: Unit 3: Identifies the main settlement types and examines their characteristics
+  - Explains the geo-system
+  - Explains the nature and importance of the atmosphere
+  - Explains the structure and importance of the lithosphere
+  - Explains the nature and importance of the hydrosphere
+  - Explains the nature and importance of the biosphere
+  - Explains the importance of maintaining the balance of the geo-
+- Unit 4: Unit 4: Studies the nature of world urbanization and examines problems
+  - Describes the Earth's structure and its characteristics
+  - Examines rocks, minerals and soils of Sri Lanka
+- Unit 5: Unit 5: Reviews the processes of and behaves sensitively to the physical landscape
+  - illustrates with examples endogenic forces influencing Geomorphic forces
+  - Illustrates with examples the exogenic forces influencing geomorphic processes
+  - Describes the process of the hydrological cycle
+- Unit 6: Unit 6: Describes the basic concepts and methodologies that help understand the physical and human landscape
+  - Defines weather and climate
+  - Explains the elements of weather  Exogenic forces
+  - Explains with examples factors controlling climate
+  - With reference to Koppen's climatic classification explains tropical humid types
+- Unit 7: Unit 7: Explains the uniqueness of Sri Lanka's climate.
+  - Studies the nature of Sri Lanka's climate  Factors controlling Climate
+  - Reviews the distribution of temperature in Sri Lanka and its
+  - Studies the manner in which Sri Lanka receives its rainfall and its distribution
+  - Explains the differences in climatic zones of Sri Lanka
 
 ### Political Science (`political-science`)
 
@@ -3217,10 +3391,58 @@ Totals: 46 unique subjects · official-syllabus leaves 767 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 52
 - Streams: Arts
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: NIE A/L Indigenous Dancing Syllabus; NIE resource books (no textbook identified — official syllabus only)
-- Official-syllabus structure: NO
+- Source: NIE A/L Dancing Syllabus 2017 — 36 competency levels extracted (9 units)
+- Official-syllabus structure: YES — 9 unit(s), 36 topics, 0 subtopics, 36 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
-- Topic completion tracking: NONE in data (subject visible; labelled pending-extraction in app)
+- Topic completion tracking: official topics completable
+
+**Official-syllabus topics (complete list):**
+
+- Unit 1: Unit 0: Exhibits practical skills following the principles associated with Dancing
+  - Exhibits practical skills following the principles associated with Dancing
+- Unit 2: Unit 1: Exhibits practical skills following the basic principles
+  - Uses different jumps turns twirls to exhibit performing proficiency
+  - Performs vannam exhibiting traditional features
+  - Performs Udarata Pahatharata , Sabaragamu traditional dance items which are
+  - Performs Kandyan, Low counry and Sabaragamu traditional dance items which are
+  - Presents dance items handling correctly the ritualistic accessories (puja bhaanda)
+  - Performs traditional dance items with singing Sabaragamu yakpada maathraya, gaman
+  - Performs two dance items belonging to a different dance tradition
+- Unit 3: Unit 2: Studies the theories related to dance and puts them into
+  - Examines facts related to the concept of rasa bhava /sentiments and moods
+  - Presents roles of different characters expressing emotion/ bhava prakashanaya
+  - Analyses the characteristics of rhythm/thala associated with the
+  - Examines the Karnata and Hindustani rhythms similar to the patterns of rhythm associated with
+  - Graphs sections of lines of poetry /kavi pada associated with the prescribed sections
+- Unit 4: Unit 3: Identifies the forms of traditional musical instruments and
+  - Presents information on the techniques of tuning/ preparing the prescribed musical instruments
+  - Plays bera,davul saramba pada displaying correct techniques
+  - Sings vannam in tune playing the drums/bera ,davul
+- Unit 5: Unit 4: Engages in creativity making use of different experiences
+  - Presents roles of characters making use of the experience gained through observations of
+  - Studies techniques in characterization (makeup) and developing character and presents
+  - Prepares ornaments so that the traditional motifs are exhibited making use of different
+  - Prepares creative ornaments using different materials and methods
+- Unit 6: Unit 5: Demonstrates singing skills through an understanding of
+  - Presents songs related to ritual
+  - Present songs associated with dance items Creation of ornaments for ear,
+  - Sings lyrics composed for dance for udekki,panther
+  - Presents folk songs and se gee
+- Unit 7: Unit 6: Studies the historical and cultural background related
+  - Describes the historicalcultural background of dance
+  - Reviews the origin and evolution of dance with reference to historical periods
+  - Critically examines the origins and evolution of the indigenous vannam
+  - Reviews information on the prescribed rituals belonging to indigenous dance traditions
+- Unit 8: Unit 7: Reviews value of multi-cultural events in develop ing
+  - Analyses specific characteristics of the prescribed Sinhala and Tamil folk dances
+  - Reviews the dramatic occasions in the rituals of kohombakankariya, rata yakuma and
+  - Describes the origin and evolution of Indian dance traditions
+  - Reviews the dance programs telecast on television
+  - Watches and reviews the barisil /Patachara dance drama
+- Unit 9: Unit 8: Presents information on examining the relationship between
+  - Presents ideas and opinions on the interrelationship between dance and music
+  - Subjects to scrutiny the especial relationship between dance and dramatic styles
+  - Critically explains the special features of the composition of art and dance (choreography)
 
 ## Shared / cross-stream subjects
 
@@ -3234,20 +3456,16 @@ Totals: 46 unique subjects · official-syllabus leaves 767 · textbook chapters 
 - `buddhism` Buddhism
 - `sinhala-lang-lit` Sinhala Language and Literature
 - `tamil-lang-lit` Tamil Language and Literature
-- `civic-education` Civic Education
 - `apprec-sinhala-lit` Appreciation of Sinhala Literary Texts
 - `agriculture-food-tech` Agriculture and Food Technology
 - `home-economics` Home Economics
-- `business-statistics` Business Statistics
 - `engineering-technology` Engineering Technology
 - `sinhala-al` Sinhala
 - `tamil-al` Tamil
 - `buddhism-al` Buddhism
 - `hinduism-al` Hinduism
 - `history-sri-lanka` History of Sri Lanka
-- `geography-al` Geography
 - `art-al` Art
-- `dancing-indigenous` Dancing (Indigenous)
 
 ## Topics without source verification
 

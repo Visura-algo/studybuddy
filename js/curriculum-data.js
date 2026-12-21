@@ -21,7 +21,7 @@
     // Category I
     { id: 'business-accounting', name: 'Business and Accounting Studies', cat: 'cat1', icon: 'briefcase', fb: '💼', color: '#34d399', grades: [10, 11], source: 'NIE O/L Business & Accounting Syllabus; edupub textbooks G10–11 (1/6 extracted)' },
     { id: 'geography', name: 'Geography', cat: 'cat1', icon: 'globe', fb: '🌍', color: '#38bdf8', grades: [9, 10, 11], source: 'NIE O/L Geography Syllabus; edupub textbooks G9–11 (2/7 extracted)' },
-    { id: 'civic-education', name: 'Civic Education', cat: 'cat1', icon: 'landmark', fb: '🏛️', color: '#a78bfa', grades: [9, 10, 11], source: 'NIE O/L Civic Education Syllabus; edupub textbooks G9–11 (legacy-font pending)' },
+    { id: 'civic-education', name: 'Civic Education', cat: 'cat1', icon: 'landmark', fb: '🏛️', color: '#a78bfa', grades: [9, 10, 11], source: 'NIE O/L Civic Education Syllabus Grade 9 (2018) — 35 competency levels extracted; edupub textbooks G9–11 (legacy-font pending)' },
     { id: 'entrepreneurship', name: 'Entrepreneurship Studies', cat: 'cat1', icon: 'rocket', fb: '🚀', color: '#f472b6', grades: [10, 11], source: 'NIE O/L Entrepreneurship Syllabus; edupub textbooks G10–11 (2/6 extracted)' },
     // Category II
     { id: 'music-western', name: 'Music (Western)', cat: 'cat2', icon: 'music', fb: '🎵', color: '#a78bfa', grades: [10], source: 'NIE O/L Western Music Syllabus; edupub textbook G10 (1/1 extracted) — COMPLETE' },
@@ -47,7 +47,7 @@
     { id: 'accounting', name: 'Accounting', streams: ['commerce'], icon: 'book-open', fb: '📒', color: '#34d399', grades: [12, 13], source: 'NIE A/L Accounting Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
     { id: 'business-studies', name: 'Business Studies', streams: ['commerce'], icon: 'briefcase', fb: '💼', color: '#60a5fa', grades: [12, 13], source: 'NIE A/L Business Studies Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
     { id: 'economics', name: 'Economics', streams: ['commerce', 'arts'], icon: 'trending-up', fb: '📈', color: '#f59e0b', grades: [12, 13], source: 'NIE A/L Economics Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
-    { id: 'business-statistics', name: 'Business Statistics', streams: ['commerce'], icon: 'bar-chart-3', fb: '📊', color: '#38bdf8', grades: [12, 13], source: 'NIE A/L Business Statistics Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
+    { id: 'business-statistics', name: 'Business Statistics', streams: ['commerce'], icon: 'bar-chart-3', fb: '📊', color: '#38bdf8', grades: [12, 13], source: 'NIE A/L Business Statistics Syllabus 2017 — 80 competency levels extracted (11 units)' },
     // Technology Stream (5 subjects)
     { id: 'engineering-technology', name: 'Engineering Technology', streams: ['technology'], icon: 'cog', fb: '⚙️', color: '#94a3b8', grades: [12, 13], source: 'NIE A/L Engineering Technology Syllabus; NIE textbooks G12–13 (0/4 extracted) — pending' },
     { id: 'bio-systems-technology', name: 'Bio Systems Technology', streams: ['technology'], icon: 'leaf', fb: '🧬', color: '#34d399', grades: [12, 13], source: 'NIE A/L Bio Systems Technology Syllabus; NIE textbooks G12–13 (2/6 extracted)' },
@@ -60,14 +60,14 @@
     { id: 'buddhism-al', name: 'Buddhism', streams: ['arts'], icon: 'sun', fb: '☸️', color: '#f59e0b', grades: [12, 13], source: 'NIE A/L Buddhism Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
     { id: 'hinduism-al', name: 'Hinduism', streams: ['arts'], icon: 'sun', fb: '🛕', color: '#fb923c', grades: [12, 13], source: 'NIE A/L Hinduism Syllabus (Grades 12-13); NIE textbook G12 Tamil (0/1 extracted — pending)' },
     { id: 'history-sri-lanka', name: 'History of Sri Lanka', streams: ['arts'], icon: 'scroll-text', fb: '📜', color: '#f59e0b', grades: [12, 13], source: 'NIE A/L History Syllabus (25A/25B/25C); NIE resource books (no textbook identified — official syllabus only)' },
-    { id: 'geography-al', name: 'Geography', streams: ['arts'], icon: 'globe', fb: '🌍', color: '#38bdf8', grades: [12, 13], source: 'NIE A/L Geography Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
+    { id: 'geography-al', name: 'Geography', streams: ['arts'], icon: 'globe', fb: '🌍', color: '#38bdf8', grades: [12, 13], source: "NIE A/L Geography Teachers' Guide G12 (2017) incl. syllabus — Units 1–7 extracted (26 topics); Grade 13 competencies pending" },
     { id: 'political-science', name: 'Political Science', streams: ['arts'], icon: 'landmark', fb: '🏛️', color: '#a78bfa', grades: [12, 13], source: 'NIE A/L Political Science Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
     { id: 'logic-scientific-method', name: 'Logic and Scientific Method', streams: ['arts'], icon: 'brain', fb: '🧠', color: '#818cf8', grades: [12, 13], source: 'NIE A/L Logic Syllabus; NIE textbook G12–13 Sinhala (0/1 extracted — legacy-font pending)' },
     { id: 'communication-media-al', name: 'Communication and Media Studies', streams: ['arts'], icon: 'radio', fb: '📻', color: '#60a5fa', grades: [12, 13], source: 'NIE A/L Communication & Media Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
     { id: 'home-economics-al', name: 'Home Economics', streams: ['arts'], icon: 'home', fb: '🏠', color: '#fb923c', grades: [12, 13], source: 'NIE A/L Home Economics Syllabus (Grades 12-13); NIE textbook G12 Tamil (0/1 extracted — pending)' },
     { id: 'art-al', name: 'Art', streams: ['arts'], icon: 'palette', fb: '🎨', color: '#f472b6', grades: [12, 13], source: 'NIE A/L Art Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
     { id: 'music-western-al', name: 'Music (Western)', streams: ['arts'], icon: 'music', fb: '🎵', color: '#a78bfa', grades: [12, 13], source: 'NIE A/L Western Music Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
-    { id: 'dancing-indigenous', name: 'Dancing (Indigenous)', streams: ['arts'], icon: 'sparkles', fb: '💃', color: '#38bdf8', grades: [12, 13], source: 'NIE A/L Indigenous Dancing Syllabus; NIE resource books (no textbook identified — official syllabus only)' },
+    { id: 'dancing-indigenous', name: 'Dancing (Indigenous)', streams: ['arts'], icon: 'sparkles', fb: '💃', color: '#38bdf8', grades: [12, 13], source: 'NIE A/L Dancing Syllabus 2017 — 36 competency levels extracted (9 units)' },
   ].map(s => ({ ...s, level: 'AL' }));
 
   const ALL = [...OL, ...AL];
