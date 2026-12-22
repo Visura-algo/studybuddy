@@ -5,7 +5,7 @@
   --border:#262626; --text:#EAF4FC; --muted:#A8BDCC; --muted2:#7891A5;
   --brand:#1769D2; --brand2:#00B8D9; --brand3:#F472B6;
   --good:#10B981; --bad:#EF4444; --warn:#F59E0B; --info:#38BDF8;
-  --radius:18px; --radius-sm:12px;
+  --radius:12px 3px 14px 4px/4px 14px 3px 12px; --radius-sm:7px 2px 9px 3px/3px 9px 2px 7px;
   --grad:#1769D2;
   --shadow:none;
   --shadow-sm:none;
@@ -767,3 +767,17 @@ html,body{text-size-adjust:100%;-webkit-text-size-adjust:100%}
 .tb-cov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:2px 22px;max-height:440px;overflow-y:auto;padding-right:4px}
 .tb-cov-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--border)}
 .tb-cov-row b{font-size:.92rem}
+
+/* Handmade layer: sketchy borders, hard offset shadows, notebook dots,
+   handwriting headings (Latin only; Sinhala/Tamil fall through to Noto). */
+body{background-image:radial-gradient(circle,rgba(127,127,127,.10) 1px,transparent 1.3px);background-size:22px 22px}
+@media(max-width:820px){body{background-image:radial-gradient(circle,rgba(127,127,127,.10) 1px,transparent 1.3px);background-size:22px 22px}}
+h1,h2,h3,.brand{font-family:"Segoe Print","Bradley Hand",Inter,"Noto Sans Sinhala","Noto Sans Tamil",cursive}
+html .panel,html .stat-card,html .ov-card,html .hub-link,html .mh-hero,html .hero-panel,html .glass,html .glass-strong{border-width:1.5px}
+html:not([data-theme="light"]) .panel,html:not([data-theme="light"]) .stat-card,html:not([data-theme="light"]) .ov-card,html:not([data-theme="light"]) .hub-link,html:not([data-theme="light"]) .mh-hero,html:not([data-theme="light"]) .hero-panel,html:not([data-theme="light"]) .glass,html:not([data-theme="light"]) .glass-strong{box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-theme="light"] .panel,html[data-theme="light"] .stat-card,html[data-theme="light"] .ov-card,html[data-theme="light"] .hub-link,html[data-theme="light"] .mh-hero,html[data-theme="light"] .hero-panel,html[data-theme="light"] .glass,html[data-theme="light"] .glass-strong{box-shadow:3px 3px 0 rgba(23,32,69,.14)}
+html .btn{border-radius:10px 3px 12px 4px/4px 12px 3px 10px;border-width:1.5px}
+html .btn-primary{box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+html[data-theme="light"] .btn-primary{box-shadow:3px 3px 0 rgba(23,32,69,.22)}
+html .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+input,select,textarea{border-width:1.5px}
