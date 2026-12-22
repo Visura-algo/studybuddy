@@ -1,9 +1,11 @@
-/* USER-PROVIDED COMPILATION — replaces NIE-extracted structures where present.
+/* OWNER COMPILATION FROM NIE TEXTBOOKS — replaces NIE-extracted structures
+   where present.
    Source: "SRI LANKAN NATIONAL CURRICULUM — GRADES 9 TO 13 / Grades 9 to 13
-   All Subjects — Master Syllabus & Textbook Topics" (41-page PDF supplied by
-   the project owner, 2026-12-21). This is NOT an NIE publication; topics are
-   transcribed from that compilation verbatim (English titles; parenthetical
-   English glosses used where the PDF gives Sinhala/Tamil titles).
+   All Subjects — Master Syllabus & Textbook Topics" (41-page PDF compiled by
+   the project owner from NIE textbooks/syllabuses on nie.lk, supplied
+   2026-12-21). Topics are transcribed from that compilation verbatim
+   (English titles; parenthetical English glosses used where the PDF gives
+   Sinhala/Tamil titles).
    Load order: after js/official-syllabus-data.js, BEFORE generated/imported.
    This file OVERWRITES subjects it defines; generated/imported are
    merge-if-absent and therefore cannot override these. */
@@ -73,7 +75,7 @@
   function build(name, gradeUnits) {
     return {
       name: name,
-      source: 'User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified',
+      source: 'Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)',
       units: gradeUnits.map(function (gu, gi) {
         return {
           id: 'g' + (gi + 1),

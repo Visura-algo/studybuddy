@@ -1,9 +1,9 @@
 /* ArrowStudy curriculum catalogue — USER-DIRECTED REPLACEMENT (2026-12-21).
-   Subject universe and topics now follow the owner-supplied compilation
-   "SRI LANKAN NATIONAL CURRICULUM — GRADES 9 TO 13" (41-page PDF), replacing
-   the previous 46-subject NIE-verified catalogue at the owner's instruction.
-   Topics live in js/official-syllabus-pdf.js (same PDF). These topics are
-   NOT NIE-verified; per-subject `source` labels say so honestly.
+   Subject universe and topics now follow the compilation
+   "SRI LANKAN NATIONAL CURRICULUM — GRADES 9 TO 13" (41-page PDF compiled by
+   the owner from NIE textbooks/syllabuses), replacing the previous
+   46-subject NIE-verified catalogue at the owner's instruction.
+   Topics live in js/official-syllabus-pdf.js (same PDF).
    Previous catalogue is preserved in git history (pre-2026-12-21 commits)
    and its NIE-extracted structures remain in
    js/official-syllabus-generated.js / js/official-syllabus-imported.js for
@@ -12,7 +12,7 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
   else root.SB_Curriculum = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  var SRC = 'User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified';
+  var SRC = 'Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)';
   const OL = [
     { id: 'buddhism', name: 'Buddhism', cat: 'foundation', group: 'religion', icon: 'sun', fb: '☸️', color: '#f59e0b', grades: [9, 10, 11], source: SRC },
     { id: 'catholicism', name: 'Catholicism', cat: 'foundation', group: 'religion', icon: 'church', fb: '⛪', color: '#a78bfa', grades: [9, 10, 11], source: SRC },
@@ -120,8 +120,8 @@
   return {
     OL, AL, ALL, byId, subjectsFor, displayName,
     verification: {
-      status: 'user-pdf-compilation-2026-12-21',
-      sourceNote: 'Catalogue and topics replaced at owner instruction (2026-12-21) with the owner-supplied compilation "SRI LANKAN NATIONAL CURRICULUM — GRADES 9 TO 13" (41-page PDF). This compilation is NOT an NIE publication and its topics are not NIE-verified. The previous 46-subject NIE-verified catalogue is preserved in git history; its extracted structures remain in js/official-syllabus-generated.js / js/official-syllabus-imported.js for subjects not defined by js/official-syllabus-pdf.js.'
+      status: 'nie-textbooks-owner-compilation-2026-12-21',
+      sourceNote: 'Catalogue and topics replaced at owner instruction (2026-12-21) with the owner-supplied compilation "SRI LANKAN NATIONAL CURRICULUM — GRADES 9 TO 13" (41-page PDF), compiled by the owner from NIE textbooks and syllabuses (nie.lk/edupub). The previous 46-subject NIE-verified catalogue is preserved in git history; its extracted structures remain in js/official-syllabus-generated.js / js/official-syllabus-imported.js for subjects not defined by js/official-syllabus-pdf.js.'
     }
   };
 });

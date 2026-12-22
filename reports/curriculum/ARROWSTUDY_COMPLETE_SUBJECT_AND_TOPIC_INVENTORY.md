@@ -26,7 +26,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 11
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
 - Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -60,7 +60,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
 - Textbook layer: 9 book(s), 3 extracted, 6 pending · 75 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -175,7 +175,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
 - Textbook layer: 7 book(s), 0 extracted, 7 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -209,7 +209,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
 - Textbook layer: 7 book(s), 0 extracted, 7 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -243,7 +243,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 18 topics, 0 subtopics, 18 trackable leaves
 - Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -277,7 +277,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 21
 - Category: foundation
 - Languages (catalogue): Sinhala English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 59 topics, 0 subtopics, 59 trackable leaves
 - Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -352,7 +352,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 22
 - Category: foundation
 - Languages (catalogue): Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 25 topics, 0 subtopics, 25 trackable leaves
 - Textbook layer: 5 book(s), 0 extracted, 5 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -393,7 +393,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 31
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 34 topics, 0 subtopics, 34 trackable leaves
 - Textbook layer: 6 book(s), 4 extracted, 2 pending · 34 chapters, 282 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -766,7 +766,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 32
 - Category: foundation
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 84 topics, 0 subtopics, 84 trackable leaves
 - Textbook layer: 26 book(s), 13 extracted, 13 pending · 83 chapters, 5 topics, 0 subtopics · ⚠ 4 legacy-font mojibake title(s)
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -970,7 +970,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 33
 - Category: foundation
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 22 topics, 0 subtopics, 22 trackable leaves
 - Textbook layer: 10 book(s), 3 extracted, 7 pending · 24 chapters, 33 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -1071,7 +1071,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 34
 - Category: foundation
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 55 topics, 0 subtopics, 55 trackable leaves
 - Textbook layer: 25 book(s), 8 extracted, 17 pending · 66 chapters, 172 topics, 0 subtopics · ⚠ 1 legacy-font mojibake title(s)
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -1391,7 +1391,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: 60
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 16 topics, 0 subtopics, 16 trackable leaves
 - Textbook layer: 6 book(s), 1 extracted, 5 pending · 13 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -1439,7 +1439,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 61
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 17 topics, 0 subtopics, 17 trackable leaves
 - Textbook layer: 7 book(s), 2 extracted, 5 pending · 14 chapters, 2 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -1493,7 +1493,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 62
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 15 topics, 0 subtopics, 15 trackable leaves
 - Textbook layer: 11 book(s), 0 extracted, 11 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1524,7 +1524,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: 63
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 6 book(s), 2 extracted, 4 pending · 4 chapters, 30 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -1590,7 +1590,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat1
 - Languages (catalogue): Sinhala English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1614,7 +1614,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat1
 - Languages (catalogue): Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1638,7 +1638,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1655,7 +1655,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
 - Category: cat1
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1672,7 +1672,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat2
 - Languages (catalogue): Sinhala English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1702,7 +1702,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat2
 - Languages (catalogue): Sinhala English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1726,7 +1726,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 41
 - Category: cat2
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1752,7 +1752,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat2
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1776,7 +1776,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat2
 - Languages (catalogue): Sinhala English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1802,7 +1802,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 45
 - Category: cat2
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 9 topics, 0 subtopics, 9 trackable leaves
 - Textbook layer: 3 book(s), 0 extracted, 3 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1827,7 +1827,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: — (none assigned)
 - Category: cat2
 - Languages (catalogue): Sinhala English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1857,7 +1857,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
 - Category: cat2
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1880,7 +1880,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 80
 - Category: cat3
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 21 topics, 0 subtopics, 21 trackable leaves
 - Textbook layer: 12 book(s), 1 extracted, 11 pending · 3 chapters, 6 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -1930,7 +1930,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9 · DoE code: — (none assigned)
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 1 unit(s), 6 topics, 0 subtopics, 6 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -1950,7 +1950,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 9, 10, 11 · DoE code: 86
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 3 unit(s), 33 topics, 0 subtopics, 33 trackable leaves
 - Textbook layer: 10 book(s), 1 extracted, 9 pending · 10 chapters, 6 topics, 0 subtopics · ⚠ 13 legacy-font mojibake title(s)
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2019,7 +2019,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: 81
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2046,7 +2046,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: 85
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
 - Textbook layer: 2 book(s), 0 extracted, 2 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2071,7 +2071,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2096,7 +2096,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2119,7 +2119,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: O/L · Grades: 10, 11 · DoE code: — (none assigned)
 - Category: cat3
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2140,7 +2140,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 10
 - Streams: Physical Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 16 topics, 0 subtopics, 16 trackable leaves
 - Textbook layer: 3 book(s), 1 extracted, 2 pending · 5 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2180,7 +2180,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 01
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 6 book(s), 3 extracted, 3 pending · 23 chapters, 22 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2257,7 +2257,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 02
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
 - Textbook layer: 6 book(s), 4 extracted, 2 pending · 18 chapters, 59 topics, 63 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2433,7 +2433,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 20
 - Streams: Physical Science, Technology
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 3 book(s), 2 extracted, 1 pending · 10 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2474,7 +2474,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2504,7 +2504,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2521,7 +2521,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2540,7 +2540,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 01
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 6 book(s), 3 extracted, 3 pending · 23 chapters, 22 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2617,7 +2617,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 02
 - Streams: Physical Science, Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 14 topics, 0 subtopics, 14 trackable leaves
 - Textbook layer: 6 book(s), 4 extracted, 2 pending · 18 chapters, 59 topics, 63 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2793,7 +2793,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 09
 - Streams: Biological Science
 - Languages (catalogue): Sinhala Tamil English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 10 topics, 0 subtopics, 10 trackable leaves
 - Textbook layer: 4 book(s), 2 extracted, 2 pending · 14 chapters, 52 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2889,7 +2889,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 08
 - Streams: Biological Science
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 9 topics, 0 subtopics, 9 trackable leaves
 - Textbook layer: 6 book(s), 3 extracted, 3 pending · 8 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2927,7 +2927,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -2957,7 +2957,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2974,7 +2974,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -2993,7 +2993,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 33
 - Streams: Commerce
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3020,7 +3020,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 32
 - Streams: Commerce
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3047,7 +3047,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 21
 - Streams: Commerce, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3074,7 +3074,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -3104,7 +3104,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3121,7 +3121,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3140,7 +3140,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 20
 - Streams: Physical Science, Technology
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 11 topics, 0 subtopics, 11 trackable leaves
 - Textbook layer: 3 book(s), 2 extracted, 1 pending · 10 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -3181,7 +3181,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 65
 - Streams: Technology
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 4 book(s), 0 extracted, 4 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3204,7 +3204,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 66
 - Streams: Technology
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 6 book(s), 2 extracted, 4 pending · 2 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -3234,7 +3234,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 67
 - Streams: Technology
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 8 topics, 0 subtopics, 8 trackable leaves
 - Textbook layer: 3 book(s), 1 extracted, 2 pending · 1 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -3262,7 +3262,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -3292,7 +3292,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3309,7 +3309,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3328,7 +3328,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 21
 - Streams: Commerce, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 12 topics, 0 subtopics, 12 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3355,7 +3355,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 23
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3374,7 +3374,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 24
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3393,7 +3393,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 22
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3412,7 +3412,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 4 topics, 0 subtopics, 4 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3431,7 +3431,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3448,7 +3448,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 29
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3465,7 +3465,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: 28
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 1 book(s), 0 extracted, 1 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3482,7 +3482,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3499,7 +3499,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 1 book(s), 1 extracted, 0 pending · 9 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable + textbook chapters/topics completable
@@ -3529,7 +3529,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
@@ -3546,7 +3546,7 @@ Totals: 58 unique subjects · official-syllabus leaves 795 · textbook chapters 
 - Level: A/L · Grades: 12, 13 · DoE code: — (none assigned)
 - Streams: Physical Science, Biological Science, Commerce, Technology, Arts
 - Languages (catalogue): English (registry names si/ta where present)
-- Source: User-provided compilation (PDF supplied 2026-12-21) — not NIE-verified
+- Source: Compiled by owner from NIE textbooks and syllabuses (owner-supplied PDF, 2026-12-21)
 - Official-syllabus structure: YES — 2 unit(s), 2 topics, 0 subtopics, 2 trackable leaves
 - Textbook layer: 0 book(s), 0 extracted, 0 pending · 0 chapters, 0 topics, 0 subtopics
 - Topic completion tracking: official topics completable
