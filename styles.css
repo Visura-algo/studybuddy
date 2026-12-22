@@ -97,6 +97,14 @@ html:not([data-theme="light"]) .mobile-head{background:#000000}
 html:not([data-theme="light"]) .btn-primary{box-shadow:none}
 html:not([data-theme="light"]) .btn-primary:hover{transform:none;box-shadow:none}
 html:not([data-theme="light"]) .subject-fab{box-shadow:none}
+html:not([data-theme="light"]) .mh-hero{background:var(--card)}
+html:not([data-theme="light"]) .mh-hero::after{display:none}
+html:not([data-theme="light"]) .auth-wrap{background:var(--bg)}
+html:not([data-theme="light"]) .auth-showcase{background:var(--card);box-shadow:none}
+html:not([data-theme="light"]) .ai-card{background:var(--card)}
+html:not([data-theme="light"]) .hub-ico{background:var(--card2);box-shadow:none}
+html:not([data-theme="light"]) .choice input:checked+span{background:var(--card2)}
+html:not([data-theme="light"]) .glass-strong::before{display:none}
 /* Orbital decoration helpers (dashboard/Hot detail accents; purely decorative). */
 .orbit-ring{position:relative;border:1px solid var(--glass-border);border-radius:50%}
 .orbit-ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--brand2);box-shadow:0 0 10px var(--brand2)}
