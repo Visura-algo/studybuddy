@@ -20,7 +20,7 @@
   --bg:#F4F9FD; --bg2:#EAF5FF; --card:#FFFFFF; --card2:#EFF6FC; --input:#FFFFFF;
   --border:#E2E8F0; --text:#172033; --muted:#64748B; --muted2:#94A3B8;
   --brand:#1769D2; --brand2:#087E98;
-  --grad:linear-gradient(92deg,#1769D2,#00B8D9);
+  --grad:#1769D2;
   --shadow:0 18px 44px rgba(23,32,69,.10);
   --shadow-sm:0 6px 18px rgba(23,32,69,.08);
   --ring:rgba(0,184,217,.5);
@@ -67,6 +67,7 @@
 }
 /* Flat dark UI (default dark + Cosmic): no nebula washes, glass blur, glows
    or gradients — plain solid surfaces on pure black. Light theme untouched. */
+body::before{background:none}
 html:not([data-theme="light"]) body::before{background:none}
 html:not([data-theme="light"]) .hero-panel{background:var(--card);box-shadow:none}
 html:not([data-theme="light"]) .glass-strong{background:var(--card)}
@@ -97,14 +98,16 @@ html:not([data-theme="light"]) .mobile-head{background:#000000}
 html:not([data-theme="light"]) .btn-primary{box-shadow:none}
 html:not([data-theme="light"]) .btn-primary:hover{transform:none;box-shadow:none}
 html:not([data-theme="light"]) .subject-fab{box-shadow:none}
+.mh-hero{background:var(--card)}
+.mh-hero::after{display:none}
+.auth-wrap{background:var(--bg)}
+.auth-showcase{background:var(--card)}
+.ai-card{background:var(--card)}
+.hub-ico{background:var(--card2);box-shadow:none}
+.choice input:checked+span{background:var(--card2)}
+.glass-strong::before{display:none}
 html:not([data-theme="light"]) .mh-hero{background:var(--card)}
-html:not([data-theme="light"]) .mh-hero::after{display:none}
-html:not([data-theme="light"]) .auth-wrap{background:var(--bg)}
-html:not([data-theme="light"]) .auth-showcase{background:var(--card);box-shadow:none}
-html:not([data-theme="light"]) .ai-card{background:var(--card)}
-html:not([data-theme="light"]) .hub-ico{background:var(--card2);box-shadow:none}
-html:not([data-theme="light"]) .choice input:checked+span{background:var(--card2)}
-html:not([data-theme="light"]) .glass-strong::before{display:none}
+html:not([data-theme="light"]) .auth-showcase{box-shadow:none}
 /* Orbital decoration helpers (dashboard/Hot detail accents; purely decorative). */
 .orbit-ring{position:relative;border:1px solid var(--glass-border);border-radius:50%}
 .orbit-ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--brand2);box-shadow:0 0 10px var(--brand2)}
@@ -753,23 +756,13 @@ html,body{text-size-adjust:100%;-webkit-text-size-adjust:100%}
   .quick-tools .qt-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 }
 
-/* Mobile-specific portrait background (<=820px; desktop artwork unchanged).
-   Pure-black dark themes get no photo (flat #000); the photo is Light-only. */
+/* Mobile portrait: flat theme background in every theme (no photo —
+   a navy photo behind white cards in Light theme looked broken). */
 @media(max-width:820px){
   body{
     background-color:var(--bg);
     background-image:none;
   }
-  [data-theme="light"] body{
-    background-image:linear-gradient(180deg,rgba(3,7,18,.44),rgba(3,7,18,.66) 55%,rgba(3,7,18,.8)),url('assets/images/mobile-bg.webp');
-    background-size:cover,cover;
-    background-position:center top,center top;
-    background-repeat:no-repeat,no-repeat;
-    background-attachment:scroll,scroll;
-  }
-}
-@media(max-width:820px) and (orientation:landscape) and (max-height:500px){
-  [data-theme="light"] body{background-image:linear-gradient(180deg,rgba(3,7,18,.55),rgba(3,7,18,.75)),url('assets/images/mobile-bg.webp')}
 }
 
 .tb-cov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:2px 22px;max-height:440px;overflow-y:auto;padding-right:4px}
