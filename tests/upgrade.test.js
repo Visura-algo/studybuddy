@@ -421,7 +421,7 @@ check('platform: zero auto-assigned subjects, legacy confirmation flag, foundati
   assert.ok(appJs.includes('needsSubjectConfirmation'), 'confirmation banner wiring missing');
   assert.ok(fs.existsSync('assets/images/mobile-bg.webp') && fs.statSync('assets/images/mobile-bg.webp').size > 4000, 'mobile background asset missing');
   const css = fs.readFileSync('styles.css', 'utf8');
-  assert.ok(css.includes("url('assets/images/mobile-bg.webp')"), 'mobile background not applied');
+  assert.ok(!css.includes("url('assets/images/mobile-bg.webp')"), 'flat backgrounds: mobile photo must not be applied');
 });
 
 check('national registry: DoE codes unique/complete, grades by level, textbook coverage honest', () => {
