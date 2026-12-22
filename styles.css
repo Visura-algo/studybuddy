@@ -67,8 +67,7 @@
 }
 /* Flat dark UI (default dark + Cosmic): no nebula washes, glass blur, glows
    or gradients — plain solid surfaces on pure black. Light theme untouched. */
-body::before{background:none}
-html:not([data-theme="light"]) body::before{background:none}
+html body::before{background:none}
 html:not([data-theme="light"]) .hero-panel{background:var(--card);box-shadow:none}
 html:not([data-theme="light"]) .glass-strong{background:var(--card)}
 html:not([data-theme="light"]) .panel,
@@ -98,14 +97,14 @@ html:not([data-theme="light"]) .mobile-head{background:#000000}
 html:not([data-theme="light"]) .btn-primary{box-shadow:none}
 html:not([data-theme="light"]) .btn-primary:hover{transform:none;box-shadow:none}
 html:not([data-theme="light"]) .subject-fab{box-shadow:none}
-.mh-hero{background:var(--card)}
-.mh-hero::after{display:none}
-.auth-wrap{background:var(--bg)}
-.auth-showcase{background:var(--card)}
-.ai-card{background:var(--card)}
-.hub-ico{background:var(--card2);box-shadow:none}
-.choice input:checked+span{background:var(--card2)}
-.glass-strong::before{display:none}
+html .mh-hero{background:var(--card)}
+html .mh-hero::after{display:none}
+html .auth-wrap{background:var(--bg)}
+html .auth-showcase{background:var(--card)}
+html .ai-card{background:var(--card)}
+html .hub-ico{background:var(--card2);box-shadow:none}
+html body .choice input:checked+span{background:var(--card2)}
+html .glass-strong::before{display:none}
 html:not([data-theme="light"]) .mh-hero{background:var(--card)}
 html:not([data-theme="light"]) .auth-showcase{box-shadow:none}
 /* Orbital decoration helpers (dashboard/Hot detail accents; purely decorative). */
