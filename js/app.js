@@ -976,7 +976,7 @@
     }).join('');
     return `<div class="official-box">
       <h2 style="margin-top:6px">📘 Official syllabus — ${esc(struct.name)} <span class="chip low">${summary.pct}%</span></h2>
-      <p class="sub">${esc(SB_OfficialSyllabus.source)} · ${esc(SB_OfficialSyllabus.version)}. Tap ☐ → ◐ → ☑ (or click again to cycle). Topics you mark Completed become eligible for Daily Revision.</p>
+      <p class="sub">${esc(struct.source || SB_OfficialSyllabus.source)}${struct.source ? '' : ' · ' + esc(SB_OfficialSyllabus.version)}. Tap ☐ → ◐ → ☑ (or click again to cycle). Topics you mark Completed become eligible for Daily Revision.</p>
       <div class="progress" style="margin:8px 0"><span style="width:${summary.pct}%"></span></div>
       <p class="micro" style="margin:0 0 10px">✓ ${summary.completed} items completed (${topicDoneCount} topics) · ◐ ${summary.inProgress} in progress · ${summary.remaining} remaining of ${summary.total} items</p>
       ${unitHtml}
@@ -1109,7 +1109,7 @@
     return `<div class="panel" id="hubDetail">
       <h2>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h2>
       <p class="sub">${(window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects && SB_OfficialSyllabus.subjects[cat.id])
-        ? `📄 Official syllabus (2017) — National Institute of Education`
+        ? `📄 ${esc(structHere.source || 'Official syllabus (2017) — National Institute of Education')}`
         : `<span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>`}${prog.hasOfficial
           ? ` · <b>${prog.official.pct}% official</b> (${prog.official.completed}/${prog.official.total} items)${prog.showPersonalFraction ? ` · ${done}/${topics.length} personal topics` : ' · No personal topics yet — track the official syllabus below'}`
           : prog.showPersonalFraction
