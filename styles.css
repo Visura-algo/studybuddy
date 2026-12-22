@@ -1,8 +1,8 @@
 /* ArrowStudy design system — tokens, components, layout, views.
-   Dark: deep navy. Light: clean white/lavender. See DESIGN.md. */
+   Dark: pure black. Light: clean white/lavender. See DESIGN.md. */
 :root{
-  --bg:#081521; --bg2:#102334; --card:#163047; --card2:#1B3A54; --input:#0D1C2C;
-  --border:#244257; --text:#EAF4FC; --muted:#A8BDCC; --muted2:#7891A5;
+  --bg:#000000; --bg2:#000000; --card:#0A0A0A; --card2:#131313; --input:#000000;
+  --border:#262626; --text:#EAF4FC; --muted:#A8BDCC; --muted2:#7891A5;
   --brand:#1769D2; --brand2:#00B8D9; --brand3:#F472B6;
   --good:#10B981; --bad:#EF4444; --warn:#F59E0B; --info:#38BDF8;
   --radius:18px; --radius-sm:12px;
@@ -13,8 +13,8 @@
   --glass-bg:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
   --glass-border:rgba(255,255,255,.10);
   --glass-hi:rgba(255,255,255,.14);
-  --photo-scrim:linear-gradient(100deg,rgba(8,21,33,.90) 0%,rgba(8,21,33,.66) 58%,rgba(16,35,52,.48) 100%);
-  --photo-scrim-strong:linear-gradient(165deg,rgba(8,21,33,.92),rgba(8,21,33,.74));
+  --photo-scrim:linear-gradient(100deg,rgba(0,0,0,.90) 0%,rgba(0,0,0,.66) 58%,rgba(0,0,0,.48) 100%);
+  --photo-scrim-strong:linear-gradient(165deg,rgba(0,0,0,.92),rgba(0,0,0,.74));
 }
 [data-theme="light"]{
   --bg:#F4F9FD; --bg2:#EAF5FF; --card:#FFFFFF; --card2:#EFF6FC; --input:#FFFFFF;
@@ -31,12 +31,12 @@
   --photo-scrim-strong:linear-gradient(165deg,rgba(244,249,253,.95),rgba(234,245,255,.82));
 }
 /* Cosmic Study Mode — astronomy-inspired theme (see COSMIC_DESIGN_SYSTEM.md).
-   Palette: Deep Space #050B18 · Midnight Navy #0A1428 · Nebula Blue #142B4D ·
-   Cosmic Purple #6545B8 · Stellar Cyan #35C6E8 · Aurora Violet #9B7CFF ·
-   Starlight #EAF4FF · Muted #A8BCD4. Sits alongside Light/Dark/System. */
+   Palette: Pure Black #000000 · Cosmic Purple #6545B8 · Stellar Cyan #35C6E8 ·
+   Aurora Violet #9B7CFF · Starlight #EAF4FF · Muted #A8BCD4.
+   Sits alongside Light/Dark/System. */
 [data-theme="cosmic"]{
-  --bg:#050B18; --bg2:#0A1428; --card:#0E1D38; --card2:#142B4D; --input:#081226;
-  --border:#23406B; --text:#EAF4FF; --muted:#A8BCD4; --muted2:#7E96B5;
+  --bg:#000000; --bg2:#000000; --card:#0A0A0A; --card2:#141414; --input:#000000;
+  --border:#2B2B33; --text:#EAF4FF; --muted:#A8BCD4; --muted2:#7E96B5;
   --brand:#6545B8; --brand2:#35C6E8; --brand3:#9B7CFF;
   --grad:linear-gradient(92deg,#6545B8,#35C6E8);
   --shadow:0 18px 44px rgba(2,6,20,.65);
@@ -45,8 +45,8 @@
   --glass-bg:linear-gradient(150deg,rgba(101,69,184,.14),rgba(53,198,232,.05));
   --glass-border:rgba(155,124,255,.28);
   --glass-hi:rgba(234,244,255,.12);
-  --photo-scrim:linear-gradient(100deg,rgba(5,11,24,.92) 0%,rgba(5,11,24,.70) 58%,rgba(10,20,40,.55) 100%);
-  --photo-scrim-strong:linear-gradient(165deg,rgba(5,11,24,.94),rgba(10,20,40,.78));
+  --photo-scrim:linear-gradient(100deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.70) 58%,rgba(0,0,0,.55) 100%);
+  --photo-scrim-strong:linear-gradient(165deg,rgba(0,0,0,.94),rgba(0,0,0,.78));
 }
 /* Nebula washes (static CSS layer). Stars/asteroids/planets/black hole are
    drawn by the Cosmic Universe canvas controller (js/cosmic.js) above this. */
@@ -62,7 +62,7 @@
 #cosmicCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
 [data-theme="cosmic"] #cosmicCanvas{display:block}
 [data-theme="cosmic"] .hero-panel{
-  background:linear-gradient(120deg,rgba(101,69,184,.30),rgba(53,198,232,.10) 55%,rgba(20,43,77,.55)),var(--card);
+  background:linear-gradient(120deg,rgba(101,69,184,.30),rgba(53,198,232,.10) 55%,rgba(20,20,20,.55)),var(--card);
   border-color:rgba(155,124,255,.38);
 }
 /* Orbital decoration helpers (dashboard/Hot detail accents; purely decorative). */
