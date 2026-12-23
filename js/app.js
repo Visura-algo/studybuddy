@@ -1603,6 +1603,24 @@
           <button type="button" class="btn btn-ghost ft-skip" data-action="ft-skip">⏭ Skip</button>
         </div>
         <label class="ft-mark-row"><input type="checkbox" class="ft-mark" ${FT.markComplete === false ? '' : 'checked'} /> Mark topic complete when the timer finishes</label>
+        ${(() => {
+          if (!C.focusStats) return '';
+          const fs = C.focusStats(state);
+          const maxMin = Math.max(30, ...fs.days.map(d => d.minutes));
+          const dayCells = fs.days.map((d, i) => `<div class="ft-day${d.active ? ' on' : ''}" style="animation-delay:${i * 60}ms" title="${esc(d.date)}: ${d.minutes} min"><span class="ft-dot"></span><small>${esc(d.weekday)}</small><b>${d.minutes ? d.minutes + 'm' : '·'}</b></div>`).join('');
+          const bars = fs.days.map((d, i) => `<div class="ft-bar-wrap"><div class="ft-bar${d.active ? ' on' : ''}" style="height:${Math.max(6, Math.round(d.minutes / maxMin * 100))}%;animation-delay:${i * 70}ms" title="${esc(d.date)}: ${d.minutes} min"></div></div>`).join('');
+          return `<div class="ft-track">
+            <h4>📊 Your progress — last 7 days</h4>
+            <div class="ft-days">${dayCells}</div>
+            <div class="ft-bars">${bars}</div>
+            <div class="ft-stats">
+              <span class="chip ${fs.streak ? 'warn' : ''}">🔥 ${fs.streak ? fs.streak + ' day streak' : 'No streak yet — study today!'}</span>
+              <span class="chip">Longest run: ${fs.longest} day${fs.longest === 1 ? '' : 's'}</span>
+              <span class="chip low">Today: ${fs.todayMinutes} min</span>
+              <span class="chip">This week: ${fs.weekMinutes} min</span>
+            </div>
+          </div>`;
+        })()}
       </section>`;
     }
     function ftSyncDom() {
@@ -1616,6 +1634,7 @@
       document.querySelectorAll('.ft-ring-fg').forEach(el => { el.setAttribute('stroke-dashoffset', off); });
       document.querySelectorAll('.ft-toggle').forEach(el => { el.textContent = FT.running ? '⏸ Pause' : '▶ Start'; });
       document.querySelectorAll('.ft-preset').forEach(el => { el.classList.toggle('ft-on', +el.dataset.min === FT.focusMin); });
+      document.querySelectorAll('.ft-card').forEach(el => { el.classList.toggle('running', FT.running); });
     }
     function ftBeep() {
       try {
@@ -1655,6 +1674,9 @@
       }
       ftSyncDom();
       renderView();
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.ft-card').forEach(c => { c.classList.add('ft-done'); setTimeout(() => c.classList.remove('ft-done'), 700); });
+      });
     }
     function ftTick() {
       if (!FT.running || !FT.endAt) return;

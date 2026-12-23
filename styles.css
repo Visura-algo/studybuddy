@@ -800,3 +800,24 @@ input,select,textarea{border-width:1.5px}
 .ft-preset.ft-on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .ft-mark-row{display:inline-flex;gap:7px;align-items:center;margin-top:12px;font-size:.88rem;color:var(--muted)}
 .ft-mark-row input{width:auto}
+/* Focus tracker: 7-day dots + animated bars + streak chips (handmade). */
+.ft-track{margin-top:16px;border-top:1.5px dashed var(--border);padding-top:12px;text-align:left}
+.ft-track h4{margin:0 0 8px;font-size:.95rem}
+.ft-days{display:flex;justify-content:space-between;gap:4px}
+.ft-day{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;animation:ftPopIn .45s both}
+.ft-day small{color:var(--muted2);font-size:.72rem;font-weight:700}
+.ft-day b{font-size:.72rem;color:var(--muted)}
+.ft-day.on b{color:var(--text)}
+.ft-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);background:transparent}
+.ft-day.on .ft-dot{background:var(--brand2);border-color:var(--brand2)}
+@keyframes ftPopIn{from{opacity:0;transform:translateY(6px) scale(.8)}to{opacity:1;transform:none}}
+.ft-bars{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:10px}
+.ft-bar-wrap{flex:1;display:flex;align-items:flex-end;height:100%}
+.ft-bar{width:100%;background:var(--card2);border:1.5px dashed var(--border);border-radius:4px 2px 5px 3px/3px 5px 2px 4px;transform-origin:bottom;animation:ftGrow .6s both;min-height:4px}
+.ft-bar.on{background:var(--brand2);border-color:var(--brand2)}
+@keyframes ftGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ft-stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.ft-card.running .ft-ring-fg{animation:ftPulse 1.6s ease-in-out infinite}
+@keyframes ftPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.ft-card.ft-done{animation:ftDone .6s ease}
+@keyframes ftDone{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
