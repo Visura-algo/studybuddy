@@ -1294,9 +1294,27 @@ function xpForLevel(level) {
     const goal = Math.max(1, Math.floor(+(state.settings && state.settings.dailyGoalMin) || 60));
     return { goalMinutes: goal, todayMinutes: fs.todayMinutes, pct: Math.min(100, Math.round(fs.todayMinutes / goal * 100)), met: fs.todayMinutes >= goal };
   }
+  /* Default exam dates by level + exam year: A/L -> 1 Aug, O/L -> 1 Dec
+     of the exam year (owner-specified defaults, 2026-12-23). */
+  function defaultExamDate(level, examYear) {
+    const y = parseInt(examYear, 10);
+    if (!y || y < 2000 || y > 2100) return '';
+    const lv = normalizeLevel(level);
+    if (lv === 'A/L') return y + '-08-01';
+    if (lv === 'O/L') return y + '-12-01';
+    return '';
+  }
+  function effectiveExamDate(state) {
+    const set = (state.settings && state.settings.examDate) || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(set)) return set;
+    const prof = state.profile || {};
+    const eg = effectiveGrade(state);
+    const lvl = prof.level || (eg && eg.grade >= 12 ? 'A/L' : 'O/L');
+    return defaultExamDate(lvl, prof.examYear);
+  }
   function examCountdown(state, todayKey) {
     const today = todayKey || localDateKey(new Date());
-    const exam = (state.settings && state.settings.examDate) || '';
+    const exam = effectiveExamDate(state);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(exam)) return { set: false, daysLeft: null, examDate: '' };
     const a = today.split('-').map(Number), b = exam.split('-').map(Number);
     const daysLeft = Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 864e5);
@@ -1878,7 +1896,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
