@@ -818,3 +818,17 @@ input,select,textarea{border-width:1.5px}
 @keyframes ftPulse{0%,100%{opacity:1}50%{opacity:.55}}
 .ft-card.ft-done{animation:ftDone .6s ease}
 @keyframes ftDone{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+.ft-amb.ft-on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.opt-btn{width:100%;text-align:left;padding:12px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card2);color:var(--text);font-weight:600;margin-top:8px;cursor:pointer}
+.opt-btn.right{border-color:var(--good);background:rgba(16,185,129,.18)}
+.opt-btn.wrong{border-color:var(--bad);background:rgba(239,68,68,.18)}
+/* Printable revision sheet: only the sheet prints. */
+#printSheet{display:none}
+@media print{
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block!important;color:#000;background:#fff;padding:24px;font-family:Inter,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif}
+  #printSheet h1{font-size:20px;margin:0 0 4px}
+  #printSheet h2{font-size:15px;margin:16px 0 6px}
+  #printSheet ul{list-style:none;padding:0;margin:0}
+  #printSheet li{margin:5px 0;font-size:13px}
+}

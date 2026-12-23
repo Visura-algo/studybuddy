@@ -43,7 +43,7 @@
     return {
       version: 1,
       user: user || null,
-      settings: { theme: 'cosmic', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', reminders: { enabled: false, lead: '1day', time: '08:00' }, widgetHideQuestions: true },
+      settings: { theme: 'cosmic', lang: 'en', supabaseUrl: '', supabaseKey: '', aiProvider: 'groq', aiModel: '', aiBaseUrl: '', aiApiKey: '', dailyGoalMin: 60, examDate: '', accent: '', fontScale: 100, reminders: { enabled: false, lead: '1day', time: '08:00' }, widgetHideQuestions: true },
       profile: { level: '', grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjects: [], subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started', subjectsConfirmed: false, needsSubjectConfirmation: false, complete: false },
       subjects: [], syllabus: [], tasks: [], notes: [], cards: [],
       exams: [], mistakes: [], sessions: [], quizResults: [],
@@ -592,6 +592,14 @@
     if (!Array.isArray(state.savedResources)) state.savedResources = [];
     if (!state.tombstones || typeof state.tombstones !== 'object') state.tombstones = {};
     if (!Array.isArray(state.questionAssignments)) state.questionAssignments = [];
+    if (!Array.isArray(state.streakFreezes)) state.streakFreezes = [];
+    if (!Array.isArray(state.studyRooms)) state.studyRooms = [];
+    if (!state.settings || typeof state.settings !== 'object') state.settings = {};
+    if (!('dailyGoalMin' in state.settings)) state.settings.dailyGoalMin = 60;
+    if (!('examDate' in state.settings)) state.settings.examDate = '';
+    if (!('accent' in state.settings)) state.settings.accent = '';
+    if (!('fontScale' in state.settings)) state.settings.fontScale = 100;
+    if (!Array.isArray(state.settings.pinnedBooks)) state.settings.pinnedBooks = [];
     /* Academic profile defaults (additive; existing profiles keep their values). */
     if (!state.profile || typeof state.profile !== 'object') state.profile = { level: '', subjects: [], complete: false };
     const profDefaults = { grade: '', examYear: '', medium: '', stream: '', firstName: '', lastName: '', displayName: '', school: '', schoolVisibility: 'private', subjectIds: [], mainSubjects: [], generalEnglish: false, commonGeneralTest: false, subjectsPending: false, registrationStatus: 'not_started', subjectsConfirmed: false, needsSubjectConfirmation: false };
@@ -1231,15 +1239,21 @@ function xpForLevel(level) {
       rec.minutes += Math.max(0, +s.minutes || 0);
       rec.sessions += 1;
     });
+    (state.streakFreezes || []).forEach(d => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return;
+      const rec = byDay[d] || (byDay[d] = { minutes: 0, sessions: 0 });
+      rec.frozen = true;
+    });
+    const isActive = d => { const r = byDay[d]; return !!(r && (r.minutes > 0 || r.frozen)); };
     const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const days = [];
     for (let i = 6; i >= 0; i--) {
       const date = addLocalDays(today, -i);
       const parts = date.split('-').map(Number);
       const rec = byDay[date] || { minutes: 0, sessions: 0 };
-      days.push({ date, weekday: WD[new Date(parts[0], parts[1] - 1, parts[2]).getDay()], minutes: rec.minutes, sessions: rec.sessions, active: rec.minutes > 0 });
+      days.push({ date, weekday: WD[new Date(parts[0], parts[1] - 1, parts[2]).getDay()], minutes: rec.minutes, sessions: rec.sessions, frozen: !!rec.frozen, active: rec.minutes > 0 || !!rec.frozen });
     }
-    const activeDays = Object.keys(byDay).filter(d => byDay[d].minutes > 0).sort();
+    const activeDays = Object.keys(byDay).filter(isActive).sort();
     let longest = 0, run = 0, prev = null;
     activeDays.forEach(d => {
       run = (prev && addLocalDays(prev, 1) === d) ? run + 1 : 1;
@@ -1247,12 +1261,92 @@ function xpForLevel(level) {
       prev = d;
     });
     let streak = 0;
-    let cursor = todayOrYesterday(today, byDay);
-    function todayOrYesterday(t, map) { return map[t] && map[t].minutes > 0 ? t : addLocalDays(t, -1); }
-    while (byDay[cursor] && byDay[cursor].minutes > 0) { streak++; cursor = addLocalDays(cursor, -1); }
+    let cursor = isActive(today) ? today : addLocalDays(today, -1);
+    while (isActive(cursor)) { streak++; cursor = addLocalDays(cursor, -1); }
     const inWeek = days.reduce((a, d) => a + d.minutes, 0);
     const todayRec = days[days.length - 1];
     return { days, streak, longest, todayMinutes: todayRec ? todayRec.minutes : 0, weekMinutes: inWeek, totalSessions: (state.sessions || []).length };
+  }
+  /* Streak freeze: one per calendar month. Counts as an active day (see
+     focusStats) so a single missed day does not break the streak. */
+  function streakFreezeStatus(state, todayKey) {
+    ensureLearningState(state);
+    const today = todayKey || localDateKey(new Date());
+    const month = today.slice(0, 7);
+    const usedThisMonth = (state.streakFreezes || []).filter(d => String(d).startsWith(month)).length;
+    const fs = focusStats(state, today);
+    const todayActive = fs.days[6] && fs.days[6].active;
+    const yesterdayActive = fs.days[5] && fs.days[5].active;
+    return { available: usedThisMonth === 0, usedThisMonth, atRisk: !todayActive && yesterdayActive, streak: fs.streak, today };
+  }
+  function useStreakFreeze(state, todayKey) {
+    ensureLearningState(state);
+    const today = todayKey || localDateKey(new Date());
+    const st = streakFreezeStatus(state, today);
+    if (!st.available) return { used: false, reason: 'monthly-limit', streak: st.streak };
+    if (!st.atRisk && !(st.streak > 0)) return { used: false, reason: 'not-at-risk', streak: st.streak };
+    if (state.streakFreezes.includes(today)) return { used: false, reason: 'already-frozen', streak: streakFreezeStatus(state, today).streak };
+    state.streakFreezes.push(today);
+    return { used: true, reason: 'frozen', streak: streakFreezeStatus(state, today).streak };
+  }
+  function dailyGoalStatus(state, todayKey) {
+    const fs = focusStats(state, todayKey);
+    const goal = Math.max(1, Math.floor(+(state.settings && state.settings.dailyGoalMin) || 60));
+    return { goalMinutes: goal, todayMinutes: fs.todayMinutes, pct: Math.min(100, Math.round(fs.todayMinutes / goal * 100)), met: fs.todayMinutes >= goal };
+  }
+  function examCountdown(state, todayKey) {
+    const today = todayKey || localDateKey(new Date());
+    const exam = (state.settings && state.settings.examDate) || '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(exam)) return { set: false, daysLeft: null, examDate: '' };
+    const a = today.split('-').map(Number), b = exam.split('-').map(Number);
+    const daysLeft = Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 864e5);
+    return { set: true, examDate: exam, daysLeft };
+  }
+  /* Auto study plan: spread unfinished official topics of the student's
+     subjects evenly over the days until the exam date. Pure suggestion —
+     applyExamPlan materialises them as tasks (idempotent by examPlanKey). */
+  function buildExamPlan(state, structsBySlug, todayKey) {
+    const cd = examCountdown(state, todayKey);
+    if (!cd.set) return { ok: false, reason: 'no-exam-date', daysLeft: null, totalPending: 0, weeks: [] };
+    if (cd.daysLeft < 0) return { ok: false, reason: 'exam-passed', daysLeft: cd.daysLeft, totalPending: 0, weeks: [] };
+    const today = todayKey || localDateKey(new Date());
+    const slugs = [...new Set([...(((state.profile || {}).subjectIds) || []), ...(state.subjects || []).map(s => s.slug).filter(Boolean)])];
+    const pending = [];
+    slugs.forEach(slug => {
+      const st = structsBySlug && structsBySlug[slug];
+      if (!st) return;
+      officialLeafItems(st).forEach(lf => {
+        if (officialItemStatus(state, slug, lf.key) !== 'completed') {
+          pending.push({ slug, key: lf.key, title: lf.sub ? lf.topic.title + ' › ' + lf.sub.title : lf.topic.title, unitTitle: lf.unit.title });
+        }
+      });
+    });
+    const daysLeft = cd.daysLeft;
+    const perDay = Math.max(1, Math.ceil(pending.length / Math.max(1, daysLeft)));
+    const weeks = [];
+    for (let start = 0, wi = 0; start < pending.length && wi < 52; start += perDay * 7, wi++) {
+      const slice = pending.slice(start, start + perDay * 7);
+      weeks.push({
+        weekStart: addLocalDays(today, wi * 7),
+        tasks: slice.map((p, i) => ({ slug: p.slug, key: p.key, title: p.title, unitTitle: p.unitTitle, due: addLocalDays(today, Math.min(daysLeft, wi * 7 + (i % 7))) }))
+      });
+    }
+    return { ok: true, daysLeft, totalPending: pending.length, weeks };
+  }
+  function applyExamPlan(state, structsBySlug, todayKey) {
+    ensureLearningState(state);
+    const plan = buildExamPlan(state, structsBySlug, todayKey);
+    if (!plan.ok || !plan.totalPending) return { ...plan, created: 0 };
+    let created = 0;
+    plan.weeks.forEach(w => w.tasks.forEach(t => {
+      const key = t.slug + '|' + t.key;
+      if ((state.tasks || []).some(x => x.examPlanKey === key)) return;
+      const personal = (state.subjects || []).find(s => s.slug === t.slug);
+      const eg = effectiveGrade(state);
+      state.tasks.push({ id: uid(), title: 'Revise: ' + t.title, subjectId: personal ? personal.id : t.slug, due: t.due, priority: 'medium', done: false, createdAt: new Date().toISOString(), examPlanKey: key, grade: (eg && eg.grade) || '' });
+      created++;
+    }));
+    return { ...plan, created };
   }
   function officialItemStatus(state, subjectKey, itemKey) {
     const sp = state && state.officialProgress && state.officialProgress[subjectKey];
@@ -1784,7 +1878,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,

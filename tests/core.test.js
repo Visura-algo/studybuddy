@@ -769,4 +769,49 @@ check('focusStats: 7-day tracker, streak and longest run from session dates', ()
   assert.ok(st3.days.every(x => x.minutes === 0 && x.active === false));
 });
 
+check('exam plan + streak freeze + daily goal helpers', () => {
+  const s = C.blankState({ name: 'X', email: 'x@x.y' });
+  s.subjects.push({ id: 'p-sci', name: 'Science', color: '#111111', slug: 'science' });
+  s.profile.subjectIds = ['science'];
+  const today = C.isoDay(new Date());
+  const d = n => C.addLocalDays(today, n);
+  // No exam date yet
+  assert.strictEqual(C.examCountdown(s, today).set, false);
+  assert.strictEqual(C.buildExamPlan(s, {}, today).ok, false);
+  // Exam in 14 days, 3 unfinished topics -> plan spreads them, apply is idempotent
+  s.settings.examDate = d(14);
+  const struct = { units: [{ id: 'g1', title: 'Grade 9', topics: [
+    { id: 't1', title: 'Topic One' }, { id: 't2', title: 'Topic Two' }, { id: 't3', title: 'Topic Three' }] }] };
+  C.setOfficialProgress(s, 'science', 'g1/t2', 'completed', { topicTitle: 'Topic Two', unitTitle: 'Grade 9' });
+  const plan = C.buildExamPlan(s, { science: struct }, today);
+  assert.strictEqual(plan.ok, true);
+  assert.strictEqual(plan.daysLeft, 14);
+  assert.strictEqual(plan.totalPending, 2);
+  const applied = C.applyExamPlan(s, { science: struct }, today);
+  assert.strictEqual(applied.created, 2);
+  assert.strictEqual(C.applyExamPlan(s, { science: struct }, today).created, 0); // idempotent
+  assert.ok(s.tasks.some(t => t.title.includes('Topic One')));
+  // Daily goal
+  s.settings.dailyGoalMin = 60;
+  s.sessions.push({ id: 'sg1', subjectId: 'p-sci', minutes: 30, date: today });
+  const g = C.dailyGoalStatus(s, today);
+  assert.strictEqual(g.goalMinutes, 60);
+  assert.strictEqual(g.todayMinutes, 30);
+  assert.strictEqual(g.pct, 50);
+  assert.strictEqual(g.met, false);
+  // Streak freeze: studied yesterday, nothing today -> at risk, freeze saves it once per month
+  const s2 = C.blankState({ name: 'Y', email: 'y@x.y' });
+  s2.sessions.push({ id: 'sy1', subjectId: 'x', minutes: 20, date: d(-1) });
+  const before = C.focusStats(s2, today);
+  assert.strictEqual(before.streak, 1);
+  assert.strictEqual(C.streakFreezeStatus(s2, today).atRisk, true); // yesterday studied, today nothing yet
+  s2.sessions = [];
+  s2.sessions.push({ id: 'sy2', subjectId: 'x', minutes: 20, date: d(-1) });
+  s2.sessions.push({ id: 'sy0', subjectId: 'x', minutes: 20, date: d(-2) });
+  const fr = C.useStreakFreeze(s2, today);
+  assert.strictEqual(fr.used, true);
+  assert.strictEqual(C.focusStats(s2, today).streak, 3); // freeze day bridges today
+  assert.strictEqual(C.useStreakFreeze(s2, today).used, false); // once per month
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);
