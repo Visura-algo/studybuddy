@@ -1548,6 +1548,150 @@
       if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     }
 
+    /* Focus timer (Home): Pomodoro-style countdown with subject/topic pickers.
+       State survives re-renders (module-level FT); both home layouts render a
+       panel and ftSyncDom keeps every instance in sync. Finishing a focus
+       session records study time and optionally completes the chosen topic. */
+    const FT = { mode: 'focus', running: false, endAt: 0, remainingSec: 25 * 60, totalSec: 25 * 60, focusMin: 25, breakMin: 5, subjectSlug: '', topicKey: '', topicTitle: '', unitTitle: '', doneFocus: 0, markComplete: true };
+    let ftTimerId = null;
+    function ftLeaves(slug) {
+      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
+      if (!struct || !C.officialLeafItems) return [];
+      return C.officialLeafItems(struct).map(lf => ({
+        key: lf.key,
+        label: lf.unit.title + ' — ' + (lf.sub ? lf.topic.title + ' › ' + lf.sub.title : lf.topic.title),
+        topicTitle: lf.sub ? lf.topic.title + ' › ' + lf.sub.title : lf.topic.title,
+        unitTitle: lf.unit.title
+      }));
+    }
+    function ftDefaultSubject() {
+      if (FT.subjectSlug && window.SB_Curriculum && SB_Curriculum.byId[FT.subjectSlug]) return FT.subjectSlug;
+      const mine = (state.subjects || []).find(s => !s.deselected && s.slug && window.SB_Curriculum && SB_Curriculum.byId[s.slug]);
+      if (mine) return mine.slug;
+      const lvl = C.effectiveGrade ? C.effectiveGrade(state) : null;
+      const pool = window.SB_Curriculum ? SB_Curriculum.ALL.filter(s => !lvl || !lvl.grade || (s.grades || []).includes(lvl.grade)) : [];
+      return (pool[0] && pool[0].id) || (window.SB_Curriculum && SB_Curriculum.ALL[0] && SB_Curriculum.ALL[0].id) || '';
+    }
+    function focusTimerHtml() {
+      const slug = ftDefaultSubject();
+      FT.subjectSlug = slug;
+      const subjects = window.SB_Curriculum ? SB_Curriculum.ALL : [];
+      const subjOpts = subjects.map(c => `<option value="${esc(c.id)}" ${c.id === slug ? 'selected' : ''}>${esc(SB_Curriculum.displayName(c, state.settings.lang))} (${c.level === 'OL' ? 'O/L' : 'A/L'})</option>`).join('');
+      const leaves = ftLeaves(slug);
+      const topicOpts = `<option value="">— No specific topic —</option>` + leaves.map(l => `<option value="${esc(l.key)}" data-title="${esc(l.topicTitle)}" data-unit="${esc(l.unitTitle)}" ${l.key === FT.topicKey ? 'selected' : ''}>${esc(l.label)}</option>`).join('');
+      const circ = Math.round(2 * Math.PI * 52);
+      const pct = FT.totalSec > 0 ? FT.remainingSec / FT.totalSec : 0;
+      return `<section class="panel ft-card" aria-label="Focus timer">
+        <h3>⏱️ Focus Timer</h3>
+        <div class="ft-ring-wrap">
+          <svg class="ft-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ft-ring-bg" cx="60" cy="60" r="52"/><circle class="ft-ring-fg" cx="60" cy="60" r="52" stroke-dasharray="${circ}" stroke-dashoffset="${Math.round(circ * (1 - pct))}"/></svg>
+          <div class="ft-center"><div class="ft-time">${esc(C.formatCountdown(FT.remainingSec))}</div><div class="ft-mode">${FT.mode === 'focus' ? 'Focus' : 'Break'}</div><div class="ft-dots">${'●'.repeat(Math.min(FT.doneFocus, 8))}</div></div>
+        </div>
+        <p class="micro ft-next" style="margin:4px 0 0">${FT.mode === 'focus' ? `Next: Short break · ${FT.breakMin} min` : `Next: Focus · ${FT.focusMin} min`}</p>
+        <div class="ft-row">
+          <label style="flex:1;min-width:150px">Subject<select class="ft-subject">${subjOpts}</select></label>
+          <label style="flex:2;min-width:180px">Topic<select class="ft-topic">${topicOpts}</select></label>
+        </div>
+        <div class="ft-row" role="group" aria-label="Duration">
+          ${[15, 25, 45, 60].map(m => `<button type="button" class="btn btn-ghost btn-sm ft-preset${FT.focusMin === m ? ' ft-on' : ''}" data-action="ft-preset" data-min="${m}">${m}m</button>`).join('')}
+          <input type="number" class="ft-custom" min="1" max="240" placeholder="Custom min" aria-label="Custom minutes" style="width:110px" />
+          <button type="button" class="btn btn-ghost btn-sm" data-action="ft-set-custom">Set time</button>
+        </div>
+        <div class="ft-row">
+          <button type="button" class="btn btn-primary ft-toggle" data-action="ft-toggle">${FT.running ? '⏸ Pause' : '▶ Start'}</button>
+          <button type="button" class="btn btn-ghost ft-reset" data-action="ft-reset">↺ Reset</button>
+          <button type="button" class="btn btn-ghost ft-skip" data-action="ft-skip">⏭ Skip</button>
+        </div>
+        <label class="ft-mark-row"><input type="checkbox" class="ft-mark" ${FT.markComplete === false ? '' : 'checked'} /> Mark topic complete when the timer finishes</label>
+      </section>`;
+    }
+    function ftSyncDom() {
+      const circ = 2 * Math.PI * 52;
+      const pct = FT.totalSec > 0 ? Math.max(0, Math.min(1, FT.remainingSec / FT.totalSec)) : 0;
+      const off = Math.round(circ * (1 - pct));
+      document.querySelectorAll('.ft-time').forEach(el => { el.textContent = C.formatCountdown(FT.remainingSec); });
+      document.querySelectorAll('.ft-mode').forEach(el => { el.textContent = FT.mode === 'focus' ? 'Focus' : 'Break'; });
+      document.querySelectorAll('.ft-next').forEach(el => { el.textContent = FT.mode === 'focus' ? `Next: Short break · ${FT.breakMin} min` : `Next: Focus · ${FT.focusMin} min`; });
+      document.querySelectorAll('.ft-dots').forEach(el => { el.textContent = '●'.repeat(Math.min(FT.doneFocus, 8)); });
+      document.querySelectorAll('.ft-ring-fg').forEach(el => { el.setAttribute('stroke-dashoffset', off); });
+      document.querySelectorAll('.ft-toggle').forEach(el => { el.textContent = FT.running ? '⏸ Pause' : '▶ Start'; });
+      document.querySelectorAll('.ft-preset').forEach(el => { el.classList.toggle('ft-on', +el.dataset.min === FT.focusMin); });
+    }
+    function ftBeep() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        [0, 0.22].forEach(t => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          g.gain.setValueAtTime(0.12, ctx.currentTime + t);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.18);
+          o.connect(g).connect(ctx.destination);
+          o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.2);
+        });
+      } catch (e) { /* sound is optional */ }
+    }
+    function ftFinish(skipped) {
+      const wasFocus = FT.mode === 'focus';
+      const elapsedSec = Math.max(0, FT.totalSec - FT.remainingSec);
+      FT.running = false; FT.endAt = 0;
+      ftBeep();
+      if (wasFocus) {
+        const mins = skipped ? Math.max(1, Math.round(elapsedSec / 60)) : FT.focusMin;
+        const personal = (state.subjects || []).find(s => s.slug === FT.subjectSlug);
+        const rec = C.recordFocusSession(state, {
+          subjectKey: FT.subjectSlug, personalSubjectId: personal ? personal.id : FT.subjectSlug,
+          topicKey: FT.topicKey, topicTitle: FT.topicTitle, unitTitle: FT.unitTitle,
+          minutes: mins, markTopicComplete: FT.markComplete && !!FT.topicKey
+        });
+        FT.doneFocus++;
+        save();
+        toast(`⏱️ Focus complete — ${mins} min logged${rec.topicMarked ? ' · topic marked complete ✓' : ''} (+${rec.xpAwarded ? 10 : 0} XP). Take a break!`);
+        FT.mode = 'break'; FT.totalSec = FT.breakMin * 60; FT.remainingSec = FT.totalSec;
+      } else {
+        toast('☕ Break over — ready to focus?');
+        FT.mode = 'focus'; FT.totalSec = FT.focusMin * 60; FT.remainingSec = FT.totalSec;
+      }
+      ftSyncDom();
+      renderView();
+    }
+    function ftTick() {
+      if (!FT.running || !FT.endAt) return;
+      FT.remainingSec = Math.max(0, Math.round((FT.endAt - Date.now()) / 1000));
+      if (FT.remainingSec <= 0) { FT.remainingSec = 0; ftFinish(false); return; }
+      ftSyncDom();
+    }
+    function ftEnsureTimer() { if (!ftTimerId) ftTimerId = setInterval(ftTick, 250); }
+    function ftToggle() {
+      if (FT.running) {
+        FT.remainingSec = Math.max(0, Math.round((FT.endAt - Date.now()) / 1000));
+        FT.running = false; FT.endAt = 0;
+      } else {
+        if (FT.remainingSec <= 0) FT.remainingSec = FT.totalSec;
+        FT.endAt = Date.now() + FT.remainingSec * 1000;
+        FT.running = true;
+        ftEnsureTimer();
+      }
+      ftSyncDom();
+    }
+    function ftReset() {
+      FT.running = false; FT.endAt = 0; FT.remainingSec = FT.totalSec;
+      ftSyncDom();
+    }
+    function ftSkip() {
+      if (FT.remainingSec < FT.totalSec || FT.running) ftFinish(true);
+      else { FT.mode = FT.mode === 'focus' ? 'break' : 'focus'; FT.totalSec = (FT.mode === 'focus' ? FT.focusMin : FT.breakMin) * 60; FT.remainingSec = FT.totalSec; ftSyncDom(); }
+    }
+    function ftSetDuration(min) {
+      const m = Math.max(1, Math.min(240, Math.floor(+min || 0)));
+      if (!m) return;
+      FT.focusMin = m;
+      if (FT.mode === 'focus' && !FT.running) { FT.totalSec = m * 60; FT.remainingSec = FT.totalSec; }
+      ftSyncDom();
+      toast(`⏱️ Focus time set to ${m} min`);
+    }
+
     function vDashboard() {
     const a = C.computeAnalytics(state), today = todayISO();
     const stats = C.computeTopicStats(state);
@@ -1713,6 +1857,7 @@
           <span><b>${learnComp}</b> ${esc(t('topicsCompleted'))}</span>
         </div>
       </div>
+      ${focusTimerHtml()}
       <section class="panel mh-card">
         <h3>📈 ${esc(t('overallProgress'))} · ${learnPct}%</h3>
         <div class="progress" style="margin:10px 0 8px"><span style="width:${learnPct}%"></span></div>
@@ -1757,6 +1902,7 @@
       <div class="hero-actions">${nextUp.btn}<button type="button" class="btn btn-ghost" data-nav="planner">${esc(t('areaPlanner'))} →</button></div>
       <p class="next-stats"><span><b>${stats.pct}%</b> ${esc(t('overallProgress'))}</span><span><b>${a.streak}</b> ${esc(t('streakLabel'))}</span><span><b>${Math.round(a.totalHours * 10) / 10}h</b> ${esc(t('hoursStudied'))}</span><span><b>${state.xp.total} XP</b> · Lv ${xpLvl}</span></p>
     </section>
+    ${focusTimerHtml()}
     <section class="panel today-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h2 style="margin:0">🗓️ ${esc(t('todayHeading'))}</h2>
@@ -3084,6 +3230,17 @@
     }
     else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; paperLevelTouched = true; renderView(); return; }
     else if (act === 'paper-level-reset') { paperLevelTouched = true; paperFilter.level = ''; renderView(); return; }
+    else if (act === 'ft-toggle') { ftToggle(); return; }
+    else if (act === 'ft-reset') { ftReset(); return; }
+    else if (act === 'ft-skip') { ftSkip(); return; }
+    else if (act === 'ft-preset') { ftSetDuration(+el.dataset.min); return; }
+    else if (act === 'ft-set-custom') {
+      const card = el.closest('.ft-card');
+      const inp = card && card.querySelector('.ft-custom');
+      const v = inp ? parseInt(inp.value, 10) : NaN;
+      if (v >= 1) ftSetDuration(v); else toast('Enter minutes first (1–240)');
+      return;
+    }
     else if (act === 'subject-panel-toggle') {
       const p = $('#subjectPanel');
       if (p) { p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) refreshSubjectPanel(); }
@@ -3513,6 +3670,9 @@
     if (taskId) { const x = state.tasks.find(v => v.id === taskId); if (x) x.done = e.target.checked; if (x && e.target.checked) trackActivity('task_completed', 'tasks'); save(); renderNav(); renderView(); return; }
     const topicId = e.target.dataset.changeTopic;
     if (topicId) { const u = state.syllabus.find(v => v.id === e.target.dataset.unit); const tp = u && u.topics.find(v => v.id === topicId); if (tp) tp.done = e.target.checked; save(); renderView(); return; }
+    if (e.target.classList && e.target.classList.contains('ft-subject')) { FT.subjectSlug = e.target.value; FT.topicKey = ''; FT.topicTitle = ''; FT.unitTitle = ''; renderView(); return; }
+    if (e.target.classList && e.target.classList.contains('ft-topic')) { const o = e.target.selectedOptions && e.target.selectedOptions[0]; FT.topicKey = e.target.value; FT.topicTitle = o ? (o.dataset.title || '') : ''; FT.unitTitle = o ? (o.dataset.unit || '') : ''; return; }
+    if (e.target.classList && e.target.classList.contains('ft-mark')) { FT.markComplete = e.target.checked; return; }
     if (e.target.id === 'ovPeriod') { ovPeriod = e.target.value === 'last' ? 'last' : 'this'; renderView(); return; }
     if (e.target.id === 'hubStream') { hubStream = e.target.value; renderView(); return; }
     if (e.target.id === 'libLevelSel') { libLevelF = e.target.value; renderView(); return; }
