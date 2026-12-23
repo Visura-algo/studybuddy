@@ -4239,7 +4239,7 @@
   });
   $('#langSelect').addEventListener('change', e => {
     if (!state) return;
-    state.settings.lang = e.target.value; save(); renderNav(); renderView();
+    state.settings.lang = e.target.value; applySettings(); save(); renderNav(); renderView();
   });
   // Mobile theme switcher (sidebar switcher is desktop-only): applies immediately + persists like every other theme control.
   const mobileThemeSel = $('#mobileThemeSelect');
