@@ -3442,7 +3442,7 @@
         </div>
         <h2 style="margin-top:8px">🎓 Exam &amp; daily goal</h2>
         <div class="inline-form" style="margin-bottom:10px">
-          <label>Exam date<input type="date" name="examDate" value="${esc(s.examDate || '')}" /></label>
+          <label>Exam date<input type="date" name="examDate" value="${esc(s.examDate || C.defaultExamDate(prof.level, prof.examYear) || '')}" /></label>
           <label>Daily study goal (minutes)<input type="number" name="dailyGoalMin" min="5" max="600" step="5" value="${esc(s.dailyGoalMin || 60)}" /></label>
           <label>Accent colour<select name="accent"><option value="" ${!s.accent ? 'selected' : ''}>Theme default</option>${[['#1769D2', 'Blue'], ['#6545B8', 'Violet'], ['#0F766E', 'Teal'], ['#EA580C', 'Orange'], ['#DB2777', 'Pink']].map(([v, l]) => `<option value="${v}" ${s.accent === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <label>Text size<select name="fontScale">${[90, 100, 110, 125].map(v => `<option value="${v}" ${(s.fontScale || 100) === v ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
@@ -4501,10 +4501,10 @@
       state.settings.dailyGoalMin = Math.max(5, Math.min(600, +val(f, 'dailyGoalMin') || 60));
       state.settings.accent = val(f, 'accent') || '';
       state.settings.fontScale = Math.max(80, Math.min(150, +val(f, 'fontScale') || 100));
-      state.settings.examDate = val(f, 'examDate') || '';
-      state.settings.dailyGoalMin = Math.max(5, Math.min(600, +val(f, 'dailyGoalMin') || 60));
-      state.settings.accent = val(f, 'accent') || '';
-      state.settings.fontScale = Math.max(80, Math.min(150, +val(f, 'fontScale') || 100));
+      // Default countdown date from level + exam year (A/L Aug 1, O/L Dec 1)
+      // when the field is empty or still holds a previous auto-generated date.
+      const autoExam = C.defaultExamDate(state.profile.level, state.profile.examYear);
+      if (autoExam && (!state.settings.examDate || /^\d{4}-(08|12)-01$/.test(state.settings.examDate))) state.settings.examDate = autoExam;
       if (state.settings.reminders.enabled && 'Notification' in window) { try { Notification.requestPermission(); } catch (e) {} }
       applySettings(); save(); renderNav(); renderView();
       toast('✅ Settings saved'); return;

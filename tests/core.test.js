@@ -814,4 +814,27 @@ check('exam plan + streak freeze + daily goal helpers', () => {
   assert.strictEqual(C.useStreakFreeze(s2, today).used, false); // once per month
 });
 
+check('default exam dates: A/L Aug 1, O/L Dec 1 of exam year; countdown falls back to them', () => {
+  assert.strictEqual(C.defaultExamDate('A/L', 2027), '2027-08-01');
+  assert.strictEqual(C.defaultExamDate('A/L', 2028), '2028-08-01');
+  assert.strictEqual(C.defaultExamDate('O/L', 2027), '2027-12-01');
+  assert.strictEqual(C.defaultExamDate('O/L', 2026), '2026-12-01');
+  assert.strictEqual(C.defaultExamDate('', 2027), '');
+  assert.strictEqual(C.defaultExamDate('A/L', ''), '');
+  const s = C.blankState({ name: 'D', email: 'd@x.y' });
+  s.profile.level = 'A/L'; s.profile.examYear = 2027;
+  assert.strictEqual(C.effectiveExamDate(s), '2027-08-01');
+  const cd = C.examCountdown(s, '2026-12-23');
+  assert.strictEqual(cd.set, true);
+  assert.strictEqual(cd.examDate, '2027-08-01');
+  assert.ok(cd.daysLeft > 200 && cd.daysLeft < 230, 'daysLeft=' + cd.daysLeft);
+  // Explicit custom date wins over the default.
+  s.settings.examDate = '2027-07-15';
+  assert.strictEqual(C.effectiveExamDate(s), '2027-07-15');
+  // O/L via grade fallback (no level set, grade 10).
+  const s2 = C.blankState({ name: 'D2', email: 'd2@x.y' });
+  s2.profile.grade = '10'; s2.profile.examYear = 2028;
+  assert.strictEqual(C.effectiveExamDate(s2), '2028-12-01');
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);
