@@ -57,7 +57,7 @@
 /* Cosmic Universe canvas: fixed behind every interface layer (.app/.auth-wrap
    are z-index 1), never interactive, only rendered under the Cosmic theme. */
 #cosmicCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
-[data-theme="cosmic"] #cosmicCanvas{display:block}
+[data-theme="cosmic"] #cosmicCanvas{display:none}
 [data-theme="cosmic"] .hero-panel{
   background:var(--card);
   border-color:var(--border);
