@@ -108,6 +108,29 @@ PR #21 (merge `57fa4e7`, cleanup `87829da`): official-syllabus topics extracted 
 
 At the owner's explicit instruction (chosen over retaining the NIE-verified catalogue after trade-offs were presented), PR #22 (merge `26cfc7f`) replaced the catalogue and topics with the owner-supplied 41-page compilation “SRI LANKAN NATIONAL CURRICULUM — GRADES 9 TO 13”: **58 unique subjects (35 O/L + 23 A/L)**, including PTS, second languages, Catholicism/Christianity/Islam/Saivanery, Eastern/Carnatic Music, Drama & Theatre, O/L Art, Design & Technology, Aquatic Bioresources & Arts/Crafts, foreign/classical languages, General English, GIT and Common General Test; excluding Business Statistics, Buddhism (A/L), Hinduism (A/L) and standalone Civil Technology (not in the PDF). Topics transcribed verbatim into `js/official-syllabus-pdf.js` as per-grade units; **every subject now has tickable topics (795 leaves, 0 without topics)** — verified live 2026-12-21 (SW `arrowstudy-v56`, in-browser counts: Sinhala 59 topics across Grade 9/10/11 units, Science 55, Buddhism 18, Agriculture 12, PTS 6; 0 console errors). Every subject is labelled “Compiled by owner from NIE textbooks and syllabuses” (owner clarified 2026-12-21 that the PDF was compiled by the owner from NIE textbooks on nie.lk so it could be supplied to this project; relabelled accordingly in the v57 follow-up). The previous 46-subject NIE-verified catalogue remains in git history; its structures remain in generated/imported files (inert where the PDF layer defines a subject). Existing `officialProgress` for replaced structures is retained in state but orphaned (keys no longer render). Textbook layer unchanged. Release decision for this addendum: **CONDITIONAL PASS** (conditions: topics are an unverified compilation by owner direction, not NIE sources; PDF simplifications/groupings preserved as printed).
 
+## 11. Addendum — twelve-feature release (2026-12-22/23, SW v68–v73)
+
+At owner request, all twelve suggested features were implemented, tested, and published in stages (PRs #27–#39, service workers v61–v73):
+
+1. **Exam countdown + auto study plan** — Settings exam date; Home countdown chip; `buildExamPlan`/`applyExamPlan` spread unfinished topics evenly to the exam date as tasks (idempotent). Live: “Exam in 30 days · 17 topics left”, plan built 17 tasks.
+2. **Daily goal** — Settings daily goal (min); Home goal progress bar (`dailyGoalStatus`).
+3. **Streak freeze + evening nudge** — 1 freeze/month (`useStreakFreeze`, freeze-aware `focusStats`); at-risk streaks surface in Notifications after 17:00.
+4. **Printable revision sheets** — subject detail button renders a print-only checklist (`@media print`); button verified live (Mathematics detail, 84 items).
+5. **Question coverage for all subjects** — honest scope: existing validated bank unchanged; subjects without MCQs get **Topic self-check** in Revision (Known → complete, Not yet → flashcard). No fabricated questions were authored.
+6. **Mock exam mode** — timed 10-question MCQ from the validated bank in Daily Revision, auto-marked with per-question breakdown, +2 XP/correct. Live-verified (0/10 on early finish, correct marking).
+7. **Paper Hub topic tags** — each paper card auto-matches a topic chip from its subject’s topics (13/60 cards matched in live check).
+8. **Shareable progress card** — canvas PNG (streak/week minutes/topics/XP) from Progress, downloaded or shared via Web Share.
+9. **Focus ambience** — generated rain/café noise (WebAudio, no files) with on/off toggle in the timer.
+10. **Offline saving** — “Save offline” on direct-file papers into Cache Storage (`arrowstudy-offline-books`); Library “Saved offline” list with Open/Remove.
+11. **Accent colour + text size settings** — persisted, applied in `applySettings`.
+12. **Study-room community** — existing local-first groups enabled on-device (`COMMUNITY_ENABLED`); server community remains gated pending RLS verification (UI notes preview mode).
+
+Also in this period: pure-black/flat handmade themes (v58–v63), blue outlines Light-only (v67), focus timer + streak tracker (v68–v69), language-attribute fix (v70), nebula-strip removal (v71), Cosmic canvas hidden (v72), pending-label removal (v66), NIE-textbook provenance labelling (v57).
+
+Full live QA (2026-12-23): every view visited (Home, Study, Planner, Revision, Library, Paper Hub, Tutor, Progress, Syllabus/Textbook Libraries, Daily, Pet, Tasks, Syllabus, Curriculum, Settings, Achievements), timer start/pause/skip, topic ticking, task add/delete, daily answer, flashcard flip/grade, tutor reply, FAB add/remove, themes (Light/Dark/Cosmic), language EN↔si, notifications, global search — **0 console errors, 0 failed requests** in final checks. One defect found and fixed (stale `<html lang>` on quick switch). Automated suites: core 36/36, catalogue 7/7, grade-context 22/22, upgrade 23/23, textbook 11/11, cloud-safety 13/13, tutor 1000/1000.
+
+Release decision: **PASS** for the deployed build, with the documented scope notes above (self-check instead of authored MCQs for non-bank subjects; community local-only until RLS verification; paper topic tags are automatic matches, not curated metadata).
+
 ## Report paths
 
 - `reports/curriculum/ARROWSTUDY_COMPLETE_SUBJECT_AND_TOPIC_INVENTORY.md`
