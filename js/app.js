@@ -925,7 +925,6 @@
         <div class="hub-ico" style="--sc:${esc(cat.color || '#7c6cff')}"><i data-lucide="${esc(cat.icon || 'book-open')}">${esc(cat.fb || '📚')}</i></div>
         <h2>${esc(SB_Curriculum.displayName(cat, lang))}</h2>
         <p class="sub">${esc(catLabel)}${cat.group === 'religion' ? ' · Religion (choose one)' : ''}</p>
-        <span class="chip" data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>
         ${personal
           ? `${progLine}
              <button type="button" class="btn btn-primary btn-sm" data-action="hub-open" data-slug="${esc(cat.id)}">Open syllabus</button>`
@@ -1110,7 +1109,7 @@
       <h2>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h2>
       <p class="sub">${(window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects && SB_OfficialSyllabus.subjects[cat.id])
         ? `📄 ${esc(structHere.source || 'Official syllabus (2017) — National Institute of Education')}`
-        : `<span data-doc-for="${esc(cat.id)}">📄 ${esc(t('officialSyllabusPending'))}</span>`}${prog.hasOfficial
+        : ''}${prog.hasOfficial
           ? ` · <b>${prog.official.pct}% official</b> (${prog.official.completed}/${prog.official.total} items)${prog.showPersonalFraction ? ` · ${done}/${topics.length} personal topics` : ' · No personal topics yet — track the official syllabus below'}`
           : prog.showPersonalFraction
             ? ` · ${done}/${topics.length} personal topics`
