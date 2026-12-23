@@ -93,6 +93,9 @@ html:not([data-theme="light"]) .subject-panel{box-shadow:none}
 html:not([data-theme="light"]) .mobile-nav,
 html:not([data-theme="light"]) .more-sheet,
 html:not([data-theme="light"]) .subject-panel{background:#000000}
+/* Popovers/sheets/toasts that float on top: solid black (dark) / white (light). */
+html .pop-panel,html .more-sheet,html .subject-panel,html .toast{background:#ffffff}
+html:not([data-theme="light"]) .pop-panel,html:not([data-theme="light"]) .more-sheet,html:not([data-theme="light"]) .subject-panel,html:not([data-theme="light"]) .toast{background:#000000}
 html:not([data-theme="light"]) .mobile-head{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 html:not([data-theme="light"]) .btn-primary{box-shadow:none}
 html:not([data-theme="light"]) .btn-primary:hover{transform:none;box-shadow:none}
