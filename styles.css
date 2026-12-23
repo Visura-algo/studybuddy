@@ -51,10 +51,7 @@
 /* Nebula washes (static CSS layer). Stars/asteroids/planets/black hole are
    drawn by the Cosmic Universe canvas controller (js/cosmic.js) above this. */
 [data-theme="cosmic"] body::before{
-  background:
-    radial-gradient(900px 460px at 85% -10%,rgba(101,69,184,.34),transparent 65%),
-    radial-gradient(720px 420px at 0% 0%,rgba(53,198,232,.16),transparent 60%),
-    radial-gradient(640px 360px at 55% 112%,rgba(101,69,184,.16),transparent 65%);
+  background:none;
   height:560px;
 }
 /* Cosmic Universe canvas: fixed behind every interface layer (.app/.auth-wrap
@@ -119,9 +116,9 @@ html:not([data-theme="light"]) .auth-showcase{box-shadow:none}
   html{scroll-behavior:auto!important}
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg)}
 body{background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Sinhala","Noto Sans Tamil","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55;font-size:15px;transition:background .3s,color .3s}
-body::before{content:"";position:fixed;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(820px 420px at 85% -10%,rgba(124,58,237,.30),transparent 65%),radial-gradient(680px 360px at 0% 0%,rgba(56,189,248,.16),transparent 60%),radial-gradient(560px 300px at 55% 110%,rgba(124,58,237,.14),transparent 65%);z-index:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:420px;pointer-events:none;background:none;z-index:0}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer}
