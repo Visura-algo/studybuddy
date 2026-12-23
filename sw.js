@@ -1,7 +1,7 @@
 /* ArrowStudy service worker — offline-first app shell cache (bump CACHE on releases).
    Page navigations are network-first (so a new deploy shows up immediately),
    falling back to the cache when offline. Static assets are cache-first. */
-const CACHE = 'arrowstudy-v78';
+const CACHE = 'arrowstudy-v79';
 const ASSETS = ['./', './index.html', './app.html', './login.html', './register.html', './styles.css', './manifest.webmanifest', './icon.svg', './logo.svg',
   './js/config.js', './js/quotes-data.js', './js/store.js', './js/i18n.js', './js/curriculum-data.js', './js/syllabus-data.js', './js/syllabus-docs-generated.js', './js/official-syllabus-pdf.js', './js/official-syllabus-generated.js', './js/official-syllabus-imported.js', './js/question-bank.js', './js/official-syllabus-data.js', './js/textbook-data.js', './js/textbook-curriculum.js', './js/cosmic.js', './js/app.js', './js/auth-pages.js', './js/dragon-pet.js', './js/paper-search.js',
   './assets/images/hero-library.jpg', './assets/images/mobile-bg.webp', './assets/images/welcome-desk.jpg', './assets/images/quote-landscape.jpg'];
@@ -40,5 +40,18 @@ self.addEventListener('fetch', e => {
       if (res.ok && url.origin === location.origin) caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
     }).catch(() => caches.match('./index.html')))
+  );
+});
+/* Browser notifications: clicking one focuses an open ArrowStudy tab or
+   opens the app. (Notifications are shown from the page via
+   registration.showNotification; this only handles the click.) */
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      const hit = list.find(c => /arrowstudy|studybuddy/i.test(c.url));
+      if (hit) return hit.focus();
+      return clients.openWindow('./app.html');
+    })
   );
 });

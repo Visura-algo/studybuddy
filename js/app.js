@@ -3685,8 +3685,15 @@
     else if (act === 'theme-set') { state.settings.theme = el.dataset.val; applySettings(); save(); return; }
     else if (act === 'sb-notify') {
       const b = sbBridge();
-      if (!b) { toast('🔔 Gentle reminders work in the Android app — download it from the Download page.'); return; }
-      b.requestNotifications().then(r => toast(r && r.granted ? '🔔 Reminders allowed — at most one gentle nudge a day.' : '🔔 Permission not granted yet — you can allow it in Android Settings › Apps › ArrowStudy.')).catch(() => {});
+      if (b) {
+        b.requestNotifications().then(r => toast(r && r.granted ? '🔔 Reminders allowed — at most one gentle nudge a day.' : '🔔 Permission not granted yet — you can allow it in Android Settings › Apps › ArrowStudy.')).catch(() => {});
+        return;
+      }
+      if ('Notification' in window) {
+        Notification.requestPermission().then(p => toast(p === 'granted' ? '🔔 Browser notifications allowed — reminders will appear even in a background tab.' : p === 'denied' ? '🔔 Notifications blocked — allow them in your browser site settings.' : '🔔 Permission dismissed — tap Allow when your browser asks.')).catch(() => {});
+        return;
+      }
+      toast('🔔 This browser does not support notifications — the Android app supports gentle reminders.');
       return;
     }
     else if (act === 'notif-toggle') {
@@ -4169,7 +4176,24 @@
     const input = $('input[name="q"]'); if (input) input.focus();
   }
 
-  function checkReminders() {
+  /* Browser notification via the service worker (works in background tabs
+     and on mobile) with a plain Notification fallback. Returns true when
+     delivered. Clicking focuses/opens the app (sw notificationclick). */
+  async function browserNotify(title, body) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, { body, icon: 'assets/branding/logo/png/arrowstudy-symbol.png', badge: 'icon.svg', tag: 'arrowstudy-' + Date.now() });
+          return true;
+        }
+      }
+    } catch (e) { /* fall through to plain Notification */ }
+    try { new Notification(title, { body }); return true; } catch (e) { return false; }
+  }
+
+  async function checkReminders() {
     if (!state || !state.settings || !state.settings.reminders || !state.settings.reminders.enabled) return;
     const r = state.settings.reminders;
     let sent = {};
@@ -4189,11 +4213,26 @@
       const key = tk.id + '|' + dl.date + '|' + r.lead + '|' + (r.lead === 'custom' ? (dl.time || r.time) : '');
       if (fire && !sent[key]) { sent[key] = Date.now(); hits.push(tk); }
     });
+    /* Streak-at-risk evening nudge + morning flashcards-due nudge (once/day each, deduped). */
+    try {
+      const frS = C.streakFreezeStatus(state, today);
+      const sKey = 'streak|' + today;
+      if (frS.atRisk && now.getHours() >= 17 && !sent[sKey]) {
+        sent[sKey] = Date.now();
+        browserNotify('ArrowStudy — streak', frS.available ? '🔥 Your streak ends tonight — study a few minutes or use a streak freeze on Home' : '🔥 Your streak ends tonight — study a few minutes to keep it!');
+      }
+      const dueN = (state.cards || []).filter(c => C.isDue(c)).length;
+      const cKey = 'cards|' + today;
+      if (dueN > 0 && now.getHours() >= 8 && !sent[cKey]) {
+        sent[cKey] = Date.now();
+        browserNotify('ArrowStudy — revision', `🔁 ${dueN} flashcard${dueN === 1 ? '' : 's'} due today — a few minutes keeps them fresh.`);
+      }
+    } catch (e) {}
     try { localStorage.setItem('sb_reminder_sent', JSON.stringify(sent)); } catch (e) {}
     if (hits.length) {
       const msg = '⏰ ' + t('reminders') + ': ' + hits.slice(0, 2).map(x => x.title).join(', ') + (hits.length > 2 ? ' (+' + (hits.length - 2) + ')' : '');
       let notified = false;
-      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('ArrowStudy — ' + t('upcomingDeadlines'), { body: msg }); notified = true; } catch (e) {} }
+      if ('Notification' in window && Notification.permission === 'granted') { notified = await browserNotify('ArrowStudy — ' + t('upcomingDeadlines'), msg); }
       if (!notified) toast(msg);
     }
   }
