@@ -1195,6 +1195,31 @@ function xpForLevel(level) {
     state.officialProgress[subjectKey][itemKey] = rec;
     return rec;
   }
+  function formatCountdown(totalSeconds) {
+    const s = Math.max(0, Math.floor(+totalSeconds || 0));
+    const m = Math.floor(s / 60), r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  /* Records a finished focus-timer session: study session entry, optional
+     topic completion, +10 XP (idempotent per session id). */
+  function recordFocusSession(state, opts) {
+    ensureLearningState(state);
+    const o = opts || {};
+    const mins = Math.max(1, Math.floor(+o.minutes || 0));
+    const eg = effectiveGrade(state);
+    const session = {
+      id: uid(), subjectId: o.personalSubjectId || o.subjectKey || '', minutes: mins,
+      date: localDateKey(new Date()), topic: o.topicTitle || '', grade: (eg && eg.grade) || '', focusTimer: true
+    };
+    state.sessions.push(session);
+    let topicMarked = false;
+    if (o.markTopicComplete && o.subjectKey && o.topicKey) {
+      setOfficialProgress(state, o.subjectKey, o.topicKey, 'completed', { topicTitle: o.topicTitle || '', unitTitle: o.unitTitle || '' });
+      topicMarked = true;
+    }
+    const xp = awardXp(state, 10, 'focus-session', 'focus:' + session.id, o.topicTitle || o.subjectKey || '');
+    return { session, topicMarked, xpAwarded: xp.awarded, xpTotal: state.xp.total };
+  }
   function officialItemStatus(state, subjectKey, itemKey) {
     const sp = state && state.officialProgress && state.officialProgress[subjectKey];
     return (sp && sp[itemKey] && sp[itemKey].status) || 'not-started';
@@ -1725,7 +1750,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,

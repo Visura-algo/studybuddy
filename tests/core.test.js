@@ -717,4 +717,28 @@ check('atlas theme default: new accounts Cosmic, explicit saved preferences pres
   assert.ok(appJs.includes('mobileThemeSelect'), 'mobile select synced in applySettings');
 });
 
+check('focus timer helpers: countdown format + session recording marks topic and awards XP', () => {
+  assert.strictEqual(C.formatCountdown(0), '00:00');
+  assert.strictEqual(C.formatCountdown(65), '01:05');
+  assert.strictEqual(C.formatCountdown(1500), '25:00');
+  assert.strictEqual(C.formatCountdown(-5), '00:00');
+  assert.strictEqual(C.formatCountdown(3661), '61:01');
+  const s = C.blankState({ name: 'F', email: 'f@x.y' });
+  s.subjects.push({ id: 'personal-sci', name: 'Science', color: '#111111', slug: 'science' });
+  const before = s.sessions.length;
+  const r = C.recordFocusSession(s, { subjectKey: 'science', personalSubjectId: 'personal-sci', topicKey: 'g1/g1-t1', topicTitle: 'Microorganisms', unitTitle: 'Grade 9', minutes: 25, markTopicComplete: true });
+  assert.strictEqual(s.sessions.length, before + 1);
+  assert.strictEqual(r.session.minutes, 25);
+  assert.strictEqual(r.session.focusTimer, true);
+  assert.strictEqual(r.topicMarked, true);
+  assert.strictEqual(r.xpAwarded, true);
+  assert.strictEqual(s.officialProgress['science']['g1/g1-t1'].status, 'completed');
+  assert.strictEqual(s.xp.total, 10);
+  // Without a topic: session recorded, nothing marked, still XP.
+  const r2 = C.recordFocusSession(s, { subjectKey: 'science', personalSubjectId: 'personal-sci', minutes: 10, markTopicComplete: false });
+  assert.strictEqual(r2.topicMarked, false);
+  assert.strictEqual(s.sessions.length, before + 2);
+  assert.strictEqual(s.xp.total, 20);
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);
