@@ -741,4 +741,32 @@ check('focus timer helpers: countdown format + session recording marks topic and
   assert.strictEqual(s.xp.total, 20);
 });
 
+check('focusStats: 7-day tracker, streak and longest run from session dates', () => {
+  const s = C.blankState({ name: 'S', email: 's@x.y' });
+  const today = C.isoDay(new Date());
+  const d = n => C.addLocalDays(today, n);
+  const add = (date, mins) => s.sessions.push({ id: 'x' + date + mins, subjectId: 'science', minutes: mins, date, topic: '', focusTimer: true });
+  add(d(0), 25); add(d(-1), 15); add(d(-2), 30); // 3-day streak ending today
+  add(d(-5), 10); add(d(-6), 10); // isolated pair (gap at -3,-4 breaks run)
+  add(d(-13), 20); add(d(-12), 20); add(d(-11), 20); add(d(-10), 20); // older 4-day run = longest
+  const st = C.focusStats(s, today);
+  assert.strictEqual(st.days.length, 7);
+  assert.strictEqual(st.days[6].date, today);
+  assert.strictEqual(st.days[6].minutes, 25);
+  assert.strictEqual(st.days[0].minutes, 10);
+  assert.strictEqual(st.streak, 3);
+  assert.strictEqual(st.longest, 4);
+  assert.strictEqual(st.todayMinutes, 25);
+  assert.strictEqual(st.weekMinutes, 25 + 15 + 30 + 10 + 10);
+  // No sessions today but yesterday studied -> streak still alive.
+  const s2 = C.blankState({ name: 'S2', email: 's2@x.y' });
+  s2.sessions.push({ id: 'y1', subjectId: 'science', minutes: 20, date: d(-1) });
+  assert.strictEqual(C.focusStats(s2, today).streak, 1);
+  // Empty state -> honest zeros.
+  const st3 = C.focusStats(C.blankState({ name: 'E', email: 'e@x.y' }), today);
+  assert.strictEqual(st3.streak, 0);
+  assert.strictEqual(st3.longest, 0);
+  assert.ok(st3.days.every(x => x.minutes === 0 && x.active === false));
+});
+
 console.log(`\nAll ${passed} tests passed ✅`);

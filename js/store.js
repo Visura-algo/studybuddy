@@ -1220,6 +1220,40 @@ function xpForLevel(level) {
     const xp = awardXp(state, 10, 'focus-session', 'focus:' + session.id, o.topicTitle || o.subjectKey || '');
     return { session, topicMarked, xpAwarded: xp.awarded, xpTotal: state.xp.total };
   }
+  /* Streak + last-7-days study stats for the Home focus-tracker.
+     Counts every recorded study session (focus-timer and manual logs). */
+  function focusStats(state, todayKey) {
+    const today = todayKey || localDateKey(new Date());
+    const byDay = {};
+    (state.sessions || []).forEach(s => {
+      if (!s || !s.date || !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) return;
+      const rec = byDay[s.date] || (byDay[s.date] = { minutes: 0, sessions: 0 });
+      rec.minutes += Math.max(0, +s.minutes || 0);
+      rec.sessions += 1;
+    });
+    const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const date = addLocalDays(today, -i);
+      const parts = date.split('-').map(Number);
+      const rec = byDay[date] || { minutes: 0, sessions: 0 };
+      days.push({ date, weekday: WD[new Date(parts[0], parts[1] - 1, parts[2]).getDay()], minutes: rec.minutes, sessions: rec.sessions, active: rec.minutes > 0 });
+    }
+    const activeDays = Object.keys(byDay).filter(d => byDay[d].minutes > 0).sort();
+    let longest = 0, run = 0, prev = null;
+    activeDays.forEach(d => {
+      run = (prev && addLocalDays(prev, 1) === d) ? run + 1 : 1;
+      if (run > longest) longest = run;
+      prev = d;
+    });
+    let streak = 0;
+    let cursor = todayOrYesterday(today, byDay);
+    function todayOrYesterday(t, map) { return map[t] && map[t].minutes > 0 ? t : addLocalDays(t, -1); }
+    while (byDay[cursor] && byDay[cursor].minutes > 0) { streak++; cursor = addLocalDays(cursor, -1); }
+    const inWeek = days.reduce((a, d) => a + d.minutes, 0);
+    const todayRec = days[days.length - 1];
+    return { days, streak, longest, todayMinutes: todayRec ? todayRec.minutes : 0, weekMinutes: inWeek, totalSessions: (state.sessions || []).length };
+  }
   function officialItemStatus(state, subjectKey, itemKey) {
     const sp = state && state.officialProgress && state.officialProgress[subjectKey];
     return (sp && sp[itemKey] && sp[itemKey].status) || 'not-started';
@@ -1750,7 +1784,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
