@@ -51,13 +51,16 @@
 /* Nebula washes (static CSS layer). Stars/asteroids/planets/black hole are
    drawn by the Cosmic Universe canvas controller (js/cosmic.js) above this. */
 [data-theme="cosmic"] body::before{
-  background:none;
+  background:
+    radial-gradient(900px 460px at 85% -10%,rgba(101,69,184,.34),transparent 65%),
+    radial-gradient(720px 420px at 0% 0%,rgba(53,198,232,.16),transparent 60%),
+    radial-gradient(640px 360px at 55% 112%,rgba(101,69,184,.16),transparent 65%);
   height:560px;
 }
 /* Cosmic Universe canvas: fixed behind every interface layer (.app/.auth-wrap
    are z-index 1), never interactive, only rendered under the Cosmic theme. */
 #cosmicCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
-[data-theme="cosmic"] #cosmicCanvas{display:none}
+[data-theme="cosmic"] #cosmicCanvas{display:block}
 [data-theme="cosmic"] .hero-panel{
   background:var(--card);
   border-color:var(--border);
