@@ -248,10 +248,10 @@
       { view: 'tutor', focus: '', icon: 'bot', fb: '🤖', key: 'askAi' },
       { view: 'progress', focus: '', icon: 'trending-up', fb: '📊', key: 'areaProgress' } ] }
   ];
-  /* Community is DISABLED in production builds until the server migration is
-     applied to a test project and its RLS pgTAP suite passes (pre-release audit
-     P0-2). This is a hard gate, not just hidden nav: showView also redirects. */
-  const COMMUNITY_ENABLED = false;
+  /* Community study rooms: enabled locally (data stays on this device via
+     commLoad/localStorage until the server migration + RLS pgTAP suite pass;
+     cloud sync for community remains gated off — see communityLocalNote). */
+  const COMMUNITY_ENABLED = true;
   const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items).filter(it => COMMUNITY_ENABLED || it.view !== 'community');
   /* Which area highlights while a sub-view is open (routes themselves unchanged). */
   const VIEW_AREA = { curriculum: 'study', syllabus: 'study', syllabusLibrary: 'study', notes: 'study',
@@ -804,6 +804,18 @@
     // Cosmic Universe canvas follows the theme (its own MutationObserver also
     // catches this; the explicit call is idempotent and covers load order).
     try { if (window.SB_Cosmic) SB_Cosmic.setEnabled(resolved === 'cosmic'); } catch (e) {}
+    // Accent colour + font scale (owner settings; empty/100 = theme defaults).
+    const acc = (state.settings && state.settings.accent) || '';
+    if (acc) {
+      document.documentElement.style.setProperty('--brand', acc);
+      document.documentElement.style.setProperty('--grad', acc);
+    } else {
+      document.documentElement.style.removeProperty('--brand');
+      document.documentElement.style.removeProperty('--grad');
+    }
+    const fsPct = Math.max(80, Math.min(150, +((state.settings && state.settings.fontScale) || 100) || 100));
+    try { document.body.style.zoom = String(fsPct / 100); } catch (e) {}
+    document.documentElement.style.fontSize = fsPct + '%';
   }
   function closePops() {
     const n = $('#notifPanel'), p = $('#profilePanel');
@@ -1107,6 +1119,7 @@
     const statusLabel = s => s === 'completed' ? t('completedStatus') : s === 'learning' ? t('statusLearning') : s === 'needs-revision' ? t('statusNeedsRevision') : t('statusNotStarted');
     return `<div class="panel" id="hubDetail">
       <h2>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="print-sheet" data-slug="${esc(cat.id)}" style="margin-bottom:10px">🖨️ Print revision sheet</button>
       <p class="sub">${(window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects && SB_OfficialSyllabus.subjects[cat.id])
         ? `📄 ${esc(structHere.source || 'Official syllabus (2017) — National Institute of Education')}`
         : ''}${prog.hasOfficial
@@ -1253,7 +1266,8 @@
       return hubPage(
         hubCard('revision', '', 'refresh-ccw', '🔁', 'flashcards', b.revision + ' ' + t('cardsDue'))
         + hubCard('daily', '', 'zap', '⚡', 'dailyRevision', '')
-        + hubCard('mistakes', '', 'flag', '⚠️', 'mistakes', b.mistakes + ' ' + t('openMistakes')));
+        + hubCard('mistakes', '', 'flag', '⚠️', 'mistakes', b.mistakes + ' ' + t('openMistakes')))
+      + selfCheckHtml();
     }
     function vProgressHub() {
       const earned = Object.keys(state.achievements || {}).length;
@@ -1347,13 +1361,14 @@
         </div>
         <h2 style="margin-top:12px">${esc(r.level === 'AL' ? 'A/L' : 'O/L')} · ${esc(subjName(r))}</h2>
         <p class="sub">${esc(r.year)} · ${esc(r.medium)} medium${r.stream ? ' · ' + esc(r.stream) : ''}${r.syllabusVariant ? ' · ' + esc(r.syllabusVariant) + ' syllabus' : ''}</p>
-        <p class="micro" style="margin-top:0">🔎 ${esc(r.sourceLabel || r.source)} · External website</p>
+        <p class="micro" style="margin-top:0">🔎 ${esc(r.sourceLabel || r.source)} · External website${(() => { const tp = paperTopicOf(r); return tp ? `<br>🏷️ Topic: ${esc(tp)}` : ''; })()}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${r.isDirectFile
             ? `<a class="btn btn-primary btn-sm" href="${esc(r.paperUrl)}" target="_blank" rel="noopener noreferrer">📄 ${esc(t('openPaper'))} ↗</a>`
             : `<a class="btn btn-primary btn-sm" href="${esc(r.pageUrl)}" target="_blank" rel="noopener noreferrer">🌐 ${esc(t('browseArchive'))} ↗</a>`}
           ${r.markingUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(r.markingUrl)}" target="_blank" rel="noopener noreferrer">📝 ${esc(t('openMarking'))} ↗</a>` : `<span class="chip">${esc(t('markingUnavailable'))}</span>`}
           ${saveBtnHtml('document:' + r.id, 'document', r.id, r.title, r.subject, r.paperUrl, r.pageUrl)}
+          ${r.isDirectFile ? `<button type="button" class="btn btn-ghost btn-sm" data-action="pin-book" data-url="${esc(r.paperUrl)}" data-title="${esc(r.title)}">⬇ Save offline</button>` : ''}
         </div>
       </article>`;
       const providerCards = providers.map(d => `<article class="panel hub-card" style="margin-bottom:0">
@@ -1506,7 +1521,10 @@
         ${card('textbooks', '', 'book-open', '📖', 'textbookLibrary', 'libraryTextbooksSub')}
         ${card('notes', 'list', 'notebook-text', '📝', 'libraryMaterials', 'libraryMaterialsSub')}
         ${card('saved', '', 'bookmark', '🔖', 'librarySaved', 'librarySavedSub', savedCount || null)}
-      </div>`;
+      </div>
+      <section class="panel"><h2>⬇ Saved offline</h2><p class="sub">Papers you saved on this device — open them anytime, even offline.</p>
+      ${(state.settings.pinnedBooks || []).length ? state.settings.pinnedBooks.map(p => `<div class="item"><div class="grow"><b>${esc(p.title)}</b><small>Offline copy</small></div><button type="button" class="btn btn-primary btn-sm" data-action="pin-open" data-url="${esc(p.url)}">Open</button><button type="button" class="icon-btn" data-action="pin-remove" data-url="${esc(p.url)}" aria-label="Remove offline copy">🗑</button></div>`).join('') : '<p class="empty">Nothing saved offline yet — tap “Save offline” on any paper.</p>'}
+      </section>`;
     }
     function vSaved() {
       const items = state.savedResources || [];
@@ -1552,7 +1570,7 @@
        State survives re-renders (module-level FT); both home layouts render a
        panel and ftSyncDom keeps every instance in sync. Finishing a focus
        session records study time and optionally completes the chosen topic. */
-    const FT = { mode: 'focus', running: false, endAt: 0, remainingSec: 25 * 60, totalSec: 25 * 60, focusMin: 25, breakMin: 5, subjectSlug: '', topicKey: '', topicTitle: '', unitTitle: '', doneFocus: 0, markComplete: true };
+    const FT = { mode: 'focus', running: false, endAt: 0, remainingSec: 25 * 60, totalSec: 25 * 60, focusMin: 25, breakMin: 5, subjectSlug: '', topicKey: '', topicTitle: '', unitTitle: '', doneFocus: 0, markComplete: true, amb: 'off' };
     let ftTimerId = null;
     function ftLeaves(slug) {
       const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
@@ -1601,6 +1619,11 @@
           <button type="button" class="btn btn-primary ft-toggle" data-action="ft-toggle">${FT.running ? '⏸ Pause' : '▶ Start'}</button>
           <button type="button" class="btn btn-ghost ft-reset" data-action="ft-reset">↺ Reset</button>
           <button type="button" class="btn btn-ghost ft-skip" data-action="ft-skip">⏭ Skip</button>
+        </div>
+        <div class="ft-row" role="group" aria-label="Focus sounds">
+          <button type="button" class="btn btn-ghost btn-sm ft-amb${FT.amb === 'rain' ? ' ft-on' : ''}" data-action="ft-amb" data-sound="rain">🌧️ Rain</button>
+          <button type="button" class="btn btn-ghost btn-sm ft-amb${FT.amb === 'cafe' ? ' ft-on' : ''}" data-action="ft-amb" data-sound="cafe">☕ Café</button>
+          <button type="button" class="btn btn-ghost btn-sm ft-amb${!FT.amb || FT.amb === 'off' ? ' ft-on' : ''}" data-action="ft-amb" data-sound="off">🔇 Off</button>
         </div>
         <label class="ft-mark-row"><input type="checkbox" class="ft-mark" ${FT.markComplete === false ? '' : 'checked'} /> Mark topic complete when the timer finishes</label>
         ${(() => {
@@ -1712,6 +1735,220 @@
       if (FT.mode === 'focus' && !FT.running) { FT.totalSec = m * 60; FT.remainingSec = FT.totalSec; }
       ftSyncDom();
       toast(`⏱️ Focus time set to ${m} min`);
+    }
+
+    /* Exam countdown + daily goal + streak freeze (Home cards). */
+    function examGoalHtml() {
+      const cd = C.examCountdown(state);
+      const goal = C.dailyGoalStatus(state);
+      const fr = C.streakFreezeStatus(state);
+      const plan = cd.set ? C.buildExamPlan(state, (window.SB_OfficialSyllabus || {}).subjects || {}) : null;
+      return `<section class="panel ft-goal">
+        <h3>🎯 Exam &amp; today’s goal</h3>
+        ${cd.set
+          ? `<p class="sub">🎓 Exam in <b>${cd.daysLeft} days</b> (${esc(cd.examDate)})${plan && plan.ok ? ` · <b>${plan.totalPending}</b> topics left to revise` : ''}</p>
+             <div class="ft-row"><button type="button" class="btn btn-primary btn-sm" data-action="exam-plan-apply">📅 Build my study plan</button></div>`
+          : `<p class="sub">Set your exam date in <button type="button" class="btn btn-ghost btn-sm" data-nav="settings">Settings</button> to get a countdown and an auto study plan.</p>`}
+        <div class="progress" style="margin:10px 0 6px"><span style="width:${goal.pct}%"></span></div>
+        <p class="micro">Today: <b>${goal.todayMinutes}/${goal.goalMinutes} min</b>${goal.met ? ' ✓ goal met!' : ''} · 🔥 ${fr.streak} day streak</p>
+        ${fr.atRisk && fr.available ? `<button type="button" class="btn btn-ghost btn-sm" data-action="ft-freeze">🧊 Use streak freeze (1/month)</button>` : ''}
+        ${!fr.available ? `<p class="micro">🧊 Streak freeze already used this month</p>` : ''}
+      </section>`;
+    }
+    /* Focus ambience (generated noise, no audio files). */
+    let ambCtx = null, ambNodes = null;
+    function ftAmbience(kind) {
+      if (ambNodes) { try { ambNodes.src.stop(); } catch (e) {} try { ambNodes.src.disconnect(); ambNodes.f.disconnect(); ambNodes.g.disconnect(); } catch (e) {} ambNodes = null; }
+      FT.amb = kind;
+      document.querySelectorAll('.ft-amb').forEach(b => b.classList.toggle('ft-on', b.dataset.sound === kind));
+      if (kind === 'off') return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { toast('Sound not available in this browser'); return; }
+        ambCtx = ambCtx || new AC();
+        if (ambCtx.state === 'suspended') ambCtx.resume();
+        const len = 2 * ambCtx.sampleRate;
+        const buf = ambCtx.createBuffer(1, len, ambCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          if (kind === 'cafe') { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; } else d[i] = w;
+        }
+        const src = ambCtx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const f = ambCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = kind === 'rain' ? 900 : 420;
+        const g = ambCtx.createGain(); g.gain.value = 0.055;
+        src.connect(f); f.connect(g); g.connect(ambCtx.destination);
+        src.start();
+        ambNodes = { src, f, g };
+        toast(kind === 'rain' ? '🌧️ Rain sounds on' : '☕ Café sounds on');
+      } catch (e) { toast('Sound unavailable in this browser'); }
+    }
+    /* Mock exam (Daily Revision): timed MCQ set from the validated bank. */
+    let MOCK = null, mockTimerId = null;
+    function mockSubjects() {
+      const bank = window.SB_QuestionBank || [];
+      return [...new Set(bank.map(q => q.subject))];
+    }
+    function mockHtml() {
+      if (!MOCK) {
+        const subs = mockSubjects();
+        if (!subs.length) return '';
+        return `<section class="panel"><h2>📝 Mock exam</h2>
+          <p class="sub">Timed practice: 10 questions · 90 seconds each · +2 XP per correct answer. Subjects without a question bank use Topic self-check in Revision instead.</p>
+          <div class="ft-row" style="justify-content:flex-start">
+            <label style="flex:1;min-width:180px">Subject<select class="mock-subject">${subs.map(s => `<option>${esc(s)}</option>`).join('')}</select></label>
+            <button type="button" class="btn btn-primary" data-action="mock-start">Start mock exam</button>
+          </div></section>`;
+      }
+      if (MOCK.done) {
+        const rows = MOCK.qs.map((q, i) => {
+          const ok = MOCK.answers[i] === q.answer;
+          return `<div class="dl-row"><div class="grow"><b>${ok ? '✓' : '✗'} ${esc(q.text.slice(0, 70))}</b><small>Correct: ${esc(q.options[q.answer])}</small></div><span class="chip ${ok ? 'low' : 'warn'}">${ok ? '+2 XP' : '0 XP'}</span></div>`;
+        }).join('');
+        return `<section class="panel"><h2>📝 Mock exam result — ${esc(MOCK.subject)}</h2>
+          <p class="sub">Score <b>${MOCK.score}/${MOCK.qs.length}</b> (${Math.round(MOCK.score / MOCK.qs.length * 100)}%)${MOCK.xpAwarded ? ` · +${MOCK.score * 2} XP` : ''}</p>
+          ${rows}
+          <button type="button" class="btn btn-primary btn-sm" data-action="mock-start" data-subject="${esc(MOCK.subject)}" style="margin-top:10px">↺ New mock</button></section>`;
+      }
+      const q = MOCK.qs[MOCK.idx];
+      if (!q) return '';
+      return `<section class="panel"><h2>📝 Mock exam — ${esc(MOCK.subject)} <span class="chip mock-time">${esc(C.formatCountdown(Math.max(0, Math.round((MOCK.endsAt - Date.now()) / 1000))))}</span></h2>
+        <p class="micro">Question ${MOCK.idx + 1}/${MOCK.qs.length}</p>
+        <p class="daily-qtext">${esc(q.text)}</p>
+        <div class="daily-opts">${q.options.map((op, i) => `<button type="button" class="opt-btn" data-action="mock-answer" data-idx="${i}">${'ABCD'[i]}. ${esc(op)}</button>`).join('')}</div>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="mock-finish" style="margin-top:10px">Finish exam</button></section>`;
+    }
+    function mockStart(subjectName) {
+      const bank = (window.SB_QuestionBank || []).filter(q => q.subject === subjectName);
+      if (!bank.length) { toast('No validated questions for this subject yet'); return; }
+      const qs = [...bank].sort(() => Math.random() - 0.5).slice(0, 10);
+      MOCK = { subject: subjectName, qs, idx: 0, answers: {}, done: false, score: 0, xpAwarded: false, endsAt: Date.now() + qs.length * 90000 };
+      if (mockTimerId) clearInterval(mockTimerId);
+      mockTimerId = setInterval(() => {
+        if (!MOCK || MOCK.done) return;
+        const left = Math.round((MOCK.endsAt - Date.now()) / 1000);
+        const el = document.querySelector('.mock-time');
+        if (el) el.textContent = C.formatCountdown(Math.max(0, left));
+        if (left <= 0) mockFinish();
+      }, 500);
+      renderView();
+    }
+    function mockFinish() {
+      if (!MOCK || MOCK.done) return;
+      if (mockTimerId) { clearInterval(mockTimerId); mockTimerId = null; }
+      MOCK.done = true;
+      MOCK.score = MOCK.qs.filter((q, i) => MOCK.answers[i] === q.answer).length;
+      const xp = C.awardXp(state, MOCK.score * 2, 'mock-exam', 'mock:' + Date.now(), MOCK.subject);
+      MOCK.xpAwarded = xp.awarded;
+      save(); renderView();
+      toast(`📝 Mock complete: ${MOCK.score}/${MOCK.qs.length} correct${xp.awarded ? ` (+${MOCK.score * 2} XP)` : ''}`);
+    }
+    /* Topic self-check (Revision): for subjects without a question bank —
+       honest self-rating that schedules flashcards. No invented questions. */
+    let SC = { slug: '' };
+    function selfCheckHtml() {
+      const slug = (SC.slug && window.SB_Curriculum && SB_Curriculum.byId[SC.slug]) ? SC.slug : ftDefaultSubject();
+      SC.slug = slug;
+      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
+      const leaves = struct && C.officialLeafItems ? C.officialLeafItems(struct).filter(lf => C.officialItemStatus(state, slug, lf.key) !== 'completed').slice(0, 12) : [];
+      const rows = leaves.map(lf => {
+        const title = lf.sub ? lf.topic.title + ' › ' + lf.sub.title : lf.topic.title;
+        return `<div class="dl-row"><div class="grow"><b>${esc(title)}</b><small>${esc(lf.unit.title)}</small></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="sc-notyet" data-slug="${esc(slug)}" data-key="${esc(lf.key)}" data-title="${esc(title)}" data-unit="${esc(lf.unit.title)}">Not yet</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="sc-known" data-slug="${esc(slug)}" data-key="${esc(lf.key)}" data-title="${esc(title)}" data-unit="${esc(lf.unit.title)}">Known ✓</button></div>`;
+      }).join('');
+      return `<section class="panel"><h2>🎯 Topic self-check</h2>
+        <p class="sub">For subjects without a question bank: rate your unfinished topics honestly. “Not yet” creates a flashcard for revision; “Known” marks the topic completed.</p>
+        <div class="ft-row" style="justify-content:flex-start"><label style="flex:1;min-width:180px">Subject<select class="sc-subject">${(window.SB_Curriculum ? SB_Curriculum.ALL : []).map(c => `<option value="${esc(c.id)}" ${c.id === slug ? 'selected' : ''}>${esc(SB_Curriculum.displayName(c, state.settings.lang))}</option>`).join('')}</select></label></div>
+        ${rows || '<p class="empty">All topics in this subject are completed — great work! 🎉</p>'}
+      </section>`;
+    }
+    /* Shareable weekly progress card (canvas PNG). */
+    function shareWeekCard() {
+      const fs = C.focusStats(state);
+      const lvl = C.levelForXp(state.xp.total);
+      const topicsDone = C.countCompletedTopics(state);
+      const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1080;
+      const g = cv.getContext('2d');
+      g.fillStyle = '#000000'; g.fillRect(0, 0, 1080, 1080);
+      g.strokeStyle = '#2b2b33'; g.lineWidth = 6; g.strokeRect(48, 48, 984, 984);
+      g.fillStyle = '#ffffff'; g.textAlign = 'center';
+      g.font = '700 84px Inter, sans-serif'; g.fillText('ArrowStudy', 540, 210);
+      g.font = '700 64px Inter, sans-serif'; g.fillText('My study week', 540, 320);
+      g.font = '400 54px Inter, sans-serif'; g.fillStyle = '#cccccc';
+      g.fillText(`🔥 ${fs.streak} day streak`, 540, 500);
+      g.fillText(`⏱️ ${fs.weekMinutes} minutes this week`, 540, 610);
+      g.fillText(`📚 ${topicsDone} topics completed`, 540, 720);
+      g.fillText(`⭐ ${state.xp.total} XP · Level ${lvl}`, 540, 830);
+      g.font = '400 40px Inter, sans-serif'; g.fillStyle = '#888888';
+      g.fillText(new Date().toLocaleDateString(), 540, 950);
+      const done = (blob) => {
+        if (!blob) { toast('Could not create share image'); return; }
+        const file = new File([blob], 'arrowstudy-week.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'My ArrowStudy week' }).catch(() => {});
+        } else {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = 'arrowstudy-week.png'; a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+          toast('⬇ Progress card downloaded');
+        }
+      };
+      if (cv.toBlob) cv.toBlob(done, 'image/png'); else done(null);
+    }
+    /* Offline saving (Cache Storage) for papers/books. */
+    const PIN_CACHE = 'arrowstudy-offline-books';
+    async function pinBook(url, title) {
+      try {
+        const cache = await caches.open(PIN_CACHE);
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('http ' + res.status);
+        await cache.put(url, res.clone());
+        state.settings.pinnedBooks = [...((state.settings.pinnedBooks || []).filter(p => p.url !== url)), { url, title }];
+        save(); renderView();
+        toast('⬇ Saved offline: ' + title);
+      } catch (e) { toast('Could not save offline (host may block downloads)'); }
+    }
+    async function openPinned(url) {
+      try {
+        const cache = await caches.open(PIN_CACHE);
+        const hit = await cache.match(url);
+        if (!hit) { toast('Not saved offline yet'); return; }
+        const blob = await hit.blob();
+        window.open(URL.createObjectURL(blob), '_blank');
+      } catch (e) { toast('Could not open saved copy'); }
+    }
+    async function unpinBook(url) {
+      try { const cache = await caches.open(PIN_CACHE); await cache.delete(url); } catch (e) {}
+      state.settings.pinnedBooks = (state.settings.pinnedBooks || []).filter(p => p.url !== url);
+      save(); renderView();
+      toast('Removed offline copy');
+    }
+    /* Printable revision sheet (subject topics checklist). */
+    function printRevisionSheet(slug) {
+      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
+      const cat = window.SB_Curriculum && SB_Curriculum.byId[slug];
+      if (!struct || !cat) { toast('No topics to print for this subject yet'); return; }
+      let ps = document.getElementById('printSheet');
+      if (!ps) { ps = document.createElement('div'); ps.id = 'printSheet'; document.body.appendChild(ps); }
+      const srcLine = struct.source || 'ArrowStudy syllabus topics';
+      ps.innerHTML = `<h1>${esc(cat.name)} — Revision Sheet</h1><p>${esc(srcLine)} · tick each topic as you revise it.</p>` +
+        (struct.units || []).map(u => `<h2>${esc(u.title)}</h2><ul>${(u.topics || []).map(tp => `<li>☐ ${esc(tp.title)}${(tp.subtopics || []).map(s2 => `<br><span style="margin-left:18px">☐ ${esc(s2.title)}</span>`).join('')}</li>`).join('')}</ul>`).join('');
+      window.print();
+    }
+    function paperTopicOf(r) {
+      const slug = r.subjectSlug;
+      const struct = slug && window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
+      if (!struct || !C.officialLeafItems) return null;
+      const hay = ((r.title || '') + ' ' + (r.subject || '')).toLowerCase();
+      let best = null, bestHits = 1;
+      C.officialLeafItems(struct).forEach(lf => {
+        const words = (lf.topic.title || '').toLowerCase().match(/[a-z]{4,}/g) || [];
+        const hits = words.filter(w => hay.includes(w)).length;
+        if (hits > bestHits) { bestHits = hits; best = lf.topic.title; }
+      });
+      return best;
     }
 
     function vDashboard() {
@@ -1880,6 +2117,7 @@
         </div>
       </div>
       ${focusTimerHtml()}
+      ${examGoalHtml()}
       <section class="panel mh-card">
         <h3>📈 ${esc(t('overallProgress'))} · ${learnPct}%</h3>
         <div class="progress" style="margin:10px 0 8px"><span style="width:${learnPct}%"></span></div>
@@ -1925,6 +2163,7 @@
       <p class="next-stats"><span><b>${stats.pct}%</b> ${esc(t('overallProgress'))}</span><span><b>${a.streak}</b> ${esc(t('streakLabel'))}</span><span><b>${Math.round(a.totalHours * 10) / 10}h</b> ${esc(t('hoursStudied'))}</span><span><b>${state.xp.total} XP</b> · Lv ${xpLvl}</span></p>
     </section>
     ${focusTimerHtml()}
+    ${examGoalHtml()}
     <section class="panel today-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h2 style="margin:0">🗓️ ${esc(t('todayHeading'))}</h2>
@@ -2392,7 +2631,8 @@
       <div class="dl-row"><div class="grow"><b>Syllabus milestone (+30 XP)</b><small>${nextMilestoneId ? 'Complete ' + C.MILESTONES[nextMilestoneId] + ' topics in total — you have ' + completedTopicCount + ' so far.' : 'All milestones claimed. Amazing work!'}</small></div>
       ${nextMilestoneId ? `<button type="button" class="btn ${completedTopicCount >= C.MILESTONES[nextMilestoneId] ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="claim-milestone" data-id="${esc(nextMilestoneId)}">Claim +30 XP</button>` : ''}</div>
     </div>
-    ${allDone ? `<div class="panel"><h2>🎉 Challenge complete!</h2><p class="sub">You answered ${answered.length} question(s) and earned ${xpToday} XP today${ch.bonusAwarded ? ' (including the +15 completion bonus)' : ''}. Missed days never erase progress — tomorrow brings a fresh challenge.</p></div>` : ''}`;
+    ${allDone ? `<div class="panel"><h2>🎉 Challenge complete!</h2><p class="sub">You answered ${answered.length} question(s) and earned ${xpToday} XP today${ch.bonusAwarded ? ' (including the +15 completion bonus)' : ''}. Missed days never erase progress — tomorrow brings a fresh challenge.</p></div>` : ''}
+    ${mockHtml()}`;
   }
 
   /* ---------- Pet Companion (lazy 3D with emoji fallback) ---------- */
@@ -3104,6 +3344,9 @@
     </div>
     <div class="panel"><h2>📝 Quiz history</h2>
       ${state.quizResults.length ? [...state.quizResults].reverse().slice(0, 8).map(r => `<div class="item"><div class="grow"><b>${r.score}/${r.total}</b> correct<small>${esc(String(r.date).slice(0, 10))} · ${esc(subj(r.subjectId))}</small></div><span class="chip">${r.total ? Math.round(r.score / r.total * 100) : 0}%</span></div>`).join('') : '<p class="empty">No quizzes yet — start one in Exam Centre.</p>'}
+    </div>
+    <div class="panel"><h2>📣 Share my week</h2><p class="sub">A progress card with your streak, study minutes this week, topics completed and XP — share it anywhere.</p>
+      <button type="button" class="btn btn-primary btn-sm" data-action="share-week">🖼️ Create my progress card</button>
     </div>`;
   }
 
@@ -3197,6 +3440,13 @@
           <label>${esc(t('remindLead'))}<select name="remindLead"><option value="1day" ${rem.lead === '1day' ? 'selected' : ''}>${esc(t('dayBefore'))}</option><option value="onday" ${rem.lead === 'onday' ? 'selected' : ''}>${esc(t('onDay'))}</option><option value="custom" ${rem.lead === 'custom' ? 'selected' : ''}>${esc(t('customTime'))}</option></select></label>
           <label>${esc(t('remindTime'))}<input type="time" name="remindTime" value="${esc(rem.time || '08:00')}" /></label>
         </div>
+        <h2 style="margin-top:8px">🎓 Exam &amp; daily goal</h2>
+        <div class="inline-form" style="margin-bottom:10px">
+          <label>Exam date<input type="date" name="examDate" value="${esc(s.examDate || '')}" /></label>
+          <label>Daily study goal (minutes)<input type="number" name="dailyGoalMin" min="5" max="600" step="5" value="${esc(s.dailyGoalMin || 60)}" /></label>
+          <label>Accent colour<select name="accent"><option value="" ${!s.accent ? 'selected' : ''}>Theme default</option>${[['#1769D2', 'Blue'], ['#6545B8', 'Violet'], ['#0F766E', 'Teal'], ['#EA580C', 'Orange'], ['#DB2777', 'Pink']].map(([v, l]) => `<option value="${v}" ${s.accent === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+          <label>Text size<select name="fontScale">${[90, 100, 110, 125].map(v => `<option value="${v}" ${(s.fontScale || 100) === v ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
+        </div>
         <h2 style="margin-top:8px">📱 Home-screen widgets (Android app)</h2>
         <p class="sub" style="margin-top:6px">In the Android app you can add ArrowStudy Tasks, Daily Revision and Cosmic Progress widgets to your home screen. They show the same data as here — no separate account. Question previews stay hidden on widgets unless you turn this off.</p>
         <div class="inline-form">
@@ -3263,6 +3513,19 @@
       if (v >= 1) ftSetDuration(v); else toast('Enter minutes first (1–240)');
       return;
     }
+    else if (act === 'ft-freeze') { const r = C.useStreakFreeze(state); save(); toast(r.used ? '🧊 Streak saved with a freeze!' : (r.reason === 'monthly-limit' ? 'Freeze already used this month' : 'No streak to save right now')); renderView(); return; }
+    else if (act === 'exam-plan-apply') { const r = C.applyExamPlan(state, (window.SB_OfficialSyllabus || {}).subjects || {}); save(); renderView(); toast(r.ok ? (r.created ? `📅 Study plan added: ${r.created} revision tasks scheduled` : '✓ Your study plan is already up to date') : 'Set your exam date in Settings first, then build your plan'); return; }
+    else if (act === 'ft-amb') { ftAmbience(el.dataset.sound || 'off'); return; }
+    else if (act === 'mock-start') { const sel = document.querySelector('.mock-subject'); mockStart(el.dataset.subject || (sel ? sel.value : '')); return; }
+    else if (act === 'mock-answer') { if (MOCK && !MOCK.done) { MOCK.answers[MOCK.idx] = +el.dataset.idx; if (MOCK.idx < MOCK.qs.length - 1) { MOCK.idx++; renderView(); } else mockFinish(); } return; }
+    else if (act === 'mock-finish') { mockFinish(); return; }
+    else if (act === 'sc-known') { C.setOfficialProgress(state, el.dataset.slug, el.dataset.key, 'completed', { topicTitle: el.dataset.title, unitTitle: el.dataset.unit }); save(); toast('✓ Topic marked completed'); renderView(); return; }
+    else if (act === 'sc-notyet') { const personal = (state.subjects || []).find(s => s.slug === el.dataset.slug); C.setOfficialProgress(state, el.dataset.slug, el.dataset.key, 'learning', { topicTitle: el.dataset.title, unitTitle: el.dataset.unit }); state.cards.unshift({ id: C.uid(), front: 'Explain: ' + el.dataset.title, back: el.dataset.title, subjectId: personal ? personal.id : el.dataset.slug, dueAt: new Date().toISOString(), reps: 0, lapses: 0, interval: 0, ease: 250 }); save(); toast('🃏 Added to flashcards for revision'); renderView(); return; }
+    else if (act === 'share-week') { shareWeekCard(); return; }
+    else if (act === 'pin-book') { pinBook(el.dataset.url, el.dataset.title); return; }
+    else if (act === 'pin-open') { openPinned(el.dataset.url); return; }
+    else if (act === 'pin-remove') { unpinBook(el.dataset.url); return; }
+    else if (act === 'print-sheet') { printRevisionSheet(el.dataset.slug); return; }
     else if (act === 'subject-panel-toggle') {
       const p = $('#subjectPanel');
       if (p) { p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) refreshSubjectPanel(); }
@@ -3692,6 +3955,7 @@
     if (taskId) { const x = state.tasks.find(v => v.id === taskId); if (x) x.done = e.target.checked; if (x && e.target.checked) trackActivity('task_completed', 'tasks'); save(); renderNav(); renderView(); return; }
     const topicId = e.target.dataset.changeTopic;
     if (topicId) { const u = state.syllabus.find(v => v.id === e.target.dataset.unit); const tp = u && u.topics.find(v => v.id === topicId); if (tp) tp.done = e.target.checked; save(); renderView(); return; }
+    if (e.target.classList && e.target.classList.contains('sc-subject')) { SC.slug = e.target.value; renderView(); return; }
     if (e.target.classList && e.target.classList.contains('ft-subject')) { FT.subjectSlug = e.target.value; FT.topicKey = ''; FT.topicTitle = ''; FT.unitTitle = ''; renderView(); return; }
     if (e.target.classList && e.target.classList.contains('ft-topic')) { const o = e.target.selectedOptions && e.target.selectedOptions[0]; FT.topicKey = e.target.value; FT.topicTitle = o ? (o.dataset.title || '') : ''; FT.unitTitle = o ? (o.dataset.unit || '') : ''; return; }
     if (e.target.classList && e.target.classList.contains('ft-mark')) { FT.markComplete = e.target.checked; return; }
@@ -3950,6 +4214,10 @@
     if (dueCards) items.push({ icon: '🔁', title: dueCards + ' flashcards due', sub: t('revisionDue'), nav: 'revision', focus: '' });
     const wk = topicWeakList();
     if (wk.length) items.push({ icon: '⚠️', title: wk.length + ' ' + t('weakTopics'), sub: wk[0].subject + ': ' + wk[0].title, nav: 'curriculum', focus: '' });
+    try {
+      const frS = C.streakFreezeStatus(state);
+      if (frS.atRisk && new Date().getHours() >= 17) items.unshift({ icon: '🔥', title: 'Your streak ends tonight!', sub: frS.available ? 'Study a few minutes or use a streak freeze on Home' : 'Study a few minutes to keep your streak', nav: 'dashboard', focus: '' });
+    } catch (e) {}
     return items.slice(0, 8);
   }
   function updateNotifBadge() {
@@ -4190,6 +4458,14 @@
       state.settings.reminders = { enabled: !!(remEl && remEl.checked), lead: val(f, 'remindLead') || '1day', time: val(f, 'remindTime') || '08:00' };
       const wEl = f.elements.namedItem('widgetHideQuestions');
       state.settings.widgetHideQuestions = wEl ? !!wEl.checked : true;
+      state.settings.examDate = val(f, 'examDate') || '';
+      state.settings.dailyGoalMin = Math.max(5, Math.min(600, +val(f, 'dailyGoalMin') || 60));
+      state.settings.accent = val(f, 'accent') || '';
+      state.settings.fontScale = Math.max(80, Math.min(150, +val(f, 'fontScale') || 100));
+      state.settings.examDate = val(f, 'examDate') || '';
+      state.settings.dailyGoalMin = Math.max(5, Math.min(600, +val(f, 'dailyGoalMin') || 60));
+      state.settings.accent = val(f, 'accent') || '';
+      state.settings.fontScale = Math.max(80, Math.min(150, +val(f, 'fontScale') || 100));
       if (state.settings.reminders.enabled && 'Notification' in window) { try { Notification.requestPermission(); } catch (e) {} }
       applySettings(); save(); renderNav(); renderView();
       toast('✅ Settings saved'); return;
