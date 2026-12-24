@@ -830,6 +830,11 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   assert.ok(appHtml.includes('id="cosmicHoleCanvas"'), 'app.html has hole canvas');
   const styles = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
   assert.ok(styles.includes('#cosmicHoleCanvas{position:fixed;inset:0;z-index:80;pointer-events:none'), 'hole canvas CSS above content, click-through');
+  // Premium pass: Cosmic glass + entrance motion + focus glow present; Dark flat rules intact.
+  assert.ok(styles.includes('html[data-theme="cosmic"] .panel'), 'cosmic glass panels rule present');
+  assert.ok(styles.includes('backdrop-filter:blur(14px) saturate(150%)') && styles.includes('@keyframes pqIn'), 'premium blur + entrance keyframes present');
+  assert.ok(styles.includes('color-mix(in srgb,var(--brand2) 20%,transparent)'), 'premium input focus ring present');
+  assert.ok(styles.includes('html:not([data-theme="light"]) .pop-panel,html:not([data-theme="light"]) .more-sheet,html:not([data-theme="light"]) .subject-panel,html:not([data-theme="light"]) .toast{background:#000000}'), 'solid popover rule preserved');
   // Regression: after mass swallows the asteroid array can drop below the
   // draw loop's minimum — loop must clamp to the live length and guard ast,
   // and a draw throw must never kill the rAF loop.

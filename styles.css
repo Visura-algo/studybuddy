@@ -843,3 +843,35 @@ input,select,textarea{border-width:1.5px}
   #printSheet ul{list-style:none;padding:0;margin:0}
   #printSheet li{margin:5px 0;font-size:13px}
 }
+
+/* ===== Premium quality pass (v94): refined surfaces + motion.
+   Dark stays pure-black flat (handmade layer above untouched); Light gets
+   softer elevation; Cosmic gets glass surfaces over the living background.
+   Floating popovers/sheets/toasts keep their solid black/white rule. ===== */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-height:1.5}
+::selection{background:var(--brand);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted2)}
+::-webkit-scrollbar-track{background:transparent}
+input:focus,select:focus,textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 20%,transparent)}
+@keyframes pqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hub-link,.hub-card{animation:pqIn .35s cubic-bezier(.22,1,.36,1) backwards;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.hub-links .hub-link:nth-child(2),.hub-grid .hub-card:nth-child(2){animation-delay:.04s}
+.hub-links .hub-link:nth-child(3),.hub-grid .hub-card:nth-child(3){animation-delay:.08s}
+.hub-links .hub-link:nth-child(4),.hub-grid .hub-card:nth-child(4){animation-delay:.12s}
+.hub-links .hub-link:nth-child(5),.hub-grid .hub-card:nth-child(5){animation-delay:.16s}
+.hub-links .hub-link:nth-child(6),.hub-grid .hub-card:nth-child(6){animation-delay:.20s}
+html[data-theme="light"] .hub-card:hover,html[data-theme="light"] .hub-link:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+html[data-theme="light"] .panel,html[data-theme="light"] .stat-card,html[data-theme="light"] .ov-card,html[data-theme="light"] .hub-link,html[data-theme="light"] .hero-panel,html[data-theme="light"] .glass-strong{box-shadow:var(--shadow-sm)}
+html[data-theme="light"] .btn-primary{box-shadow:0 6px 16px rgba(23,105,210,.28)}
+html[data-theme="cosmic"] .panel,html[data-theme="cosmic"] .glass-strong,html[data-theme="cosmic"] .stat-card,html[data-theme="cosmic"] .ov-card,html[data-theme="cosmic"] .hub-link,html[data-theme="cosmic"] .hub-card{
+  background:rgba(8,8,16,.66);
+  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  border-color:var(--glass-border);
+  box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 var(--glass-hi);
+}
+html[data-theme="cosmic"] .hub-card:hover,html[data-theme="cosmic"] .hub-link:hover{transform:translateY(-2px);border-color:var(--brand3)}
+html[data-theme="cosmic"] .btn-primary{box-shadow:0 8px 20px rgba(101,69,184,.38)}
+html[data-theme="cosmic"] .btn-primary:hover{transform:translateY(-1px)}
