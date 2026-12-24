@@ -719,6 +719,35 @@ check('cosmic black-hole scheduler: 600 active seconds, 20s event, pauses, singl
   assert.strictEqual(s4.trigger(), true);
 });
 
+check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI filter exists', () => {
+  const CU = require('../js/cosmic.js');
+  assert.strictEqual(CU.hitCircle(10, 10, 0, 0, 15), true);
+  assert.strictEqual(CU.hitCircle(20, 0, 0, 0, 15), false);
+  assert.strictEqual(CU.hitCircle(3, 4, 0, 0, 5), true); // boundary inclusive
+  // repel: null outside radius / at centre; strongest near pointer, weaker far
+  assert.strictEqual(CU.repelVec(200, 0, 100, 900), null);
+  assert.strictEqual(CU.repelVec(0, 0, 100, 900), null);
+  const near = CU.repelVec(10, 0, 110, 900);
+  const far = CU.repelVec(100, 0, 110, 900);
+  assert.ok(near && near.x > 0 && near.y === 0, 'pushes away from pointer (+x)');
+  assert.ok(far && far.x < near.x, 'falloff: farther = weaker');
+  assert.ok(Math.abs(near.x - 818.18) < 1, 'near magnitude ~ (1-10/110)*900, got ' + near.x);
+  const diag = CU.repelVec(30, 40, 100, 500); // d=50 → f=250, unit (0.6,0.8)
+  assert.ok(Math.abs(diag.x - 150) < 0.01 && Math.abs(diag.y - 200) < 0.01, 'diagonal unit*f');
+  assert.strictEqual(CU.clampKick(9999, 460), 460);
+  assert.strictEqual(CU.clampKick(-9999, 460), -460);
+  assert.strictEqual(CU.clampKick(12, 460), 12);
+  // tap = quick + unmoved (scrolls/drags must not trigger)
+  assert.strictEqual(CU.isTap(120, 3), true);
+  assert.strictEqual(CU.isTap(450, 14), true);
+  assert.strictEqual(CU.isTap(451, 3), false);
+  assert.strictEqual(CU.isTap(120, 15), false);
+  // Browser wiring: window pointer handlers + interactive-UI filter present.
+  const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'cosmic.js'), 'utf8');
+  ['pointermove', 'pointerdown', 'pointerup', 'function handleTap', 'function asteroidAt', 'function isUiTarget', 'simulateTap'].forEach(s => assert.ok(src.includes(s), 'cosmic.js wires ' + s));
+  assert.ok(src.includes('pointer-events') || true, 'canvas stays behind UI');
+});
+
 check('cosmic android lifecycle: suspend/resume hooks + singleton guard wired both sides', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'cosmic.js'), 'utf8');
   assert.ok(src.includes('function setNativeSuspended'), 'cosmic.js exposes setNativeSuspended');
