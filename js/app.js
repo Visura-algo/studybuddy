@@ -900,7 +900,17 @@
   let myFilter = 'all', mySearchQ = '';
   function personalSubjectFor(cat) {
     if (!cat) return null;
-    return state.subjects.find(s => s.slug === cat.id) || state.subjects.find(s => s.name === cat.name) || null;
+    if (state.subjects.some(s => s.slug === cat.id)) return state.subjects.find(s => s.slug === cat.id);
+    // Name-linked legacy subjects: match English, Sinhala, or Tamil name.
+    const names = [cat.name, cat.si, cat.ta].filter(Boolean).map(x => C.normalizeSubjectName(x));
+    return state.subjects.find(s => names.includes(C.normalizeSubjectName(s.name))) || null;
+  }
+  /* Catalogue entry for a personal (My Syllabus) subject — slug first, then
+     name in any language. This is the Hub <-> My Syllabus sync link. */
+  function catalogueForPersonal(s) {
+    if (!s || !window.SB_Curriculum) return null;
+    if (s.slug && SB_Curriculum.byId[s.slug]) return SB_Curriculum.byId[s.slug];
+    return C.matchCatalogueSubject(s.name, SB_Curriculum.ALL);
   }
   function topicWeakList() {
     const out = [];
@@ -3132,15 +3142,28 @@
       const comp = allTopics.filter(x => C.topicStatus(x) === 'completed').length;
       const inp = allTopics.filter(x => C.topicStatus(x) === 'learning').length;
       const rem = Math.max(0, allTopics.length - comp - inp);
-      return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</h2>
-        <span><span class="chip">${p.pct}% ${esc(t('progress'))}</span> <span class="chip low">✓ ${comp}</span> <span class="chip warn">◐ ${inp}</span> <span class="chip">${rem} left</span> <button type="button" class="icon-btn" data-action="subject-deselect" data-id="${s.id}" title="Remove from My Syllabus (progress is kept)">− Remove</button> <button type="button" class="icon-btn" data-action="subject-del" data-id="${s.id}">🗑 ${esc(t('delete'))}</button></span></div>
-        <div class="progress" style="margin:12px 0 18px"><span style="width:${p.pct}%"></span></div>
+      // Hub sync: when this personal subject links to a catalogue subject,
+      // the headline is the SAME combined progress the Hub shows (official
+      // syllabus first), and the official topics render below — one tick
+      // state (officialProgress) shared by both views.
+      const cat = catalogueForPersonal(s);
+      const prog = cat ? C.subjectProgressSummary(state, cat.id, officialStructFor(cat.id), s.id) : null;
+      const head = prog ? prog.headline : null;
+      const dispPct = head ? head.pct : p.pct;
+      const dispComp = head ? head.completed : comp;
+      const dispInp = head ? head.inProgress : inp;
+      const dispRem = head ? head.remaining : rem;
+      return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2><span class="pill-dot" style="background:${esc(s.color)}"></span>${esc(s.name)}${cat ? ' <span class="chip low" title="Synced with the Curriculum Hub">🔗 Hub synced</span>' : ''}</h2>
+        <span><span class="chip">${dispPct}% ${esc(t('progress'))}</span> <span class="chip low">✓ ${dispComp}</span> <span class="chip warn">◐ ${dispInp}</span> <span class="chip">${dispRem} left</span> <button type="button" class="icon-btn" data-action="subject-deselect" data-id="${s.id}" title="Remove from My Syllabus (progress is kept)">− Remove</button> <button type="button" class="icon-btn" data-action="subject-del" data-id="${s.id}">🗑 ${esc(t('delete'))}</button></span></div>
+        <div class="progress" style="margin:12px 0 8px"><span style="width:${dispPct}%"></span></div>
+        ${cat && prog && prog.hasOfficial ? `<p class="micro" style="margin:0 0 10px">🔗 Synced with Curriculum Hub — ticks here update the Hub and vice-versa${prog.showPersonalFraction ? ` · your personal topics: ${prog.personal.completed}/${prog.personal.total} done` : ''}</p>` : ''}
         ${units.length ? units.map(u => {
           const vis = (u.topics || []).filter(topicVisible);
           if ((myFilter !== 'all' || q) && !vis.length) return '';
           return `<b>${esc(u.title)}</b> <button type="button" class="icon-btn" data-action="unit-del" data-id="${u.id}">🗑</button>
           ${(vis.length ? vis : (u.topics || [])).map(tp => `<div class="item ${tp.done ? 'done' : ''}" style="margin-top:8px"><input type="checkbox" class="check" data-change-topic="${tp.id}" data-unit="${u.id}" ${tp.done ? 'checked' : ''} /><span class="grow title">${esc(tp.title)}</span><span class="chip">${C.topicStatus(tp) === 'completed' ? '☑ Completed' : C.topicStatus(tp) === 'learning' ? '◐ In Progress' : '☐ Not Started'}</span><button type="button" class="icon-btn" data-action="topic-del" data-unit="${u.id}" data-id="${tp.id}">🗑</button></div>`).join('') || '<p class="sub">No topics match.</p>'}`;
         }).join('') : '<p class="sub">Add a unit above to start tracking this subject.</p>'}
+        ${cat ? officialHtmlFor(cat.id) : ''}
       </div>`;
     }).join('') || '<div class="panel"><p class="empty">No subjects in My Syllabus yet — add one above, or pick subjects in the Curriculum Hub.</p></div>';
     const deselected = state.subjects.filter(s => s.deselected);
@@ -3152,7 +3175,7 @@
     let lastStudiedTopic = null;
     state.syllabus.forEach(u => (u.topics || []).forEach(tp => { if (tp.lastStudied && (!lastStudiedTopic || tp.lastStudied > lastStudiedTopic.tp.lastStudied)) lastStudiedTopic = { tp, u }; }));
     return `
-    <div class="panel" id="subjectsPanel"><h2>📚 ${esc(t('mySyllabus'))}</h2><p class="sub">Only your selected subjects live here. Removing a subject keeps all its progress safe.</p>
+    <div class="panel" id="subjectsPanel"><h2>📚 ${esc(t('mySyllabus'))}</h2><p class="sub">Only your selected subjects live here — synced with the Curriculum Hub: official topics and ticks are shared between both views. Removing a subject keeps all its progress safe.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
         <label style="flex:1 1 220px;margin:0">🔍 <input type="search" id="mySearch" value="${esc(mySearchQ)}" placeholder="Search topics…" aria-label="Search topics" /></label>
         ${[['all', 'All'], ['completed', '☑ Completed'], ['inprogress', '◐ In Progress'], ['remaining', '☐ Remaining']].map(([v, l]) => `<button type="button" class="chip ${myFilter === v ? 'warn' : ''}" data-action="my-filter" data-val="${v}" style="cursor:pointer;border:1px solid var(--border)">${l}</button>`).join('')}
@@ -4373,8 +4396,19 @@
       editingTaskId = null;
     } else if (f.id === 'subjectForm') {
       e.preventDefault();
-      state.subjects.push({ id: C.uid(), name: val(f, 'name'), color: val(f, 'color') || '#7c6cff' });
-      toast('🎨 Subject added');
+      const subjName = val(f, 'name').trim();
+      // Link to the Curriculum Hub catalogue when the name matches in any
+      // language, so Hub and My Syllabus stay in sync for this subject.
+      const cat = C.matchCatalogueSubject(subjName, (window.SB_Curriculum ? SB_Curriculum.ALL : []));
+      const existing = cat ? personalSubjectFor(cat) : null;
+      if (existing && !existing.deselected) { toast('🔗 “' + existing.name + '” is already in My Syllabus (synced with the Curriculum Hub)'); }
+      else if (existing && existing.deselected) { existing.deselected = false; toast('🔗 “' + existing.name + '” added back to My Syllabus'); }
+      else {
+        const rec = { id: C.uid(), name: subjName, color: val(f, 'color') || '#7c6cff' };
+        if (cat) rec.slug = cat.id;
+        state.subjects.push(rec);
+        toast(cat ? '🎨 Subject added — synced with the Curriculum Hub 🔗' : '🎨 Subject added');
+      }
     } else if (f.id === 'unitForm') {
       e.preventDefault();
       state.syllabus.push({ id: C.uid(), subjectId: val(f, 'subjectId'), title: val(f, 'title'), topics: [] });

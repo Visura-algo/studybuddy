@@ -1511,6 +1511,20 @@ function xpForLevel(level) {
       : { source: 'personal', pct: personal.pct, completed: personal.completed, inProgress: personal.inProgress, remaining: personal.remaining, total: personal.total };
     return { official, personal, headline, hasOfficial, showPersonalFraction: personal.total > 0 };
   }
+  /* Catalogue-name matching for syllabus sync: a personal subject links to a
+     Curriculum Hub catalogue entry by slug when present, otherwise by its
+     name in English, Sinhala, or Tamil (case/whitespace-insensitive). Pure. */
+  function normalizeSubjectName(s) {
+    return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+  function matchCatalogueSubject(name, catalogue) {
+    const n = normalizeSubjectName(name);
+    if (!n || !Array.isArray(catalogue)) return null;
+    return catalogue.find(c => normalizeSubjectName(c.name) === n)
+      || catalogue.find(c => normalizeSubjectName(c.si) === n)
+      || catalogue.find(c => normalizeSubjectName(c.ta) === n)
+      || null;
+  }
   /* Sanitized display snapshot for the Android home-screen widgets.
      Built from the SAME state/logic the web UI shows (today's tasks by the
      existing deadline rules, daily status by peek — never generating a
@@ -1896,7 +1910,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
