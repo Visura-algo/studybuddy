@@ -698,6 +698,10 @@ check('unlock all abilities: Level 16, every outfit/skill/accessory + all badges
   const appJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
   assert.ok(appJs.includes('data-action="unlock-all"'), 'settings unlock button present');
   assert.ok(appJs.includes("act === 'unlock-all'"), 'unlock handler present');
+  // Owner account auto-unlocks on sign-in (any device, via enterApp).
+  assert.ok(appJs.includes("visura2009@gmail.com"), 'owner account auto-unlock wired');
+  const enterIdx = appJs.indexOf('function enterApp');
+  assert.ok(appJs.slice(enterIdx, enterIdx + 1500).includes('unlockAllAbilities(state)'), 'enterApp applies owner unlock');
 });
 
 check('widget snapshot: today tasks, daily status, progress — no answers/tokens', () => {

@@ -499,6 +499,12 @@
   function enterApp(email, freshState) {
     state = freshState || loadState(email) || C.blankState(accounts()[email] ? { name: accounts()[email].name, email } : { name: 'Student', email });
     C.ensureLearningState(state); // defaults incl. profile normalization first (safe for older accounts)
+    /* Owner account (requested 2026-12-24): visura2009@gmail.com always has
+       every ability unlocked — applied on sign-in (idempotent) and persisted
+       via the normal save/cloud sync below. */
+    try {
+      if (String(email || '').toLowerCase() === 'visura2009@gmail.com') C.unlockAllAbilities(state);
+    } catch (e) { /* never block sign-in for the perk */ }
     /* R2: subjects are NEVER auto-assigned. For legacy accounts the migration
        only flags subjects that were never explicitly confirmed (banner in
        Curriculum Hub) — it adds/removes nothing. */
