@@ -835,6 +835,12 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   assert.ok(styles.includes('backdrop-filter:blur(14px) saturate(150%)') && styles.includes('@keyframes pqIn'), 'premium blur + entrance keyframes present');
   assert.ok(styles.includes('color-mix(in srgb,var(--brand2) 20%,transparent)'), 'premium input focus ring present');
   assert.ok(styles.includes('html:not([data-theme="light"]) .pop-panel,html:not([data-theme="light"]) .more-sheet,html:not([data-theme="light"]) .subject-panel,html:not([data-theme="light"]) .toast{background:#000000}'), 'solid popover rule preserved');
+  // Text layout: lang-specific Noto-first stacks, wrapping labels, no phantom h-scroll.
+  assert.ok(styles.includes('html[lang="si"] body{font-family:"Noto Sans Sinhala"'), 'Sinhala font stack fixed');
+  assert.ok(styles.includes('html[lang="ta"] body{font-family:"Noto Sans Tamil"'), 'Tamil font stack fixed');
+  assert.ok(styles.includes('html,body{overflow-x:clip}'), 'phantom horizontal scroll clipped');
+  assert.ok(styles.includes('.nav-link .nav-label{white-space:normal;display:-webkit-box;-webkit-line-clamp:2'), 'sidebar labels wrap instead of truncate');
+  assert.ok(styles.includes('.chip{white-space:normal;overflow-wrap:anywhere}'), 'chips wrap long text');
   // Regression: after mass swallows the asteroid array can drop below the
   // draw loop's minimum — loop must clamp to the live length and guard ast,
   // and a draw throw must never kill the rAF loop.
