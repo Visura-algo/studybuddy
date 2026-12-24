@@ -2,7 +2,11 @@
    One reusable controller for the whole app shell: starfield/twinkle, drifting
    nebula sprites, distant planets, rotating asteroids, occasional meteors and
    a black-hole event every 600 ACTIVE seconds (visible tab + Cosmic theme),
-   shown ~20s. Everything is drawn behind the UI (fixed canvas, z-index 0,
+   shown ~20s. Pointer-reactive (Cosmic only): hover parallax, asteroids
+   scatter from the pointer, star brightening + stardust trail; taps on empty
+   background burst asteroids, pulse planets, boost the black hole or streak
+   a meteor — presses starting on interactive UI never trigger effects.
+   Everything is drawn behind the UI (fixed canvas, z-index 0,
    pointer-events:none) and generated locally — no images, no libraries, $0.
 
    Performance: pre-rendered sprites (rocks/planets/nebula/black-hole disk),
@@ -70,7 +74,25 @@
     };
   }
 
-  var pure = { createHoleScheduler: createHoleScheduler, HOLE_INTERVAL: HOLE_INTERVAL, HOLE_DURATION: HOLE_DURATION, MAX_DT: MAX_DT };
+  /* Pure pointer-interaction helpers (unit-tested in Node). */
+  function hitCircle(px, py, cx, cy, r) {
+    var dx = px - cx, dy = py - cy;
+    return dx * dx + dy * dy <= r * r;
+  }
+  /* Repulsion impulse away from the pointer: dx/dy = asteroid - pointer.
+     Magnitude peaks at the pointer and falls to 0 at `radius`. */
+  function repelVec(dx, dy, radius, strength) {
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (!(d > 0.001) || d >= radius) return null;
+    var f = (1 - d / radius) * strength;
+    return { x: (dx / d) * f, y: (dy / d) * f };
+  }
+  function clampKick(v, cap) { return Math.max(-cap, Math.min(cap, v)); }
+  /* A tap = quick press with little movement (so scrolling/dragging never
+     triggers click effects). */
+  function isTap(dtMs, movedPx) { return dtMs <= 450 && movedPx <= 14; }
+
+  var pure = { createHoleScheduler: createHoleScheduler, HOLE_INTERVAL: HOLE_INTERVAL, HOLE_DURATION: HOLE_DURATION, MAX_DT: MAX_DT, hitCircle: hitCircle, repelVec: repelVec, clampKick: clampKick, isTap: isTap };
   if (!root || !root.document) return pure;
   /* Singleton guard: a second inclusion (or a WebView reload race) must never
      create a duplicate controller/loop — return the live instance instead. */
@@ -87,6 +109,11 @@
   var scheduler = createHoleScheduler({});
   var hole = null; // {x,y,r,t,alpha,rot} while an event is running (mirrors scheduler)
   var stars = [], asteroids = [], planets = [], nebulae = [], meteors = [];
+  /* Pointer interaction state (Cosmic only; see handlers near init). */
+  var pointer = { x: -9999, y: -9999, sx: -9999, sy: -9999, active: false, down: false, uiDown: true, downX: 0, downY: 0, downT: 0, moved: 0, pvx: 0, pvy: 0, lastT: 0, lastTrailX: -9999, lastTrailY: -9999 };
+  var bursts = [];   // debris/sparkle particles {x,y,vx,vy,life,max,size,color}
+  var ripples = [];  // shockwave rings {x,y,maxR,life,max,color}
+  var holeBoost = 0; // 0..1 click-boosted black-hole swirl, decays over ~2s
   var nextMeteorAt = 6; // active-seconds clock for meteor spawns (loop time)
   var loopClock = 0;
   var sprites = {};
@@ -259,6 +286,7 @@
       y: anywhere ? rand(0, H) : rand(size, Math.max(size + 1, H - size)),
       vx: anywhere ? speed : (edge < 0 ? Math.abs(speed) : -Math.abs(speed)), // always enters the viewport
       vy: vy, size: size, depth: depth,
+      kx: 0, ky: 0, spinKick: 0, // pointer impulses (repel / drag-wind), decay in the loop
       rot: rand(0, Math.PI * 2), vr: rand(-0.35, 0.35) * (0.4 + depth)
     };
   }
@@ -279,7 +307,7 @@
         sprite: p % sprites.planets.length,
         x: (slot[0] + rand(-0.05, 0.05)) * W, y: (slot[1] + rand(-0.05, 0.05)) * H,
         size: rand(54, 110) * (p === 0 ? 1.2 : 0.8),
-        vx: rand(-2.2, 2.2), alpha: rand(0.5, 0.8)
+        vx: rand(-2.2, 2.2), alpha: rand(0.5, 0.8), pulse: 0
       });
     }
     nebulae = [];
@@ -291,6 +319,7 @@
       });
     }
     meteors = [];
+    bursts = []; ripples = []; holeBoost = 0;
     nextMeteorAt = loopClock + rand(5, 11);
   }
 
@@ -299,9 +328,9 @@
     if (!hole || hole.alpha <= 0.01) return [x, y];
     var dx = x - hole.x, dy = y - hole.y;
     var d = Math.sqrt(dx * dx + dy * dy);
-    var R = hole.r * 2.6;
+    var R = hole.r * 2.6 * (1 + holeBoost * 0.35);
     if (d >= R || d < 1) return [x, y];
-    var f = (1 - d / R) * hole.alpha;
+    var f = (1 - d / R) * Math.min(1, hole.alpha + holeBoost * 0.4) * (1 + holeBoost * 1.6);
     var tx = (-dy / d) * f * 16, ty = (dx / d) * f * 16;       // tangential bend
     var px = (-dx / d) * f * 7, py = (-dy / d) * f * 7;        // slight inward pull
     return [x + tx + px, y + ty + py];
@@ -336,36 +365,126 @@
     meteors.push({ x: sx, y: sy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: rand(0.9, 1.5) });
   }
 
+  /* Click-spawned meteor streaking away from the tap point (down-left or
+     down-right at random). */
+  function spawnMeteorAt(x, y) {
+    var ang = rand(0.35, 1.15) * (Math.random() < 0.5 ? 1 : -1);
+    var sp = rand(420, 640);
+    meteors.push({ x: x, y: y, vx: Math.sin(ang) * sp, vy: Math.cos(ang) * sp * 0.8 + 140, life: 0, max: rand(0.7, 1.1) });
+    if (meteors.length > 6) meteors.splice(0, meteors.length - 6);
+  }
+
+  /* ---- pointer click effects ---- */
+  function spawnBurst(x, y, colors, n, speed, size) {
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = speed * (0.25 + Math.random() * 0.75);
+      bursts.push({
+        x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 0, max: rand(0.45, 1.05), size: size * (0.6 + Math.random() * 0.9),
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+    if (bursts.length > 280) bursts.splice(0, bursts.length - 280);
+  }
+  function spawnRipple(x, y, maxR, color) {
+    ripples.push({ x: x, y: y, maxR: maxR, life: 0, max: 0.55, color: color });
+    if (ripples.length > 8) ripples.splice(0, ripples.length - 8);
+  }
+  function asteroidAt(x, y) {
+    var best = -1, bestD = Infinity;
+    for (var i = 0; i < asteroids.length; i++) {
+      var a = asteroids[i];
+      if (hitCircle(x, y, a.x, a.y, a.size + 30)) {
+        var d = (x - a.x) * (x - a.x) + (y - a.y) * (y - a.y);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+    }
+    return best;
+  }
+  function planetAt(x, y) {
+    for (var i = 0; i < planets.length; i++) {
+      if (hitCircle(x, y, planets[i].x, planets[i].y, planets[i].size / 2 + 26)) return i;
+    }
+    return -1;
+  }
+  /* A tap on empty background only (interactive UI targets are filtered by
+     the pointer handlers before this is called). Returns what was hit:
+     'hole' | 'asteroid' | 'planet' | 'space'. */
+  function handleTap(x, y) {
+    if (!enabled || reduced) return 'none';
+    if (hole && hole.alpha > 0.05 && hitCircle(x, y, hole.x, hole.y, hole.r * 1.7)) {
+      holeBoost = 1;
+      spawnRipple(hole.x, hole.y, hole.r * 2.4, '155,124,255');
+      spawnBurst(hole.x, hole.y, ['#9b7cff', '#35c6e8', '#EAF4FF'], 18, 260, 2.2);
+      return 'hole';
+    }
+    var ai = asteroidAt(x, y);
+    if (ai >= 0) {
+      var ast = asteroids[ai];
+      spawnBurst(ast.x, ast.y, ['#9b8d7d', '#6f6355', '#c9bda9', '#35c6e8'], 22, 150 + ast.depth * 160, 2.6);
+      spawnRipple(ast.x, ast.y, ast.size * 2.2 + 30, '234,244,255');
+      asteroids[ai] = newAsteroid(false); // debris flies; a fresh rock enters from an edge
+      return 'asteroid';
+    }
+    var pi = planetAt(x, y);
+    if (pi >= 0) {
+      planets[pi].pulse = 1;
+      spawnRipple(planets[pi].x, planets[pi].y, planets[pi].size * 0.9, '53,198,232');
+      spawnBurst(planets[pi].x, planets[pi].y, ['#8fd8ef', '#EAF4FF', '#b7a6e8'], 12, 120, 2);
+      return 'planet';
+    }
+    spawnMeteorAt(x, y);
+    spawnRipple(x, y, 90, '53,198,232');
+    spawnBurst(x, y, ['#EAF4FF', '#35c6e8', '#9b7cff'], 10, 130, 2);
+    return 'space';
+  }
+
   /* ---- frame rendering ---- */
   function draw(now, dt, animate) {
     var tSec = now / 1000;
     ctx.clearRect(0, 0, W, H);
 
+    // pointer parallax (max ~14px at layer factor 1; eased by smoothed pointer)
+    var parX = 0, parY = 0;
+    if (pointer.active && !reduced && W > 0 && H > 0) {
+      parX = ((pointer.sx / W) - 0.5) * 2 * 14;
+      parY = ((pointer.sy / H) - 0.5) * 2 * 14;
+    }
+
     // nebulae (slow drift, wrap)
     nebulae.forEach(function (n) {
       if (animate) { n.x += n.vx * dt; n.y += n.vy * dt; wrapDrift(n, n.size); }
       ctx.globalAlpha = 0.6;
-      ctx.drawImage(sprites.nebulae[n.sprite], n.x - n.size / 2, n.y - n.size / 2, n.size, n.size);
+      ctx.drawImage(sprites.nebulae[n.sprite], n.x - parX * 0.35 - n.size / 2, n.y - parY * 0.35 - n.size / 2, n.size, n.size);
     });
     ctx.globalAlpha = 1;
 
-    // stars (twinkle + hole swirl)
+    // stars (twinkle + hole swirl + brighten near the pointer)
     var starLimit = Math.floor(stars.length * quality);
     for (var i = 0; i < starLimit; i++) {
       var s = stars[i];
       var tw = animate ? (0.55 + 0.45 * Math.sin(tSec * s.sp + s.ph)) : 0.85;
       var pos = swirl(s.x, s.y);
+      var sr = s.r;
+      if (pointer.active && !reduced) {
+        var sdx = s.x - pointer.sx, sdy = s.y - pointer.sy;
+        if (sdx * sdx + sdy * sdy < 14400) { tw = Math.min(1.5, tw + 0.55); sr = s.r + 0.7; }
+      }
       ctx.globalAlpha = clamp(s.base * tw, 0.05, 1);
       ctx.fillStyle = s.r > 1.5 ? '#EAF4FF' : '#A8BCD4';
-      ctx.beginPath(); ctx.arc(pos[0], pos[1], s.r, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(pos[0] - parX * 0.7, pos[1] - parY * 0.7, sr, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
 
-    // planets (distant, gentle drift)
+    // planets (distant, gentle drift; pulse on click)
     planets.forEach(function (p) {
-      if (animate) { p.x += p.vx * dt; if (p.x < -p.size) p.x = W + p.size; if (p.x > W + p.size) p.x = -p.size; }
-      ctx.globalAlpha = p.alpha;
-      ctx.drawImage(sprites.planets[p.sprite], p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      if (animate) {
+        p.x += p.vx * dt; if (p.x < -p.size) p.x = W + p.size; if (p.x > W + p.size) p.x = -p.size;
+        if (p.pulse > 0) p.pulse = Math.max(0, p.pulse - dt * 1.3);
+      }
+      var psz = p.size * (1 + 0.14 * (p.pulse || 0));
+      ctx.globalAlpha = clamp(p.alpha + 0.25 * (p.pulse || 0), 0, 1);
+      ctx.drawImage(sprites.planets[p.sprite], p.x - parX - psz / 2, p.y - parY - psz / 2, psz, psz);
     });
     ctx.globalAlpha = 1;
 
@@ -386,7 +505,38 @@
     for (var a = 0; a < rockLimit; a++) {
       var ast = asteroids[a];
       if (animate) {
-        ast.x += ast.vx * dt; ast.y += ast.vy * dt; ast.rot += ast.vr * dt;
+        // pointer proximity: scatter away; background-drag: wind fling
+        if (pointer.active && !reduced) {
+          var pdx = ast.x - pointer.sx, pdy = ast.y - pointer.sy;
+          var imp = repelVec(pdx, pdy, ast.size + 95, 980);
+          if (imp) {
+            ast.kx = clampKick(ast.kx + imp.x * dt, 460);
+            ast.ky = clampKick(ast.ky + imp.y * dt, 460);
+            ast.spinKick += (pdx >= 0 ? 1 : -1) * dt * 1.6;
+          }
+          if (pointer.down && !pointer.uiDown) {
+            var wd2 = pdx * pdx + pdy * pdy, wr = 300;
+            if (wd2 < wr * wr) {
+              var wf = 1 - Math.sqrt(wd2) / wr;
+              ast.kx = clampKick(ast.kx + pointer.pvx * wf * dt * 1.9, 460);
+              ast.ky = clampKick(ast.ky + pointer.pvy * wf * dt * 1.9, 460);
+              ast.spinKick += wf * dt * pointer.pvx * 0.004;
+            }
+          }
+        }
+        // click-boosted black hole pulls nearby rocks in
+        if (hole && holeBoost > 0.05) {
+          var hdx = hole.x - ast.x, hdy = hole.y - ast.y;
+          var hd = Math.sqrt(hdx * hdx + hdy * hdy);
+          if (hd > 1 && hd < hole.r * 3.2) {
+            ast.kx = clampKick(ast.kx + (hdx / hd) * holeBoost * 260 * dt, 460);
+            ast.ky = clampKick(ast.ky + (hdy / hd) * holeBoost * 260 * dt, 460);
+          }
+        }
+        var kdec = Math.exp(-dt * 2.1);
+        ast.kx *= kdec; ast.ky *= kdec; ast.spinKick *= Math.exp(-dt * 1.7);
+        ast.x += (ast.vx + ast.kx) * dt; ast.y += (ast.vy + ast.ky) * dt;
+        ast.rot += (ast.vr + ast.spinKick) * dt;
         if (ast.x < -ast.size * 1.4 || ast.x > W + ast.size * 1.4 || ast.y < -ast.size * 1.4 || ast.y > H + ast.size * 1.4) {
           asteroids[a] = newAsteroid(false);
           ast = asteroids[a];
@@ -395,7 +545,7 @@
       var pos2 = swirl(ast.x, ast.y);
       ctx.save();
       ctx.globalAlpha = 0.55 + ast.depth * 0.45;
-      ctx.translate(pos2[0], pos2[1]);
+      ctx.translate(pos2[0] - parX * 1.4, pos2[1] - parY * 1.4);
       ctx.rotate(ast.rot);
       var sz = ast.size * 2;
       ctx.drawImage(sprites.rocks[ast.sprite], -sz / 2, -sz / 2, sz, sz);
@@ -417,6 +567,35 @@
       ctx.beginPath(); ctx.moveTo(m.x, m.y);
       ctx.lineTo(m.x - m.vx * 0.14, m.y - m.vy * 0.14); ctx.stroke();
     });
+
+    // click bursts (debris / sparkles / pointer trail)
+    bursts = bursts.filter(function (b) { return b.life < b.max; });
+    bursts.forEach(function (b) {
+      if (animate) {
+        b.life += dt; b.x += b.vx * dt; b.y += b.vy * dt;
+        var bd = Math.exp(-dt * 1.6); b.vx *= bd; b.vy *= bd;
+      }
+      var bk = 1 - b.life / b.max;
+      if (bk <= 0) return;
+      ctx.globalAlpha = clamp(bk, 0, 1);
+      ctx.fillStyle = b.color;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    // shockwave ripples
+    ripples = ripples.filter(function (r) { return r.life < r.max; });
+    ripples.forEach(function (r) {
+      if (animate) r.life += dt;
+      var rk = r.life / r.max;
+      if (rk >= 1) return;
+      var rr2 = r.maxR * (1 - (1 - rk) * (1 - rk));
+      ctx.globalAlpha = (1 - rk) * 0.85;
+      ctx.strokeStyle = 'rgb(' + r.color + ')';
+      ctx.lineWidth = 0.6 + 1.8 * (1 - rk);
+      ctx.beginPath(); ctx.arc(r.x, r.y, rr2, 0, Math.PI * 2); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
   }
 
   function wrapDrift(n, size) {
@@ -428,6 +607,15 @@
     if (!enabled || destroyed || nativeSuspended) { raf = null; return; }
     var dtMs = ts - lastTs; lastTs = ts;
     var dt = clamp(dtMs / 1000, 0, MAX_DT);
+    // smoothed pointer follows the raw pointer; velocity/boost decay
+    if (pointer.active && pointer.sx < -999) { pointer.sx = pointer.x; pointer.sy = pointer.y; }
+    if (pointer.active) {
+      var pk = Math.min(1, dt * 14);
+      pointer.sx += (pointer.x - pointer.sx) * pk;
+      pointer.sy += (pointer.y - pointer.sy) * pk;
+    }
+    pointer.pvx *= Math.exp(-dt * 5); pointer.pvy *= Math.exp(-dt * 5);
+    if (holeBoost > 0) holeBoost = Math.max(0, holeBoost - dt * 0.45);
     // adaptive quality (simple EMA, adjusts rarely)
     frameEMA = frameEMA * 0.96 + Math.min(dtMs, 100) * 0.04;
     if ((frameCount++ % 90) === 0 && frameCount > 90) {
@@ -502,10 +690,67 @@
     } else {
       stopLoop();
       // Countdown PAUSES (scheduler state retained); a running event fades fast.
-      hole = null;
+      hole = null; bursts = []; ripples = []; holeBoost = 0;
       ctx && ctx.clearRect(0, 0, W, H);
     }
   }
+
+  /* ---- pointer interaction handlers ----
+     The canvas is pointer-events:none behind the UI, so these listen on the
+     window. Presses that start on interactive UI (buttons, cards, inputs…)
+     are marked uiDown and never trigger taps/drag-wind — the app behaves
+     exactly as before; only empty-background presses interact with space. */
+  var UI_SELECTOR = 'button,a,input,select,textarea,label,summary,[data-action],[data-nav],nav,.panel,.hub-card,.card,.pop-panel,.more-sheet,.subject-panel,.toast,.sidebar,.mobile-nav,.topbar,.mobile-head';
+  function isUiTarget(el) {
+    try { return !!(el && el.closest && el.closest(UI_SELECTOR)); } catch (e) { return false; }
+  }
+  function onPointerMove(e) {
+    if (!enabled || reduced || destroyed) return;
+    var x = e.clientX, y = e.clientY, now = performance.now();
+    if (pointer.lastT > 0 && now > pointer.lastT) {
+      var idt = (now - pointer.lastT) / 1000;
+      if (idt > 0) {
+        pointer.pvx = pointer.pvx * 0.6 + ((x - pointer.x) / idt) * 0.4;
+        pointer.pvy = pointer.pvy * 0.6 + ((y - pointer.y) / idt) * 0.4;
+      }
+    }
+    pointer.x = x; pointer.y = y; pointer.lastT = now;
+    if (!pointer.active) { pointer.sx = x; pointer.sy = y; }
+    pointer.active = true;
+    if (pointer.down && !pointer.uiDown) {
+      var mdx = x - pointer.downX, mdy = y - pointer.downY;
+      pointer.moved = Math.sqrt(mdx * mdx + mdy * mdy);
+    }
+    // faint stardust trail (not while pressing UI)
+    if (!pointer.down) {
+      var tdx = x - pointer.lastTrailX, tdy = y - pointer.lastTrailY;
+      if (tdx * tdx + tdy * tdy > 324 && bursts.length < 260) {
+        pointer.lastTrailX = x; pointer.lastTrailY = y;
+        bursts.push({ x: x, y: y, vx: rand(-14, 14), vy: rand(-14, 14), life: 0, max: rand(0.35, 0.6), size: rand(0.8, 1.7), color: Math.random() < 0.5 ? '#EAF4FF' : '#35c6e8' });
+      }
+    }
+  }
+  function onPointerDown(e) {
+    if (!enabled || reduced || destroyed) return;
+    pointer.down = true;
+    pointer.uiDown = isUiTarget(e.target);
+    pointer.downX = e.clientX; pointer.downY = e.clientY;
+    pointer.downT = performance.now(); pointer.moved = 0;
+    onPointerMove(e);
+  }
+  function onPointerUp(e) {
+    if (!enabled || reduced || destroyed) { pointer.down = false; return; }
+    var wasUi = pointer.uiDown, wasDown = pointer.down;
+    pointer.down = false;
+    if (!wasDown || wasUi) return;
+    var dtMs = performance.now() - pointer.downT;
+    var mdx = e.clientX - pointer.downX, mdy = e.clientY - pointer.downY;
+    var moved = Math.max(pointer.moved, Math.sqrt(mdx * mdx + mdy * mdy));
+    if (isTap(dtMs, moved)) handleTap(e.clientX, e.clientY);
+    pointer.moved = 0;
+  }
+  function onPointerCancel() { pointer.down = false; pointer.moved = 0; }
+  function onPointerOut(e) { if (!e.relatedTarget) { pointer.active = false; pointer.down = false; } }
 
   function init() {
     canvas = doc.getElementById('cosmicCanvas');
@@ -517,6 +762,11 @@
     buildSprites();
     resize();
     root.addEventListener('resize', onResize);
+    root.addEventListener('pointermove', onPointerMove, { passive: true });
+    root.addEventListener('pointerdown', onPointerDown, { passive: true });
+    root.addEventListener('pointerup', onPointerUp, { passive: true });
+    root.addEventListener('pointercancel', onPointerCancel, { passive: true });
+    root.addEventListener('pointerout', onPointerOut, { passive: true });
     doc.addEventListener('visibilitychange', onVisibility);
     if (mq && mq.addEventListener) mq.addEventListener('change', onMqChange);
     if (typeof MutationObserver !== 'undefined') {
@@ -553,6 +803,11 @@
     stopLoop();
     clearTimeout(resizeTimer);
     root.removeEventListener('resize', onResize);
+    root.removeEventListener('pointermove', onPointerMove);
+    root.removeEventListener('pointerdown', onPointerDown);
+    root.removeEventListener('pointerup', onPointerUp);
+    root.removeEventListener('pointercancel', onPointerCancel);
+    root.removeEventListener('pointerout', onPointerOut);
     doc.removeEventListener('visibilitychange', onVisibility);
     if (mq && mq.removeEventListener) mq.removeEventListener('change', onMqChange);
     if (themeObserver) themeObserver.disconnect();
@@ -570,7 +825,8 @@
       return {
         enabled: enabled, reducedMotion: reduced, quality: quality, nativeSuspended: nativeSuspended,
         activeSeconds: s.activeSeconds, holeActive: !!hole, holeT: hole ? hole.t : 0, holeAlpha: hole ? hole.alpha : 0,
-        stars: stars.length, asteroids: asteroids.length, meteors: meteors.length, loopClock: loopClock
+        stars: stars.length, asteroids: asteroids.length, meteors: meteors.length, loopClock: loopClock,
+        pointerActive: pointer.active, bursts: bursts.length, ripples: ripples.length, holeBoost: holeBoost
       };
     },
     /* Test hooks (used by live QA; harmless in production). */
@@ -591,6 +847,16 @@
         return true;
       },
       spawnMeteor: function () { spawnMeteor(); return meteors.length; },
+      simulateTap: function (x, y) { return handleTap(+x || 0, +y || 0); },
+      simulatePointer: function (x, y) {
+        pointer.x = +x || 0; pointer.y = +y || 0;
+        if (!pointer.active) { pointer.sx = pointer.x; pointer.sy = pointer.y; }
+        pointer.active = true; pointer.lastT = performance.now();
+        return { x: pointer.x, y: pointer.y };
+      },
+      asteroidAt: function (x, y) { return asteroidAt(+x || 0, +y || 0); },
+      asteroidPositions: function () { return asteroids.map(function (a) { return { x: a.x, y: a.y, size: a.size, kx: a.kx, ky: a.ky }; }); },
+      pointerState: function () { return { active: pointer.active, x: pointer.sx, y: pointer.sy, down: pointer.down, uiDown: pointer.uiDown }; },
       setActiveSeconds: function (s) { scheduler.setActiveSeconds(s); },
       schedulerState: function () { return scheduler.state(); }
     }
