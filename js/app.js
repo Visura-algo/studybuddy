@@ -901,9 +901,11 @@
   function personalSubjectFor(cat) {
     if (!cat) return null;
     if (state.subjects.some(s => s.slug === cat.id)) return state.subjects.find(s => s.slug === cat.id);
-    // Name-linked legacy subjects: match English, Sinhala, or Tamil name.
+    // Name-linked legacy subjects (no slug yet): match English, Sinhala, or
+    // Tamil name. Slug-bearing subjects are authoritative by slug only —
+    // otherwise O/L ICT and A/L ICT (same display name) would claim each other.
     const names = [cat.name, cat.si, cat.ta].filter(Boolean).map(x => C.normalizeSubjectName(x));
-    return state.subjects.find(s => names.includes(C.normalizeSubjectName(s.name))) || null;
+    return state.subjects.find(s => !s.slug && names.includes(C.normalizeSubjectName(s.name))) || null;
   }
   /* Catalogue entry for a personal (My Syllabus) subject — slug first, then
      name in any language. This is the Hub <-> My Syllabus sync link. */
@@ -3695,7 +3697,16 @@
     else if (act === 'hub-cat') { hubCategory = el.dataset.cat || ''; renderView(); return; }
     else if (act === 'hub-add') {
       const cat = window.SB_Curriculum && SB_Curriculum.byId[el.dataset.slug];
-      if (cat && !personalSubjectFor(cat)) state.subjects.push({ id: C.uid(), name: cat.name, color: cat.color || '#7c6cff', slug: cat.id });
+      if (cat) {
+        // Re-activate instead of duplicating when a matching subject already
+        // exists but was removed (deselected/archived) — previously Add on a
+        // removed subject toasted "added" yet silently did nothing.
+        const bySlug = state.subjects.find(s => s.slug === cat.id);
+        const legacy = !bySlug ? personalSubjectFor(cat) : null; // slugless name match
+        if (bySlug) C.restoreSubject(state, bySlug.id);
+        else if (legacy) { legacy.slug = cat.id; C.restoreSubject(state, legacy.id); }
+        else state.subjects.push({ id: C.uid(), name: cat.name, color: cat.color || '#7c6cff', slug: cat.id });
+      }
       if (cat) {
         if (!state.profile) state.profile = { level: '', subjects: [], subjectIds: [], complete: false };
         state.profile.subjectIds = [...new Set([...(state.profile.subjectIds || []), cat.id])];

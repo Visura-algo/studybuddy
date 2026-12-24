@@ -670,6 +670,11 @@ check('hub <-> syllabus sync: catalogue name matching in en/si/ta + shared progr
   assert.ok(appJs.includes('const synced = syncedOverallProgress();'), 'Hub header uses synced progress');
   assert.ok(appJs.includes('const syncedOverall = syncedOverallProgress();'), 'Dashboard overall uses synced progress');
   assert.ok(!appJs.includes('const pct = C.computeTopicStats(state).pct;'), 'no personal-only overall pct remains');
+  // Hub Add must re-activate a removed subject (was: toast "added", nothing happened).
+  const hubAdd = appJs.slice(appJs.indexOf("act === 'hub-add'"), appJs.indexOf("act === 'hub-add'") + 1200);
+  assert.ok(hubAdd.includes('C.restoreSubject(state, bySlug.id)'), 'hub-add restores slug-matched subject');
+  assert.ok(hubAdd.includes('legacy.slug = cat.id'), 'hub-add links slugless legacy subject');
+  assert.ok(appJs.includes("!s.slug && names.includes(C.normalizeSubjectName(s.name))"), 'name linking is slugless-only (O/L vs A/L ICT disambiguation)');
 });
 
 check('widget snapshot: today tasks, daily status, progress — no answers/tokens', () => {
