@@ -912,6 +912,21 @@
     if (s.slug && SB_Curriculum.byId[s.slug]) return SB_Curriculum.byId[s.slug];
     return C.matchCatalogueSubject(s.name, SB_Curriculum.ALL);
   }
+  /* Synced overall progress across all active subjects: catalogue-linked
+     subjects contribute their Hub headline (official syllabus), unlinked
+     subjects contribute their personal topics. One aggregate used by the
+     Study hub card, Hub header ring, and dashboard overall displays. */
+  function syncedOverallProgress() {
+    let completed = 0, inProgress = 0, total = 0;
+    (state.subjects || []).filter(s => !s.deselected).forEach(s => {
+      const cat = catalogueForPersonal(s);
+      const prog = cat ? C.subjectProgressSummary(state, cat.id, officialStructFor(cat.id), s.id) : null;
+      const h = prog ? prog.headline : null;
+      if (h && h.total > 0) { completed += h.completed; inProgress += h.inProgress; total += h.total; }
+      else { const pp = C.personalProgressFor(state, s.id); completed += pp.completed; inProgress += pp.inProgress; total += pp.total; }
+    });
+    return { completed, inProgress, remaining: Math.max(0, total - completed - inProgress), total, pct: total ? Math.round(completed / total * 100) : 0 };
+  }
   function topicWeakList() {
     const out = [];
     state.syllabus.forEach(u => (u.topics || []).forEach(tp => {
@@ -1208,6 +1223,7 @@
     if (!hubLevel) hubLevel = prof.level === 'A/L' ? 'AL' : 'OL';
     const egGrade = C.effectiveGrade(state).grade;
     const stats = C.computeTopicStats(state);
+    const synced = syncedOverallProgress();
     const a = C.computeAnalytics(state);
     const lang = state.settings.lang;
     const catChips = hubLevel === 'OL'
@@ -1235,8 +1251,8 @@
           </div>
           ${egGrade ? '' : '<p class="micro" style="margin:0 0 8px">Showing every verified grade — pick a grade above to focus textbooks, papers and revision.</p>'}
           <div style="display:flex;gap:9px;flex-wrap:wrap">
-            <span class="chip">✓ ${stats.completed}/${stats.total} topics</span>
-            <span class="chip warn">${Math.max(0, stats.total - stats.completed)} remaining</span>
+            <span class="chip">✓ ${synced.completed}/${synced.total} topics</span>
+            <span class="chip warn">${synced.remaining} remaining</span>
             <span class="chip low">${esc(t('statusLearning'))}: ${stats.learning}</span>
             <span class="chip high">${esc(t('statusNeedsRevision'))}: ${stats.needsRevision}</span>
             <span class="chip warn">🔁 ${a.dueCards} flashcards due</span>
@@ -1246,9 +1262,9 @@
           <div style="position:relative;width:104px;height:104px;margin:0 auto">
             <svg width="104" height="104" viewBox="0 0 104 104" style="transform:rotate(-90deg)" aria-hidden="true">
               <circle cx="52" cy="52" r="44" fill="none" stroke="var(--card2)" stroke-width="10"/>
-              <circle cx="52" cy="52" r="44" fill="none" stroke="url(#goalGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="${Math.round(276 * (1 - stats.pct / 100))}"/>
+              <circle cx="52" cy="52" r="44" fill="none" stroke="url(#goalGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="${Math.round(276 * (1 - synced.pct / 100))}"/>
             </svg>
-            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem">${stats.pct}%</div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem">${synced.pct}%</div>
           </div>
           <small style="color:var(--muted)">${esc(t('subjectProgress'))}</small>
         </div>
@@ -1274,7 +1290,7 @@
     const hubCard = (view, focus, icon, fb, key, sub) => `<button type="button" class="hub-link" data-nav="${view}" data-focus="${focus || ''}"><span class="q-ico"><i data-lucide="${icon}">${fb}</i></span><span class="grow"><b>${esc(t(key))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="ov-chev">›</span></button>`;
     const hubPage = cards => `<div class="hub-links">${cards}</div>`;
     function vStudyHub() {
-      const pct = C.computeTopicStats(state).pct;
+      const pct = syncedOverallProgress().pct;
       return hubPage(
         hubCard('syllabus', '', 'graduation-cap', '📚', 'mySyllabus', pct + '% · ' + t('overallProgress'))
         + hubCard('curriculum', 'subjects', 'map', '🧭', 'curriculumHub', t('mySubjects'))
@@ -2052,14 +2068,17 @@
       else if (slot) status = 'Ready';
       return `<div class="dl-row"><span class="tl-dot" style="background:${slot && slot.answer ? (slot.answer.correct ? 'var(--good)' : 'var(--bad)') : 'var(--brand2)'}"></span><div class="grow"><b>${esc(subjName)}</b><small>${esc(slot ? slot.topicTitle || '' : '')}</small></div><span class="chip ${cls}">${esc(status)}</span></div>`;
     }).join('');
-    const learnTopicsAll = state.syllabus.flatMap(u => u.topics || []);
-    let learnComp = learnTopicsAll.filter(x => C.topicStatus(x) === 'completed').length;
-    let learnInp = learnTopicsAll.filter(x => C.topicStatus(x) === 'learning').length;
-    let learnRem = Math.max(0, learnTopicsAll.length - learnComp - learnInp);
-    let learnPct = learnTopicsAll.length ? Math.round(learnComp / learnTopicsAll.length * 100) : 0;
-    let learnTotal = learnTopicsAll.length;
+    /* Overall figures come from the SYNCED aggregate (Hub headline per linked
+       subject, personal topics for unlinked) so official ticks count here too
+       even when personal topics also exist. */
+    const syncedOverall = syncedOverallProgress();
+    let learnComp = syncedOverall.completed;
+    let learnInp = syncedOverall.inProgress;
+    let learnRem = syncedOverall.remaining;
+    let learnPct = syncedOverall.pct;
+    let learnTotal = syncedOverall.total;
     let learnSource = 'topics';
-    const catForPersonal = s => (window.SB_Curriculum ? ((s.slug && SB_Curriculum.byId[s.slug]) || SB_Curriculum.ALL.find(c => c.name === s.name) || null) : null);
+    const catForPersonal = s => catalogueForPersonal(s);
     const structForCat = catId => officialStructFor(catId);
     const learnSubjRows = state.subjects.filter(s => !s.deselected).slice(0, 6).map(s => {
       const cat = catForPersonal(s);
@@ -2070,18 +2089,8 @@
         : prog.showPersonalFraction ? `${prog.personal.completed}/${prog.personal.total} topics` : 'No topics yet';
       return `<div class="dl-row"><span class="pill-dot" style="background:${esc(s.color)}"></span><div class="grow"><b>${esc(s.name)}</b><small>${esc(detail)}</small></div><span class="chip low">${h.pct}%</span></div>`;
     }).join('');
-    if (!learnTopicsAll.length) {
-      /* No personal topics anywhere: fall back to aggregated OFFICIAL progress
-         instead of a misleading 0% / 0-of-0 overall figure. */
-      let oc = 0, oi = 0, ot = 0;
-      state.subjects.filter(s => !s.deselected).forEach(s => {
-        const cat = catForPersonal(s); if (!cat) return;
-        const st = structForCat(cat.id); if (!st) return;
-        const sum = C.officialProgressSummary(state, cat.id, st);
-        oc += sum.completed; oi += sum.inProgress; ot += sum.total;
-      });
-      if (ot > 0) { learnComp = oc; learnInp = oi; learnRem = Math.max(0, ot - oc - oi); learnTotal = ot; learnPct = Math.round(oc / ot * 100); learnSource = 'official items'; }
-    }
+    /* (The old personal-only figures with an official fallback only when no
+       personal topics existed are replaced by syncedOverallProgress above.) */
     const learningHtml = `<section class="panel panel-learning">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
         <h2 style="margin:0">📈 My Learning Progress</h2>
@@ -2121,7 +2130,7 @@
     const mhContHtml = contSubjects.map(s => {
       const cat = catForPersonal(s);
       const slug = (s.slug || (cat ? cat.id : '') || '');
-      const pct = C.syllabusProgress(state, s.id).pct;
+      const pct = cat ? C.subjectProgressSummary(state, cat.id, structForCat(cat.id), s.id).headline.pct : C.syllabusProgress(state, s.id).pct;
       return `<button type="button" class="mh-cont-row" data-action="dash-continue" data-subject-id="${esc(s.id)}" data-slug="${esc(slug)}">
         <span class="pill-dot" style="background:${esc(s.color)}"></span>
         <span class="grow"><b>${esc(s.name)}</b><small>${pct}% · ${esc(t('overallProgress'))}</small></span>
@@ -2191,7 +2200,7 @@
       <h2>${esc(nextUp.title)}</h2>
       <p class="sub">${esc(nextUp.sub)}</p>
       <div class="hero-actions">${nextUp.btn}<button type="button" class="btn btn-ghost" data-nav="planner">${esc(t('areaPlanner'))} →</button></div>
-      <p class="next-stats"><span><b>${stats.pct}%</b> ${esc(t('overallProgress'))}</span><span><b>${a.streak}</b> ${esc(t('streakLabel'))}</span><span><b>${Math.round(a.totalHours * 10) / 10}h</b> ${esc(t('hoursStudied'))}</span><span><b>${state.xp.total} XP</b> · Lv ${xpLvl}</span></p>
+      <p class="next-stats"><span><b>${learnPct}%</b> ${esc(t('overallProgress'))}</span><span><b>${a.streak}</b> ${esc(t('streakLabel'))}</span><span><b>${Math.round(a.totalHours * 10) / 10}h</b> ${esc(t('hoursStudied'))}</span><span><b>${state.xp.total} XP</b> · Lv ${xpLvl}</span></p>
     </section>
     ${focusTimerHtml()}
     ${examGoalHtml()}

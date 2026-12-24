@@ -663,6 +663,13 @@ check('hub <-> syllabus sync: catalogue name matching in en/si/ta + shared progr
   const myHtml = appJs.slice(appJs.indexOf('function mySubjectsHtml'));
   assert.ok(myHtml.includes('officialHtmlFor(cat.id)'), 'My Syllabus renders synced official topics');
   assert.ok(myHtml.includes('subjectProgressSummary(state, cat.id'), 'My Syllabus uses shared headline progress');
+  // Overall-progress displays (Study card, Hub ring, dashboard) must use the
+  // synced aggregate, not personal-only computeTopicStats (the "still 0%" bug).
+  assert.ok(appJs.includes('function syncedOverallProgress()'), 'synced aggregate helper exists');
+  assert.ok(appJs.includes('const pct = syncedOverallProgress().pct;'), 'Study hub card uses synced progress');
+  assert.ok(appJs.includes('const synced = syncedOverallProgress();'), 'Hub header uses synced progress');
+  assert.ok(appJs.includes('const syncedOverall = syncedOverallProgress();'), 'Dashboard overall uses synced progress');
+  assert.ok(!appJs.includes('const pct = C.computeTopicStats(state).pct;'), 'no personal-only overall pct remains');
 });
 
 check('widget snapshot: today tasks, daily status, progress — no answers/tokens', () => {
