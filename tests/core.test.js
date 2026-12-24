@@ -672,10 +672,10 @@ check('widget snapshot: today tasks, daily status, progress — no answers/token
   assert.strictEqual(snap2.progress.total, 0);
 });
 
-check('cosmic black-hole scheduler: 600 active seconds, 20s event, pauses, single instance', () => {
+check('cosmic black-hole scheduler: 300 active seconds (5 min), 60s event (1 min), pauses, single instance', () => {
   const CU = require('../js/cosmic.js');
-  assert.strictEqual(CU.HOLE_INTERVAL, 600);
-  assert.strictEqual(CU.HOLE_DURATION, 20);
+  assert.strictEqual(CU.HOLE_INTERVAL, 300);
+  assert.strictEqual(CU.HOLE_DURATION, 60);
   const s = CU.createHoleScheduler({});
   let started = 0, ended = 0;
   const run = (secs, enabled) => {
@@ -686,19 +686,19 @@ check('cosmic black-hole scheduler: 600 active seconds, 20s event, pauses, singl
       if (r.ended) ended++;
     }
   };
-  run(599.9, true);
+  run(299.9, true);
   assert.strictEqual(s.state().holeActive, false);
   assert.strictEqual(started, 0);
-  run(0.2, true); // crosses 600 active seconds
+  run(0.2, true); // crosses 300 active seconds (5 min)
   assert.strictEqual(started, 1);
   assert.strictEqual(s.state().holeActive, true);
-  run(19.8, true);
-  assert.strictEqual(s.state().holeActive, true); // still showing at ~20s mark edges
+  run(59.8, true);
+  assert.strictEqual(s.state().holeActive, true); // still showing at ~60s mark edges
   run(0.4, true);
   assert.strictEqual(ended, 1);
   assert.strictEqual(s.state().holeActive, false);
   assert.strictEqual(Math.round(s.state().activeSeconds), 0); // cycle restarts from zero
-  run(600, true); // second full cycle repeats
+  run(300, true); // second full cycle repeats
   assert.strictEqual(started, 2);
   s.end();
   // Disabled (Cosmic off): countdown pauses, value retained.
