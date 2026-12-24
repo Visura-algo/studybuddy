@@ -764,6 +764,12 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   assert.ok(appHtml.includes('id="cosmicHoleCanvas"'), 'app.html has hole canvas');
   const styles = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
   assert.ok(styles.includes('#cosmicHoleCanvas{position:fixed;inset:0;z-index:80;pointer-events:none'), 'hole canvas CSS above content, click-through');
+  // Regression: after mass swallows the asteroid array can drop below the
+  // draw loop's minimum — loop must clamp to the live length and guard ast,
+  // and a draw throw must never kill the rAF loop.
+  assert.ok(src.includes('Math.min(asteroids.length, Math.max(3,'), 'rockLimit clamped to live array length');
+  assert.ok(src.includes('if (!ast) continue;'), 'undefined asteroid guarded in draw loop');
+  assert.ok(src.includes('a draw hiccup must never kill the loop'), 'frame loop survives draw errors');
 });
 
 check('cosmic android lifecycle: suspend/resume hooks + singleton guard wired both sides', () => {
