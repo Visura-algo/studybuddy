@@ -1,8 +1,8 @@
 /* ArrowStudy Cosmic Universe 2.0 — living outer-space background (Canvas 2D).
    One reusable controller for the whole app shell: starfield/twinkle, drifting
    nebula sprites, distant planets, rotating asteroids, occasional meteors and
-   a black-hole event every 600 ACTIVE seconds (visible tab + Cosmic theme),
-   shown ~20s. Pointer-reactive (Cosmic only): hover parallax, asteroids
+   a black-hole event every 300 ACTIVE seconds (visible tab + Cosmic theme),
+   shown for 60s. Pointer-reactive (Cosmic only): hover parallax, asteroids
    scatter from the pointer, star brightening + stardust trail; taps on empty
    background burst asteroids, pulse planets, boost the black hole or streak
    a meteor — presses starting on interactive UI never trigger effects.
@@ -17,7 +17,7 @@
    unless the Cosmic theme is active.
 
    Android (Capacitor WebView): MainActivity calls setNativeSuspended(true/false)
-   from onPause/onResume — the loop (and the 600s countdown) fully pause in the
+   from onPause/onResume — the loop (and the 300s countdown) fully pause in the
    background and resume with a fresh timestamp, and a singleton guard keeps
    exactly one controller per page load across back/deep-link navigation.
 
@@ -29,8 +29,8 @@
 })(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
 
-  var HOLE_INTERVAL = 600;   // seconds of ACTIVE Cosmic Mode between events
-  var HOLE_DURATION = 20;    // seconds on screen per event
+  var HOLE_INTERVAL = 300;   // seconds of ACTIVE Cosmic Mode between events (5 min)
+  var HOLE_DURATION = 60;    // seconds on screen per event (1 min)
   var MAX_DT = 0.1;          // clamp per-frame dt (inactive-tab safety)
 
   function mulberry32(seed) {
