@@ -17,10 +17,12 @@
     return modPromise;
   }
 
+  /* Blender-authored actions (assets/pet/blender/build_pet_animations.py):
+     one dedicated clip per skill button. */
   const CLIP_FOR_MODE = {
-    idle: 'Idle', dance: 'Happy', jump: 'Excited', study: 'Attention',
-    fly: 'Excited', sparkles: 'Happy', victory: 'Excited',
-    aura: 'Idle', legendary: 'Excited', evolve: 'Excited'
+    idle: 'Idle', dance: 'Dance', jump: 'Jump', study: 'Study',
+    fly: 'Fly', sparkles: 'Sparkles', victory: 'Victory',
+    aura: 'Aura', legendary: 'Legendary', evolve: 'Victory'
   };
 
   async function mount(el, opts) {
@@ -172,8 +174,11 @@
     let bones = {};
     model.traverse(o => { if (o.isBone && !bones[o.name]) bones[o.name] = o; });
     const outfitGroup = new THREE.Group(); scene.add(outfitGroup);
+    let cosmeticStars = []; // twinkling stars + fluttering scarf/tassel tails
+    let flourishUntil = 0;  // equip flourish window (ms epoch)
     const M = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? 0.7 : r, metalness: 0.05 });
     function buildCosmetics(pet) {
+      cosmeticStars = [];
       while (outfitGroup.children.length) {
         const ch = outfitGroup.children.pop();
         ch.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
@@ -195,6 +200,23 @@
       if (pet.accessories && pet.accessories.scarf || pet.outfit === 'seasonal') {
         const sc = new THREE.Mesh(new THREE.TorusGeometry(0.30 * unit, 0.085 * unit, 10, 24), M(pet.outfit === 'seasonal' ? 0xc22424 : 0x0ea5b7, 0.9));
         add(sc, 'neck', at(0, 0, 0));
+        // fluttering scarf tail (animated in tick)
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.16 * unit, 0.42 * unit, 0.045 * unit), M(pet.outfit === 'seasonal' ? 0xc22424 : 0x0ea5b7, 0.9));
+        tail.geometry.translate(0, -0.21 * unit, 0);
+        tail.position.set(0.24 * unit, -0.02 * unit, 0.10 * unit);
+        tail.userData.scarfTail = true;
+        sc.add(tail); cosmeticStars.push(tail);
+      }
+      if (pet.outfit === 'seasonal') {
+        // earmuffs: two puffs + band, bone-attached to the head
+        const em = new THREE.Group();
+        [-1, 1].forEach(sx => {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(0.11 * unit, 14, 10), M(0xc22424, 0.95));
+          puff.position.set(sx * 0.34 * unit, 0.06 * unit, 0); puff.scale.y = 1.25; em.add(puff);
+        });
+        const band = new THREE.Mesh(new THREE.TorusGeometry(0.34 * unit, 0.035 * unit, 8, 20, Math.PI), M(0x7f1d1d, 0.8));
+        band.position.y = 0.10 * unit; em.add(band);
+        add(em, 'head', at(0, 0, 0));
       }
       if (pet.outfit === 'wizard') {
         const hat = new THREE.Group();
@@ -202,10 +224,18 @@
         cone.position.y = 0.30 * unit; cone.rotation.z = 0.16; hat.add(cone);
         const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.44 * unit, 0.44 * unit, 0.035 * unit, 24), M(0x4c1d95, 0.85));
         hat.add(brim);
+        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.09 * unit), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+        star.position.set(0.10 * unit, 0.64 * unit, 0); star.userData.star = true; hat.add(star); cosmeticStars.push(star);
         add(hat, 'headTop', at(0, 0, 0));
       } else if (pet.outfit === 'graduation') {
         const board = new THREE.Mesh(new THREE.BoxGeometry(0.62 * unit, 0.05 * unit, 0.62 * unit), M(0x111827, 0.8));
-        board.rotation.y = 0.4; add(board, 'headTop', at(0, 0, 0));
+        board.rotation.y = 0.4;
+        const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.025 * unit, 0.025 * unit, 0.30 * unit, 8), M(0xfacc15, 0.6));
+        tassel.position.set(0.34 * unit, -0.17 * unit, 0.10 * unit); tassel.userData.scarfTail = true;
+        board.add(tassel); cosmeticStars.push(tassel);
+        const button = new THREE.Mesh(new THREE.SphereGeometry(0.045 * unit, 10, 8), M(0xfacc15, 0.5));
+        button.position.y = 0.05 * unit; board.add(button);
+        add(board, 'headTop', at(0, 0, 0));
       } else if (pet.outfit === 'astronaut') {
         const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.52 * unit, 24, 18),
           new THREE.MeshPhongMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.25, shininess: 90 }));
@@ -272,10 +302,25 @@
       aura.visible = (mode === 'aura' || mode === 'legendary' || mode === 'evolve');
       if (sparkles.visible) sparkles.rotation.y += 0.012;
       if (aura.visible) { const s = 1 + Math.sin(clock.elapsedTime * 3) * 0.04; aura.scale.setScalar(s); }
+      // Cosmetic life: twinkling wizard star, fluttering scarf tail / tassel.
+      cosmeticStars.forEach(o => {
+        if (o.userData.star) { o.rotation.y += dt * 3; o.scale.setScalar(1 + Math.sin(clock.elapsedTime * 5) * 0.25); }
+        else if (o.userData.scarfTail) { o.rotation.z = Math.sin(clock.elapsedTime * 3.2) * 0.28; o.rotation.x = Math.sin(clock.elapsedTime * 2.3) * 0.15; }
+      });
+      // Equip flourish: pop-in spring when outfit/accessories change.
+      const fl = flourishUntil - Date.now();
+      if (fl > 0) {
+        const p = 1 - fl / 550, c1 = 1.70158, c3 = c1 + 1;
+        const e = 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+        const s = Math.max(0.35, Math.min(1.25, 0.45 + 0.65 * e));
+        outfitGroup.children.forEach(ch => ch.scale.setScalar(s));
+      } else if (outfitGroup.children.length && outfitGroup.children[0].scale.x !== 1) {
+        outfitGroup.children.forEach(ch => ch.scale.setScalar(1));
+      }
 
       const pet = st.pet || null;
       const petKey = pet ? (pet.outfit || '') + '|' + JSON.stringify(pet.accessories || {}) : '';
-      if (pet && petKey !== lastPetKey) { buildCosmetics(pet); lastPetKey = petKey; }
+      if (pet && petKey !== lastPetKey) { buildCosmetics(pet); lastPetKey = petKey; flourishUntil = Date.now() + 550; }
 
       if (!reduced && Date.now() - lastInteract > 6000 && pointers.size === 0) {
         goal.theta = HOME.theta; goal.phi = HOME.phi; goal.radius = HOME.radius;

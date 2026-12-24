@@ -355,8 +355,13 @@ check('dragon pet: Blender GLB asset, viewer module, importmap and fallback wiri
   const jsonLen = buf.readUInt32LE(12);
   const gltf = JSON.parse(buf.toString('utf8', 20, 20 + jsonLen));
   const animNames = (gltf.animations || []).map(a => a.name);
-  for (const want of ['Idle', 'Attention', 'Happy', 'Resting', 'Excited']) {
+  for (const want of ['Idle', 'Dance', 'Jump', 'Study', 'Fly', 'Sparkles', 'Victory', 'Aura', 'Legendary']) {
     assert.ok(animNames.includes(want), 'missing animation clip ' + want + ' (have: ' + animNames.join(',') + ')');
+  }
+  assert.ok(fs.existsSync('assets/pet/blender/build_pet_animations.py'), 'Blender animation authoring script missing');
+  const dragonJs = fs.readFileSync('js/dragon-pet.js', 'utf8');
+  for (const want of ["dance: 'Dance'", "jump: 'Jump'", "study: 'Study'", "fly: 'Fly'", "sparkles: 'Sparkles'", "victory: 'Victory'", "aura: 'Aura'", "legendary: 'Legendary'"]) {
+    assert.ok(dragonJs.includes(want), 'dragon-pet clip mapping missing ' + want);
   }
   assert.ok((gltf.skins || []).length >= 1, 'GLB has no skin/rig');
   assert.ok(fs.existsSync('assets/pet/blender/arrowstudy-dragon.blend'), 'Blender source missing');

@@ -2876,17 +2876,46 @@
         P.aura.visible = (mode === 'aura' || mode === 'legendary');
         if (P.aura.visible) P.aura.scale.setScalar(1 + Math.sin(t * 3) * 0.05);
         if (P.sparkles.visible) P.sparkles.rotation.y = t * 0.9;
-        g.rotation.set(0, Math.sin(t * 0.6) * 0.16, 0);
+        g.rotation.set(Math.sin(t * 0.9) * 0.03, Math.sin(t * 0.6) * 0.16, Math.sin(t * 1.3) * 0.03);
         g.position.y = Math.sin(t * 2) * 0.05;
+        g.position.x = 0;
+        if (P.head) P.head.rotation.set(0, 0, 0);
         if (P.wingL) P.wingL.rotation.z = 0.35 + Math.sin(t * 2) * 0.06;
         if (P.wingR) P.wingR.rotation.z = -0.35 - Math.sin(t * 2) * 0.06;
-        if (mode === 'dance' || mode === 'legendary') { g.rotation.y = t * 3.2; g.position.y = Math.abs(Math.sin(t * 5)) * 0.16; }
-        else if (mode === 'jump' || mode === 'victory') { g.position.y = Math.abs(Math.sin(t * 4.2)) * 0.34; if (mode === 'victory') g.rotation.y = t * 2.4; }
-        else if (mode === 'fly') { g.position.y = 0.55 + Math.sin(t * 3) * 0.12; g.rotation.x = -0.12; if (P.wingL) P.wingL.rotation.z = 0.35 + Math.sin(t * 11) * 0.55; if (P.wingR) P.wingR.rotation.z = -0.35 - Math.sin(t * 11) * 0.55; }
-        else if (mode === 'study') { g.position.y = 0; if (P.head) P.head.rotation.x = Math.sin(t * 1.8) * 0.1 + 0.12; }
-        else if (P.head) P.head.rotation.x = 0;
+        /* Richer per-skill choreography (mirrors the Blender dragon clips):
+           side-shuffles/spins, flip arcs, rear-up victory, hover, reading scan. */
+        let squash = 1;
+        if (mode === 'dance' || mode === 'legendary') {
+          g.rotation.y = t * 3.2; g.position.x = Math.sin(t * 2.6) * 0.16;
+          g.position.y = Math.abs(Math.sin(t * 5)) * 0.16;
+          squash = 1 + Math.sin(t * 10.4) * 0.05;
+          if (P.head) { P.head.rotation.z = Math.sin(t * 5.2) * 0.18; P.head.rotation.x = Math.sin(t * 5.2 + 0.7) * 0.12; }
+          if (mode === 'legendary') { g.rotation.x = Math.sin(t * 2.2) * 0.30; g.position.y += Math.abs(Math.sin(t * 2.2)) * 0.30; }
+        } else if (mode === 'jump') {
+          const ph = Math.sin(t * 4.2);
+          g.position.y = Math.abs(ph) * 0.36; g.rotation.x = ph * 0.45;
+          squash = 1 - Math.max(0, -ph) * 0.08;
+        } else if (mode === 'victory') {
+          g.position.y = Math.abs(Math.sin(t * 4.2)) * 0.22;
+          g.rotation.x = -0.38 + Math.sin(t * 4.2) * 0.10; g.rotation.y = Math.sin(t * 2.1) * 0.5;
+          if (P.head) P.head.rotation.x = -0.35;
+        } else if (mode === 'sparkles') {
+          g.rotation.y = t * 4.4; g.position.y = Math.abs(Math.sin(t * 3.1)) * 0.28;
+          squash = 1 + Math.sin(t * 6.2) * 0.04;
+        } else if (mode === 'fly') {
+          g.position.y = 0.72 + Math.sin(t * 3) * 0.12;
+          g.rotation.x = -0.12 + Math.sin(t * 3) * 0.07;
+          if (P.wingL) P.wingL.rotation.z = 0.35 + Math.sin(t * 11) * 0.75;
+          if (P.wingR) P.wingR.rotation.z = -0.35 - Math.sin(t * 11) * 0.75;
+        } else if (mode === 'aura') {
+          g.rotation.y = Math.sin(t * 0.8) * 0.7; g.position.y = Math.sin(t * 1.6) * 0.06;
+          squash = 1 + Math.sin(t * 1.6) * 0.03;
+        } else if (mode === 'study') {
+          g.position.y = 0;
+          if (P.head) { P.head.rotation.x = 0.22 + Math.sin(t * 1.8) * 0.08; P.head.rotation.y = Math.sin(t * 1.6) * 0.35; }
+        }
         if (mode === 'evolve') { const s = (petStageNowScale()) * (1 + Math.sin(t * 9) * 0.1); g.scale.setScalar(s); g.rotation.y = t * 4; }
-        else g.scale.setScalar(petStageNowScale());
+        else g.scale.setScalar(petStageNowScale() * squash);
         const w = el.clientWidth || 300, h = el.clientHeight || 300;
         if (renderer.domElement.width !== Math.floor(w * Math.min(window.devicePixelRatio || 1, 2))) renderer.setSize(w, h);
         camera.aspect = w / h; camera.updateProjectionMatrix();
