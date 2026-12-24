@@ -638,6 +638,33 @@ check('hub progress fix: official headline shown, personal 0/0 suppressed, both 
   assert.strictEqual(empty.showPersonalFraction, false);
 });
 
+check('hub <-> syllabus sync: catalogue name matching in en/si/ta + shared progress wiring', () => {
+  const cat = require(path.join(__dirname, '..', 'js/curriculum-data.js'));
+  assert.strictEqual(C.matchCatalogueSubject('Mathematics', cat.ALL).id, 'mathematics');
+  assert.strictEqual(C.matchCatalogueSubject('  mathematics ', cat.ALL).id, 'mathematics');
+  assert.strictEqual(C.matchCatalogueSubject('ගණිතය', cat.ALL).id, 'mathematics'); // Sinhala name links typed subjects
+  assert.strictEqual(C.matchCatalogueSubject('கணிதம்', cat.ALL).id, 'mathematics'); // Tamil name
+  assert.strictEqual(C.matchCatalogueSubject('විද්‍යාව', cat.ALL).id, 'science');
+  assert.strictEqual(C.matchCatalogueSubject('ගිණුම්කරණය', cat.ALL).id, 'accounting');
+  assert.strictEqual(C.matchCatalogueSubject('Astrophotography', cat.ALL), null);
+  assert.strictEqual(C.matchCatalogueSubject('', cat.ALL), null);
+  assert.strictEqual(C.matchCatalogueSubject('Mathematics', null), null);
+  // Both views share ONE progress store: official headline used by Hub cards
+  // is the same subjectProgressSummary My Syllabus now renders.
+  const s = C.blankState({ name: 'S', email: 's@x.y' });
+  const struct = { units: [{ id: 'g1', title: 'Grade 9', topics: [{ id: 'g1-t1', title: 'Fractions', subtopics: [] }] }] };
+  C.setOfficialProgress(s, 'mathematics', 'g1/g1-t1', 'completed', {});
+  const prog = C.subjectProgressSummary(s, 'mathematics', struct, null);
+  assert.strictEqual(prog.headline.source, 'official');
+  assert.strictEqual(prog.headline.pct, 100);
+  // App wiring: My Syllabus renders the official section + sync link helper.
+  const appJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJs.includes('catalogueForPersonal'), 'app has Hub<->Syllabus link helper');
+  const myHtml = appJs.slice(appJs.indexOf('function mySubjectsHtml'));
+  assert.ok(myHtml.includes('officialHtmlFor(cat.id)'), 'My Syllabus renders synced official topics');
+  assert.ok(myHtml.includes('subjectProgressSummary(state, cat.id'), 'My Syllabus uses shared headline progress');
+});
+
 check('widget snapshot: today tasks, daily status, progress — no answers/tokens', () => {
   const BANK = require('../js/question-bank.js');
   const s = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0));
