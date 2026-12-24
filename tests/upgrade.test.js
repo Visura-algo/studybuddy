@@ -372,6 +372,9 @@ check('dragon pet: Blender GLB asset, viewer module, importmap and fallback wiri
   const appJs = fs.readFileSync('js/app.js', 'utf8');
   assert.ok(appJs.includes('SBDragonPet') && appJs.includes("state.pet.type === 'dragon'"), 'app.js dragon branch missing');
   assert.ok(appJs.includes('falling back') || appJs.includes('procedural pet'), 'procedural fallback path missing');
+  // Regression: cosmetic animation used `dt` before its declaration (TDZ throw
+  // every frame before mixer.update froze the dragon whenever a scarf/star existed).
+  assert.ok(dragonJs.indexOf('const dt =') < dragonJs.indexOf('cosmeticStars.forEach'), 'dt declared before cosmeticStars use in tick');
 });
 
 check('mobile experience: dedicated mobile home, 5-tab bottom nav, responsive CSS', () => {
