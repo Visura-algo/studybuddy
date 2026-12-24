@@ -1183,6 +1183,34 @@ function xpForLevel(level) {
     if (state.pet && levelForXp(state.xp.total) >= 6) award('growing-together');
     return newly;
   }
+  /* Owner-requested instant unlock (Settings button): raise XP to the level
+     that unlocks every outfit/skill/accessory and grant all achievement
+     badges. Study data (topics, notes, tasks) is untouched. Idempotent. */
+  function unlockAllAbilities(state) {
+    ensureLearningState(state);
+    const maxLevel = Math.max(16,
+      ...OUTFIT_DEFS.map(o => o.unlockLevel || 1),
+      ...SKILL_DEFS.map(s => s.unlockLevel || 1));
+    const target = xpForLevel(maxLevel);
+    let granted = 0;
+    if (state.xp.total < target) {
+      granted = target - state.xp.total;
+      state.xp.transactions.push({
+        id: 'owner-unlock-' + Date.now(), type: 'owner-unlock', amount: granted,
+        ref: 'Unlock all abilities', date: localDateKey(new Date()), createdAt: new Date().toISOString()
+      });
+      state.xp.total = target;
+    }
+    const newlyAchievements = [];
+    ACHIEVEMENT_DEFS.forEach(a => {
+      if (!state.achievements[a.id]) {
+        state.achievements[a.id] = { earnedAt: new Date().toISOString(), date: localDateKey(new Date()) };
+        newlyAchievements.push(a.id);
+      }
+    });
+    if (state.pet) state.pet.updatedAt = new Date().toISOString();
+    return { level: levelForXp(state.xp.total), xpGranted: granted, newlyAchievements, maxLevel };
+  }
 
   /* Official syllabus progress (Hub checklists for verified NIE structures).
      Stored per subjectKey -> itemKey(unit/topic[/subtopic]) -> record, inside the
@@ -1908,7 +1936,7 @@ function xpForLevel(level) {
            QUOTES, localDateKey, quoteForDateKey, resolveQuoteState, nextQuote, manualQuoteState,
            REQUIRED_DAILY_SUBJECTS, SRS_INTERVALS, ensureLearningState, xpForLevel, levelForXp, petStageForLevel,
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
-           PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements,
+           PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements, unlockAllAbilities,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
            setOfficialProgress, formatCountdown, recordFocusSession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,

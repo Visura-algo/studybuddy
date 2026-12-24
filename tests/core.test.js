@@ -677,6 +677,29 @@ check('hub <-> syllabus sync: catalogue name matching in en/si/ta + shared progr
   assert.ok(appJs.includes("!s.slug && names.includes(C.normalizeSubjectName(s.name))"), 'name linking is slugless-only (O/L vs A/L ICT disambiguation)');
 });
 
+check('unlock all abilities: Level 16, every outfit/skill/accessory + all badges, idempotent', () => {
+  const s = C.blankState({ name: 'U', email: 'u@x.y' });
+  C.createPet(s, 'dragon', 'Buddy');
+  const before = (s.xp && s.xp.total) || 0;
+  assert.ok(!C.outfitUnlocked(s, 'graduation'), 'graduation outfit locked before');
+  const r = C.unlockAllAbilities(s);
+  assert.ok(r.level >= 16, 'level >= 16 after unlock, got ' + r.level);
+  assert.ok(s.xp.total > before, 'XP granted');
+  assert.ok(r.xpGranted > 0);
+  C.OUTFIT_DEFS.forEach(o => assert.ok(C.outfitUnlocked(s, o.id), 'outfit unlocked: ' + o.id));
+  C.SKILL_DEFS.forEach(sk => assert.ok(C.levelForXp(s.xp.total) >= sk.unlockLevel, 'skill unlocked: ' + sk.id));
+  assert.strictEqual(C.petStageForLevel(C.levelForXp(s.xp.total)), 'adult');
+  C.ACHIEVEMENT_DEFS.forEach(a => assert.ok(s.achievements[a.id], 'badge earned: ' + a.id));
+  assert.strictEqual(r.newlyAchievements.length, C.ACHIEVEMENT_DEFS.length);
+  const r2 = C.unlockAllAbilities(s); // idempotent
+  assert.strictEqual(r2.xpGranted, 0);
+  assert.strictEqual(r2.newlyAchievements.length, 0);
+  // Settings wiring exists.
+  const appJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJs.includes('data-action="unlock-all"'), 'settings unlock button present');
+  assert.ok(appJs.includes("act === 'unlock-all'"), 'unlock handler present');
+});
+
 check('widget snapshot: today tasks, daily status, progress — no answers/tokens', () => {
   const BANK = require('../js/question-bank.js');
   const s = C.seedDemo(new Date(2026, 11, 10, 10, 0, 0));

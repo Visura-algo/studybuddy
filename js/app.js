@@ -3533,7 +3533,9 @@
       </form>
     </div>
     <div class="panel" style="border-color:rgba(251,113,133,.45)"><h2>⚠️ ${esc(t('dangerZone'))}</h2>
-      <p class="sub">${esc(t('resetAll'))} — this cannot be undone. Export a backup first!</p>
+      <p class="sub">🔓 Unlock every ability on this account instantly — Level 16 XP, all pet outfits, animations &amp; accessories, and every achievement badge. Your study data is untouched.</p>
+      <button type="button" class="btn btn-primary" data-action="unlock-all">🔓 Unlock all abilities</button>
+      <p class="sub" style="margin-top:14px">${esc(t('resetAll'))} — this cannot be undone. Export a backup first!</p>
       <button type="button" class="btn btn-danger" data-action="reset-all">🗑 ${esc(t('resetAll'))}</button>
     </div>`;
   }
@@ -4009,6 +4011,10 @@
     else if (act === 'load-demo') {
       if (!confirm('Replace ALL current data with demo data? Export a backup first if needed.')) return;
       const seed = C.seedDemo(); seed.user = state.user; seed.settings = state.settings; state = seed; labResult = '';
+    }
+    else if (act === 'unlock-all') {
+      const r = C.unlockAllAbilities(state);
+      toast('🔓 All abilities unlocked! Level ' + r.level + (r.xpGranted ? ' (+' + r.xpGranted + ' XP)' : '') + (r.newlyAchievements.length ? ' · 🏆 ' + r.newlyAchievements.length + ' badges earned' : ''));
     }
     else if (act === 'reset-all') {
       if (!confirm('Delete ALL your ArrowStudy data on this device? This cannot be undone.')) return;
