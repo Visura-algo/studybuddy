@@ -293,6 +293,7 @@
       raf = requestAnimationFrame(tick);
       if (!el.isConnected) { dispose(); return; }
       const st = (opts.getState && opts.getState()) || {};
+      const dt = Math.min(0.05, clock.getDelta()) || 0.016; // declared first: cosmetic/mixer code below uses it
       const rawMode = st.mode || 'idle';
       const active = (rawMode !== 'idle' && Date.now() <= (st.until || 0)) ? rawMode : 'idle';
       const evolving = opts.evolved && Date.now() - mountTime < 3000;
@@ -325,7 +326,6 @@
       if (!reduced && Date.now() - lastInteract > 6000 && pointers.size === 0) {
         goal.theta = HOME.theta; goal.phi = HOME.phi; goal.radius = HOME.radius;
       }
-      const dt = Math.min(0.05, clock.getDelta()) || 0.016;
       const damp = 1 - Math.pow(0.0018, dt);
       cur.theta += (goal.theta - cur.theta) * damp;
       cur.phi += (goal.phi - cur.phi) * damp;
