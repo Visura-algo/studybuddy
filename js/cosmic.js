@@ -115,6 +115,7 @@
   /* ---------------- browser controller ---------------- */
   var doc = root.document;
   var canvas = null, ctx = null;
+  var holeCanvas = null, holeCtx = null; // foreground layer for the hole (always visible)
   var W = 0, H = 0, DPR = 1;
   var enabled = false, reduced = false, raf = null, lastTs = 0, destroyed = false;
   var nativeSuspended = false; // Android app backgrounded (MainActivity onPause)
@@ -371,8 +372,8 @@
 
   function spawnHole() {
     var r = clamp(Math.min(W, H) * 0.19, 84, 170);
-    // Safe zone: inside the main content area (never behind the opaque
-    // sidebar), so the glow reads through the translucent glass panels.
+    // Keep clear of the sidebar/header chrome; the hole renders on the
+    // foreground layer, so it is visible over content anywhere else.
     var xMin = W > 900 ? 330 : W * 0.14;
     var xMax = Math.max(xMin + 40, W - 90);
     hole = {
@@ -468,6 +469,7 @@
   function draw(now, dt, animate) {
     var tSec = now / 1000;
     ctx.clearRect(0, 0, W, H);
+    if (holeCtx) holeCtx.clearRect(0, 0, W, H);
 
     // pointer parallax (max ~14px at layer factor 1; eased by smoothed pointer)
     var parX = 0, parY = 0;
@@ -513,17 +515,9 @@
     });
     ctx.globalAlpha = 1;
 
-    // black hole (behind asteroids, above stars/planets)
-    if (hole && hole.alpha > 0.01) {
-      var size = hole.r * 3.1;
-      ctx.save();
-      ctx.globalAlpha = hole.alpha;
-      ctx.translate(hole.x, hole.y);
-      ctx.rotate(hole.rot);
-      ctx.drawImage(sprites.hole, -size / 2, -size / 2, size, size);
-      ctx.restore();
-      ctx.globalAlpha = 1;
-    }
+    // (the hole itself is drawn LAST, on the foreground hole layer — see end
+    // of draw() — so panels can never hide it; asteroids spiral in behind it
+    // and vanish under its disk, which reads as being swallowed.)
 
     // asteroids (far → near, rotate + drift + swirl near the hole)
     var rockLimit = Math.max(3, Math.floor(asteroids.length * quality));
@@ -663,6 +657,22 @@
       ctx.beginPath(); ctx.arc(r.x, r.y, rr2, 0, Math.PI * 2); ctx.stroke();
     });
     ctx.globalAlpha = 1;
+
+    // black hole on the FOREGROUND layer (above content, below overlays):
+    // always visible during its event, on every viewport — previously it
+    // spawned behind opaque panels and users never saw it. Falls back to the
+    // background ctx if the foreground canvas is absent (other pages).
+    if (hole && hole.alpha > 0.01) {
+      var hc = holeCtx || ctx;
+      var hsize = hole.r * 3.1 * (1 + holeBoost * 0.12);
+      hc.save();
+      hc.globalAlpha = hole.alpha;
+      hc.translate(hole.x, hole.y);
+      hc.rotate(hole.rot);
+      hc.drawImage(sprites.hole, -hsize / 2, -hsize / 2, hsize, hsize);
+      hc.restore();
+      hc.globalAlpha = 1;
+    }
   }
 
   function wrapDrift(n, size) {
@@ -733,6 +743,11 @@
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (holeCanvas && holeCtx) {
+      holeCanvas.width = Math.round(W * DPR); holeCanvas.height = Math.round(H * DPR);
+      holeCanvas.style.width = W + 'px'; holeCanvas.style.height = H + 'px';
+      holeCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
     seedScene();
     if (enabled && reduced) draw(performance.now(), 0, false);
   }
@@ -766,6 +781,7 @@
       // Countdown PAUSES (scheduler state retained); a running event fades fast.
       hole = null; bursts = []; ripples = []; holeBoost = 0; releaseCaptured();
       ctx && ctx.clearRect(0, 0, W, H);
+      holeCtx && holeCtx.clearRect(0, 0, W, H);
     }
   }
 
@@ -831,6 +847,8 @@
     if (!canvas) return;
     ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
+    holeCanvas = doc.getElementById('cosmicHoleCanvas');
+    holeCtx = holeCanvas ? holeCanvas.getContext('2d', { alpha: true }) : null;
     mq = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : null;
     reduced = !!(mq && mq.matches);
     buildSprites();
@@ -875,6 +893,7 @@
   function destroy() {
     destroyed = true;
     stopLoop();
+    holeCtx && holeCtx.clearRect(0, 0, W, H);
     clearTimeout(resizeTimer);
     root.removeEventListener('resize', onResize);
     root.removeEventListener('pointermove', onPointerMove);

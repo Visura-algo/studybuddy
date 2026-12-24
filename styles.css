@@ -61,6 +61,10 @@
    are z-index 1), never interactive, only rendered under the Cosmic theme. */
 #cosmicCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
 [data-theme="cosmic"] #cosmicCanvas{display:block}
+/* Black-hole foreground layer: drawn above content (below overlays z-110,
+   popovers z-130) so the 60s event is always visible; click-through. */
+#cosmicHoleCanvas{position:fixed;inset:0;z-index:80;pointer-events:none;display:none}
+[data-theme="cosmic"] #cosmicHoleCanvas{display:block}
 [data-theme="cosmic"] .hero-panel{
   background:var(--card);
   border-color:var(--border);
