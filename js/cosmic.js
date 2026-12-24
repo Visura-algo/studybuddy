@@ -520,9 +520,12 @@
     // and vanish under its disk, which reads as being swallowed.)
 
     // asteroids (far → near, rotate + drift + swirl near the hole)
-    var rockLimit = Math.max(3, Math.floor(asteroids.length * quality));
+    // NB: never loop past the live array — after mass swallows it can hold
+    // fewer than 3 rocks while replacements are pending.
+    var rockLimit = Math.min(asteroids.length, Math.max(3, Math.floor(asteroids.length * quality)));
     for (var a = 0; a < rockLimit; a++) {
       var ast = asteroids[a];
+      if (!ast) continue;
       if (animate) {
         // ---- black-hole capture: spiral in, shrink, get swallowed ----
         var beingCaptured = false;
@@ -724,7 +727,7 @@
         if (hole.t >= HOLE_DURATION) { hole = null; scheduler.end(); releaseCaptured(); }
       }
     }
-    draw(ts, dt, !reduced);
+    try { draw(ts, dt, !reduced); } catch (e) { /* a draw hiccup must never kill the loop */ }
     raf = reduced ? null : root.requestAnimationFrame(frame);
   }
 
