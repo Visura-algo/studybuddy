@@ -539,6 +539,40 @@ check('official syllabus load order: generated subjects merge into manual data (
   assert.ok(subjects['accounting'] === undefined || subjects['science-for-technology'], 'generated set present');
 });
 
+check('sinhala topics: owner Sinhala PDF overlay aligns index-by-index, ids preserved, English fallback', () => {
+  const vm = require('node:vm');
+  const ctx = { console };
+  ctx.self = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-data.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-pdf.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/official-syllabus-pdf-si.js'), 'utf8'), ctx);
+  const en = ctx.SB_OfficialSyllabus.subjects;
+  const si = ctx.SB_OfficialSyllabusSi;
+  assert.ok(si && si.localized, 'SB_OfficialSyllabusSi.localized present');
+  Object.keys(si.subjectsSi).forEach(id => {
+    const base = en[id];
+    assert.ok(base, id + ' exists in English structure');
+    const loc = si.localized(id, base);
+    assert.ok(loc && loc !== base, id + ' returns a copy');
+    assert.deepStrictEqual(loc.units.map(u => u.id), base.units.map(u => u.id), id + ' unit ids unchanged');
+    loc.units.forEach((u, ui) => {
+      assert.strictEqual(u.topics.length, base.units[ui].topics.length, id + ' unit ' + ui + ' topic count unchanged');
+      u.topics.forEach((t, ti) => assert.strictEqual(t.id, base.units[ui].topics[ti].id, id + ' topic id unchanged'));
+    });
+  });
+  // Detailed sections really are Sinhala; undetailed units keep English titles.
+  assert.strictEqual(si.localized('science', en.science).units[1].topics[0].title, 'ජීවයේ රසායනික පදනම');
+  assert.strictEqual(si.localized('geography', en.geography).units[0].topics[0].title, 'ආසියානු කලාපය');
+  assert.strictEqual(si.localized('geography', en.geography).units[1].topics[0].title, en.geography.units[1].topics[0].title);
+  assert.strictEqual(si.localized('accounting', en.accounting), null);
+  // Every catalogue subject has a Sinhala display name now.
+  const cat = require(path.join(__dirname, '..', 'js/curriculum-data.js'));
+  assert.strictEqual(cat.ALL.length, 58);
+  cat.ALL.forEach(s => assert.ok(cat.displayName(s, 'si') && cat.displayName(s, 'si') !== s.name || s.name === cat.displayName(s, 'si'), s.id + ' has si name: ' + cat.displayName(s, 'si')));
+  assert.ok(cat.ALL.every(s => s.si), 'all 58 subjects carry si names');
+});
+
 check('cloud merge: concurrent session edits survive (official/topics/xp/pet)', () => {
   const base = C.blankState({ name: 'M', email: 'm@x.y' });
   const local = JSON.parse(JSON.stringify(base));

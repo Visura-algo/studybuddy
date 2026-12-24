@@ -919,12 +919,33 @@
     if (q) list = list.filter(s => (s.name + ' ' + (s.si || '') + ' ' + (s.ta || '') + ' ' + s.id).toLowerCase().includes(q));
     return list;
   }
+  /* Official struct for display: when the UI language is Sinhala, topic
+     titles come from the owner's Sinhala PDF (js/official-syllabus-pdf-si.js)
+     mapped index-by-index onto the English structure — unit/topic ids are
+     unchanged, so ticked progress is identical in every language. Subjects/
+     units the Sinhala PDF does not list in detail keep their English titles. */
+  function officialStructFor(catId) {
+    const base = (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[catId] : null;
+    if (!base) return null;
+    try {
+      if (state && state.settings && state.settings.lang === 'si' && window.SB_OfficialSyllabusSi && SB_OfficialSyllabusSi.localized) {
+        return SB_OfficialSyllabusSi.localized(catId, base) || base;
+      }
+    } catch (e) { /* fall back to the English struct */ }
+    return base;
+  }
+  function officialSubjectsMap() {
+    const src = (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) || {};
+    const map = {};
+    Object.keys(src).forEach(k => { map[k] = officialStructFor(k) || src[k]; });
+    return map;
+  }
   function hubCardsHtml() {
     const lang = state.settings.lang;
     return hubFilteredSubjects().map(cat => {
       const personalRaw = personalSubjectFor(cat);
       const personal = personalRaw && !personalRaw.deselected ? personalRaw : null;
-      const struct = (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[cat.id] : null;
+      const struct = officialStructFor(cat.id);
       const prog = C.subjectProgressSummary(state, cat.id, struct, personal ? personal.id : null);
       const h = prog.headline;
       const catLabel = cat.level === 'OL' ? (cat.cat === 'foundation' ? t('foundationSubject') : t(cat.cat === 'cat1' ? 'catI' : cat.cat === 'cat2' ? 'catII' : 'catIII')) : (cat.cat === 'general' ? 'Common subject' : (cat.streams || []).join(' · '));
@@ -966,7 +987,7 @@
     return `<button type="button" class="tri-btn st-${esc(current)}" data-action="official-cycle" data-subject="${esc(subjectKey)}" data-item="${esc(itemKey)}" aria-label="${esc(label)}. Activate to change status."><span aria-hidden="true">${icon}</span> ${label}</button>`;
   }
   function officialHtmlFor(catId) {
-    const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[catId] : null;
+    const struct = officialStructFor(catId);
     if (!struct) return '';
     const summary = C.officialProgressSummary(state, catId, struct);
     const topicDoneCount = (struct.units || []).reduce((n, u) => n + (u.topics || []).filter(tp => officialDisplayStatus(catId, u.id + '/' + tp.id, struct) === 'completed').length, 0);
@@ -1112,7 +1133,7 @@
     const units = state.syllabus.filter(u => u.subjectId === personal.id);
     const topics = units.flatMap(u => u.topics || []);
     const done = topics.filter(x => C.topicStatus(x) === 'completed').length;
-    const structHere = (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[cat.id] : null;
+    const structHere = officialStructFor(cat.id);
     const prog = C.subjectProgressSummary(state, cat.id, structHere, personal.id);
     const pct = prog.headline.pct;
     const statusOpts = ['not-started', 'learning', 'completed', 'needs-revision'];
@@ -1120,7 +1141,7 @@
     return `<div class="panel" id="hubDetail">
       <h2>${esc(SB_Curriculum.displayName(cat, state.settings.lang))} <span class="chip">${pct}%</span></h2>
       <button type="button" class="btn btn-ghost btn-sm" data-action="print-sheet" data-slug="${esc(cat.id)}" style="margin-bottom:10px">🖨️ Print revision sheet</button>
-      <p class="sub">${(window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects && SB_OfficialSyllabus.subjects[cat.id])
+      <p class="sub">${structHere
         ? `📄 ${esc(structHere.source || 'Official syllabus (2017) — National Institute of Education')}`
         : ''}${prog.hasOfficial
           ? ` · <b>${prog.official.pct}% official</b> (${prog.official.completed}/${prog.official.total} items)${prog.showPersonalFraction ? ` · ${done}/${topics.length} personal topics` : ' · No personal topics yet — track the official syllabus below'}`
@@ -1573,7 +1594,7 @@
     const FT = { mode: 'focus', running: false, endAt: 0, remainingSec: 25 * 60, totalSec: 25 * 60, focusMin: 25, breakMin: 5, subjectSlug: '', topicKey: '', topicTitle: '', unitTitle: '', doneFocus: 0, markComplete: true, amb: 'off' };
     let ftTimerId = null;
     function ftLeaves(slug) {
-      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
+      const struct = officialStructFor(slug);
       if (!struct || !C.officialLeafItems) return [];
       return C.officialLeafItems(struct).map(lf => ({
         key: lf.key,
@@ -1742,7 +1763,7 @@
       const cd = C.examCountdown(state);
       const goal = C.dailyGoalStatus(state);
       const fr = C.streakFreezeStatus(state);
-      const plan = cd.set ? C.buildExamPlan(state, (window.SB_OfficialSyllabus || {}).subjects || {}) : null;
+      const plan = cd.set ? C.buildExamPlan(state, officialSubjectsMap()) : null;
       return `<section class="panel ft-goal">
         <h3>🎯 Exam &amp; today’s goal</h3>
         ${cd.set
@@ -1850,7 +1871,7 @@
     function selfCheckHtml() {
       const slug = (SC.slug && window.SB_Curriculum && SB_Curriculum.byId[SC.slug]) ? SC.slug : ftDefaultSubject();
       SC.slug = slug;
-      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
+      const struct = officialStructFor(slug);
       const leaves = struct && C.officialLeafItems ? C.officialLeafItems(struct).filter(lf => C.officialItemStatus(state, slug, lf.key) !== 'completed').slice(0, 12) : [];
       const rows = leaves.map(lf => {
         const title = lf.sub ? lf.topic.title + ' › ' + lf.sub.title : lf.topic.title;
@@ -1927,7 +1948,7 @@
     }
     /* Printable revision sheet (subject topics checklist). */
     function printRevisionSheet(slug) {
-      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[slug] : null;
+      const struct = officialStructFor(slug);
       const cat = window.SB_Curriculum && SB_Curriculum.byId[slug];
       if (!struct || !cat) { toast('No topics to print for this subject yet'); return; }
       let ps = document.getElementById('printSheet');
@@ -2029,7 +2050,7 @@
     let learnTotal = learnTopicsAll.length;
     let learnSource = 'topics';
     const catForPersonal = s => (window.SB_Curriculum ? ((s.slug && SB_Curriculum.byId[s.slug]) || SB_Curriculum.ALL.find(c => c.name === s.name) || null) : null);
-    const structForCat = catId => (window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects) ? SB_OfficialSyllabus.subjects[catId] : null;
+    const structForCat = catId => officialStructFor(catId);
     const learnSubjRows = state.subjects.filter(s => !s.deselected).slice(0, 6).map(s => {
       const cat = catForPersonal(s);
       const prog = C.subjectProgressSummary(state, cat ? cat.id : '', cat ? structForCat(cat.id) : null, s.id);
@@ -3514,7 +3535,7 @@
       return;
     }
     else if (act === 'ft-freeze') { const r = C.useStreakFreeze(state); save(); toast(r.used ? '🧊 Streak saved with a freeze!' : (r.reason === 'monthly-limit' ? 'Freeze already used this month' : 'No streak to save right now')); renderView(); return; }
-    else if (act === 'exam-plan-apply') { const r = C.applyExamPlan(state, (window.SB_OfficialSyllabus || {}).subjects || {}); save(); renderView(); toast(r.ok ? (r.created ? `📅 Study plan added: ${r.created} revision tasks scheduled` : '✓ Your study plan is already up to date') : 'Set your exam date in Settings first, then build your plan'); return; }
+    else if (act === 'exam-plan-apply') { const r = C.applyExamPlan(state, officialSubjectsMap()); save(); renderView(); toast(r.ok ? (r.created ? `📅 Study plan added: ${r.created} revision tasks scheduled` : '✓ Your study plan is already up to date') : 'Set your exam date in Settings first, then build your plan'); return; }
     else if (act === 'ft-amb') { ftAmbience(el.dataset.sound || 'off'); return; }
     else if (act === 'mock-start') { const sel = document.querySelector('.mock-subject'); mockStart(el.dataset.subject || (sel ? sel.value : '')); return; }
     else if (act === 'mock-answer') { if (MOCK && !MOCK.done) { MOCK.answers[MOCK.idx] = +el.dataset.idx; if (MOCK.idx < MOCK.qs.length - 1) { MOCK.idx++; renderView(); } else mockFinish(); } return; }
@@ -3716,7 +3737,7 @@
     else if (act === 'official-cycle') {
       const subjectKey = el.dataset.subject;
       const itemKey = el.dataset.item || '';
-      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[subjectKey] : null;
+      const struct = officialStructFor(subjectKey);
       const parts = itemKey.split('/');
       const unit = struct && (struct.units || []).find(u => u.id === parts[0]);
       const topic = unit && (unit.topics || []).find(t => t.id === parts[1]);
@@ -3981,7 +4002,7 @@
     const offEl = e.target.closest ? e.target.closest('[data-change-official]') : null;
     if (offEl) {
       const [subjectKey, itemKey] = offEl.dataset.changeOfficial.split('|');
-      const struct = window.SB_OfficialSyllabus && SB_OfficialSyllabus.subjects ? SB_OfficialSyllabus.subjects[subjectKey] : null;
+      const struct = officialStructFor(subjectKey);
       const parts = (itemKey || '').split('/');
       const unit = struct && (struct.units || []).find(u => u.id === parts[0]);
       const topic = unit && (unit.topics || []).find(x => x.id === parts[1]);
