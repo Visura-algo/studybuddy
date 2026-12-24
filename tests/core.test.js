@@ -734,6 +734,18 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   assert.ok(Math.abs(near.x - 818.18) < 1, 'near magnitude ~ (1-10/110)*900, got ' + near.x);
   const diag = CU.repelVec(30, 40, 100, 500); // d=50 → f=250, unit (0.6,0.8)
   assert.ok(Math.abs(diag.x - 150) < 0.01 && Math.abs(diag.y - 200) < 0.01, 'diagonal unit*f');
+  // black-hole spiral: null outside influence; inward+tangential, accelerates near centre
+  assert.strictEqual(CU.spiralVelocity(200, 0, 100, 0), null);
+  assert.strictEqual(CU.spiralVelocity(0, 0, 100, 0), null);
+  const svNear = CU.spiralVelocity(10, 0, 110, 0);
+  const svFar = CU.spiralVelocity(100, 0, 110, 0);
+  const mag = v => Math.sqrt(v.x * v.x + v.y * v.y);
+  assert.ok(svNear.x > 0, 'spiral has inward (+x toward hole) component');
+  assert.ok(svNear.y > 0, 'spiral has tangential component');
+  assert.ok(mag(svNear) > mag(svFar), 'spiral accelerates toward centre: near ' + mag(svNear).toFixed(0) + ' > far ' + mag(svFar).toFixed(0));
+  assert.ok(mag(CU.spiralVelocity(50, 0, 100, 1)) > mag(CU.spiralVelocity(50, 0, 100, 0)), 'click boost strengthens spiral');
+  const svDiag = CU.spiralVelocity(30, 40, 100, 0); // toward hole dir (0.6,0.8)
+  assert.ok(svDiag.x * 0.6 + svDiag.y * 0.8 > 0, 'diagonal spiral points partly inward');
   assert.strictEqual(CU.clampKick(9999, 460), 460);
   assert.strictEqual(CU.clampKick(-9999, 460), -460);
   assert.strictEqual(CU.clampKick(12, 460), 12);
