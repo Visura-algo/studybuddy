@@ -2,7 +2,8 @@
    One reusable controller for the whole app shell: starfield/twinkle, drifting
    nebula sprites, distant planets, rotating asteroids, occasional meteors and
    a black-hole event every 300 ACTIVE seconds (visible tab + Cosmic theme),
-   shown for 60s. Pointer-reactive (Cosmic only): hover parallax, asteroids
+   shown for 60s — while active it spirals asteroids in and swallows them
+   (fresh rocks keep streaming past and get caught too). Pointer-reactive (Cosmic only): hover parallax, asteroids
    scatter from the pointer, star brightening + stardust trail; taps on empty
    background burst asteroids, pulse planets, boost the black hole or streak
    a meteor — presses starting on interactive UI never trigger effects.
@@ -88,11 +89,24 @@
     return { x: (dx / d) * f, y: (dy / d) * f };
   }
   function clampKick(v, cap) { return Math.max(-cap, Math.min(cap, v)); }
+  /* Spiral velocity toward the black hole: dx/dy = hole - asteroid.
+     Inward pull + tangential orbit, both accelerating toward the centre
+     (f goes 0 at `radius` → 1 at the hole). Returns null outside radius. */
+  function spiralVelocity(dx, dy, radius, boost) {
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (!(d > 1) || d >= radius) return null;
+    var f = 1 - d / radius;
+    var m = 1 + (boost || 0) * 0.7;
+    var inward = (30 + f * f * 460) * m;
+    var tang = (50 + f * 400) * m;
+    var ux = dx / d, uy = dy / d;
+    return { x: ux * inward + (-uy) * tang, y: uy * inward + ux * tang, f: f, d: d };
+  }
   /* A tap = quick press with little movement (so scrolling/dragging never
      triggers click effects). */
   function isTap(dtMs, movedPx) { return dtMs <= 450 && movedPx <= 14; }
 
-  var pure = { createHoleScheduler: createHoleScheduler, HOLE_INTERVAL: HOLE_INTERVAL, HOLE_DURATION: HOLE_DURATION, MAX_DT: MAX_DT, hitCircle: hitCircle, repelVec: repelVec, clampKick: clampKick, isTap: isTap };
+  var pure = { createHoleScheduler: createHoleScheduler, HOLE_INTERVAL: HOLE_INTERVAL, HOLE_DURATION: HOLE_DURATION, MAX_DT: MAX_DT, hitCircle: hitCircle, repelVec: repelVec, clampKick: clampKick, isTap: isTap, spiralVelocity: spiralVelocity };
   if (!root || !root.document) return pure;
   /* Singleton guard: a second inclusion (or a WebView reload race) must never
      create a duplicate controller/loop — return the live instance instead. */
@@ -114,6 +128,9 @@
   var bursts = [];   // debris/sparkle particles {x,y,vx,vy,life,max,size,color}
   var ripples = [];  // shockwave rings {x,y,maxR,life,max,color}
   var holeBoost = 0; // 0..1 click-boosted black-hole swirl, decays over ~2s
+  var asteroidTarget = 8; // full asteroid population for this viewport (respawn goal)
+  var pendingRespawns = []; // {at: loopClock} — fresh asteroids stream in after a swallow
+  var swallowedTotal = 0;   // lifetime swallow counter (state/QA)
   var nextMeteorAt = 6; // active-seconds clock for meteor spawns (loop time)
   var loopClock = 0;
   var sprites = {};
@@ -287,6 +304,7 @@
       vx: anywhere ? speed : (edge < 0 ? Math.abs(speed) : -Math.abs(speed)), // always enters the viewport
       vy: vy, size: size, depth: depth,
       kx: 0, ky: 0, spinKick: 0, // pointer impulses (repel / drag-wind), decay in the loop
+      captured: false, capScale: 1, swallowed: false, // black-hole capture state
       rot: rand(0, Math.PI * 2), vr: rand(-0.35, 0.35) * (0.4 + depth)
     };
   }
@@ -298,6 +316,7 @@
       stars.push({ x: Math.random() * W, y: Math.random() * H, r: rand(0.5, 1.9), ph: rand(0, Math.PI * 2), sp: rand(0.4, 1.6), base: rand(0.35, 0.9) });
     }
     asteroids = [];
+    asteroidTarget = tc.asteroids;
     for (var j = 0; j < tc.asteroids; j++) asteroids.push(newAsteroid(true));
     planets = [];
     var planetSlots = [[0.16, 0.18], [0.58, 0.4], [0.86, 0.58]];
@@ -319,7 +338,7 @@
       });
     }
     meteors = [];
-    bursts = []; ripples = []; holeBoost = 0;
+    bursts = []; ripples = []; holeBoost = 0; pendingRespawns = [];
     nextMeteorAt = loopClock + rand(5, 11);
   }
 
@@ -342,6 +361,12 @@
     var remain = HOLE_DURATION - t;
     if (remain < fade) { var k2 = Math.max(0, remain / fade); return k2 * k2 * (3 - 2 * k2); }
     return 1;
+  }
+
+  /* Free every captured asteroid at full size (hole ended / theme changed /
+     reduced-motion): rocks resume their normal drift from where they are. */
+  function releaseCaptured() {
+    asteroids.forEach(function (a) { a.captured = false; a.capScale = 1; });
   }
 
   function spawnHole() {
@@ -505,51 +530,93 @@
     for (var a = 0; a < rockLimit; a++) {
       var ast = asteroids[a];
       if (animate) {
-        // pointer proximity: scatter away; background-drag: wind fling
-        if (pointer.active && !reduced) {
-          var pdx = ast.x - pointer.sx, pdy = ast.y - pointer.sy;
-          var imp = repelVec(pdx, pdy, ast.size + 95, 980);
-          if (imp) {
-            ast.kx = clampKick(ast.kx + imp.x * dt, 460);
-            ast.ky = clampKick(ast.ky + imp.y * dt, 460);
-            ast.spinKick += (pdx >= 0 ? 1 : -1) * dt * 1.6;
-          }
-          if (pointer.down && !pointer.uiDown) {
-            var wd2 = pdx * pdx + pdy * pdy, wr = 300;
-            if (wd2 < wr * wr) {
-              var wf = 1 - Math.sqrt(wd2) / wr;
-              ast.kx = clampKick(ast.kx + pointer.pvx * wf * dt * 1.9, 460);
-              ast.ky = clampKick(ast.ky + pointer.pvy * wf * dt * 1.9, 460);
-              ast.spinKick += wf * dt * pointer.pvx * 0.004;
-            }
-          }
-        }
-        // click-boosted black hole pulls nearby rocks in
-        if (hole && holeBoost > 0.05) {
+        // ---- black-hole capture: spiral in, shrink, get swallowed ----
+        var beingCaptured = false;
+        if (hole && hole.alpha > 0.05) {
           var hdx = hole.x - ast.x, hdy = hole.y - ast.y;
           var hd = Math.sqrt(hdx * hdx + hdy * hdy);
-          if (hd > 1 && hd < hole.r * 3.2) {
-            ast.kx = clampKick(ast.kx + (hdx / hd) * holeBoost * 260 * dt, 460);
-            ast.ky = clampKick(ast.ky + (hdy / hd) * holeBoost * 260 * dt, 460);
+          var hprog = clamp(hole.t / HOLE_DURATION, 0, 1);
+          var influence = hole.r * (2.4 + hprog * 2.0) * (1 + holeBoost * 0.25);
+          var capR = hole.r * 0.75;
+          if (hd < influence) ast.captured = true;
+          if (ast.captured && hd > 1) {
+            beingCaptured = true;
+            if (hd < capR) {
+              // swallowed: debris spirals into the horizon, fresh rock queued
+              ast.swallowed = true; swallowedTotal++;
+              var scols = ['#9b7cff', '#35c6e8', '#EAF4FF', '#c9bda9'];
+              for (var pi2 = 0; pi2 < 10; pi2++) {
+                var sang = Math.random() * Math.PI * 2, ssp = rand(90, 260);
+                bursts.push({
+                  x: ast.x, y: ast.y,
+                  vx: Math.cos(sang) * ssp + (hdx / hd) * 130,
+                  vy: Math.sin(sang) * ssp + (hdy / hd) * 130,
+                  life: 0, max: rand(0.4, 0.9), size: rand(1, 2.6), color: scols[pi2 % scols.length]
+                });
+              }
+              if (bursts.length > 280) bursts.splice(0, bursts.length - 280);
+              spawnRipple(hole.x, hole.y, hole.r * 1.5, '155,124,255');
+            } else {
+              var sv = spiralVelocity(hdx, hdy, Math.max(influence, hd + 1), holeBoost);
+              if (sv) {
+                ast.x += sv.x * dt; ast.y += sv.y * dt;
+                ast.rot += dt * (ast.vr + 2 + sv.f * 7);
+                ast.capScale = Math.max(0.18, 1 - sv.f * 0.78);
+              }
+            }
+          } else if (!ast.captured && hd > 1) {
+            // far rocks: gentle convergence that strengthens as the event ages
+            var gp = Math.max(0, hprog - 0.1) * 38;
+            if (gp > 0) { ast.x += (hdx / hd) * gp * dt; ast.y += (hdy / hd) * gp * dt; }
+          }
+        } else if (ast.captured) { ast.captured = false; ast.capScale = 1; }
+
+        if (!beingCaptured && !ast.swallowed) {
+          // pointer proximity: scatter away; background-drag: wind fling
+          if (pointer.active && !reduced) {
+            var pdx = ast.x - pointer.sx, pdy = ast.y - pointer.sy;
+            var imp = repelVec(pdx, pdy, ast.size + 95, 980);
+            if (imp) {
+              ast.kx = clampKick(ast.kx + imp.x * dt, 460);
+              ast.ky = clampKick(ast.ky + imp.y * dt, 460);
+              ast.spinKick += (pdx >= 0 ? 1 : -1) * dt * 1.6;
+            }
+            if (pointer.down && !pointer.uiDown) {
+              var wd2 = pdx * pdx + pdy * pdy, wr = 300;
+              if (wd2 < wr * wr) {
+                var wf = 1 - Math.sqrt(wd2) / wr;
+                ast.kx = clampKick(ast.kx + pointer.pvx * wf * dt * 1.9, 460);
+                ast.ky = clampKick(ast.ky + pointer.pvy * wf * dt * 1.9, 460);
+                ast.spinKick += wf * dt * pointer.pvx * 0.004;
+              }
+            }
+          }
+          var kdec = Math.exp(-dt * 2.1);
+          ast.kx *= kdec; ast.ky *= kdec; ast.spinKick *= Math.exp(-dt * 1.7);
+          ast.x += (ast.vx + ast.kx) * dt; ast.y += (ast.vy + ast.ky) * dt;
+          ast.rot += (ast.vr + ast.spinKick) * dt;
+          if (ast.x < -ast.size * 1.4 || ast.x > W + ast.size * 1.4 || ast.y < -ast.size * 1.4 || ast.y > H + ast.size * 1.4) {
+            asteroids[a] = newAsteroid(false);
+            ast = asteroids[a];
           }
         }
-        var kdec = Math.exp(-dt * 2.1);
-        ast.kx *= kdec; ast.ky *= kdec; ast.spinKick *= Math.exp(-dt * 1.7);
-        ast.x += (ast.vx + ast.kx) * dt; ast.y += (ast.vy + ast.ky) * dt;
-        ast.rot += (ast.vr + ast.spinKick) * dt;
-        if (ast.x < -ast.size * 1.4 || ast.x > W + ast.size * 1.4 || ast.y < -ast.size * 1.4 || ast.y > H + ast.size * 1.4) {
-          asteroids[a] = newAsteroid(false);
-          ast = asteroids[a];
-        }
       }
+      if (ast.swallowed) continue;
       var pos2 = swirl(ast.x, ast.y);
       ctx.save();
       ctx.globalAlpha = 0.55 + ast.depth * 0.45;
       ctx.translate(pos2[0] - parX * 1.4, pos2[1] - parY * 1.4);
       ctx.rotate(ast.rot);
-      var sz = ast.size * 2;
+      var sz = ast.size * 2 * (ast.capScale || 1);
       ctx.drawImage(sprites.rocks[ast.sprite], -sz / 2, -sz / 2, sz, sz);
       ctx.restore();
+    }
+    // remove swallowed rocks; queue fresh passers-by to stream in from edges
+    for (var sa = asteroids.length - 1; sa >= 0; sa--) {
+      if (asteroids[sa].swallowed) {
+        asteroids.splice(sa, 1);
+        pendingRespawns.push({ at: loopClock + rand(0.8, 2.6) });
+      }
     }
     ctx.globalAlpha = 1;
 
@@ -624,6 +691,13 @@
     }
     if (!reduced) {
       loopClock += dt;
+      // fresh asteroids stream in after swallows (pass by, then may be caught)
+      for (var ri = pendingRespawns.length - 1; ri >= 0; ri--) {
+        if (loopClock >= pendingRespawns[ri].at && asteroids.length < asteroidTarget) {
+          asteroids.push(newAsteroid(false));
+          pendingRespawns.splice(ri, 1);
+        }
+      }
       // meteors on the active clock
       if (loopClock >= nextMeteorAt && meteors.length < 2) {
         spawnMeteor();
@@ -637,7 +711,7 @@
         hole.t += dt;
         hole.alpha = holeAlpha(hole.t);
         hole.rot += dt * 0.12;
-        if (hole.t >= HOLE_DURATION) { hole = null; scheduler.end(); }
+        if (hole.t >= HOLE_DURATION) { hole = null; scheduler.end(); releaseCaptured(); }
       }
     }
     draw(ts, dt, !reduced);
@@ -673,7 +747,7 @@
   }
   function onMqChange(e) {
     reduced = !!(e && e.matches);
-    if (reduced) { stopLoop(); hole = null; scheduler.end(); draw(performance.now(), 0, false); }
+    if (reduced) { stopLoop(); hole = null; scheduler.end(); releaseCaptured(); draw(performance.now(), 0, false); }
     else startLoop();
   }
 
@@ -690,7 +764,7 @@
     } else {
       stopLoop();
       // Countdown PAUSES (scheduler state retained); a running event fades fast.
-      hole = null; bursts = []; ripples = []; holeBoost = 0;
+      hole = null; bursts = []; ripples = []; holeBoost = 0; releaseCaptured();
       ctx && ctx.clearRect(0, 0, W, H);
     }
   }
@@ -826,7 +900,9 @@
         enabled: enabled, reducedMotion: reduced, quality: quality, nativeSuspended: nativeSuspended,
         activeSeconds: s.activeSeconds, holeActive: !!hole, holeT: hole ? hole.t : 0, holeAlpha: hole ? hole.alpha : 0,
         stars: stars.length, asteroids: asteroids.length, meteors: meteors.length, loopClock: loopClock,
-        pointerActive: pointer.active, bursts: bursts.length, ripples: ripples.length, holeBoost: holeBoost
+        pointerActive: pointer.active, bursts: bursts.length, ripples: ripples.length, holeBoost: holeBoost,
+        swallowedTotal: swallowedTotal, pendingRespawns: pendingRespawns.length,
+        capturedCount: asteroids.filter(function (a) { return a.captured; }).length
       };
     },
     /* Test hooks (used by live QA; harmless in production). */
@@ -839,7 +915,7 @@
         if (reduced) { hole.alpha = 1; draw(performance.now(), 0, false); }
         return true;
       },
-      endBlackHole: function () { var was = !!hole; hole = null; scheduler.end(); return was; },
+      endBlackHole: function () { var was = !!hole; hole = null; scheduler.end(); releaseCaptured(); return was; },
       setHoleProgress: function (sec) {
         if (!hole) return false;
         hole.t = Math.max(0, Math.min(HOLE_DURATION, +sec || 0));
