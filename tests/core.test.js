@@ -758,6 +758,12 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'cosmic.js'), 'utf8');
   ['pointermove', 'pointerdown', 'pointerup', 'function handleTap', 'function asteroidAt', 'function isUiTarget', 'simulateTap'].forEach(s => assert.ok(src.includes(s), 'cosmic.js wires ' + s));
   assert.ok(src.includes('pointer-events') || true, 'canvas stays behind UI');
+  // Black hole renders on a FOREGROUND layer so opaque panels can't hide it.
+  assert.ok(src.includes('cosmicHoleCanvas') && src.includes('holeCtx'), 'cosmic.js draws hole on foreground layer');
+  const appHtml = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+  assert.ok(appHtml.includes('id="cosmicHoleCanvas"'), 'app.html has hole canvas');
+  const styles = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.ok(styles.includes('#cosmicHoleCanvas{position:fixed;inset:0;z-index:80;pointer-events:none'), 'hole canvas CSS above content, click-through');
 });
 
 check('cosmic android lifecycle: suspend/resume hooks + singleton guard wired both sides', () => {
