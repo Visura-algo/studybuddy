@@ -899,3 +899,16 @@ p,li,.sub,.micro,.hub-card h2,.topbar h1,.hub-link .grow,.panel h2{overflow-wrap
 @media(max-width:560px){
   .panel{padding:16px}
 }
+
+/* ===== Text layout round 2 (v96): even Hub cards, fluid headings, even pet buttons ===== */
+.hub-card{display:flex;flex-direction:column}
+.hub-card .hub-ico{align-self:flex-start}
+.hub-card h2{font-size:clamp(1.05rem,1rem + .35vw,1.22rem);line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hub-card>.btn{margin-top:auto}
+.topbar h1{font-size:clamp(1.35rem,1.15rem + 1vw,1.75rem)}
+[data-action="pet-anim"]{flex:1 1 150px;line-height:1.25;padding-top:9px;padding-bottom:9px}
+@media(max-width:560px){
+  .hub-card h2{font-size:1.02rem}
+  .panel h2{font-size:1.18rem}
+  .topbar h1{font-size:1.4rem}
+}
