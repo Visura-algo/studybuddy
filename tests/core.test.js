@@ -841,6 +841,9 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   assert.ok(styles.includes('html,body{overflow-x:clip}'), 'phantom horizontal scroll clipped');
   assert.ok(styles.includes('.nav-link .nav-label{white-space:normal;display:-webkit-box;-webkit-line-clamp:2'), 'sidebar labels wrap instead of truncate');
   assert.ok(styles.includes('.chip{white-space:normal;overflow-wrap:anywhere}'), 'chips wrap long text');
+  assert.ok(styles.includes('.hub-card h2{font-size:clamp('), 'hub card titles fluid + clamped');
+  assert.ok(styles.includes('.hub-card>.btn{margin-top:auto}'), 'hub card buttons bottom-aligned');
+  assert.ok(styles.includes('.topbar h1{font-size:clamp('), 'topbar title fluid');
   // Regression: after mass swallows the asteroid array can drop below the
   // draw loop's minimum — loop must clamp to the live length and guard ast,
   // and a draw throw must never kill the rAF loop.
