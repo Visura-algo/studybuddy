@@ -528,6 +528,10 @@
     /* Mini floating focus timer: shown when a session is started; if the user
        previously showed it (pref '1'), restore it. Hidden by default. */
     try { if (localStorage.getItem('sb_mini_focus') === '1') { ftSetMiniVisible(true); ftSyncDom(); } } catch (e) {}
+    try {
+      const pipBtn = document.querySelector('[data-action="mini-focus-pip"]');
+      if (pipBtn && !pipSupported()) { pipBtn.textContent = '⏱'; pipBtn.title = 'Timer shows in the browser tab title — floating window needs Chrome/Edge'; }
+    } catch (e) {}
     checkReminders();
     if (!window.__sbRemindTimer) window.__sbRemindTimer = setInterval(checkReminders, 60000);
     if (!window.__sbQuoteTimer) window.__sbQuoteTimer = setInterval(checkQuoteDay, 60000);
@@ -1704,6 +1708,70 @@
         })()}
       </section>`;
     }
+    /* ---- Picture-in-Picture mini timer: floats over other tabs/apps ---- */
+    let pipWin = null, pipEl = null, pipCanvas = null, pipCtx = null;
+    function pipSupported() {
+      try { return !!(window.documentPictureInPicture && documentPictureInPicture.requestWindow); } catch (e) { return false; }
+    }
+    function pipDraw() {
+      if (!pipCtx) return;
+      const W = 320, H = 150;
+      pipCtx.clearRect(0, 0, W, H);
+      pipCtx.fillStyle = '#05050c'; pipCtx.fillRect(0, 0, W, H);
+      const theme = (state && state.settings && state.settings.theme) || 'cosmic';
+      const accent = FT.mode === 'focus' ? (theme === 'cosmic' ? '#35c6e8' : '#00B8D9') : '#10B981';
+      const cx = 62, cy = 75, r = 48;
+      const pct = FT.totalSec > 0 ? Math.max(0, Math.min(1, FT.remainingSec / FT.totalSec)) : 0;
+      pipCtx.lineWidth = 9; pipCtx.lineCap = 'round';
+      pipCtx.strokeStyle = 'rgba(255,255,255,.14)';
+      pipCtx.beginPath(); pipCtx.arc(cx, cy, r, 0, Math.PI * 2); pipCtx.stroke();
+      pipCtx.strokeStyle = accent;
+      pipCtx.beginPath(); pipCtx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); pipCtx.stroke();
+      pipCtx.fillStyle = '#EAF4FF'; pipCtx.textAlign = 'center'; pipCtx.textBaseline = 'middle';
+      pipCtx.font = '800 19px Inter, system-ui, sans-serif';
+      pipCtx.fillText(C.formatCountdown(FT.remainingSec), cx, cy - 1);
+      pipCtx.font = '700 13px Inter, system-ui, sans-serif'; pipCtx.fillStyle = accent;
+      pipCtx.fillText((FT.mode === 'focus' ? 'FOCUS' : 'BREAK') + (FT.running ? '' : ' · PAUSED'), cx, cy + 20);
+      pipCtx.textAlign = 'left';
+      pipCtx.font = '800 26px Inter, system-ui, sans-serif'; pipCtx.fillStyle = '#fff';
+      pipCtx.fillText(FT.running ? '⏸ Focusing…' : '▶ Paused', 132, 52);
+      pipCtx.font = '600 16px Inter, system-ui, sans-serif'; pipCtx.fillStyle = '#A8BCD4';
+      pipCtx.fillText(FT.mode === 'focus' ? `Break in ${FT.breakMin} min · click window to return` : `Focus in ${FT.focusMin} min · click window to return`, 132, 84);
+      pipCtx.fillText(FT.topicTitle ? String(FT.topicTitle).slice(0, 26) : 'ArrowStudy Focus Timer', 132, 110);
+    }
+    function pipSyncThumb() {
+      if (!pipCanvas || !pipWin) return;
+      try { pipWin.document.title = `⏱ ${C.formatCountdown(FT.remainingSec)} ${FT.mode === 'focus' ? 'Focus' : 'Break'} — ArrowStudy`; } catch (e) {}
+      pipDraw();
+      try { pipEl.src = pipCanvas.toDataURL('image/png'); } catch (e) {}
+    }
+    async function pipOpen() {
+      if (!pipSupported()) {
+        toast('⛶ Floating window needs Chrome/Edge on desktop or Android Chrome — the browser-tab timer in the title bar still keeps counting everywhere.');
+        return false;
+      }
+      try {
+        if (pipWin && !pipWin.closed) { pipWin.focus(); return true; }
+        pipWin = await documentPictureInPicture.requestWindow({ width: 320, height: 150 });
+        const docEl = pipWin.document;
+        docEl.body.style.cssText = "margin:0;background:#05050c;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif";
+        pipCanvas = docEl.createElement('canvas'); pipCanvas.width = 320; pipCanvas.height = 150;
+        pipEl = docEl.createElement('img'); pipEl.alt = 'Focus timer'; pipEl.style.cssText = 'width:320px;height:150px;display:block';
+        docEl.body.appendChild(pipEl);
+        docEl.title = '⏱ Focus — ArrowStudy';
+        pipWin.addEventListener('pagehide', () => { pipWin = null; pipCanvas = null; pipEl = null; ftSyncDom(); }, { once: true });
+        docEl.addEventListener('click', () => { exitPip(); window.focus(); });
+        pipSyncThumb();
+        ftSyncDom();
+        toast('⛶ Timer popped out — it now floats over YouTube, other tabs and apps. Click it to bring ArrowStudy back.');
+        return true;
+      } catch (e) {
+        toast('⛶ Could not open the floating window in this browser.');
+        return false;
+      }
+    }
+    function exitPip() { try { if (pipWin && !pipWin.closed) pipWin.close(); } catch (e) {} pipWin = null; pipCanvas = null; pipEl = null; ftSyncDom(); }
+
     function ftSyncDom() {
       const circ = 2 * Math.PI * 52;
       const pct = FT.totalSec > 0 ? Math.max(0, Math.min(1, FT.remainingSec / FT.totalSec)) : 0;
@@ -1728,6 +1796,36 @@
         mini.classList.toggle('running', FT.running);
         mini.classList.toggle('break', FT.mode !== 'focus');
       }
+      /* Everywhere fallback: countdown in the browser tab title + live favicon
+         (visible on the Chrome tab bar / taskbar even minimized or on iPhone). */
+      try {
+        const label = FT.mode === 'focus' ? 'Focus' : 'Break';
+        document.title = FT.running || FT.remainingSec < FT.totalSec
+          ? `(${C.formatCountdown(FT.remainingSec)}) ${label} — ArrowStudy`
+          : 'ArrowStudy — Your direction. Your progress.';
+        const fav = document.querySelector('link[rel~="icon"]');
+        if (fav && fav.id !== 'ftFavicon') {
+          fav.id = 'ftFavicon';
+          fav.dataset.origHref = fav.getAttribute('href') || '';
+        }
+        if (fav) {
+          if (!fav.dataset.dyn) {
+            const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+            fav.dataset.dyn = '1'; fav._ftCanvas = c;
+          }
+          const fc = fav._ftCanvas, fx = fc.getContext('2d');
+          fx.clearRect(0, 0, 64, 64);
+          fx.fillStyle = '#05050c'; fx.fillRect(0, 0, 64, 64);
+          fx.strokeStyle = 'rgba(255,255,255,.22)'; fx.lineWidth = 6;
+          fx.beginPath(); fx.arc(32, 32, 23, 0, Math.PI * 2); fx.stroke();
+          fx.strokeStyle = FT.mode === 'focus' ? '#35c6e8' : '#10B981'; fx.lineCap = 'round';
+          fx.beginPath(); fx.arc(32, 32, 23, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); fx.stroke();
+          fx.fillStyle = '#fff'; fx.font = '800 15px Inter, system-ui, sans-serif'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+          fx.fillText(FT.running ? '⏸' : '▶', 32, 33);
+          fav.setAttribute('href', fc.toDataURL('image/png'));
+        }
+      } catch (e) { /* title/favicon are best-effort */ }
+      if (pipWin && !pipWin.closed) pipSyncThumb();
     }
     function ftSetMiniVisible(show) {
       const mini = document.querySelector('#miniFocus');
@@ -3620,6 +3718,7 @@
     else if (act === 'mini-focus-toggle') { ftToggle(); if (FT.running) ftSetMiniVisible(true); return; }
     else if (act === 'mini-focus-open') { showView('focus', ''); setTimeout(() => { const c = document.querySelector('.ft-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); return; }
     else if (act === 'mini-focus-hide') { ftSetMiniVisible(false); return; }
+    else if (act === 'mini-focus-pip') { if (FT.remainingSec >= FT.totalSec && !FT.running) ftToggle(); ftSetMiniVisible(true); pipOpen(); return; }
     else if (act === 'ft-reset') { ftReset(); return; }
     else if (act === 'ft-skip') { ftSkip(); return; }
     else if (act === 'ft-preset') { ftSetDuration(+el.dataset.min); return; }
