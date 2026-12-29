@@ -1718,7 +1718,7 @@
     function pipBuild(docEl) {
       const NS = 'http://www.w3.org/2000/svg';
       const el = (tag, css, parent, text) => { const n = docEl.createElement(tag); if (css) n.style.cssText = css; if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
-      const root = el('div', 'display:flex;align-items:center;gap:12px;background:#000000;color:#EAF4FF;border:1.5px solid #2B2B33;border-radius:999px;padding:10px 16px 10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif;user-select:none;width:max-content');
+      const root = el('div', 'display:flex;align-items:center;gap:12px;background:#000000;color:#EAF4FF;border:1.5px solid #2B2B33;border-radius:999px;padding:8px 16px 8px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif;user-select:none;width:max-content;box-sizing:border-box');
       root.setAttribute('aria-label', 'Floating focus timer — drag by the time to move');
       const svg = docEl.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', '0 0 44 44');
@@ -1762,11 +1762,12 @@
       }
       try {
         if (pipWin && !pipWin.closed) { pipWin.focus(); return true; }
-        pipWin = await documentPictureInPicture.requestWindow({ width: 320, height: 96 });
+        pipWin = await documentPictureInPicture.requestWindow({ width: 330, height: 92 });
         const docEl = pipWin.document;
         docEl.title = '⏱ Focus — ArrowStudy';
         docEl.head.innerHTML = '';
-        docEl.body.style.cssText = "margin:0;background:transparent;display:flex;align-items:flex-end;justify-content:flex-start;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif;padding:8px;box-sizing:border-box";
+        docEl.documentElement.style.cssText = 'background:transparent';
+        docEl.body.style.cssText = "margin:0;background:transparent;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif;padding:2px;box-sizing:border-box";
         docEl.body.innerHTML = '';
         pipRoot = pipBuild(docEl);
         docEl.body.appendChild(pipRoot);
