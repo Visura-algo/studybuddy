@@ -1792,6 +1792,10 @@
     function pipMaybeAutoOpen() {
       if (!pipSupported() || (pipWin && !pipWin.closed)) return;
       if (!FT.running) return;
+      // Chrome gates Document PiP behind transient user activation; without
+      // it requestWindow throws NotAllowedError, so skip quietly and let the
+      // tab-title countdown carry the timer while away on other tabs/apps.
+      try { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; } catch (e) {}
       const now = Date.now();
       if (now - pipAutoTriedAt < 8000) return;
       pipAutoTriedAt = now;
