@@ -1718,7 +1718,7 @@
     function pipBuild(docEl) {
       const NS = 'http://www.w3.org/2000/svg';
       const el = (tag, css, parent, text) => { const n = docEl.createElement(tag); if (css) n.style.cssText = css; if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
-      const root = el('div', 'display:flex;align-items:center;gap:10px;background:#0A0A12;color:#EAF4FF;border:1.5px solid #2B2B33;border-radius:999px;padding:8px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif;user-select:none');
+      const root = el('div', 'display:flex;align-items:center;gap:12px;background:#000000;color:#EAF4FF;border:1.5px solid #2B2B33;border-radius:999px;padding:10px 16px 10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif;user-select:none;width:max-content');
       root.setAttribute('aria-label', 'Floating focus timer — drag by the time to move');
       const svg = docEl.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', '0 0 44 44');
@@ -1730,10 +1730,10 @@
       const main = el('button', 'display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;background:none;border:0;color:inherit;cursor:pointer;padding:2px;min-width:64px', root);
       el('span', 'font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums', main, '25:00').className = 'pip-time';
       el('span', 'font-size:.68rem;font-weight:800;letter-spacing:.07em;color:#35c6e8', main, 'FOCUS').className = 'pip-mode';
-      const btn = (label, bg, fg, w) => el('button', 'width:' + w + 'px;height:' + w + 'px;flex:none;border-radius:50%;border:1.5px solid #2B2B33;background:' + bg + ';color:' + fg + ';font-weight:800;cursor:pointer;font-size:.95rem;line-height:1', root, label);
-      const tgl = btn('▶', '#00B8D9', '#fff', 38); tgl.setAttribute('aria-label', 'Pause or resume');
-      const ret = btn('⤺', '#14141c', '#35c6e8', 34); ret.setAttribute('aria-label', 'Return to ArrowStudy'); ret.title = 'Return to ArrowStudy';
-      const cls = btn('✕', '#14141c', '#A8BCD4', 30); cls.setAttribute('aria-label', 'Close floating timer'); cls.title = 'Close floating timer';
+      const btn = (label, bg, fg, w, fs) => el('button', 'width:' + w + 'px;height:' + w + 'px;flex:none;border-radius:50%;border:1.5px solid #2B2B33;background:' + bg + ';color:' + fg + ';font-weight:800;cursor:pointer;font-size:' + (fs || '.95rem') + ';line-height:1;display:flex;align-items:center;justify-content:center', root, label);
+      const tgl = btn('▶', '#00B8D9', '#fff', 44); tgl.setAttribute('aria-label', 'Pause or resume');
+      const ret = btn('↩', '#000000', '#35c6e8', 38); ret.setAttribute('aria-label', 'Return to ArrowStudy'); ret.title = 'Return to ArrowStudy';
+      const cls = btn('✕', '#000000', '#EAF4FF', 38, '1rem'); cls.setAttribute('aria-label', 'Close floating timer'); cls.title = 'Close floating timer';
       tgl.addEventListener('click', ev => { ev.stopPropagation(); ftToggle(); if (FT.running) ftSetMiniVisible(true); pipSync(); });
       ret.addEventListener('click', ev => { ev.stopPropagation(); exitPip(); window.focus(); });
       cls.addEventListener('click', ev => { ev.stopPropagation(); exitPip(); });
@@ -1749,7 +1749,7 @@
         if (fg) { fg.setAttribute('stroke-dashoffset', Math.round(CIRC * (1 - pct))); fg.setAttribute('stroke', FT.mode === 'focus' ? '#35c6e8' : '#10B981'); }
         const tm = pipRoot.querySelector('.pip-time'); if (tm) tm.textContent = C.formatCountdown(FT.remainingSec);
         const md = pipRoot.querySelector('.pip-mode');
-        if (md) { md.textContent = (FT.mode === 'focus' ? 'FOCUS' : 'BREAK') + (FT.running ? '' : ' · PAUSED'); md.style.color = FT.mode === 'focus' ? '#35c6e8' : '#10B981'; }
+        if (md) { md.textContent = (FT.mode === 'focus' ? 'FOCUS' : 'BREAK'); md.style.color = FT.mode === 'focus' ? '#35c6e8' : '#10B981'; }
         const tgl = pipRoot.querySelectorAll('button')[1];
         if (tgl) tgl.textContent = FT.running ? '⏸' : '▶';
         pipWin.document.title = `⏱ ${C.formatCountdown(FT.remainingSec)} ${FT.mode === 'focus' ? 'Focus' : 'Break'} — ArrowStudy`;
@@ -1762,11 +1762,11 @@
       }
       try {
         if (pipWin && !pipWin.closed) { pipWin.focus(); return true; }
-        pipWin = await documentPictureInPicture.requestWindow({ width: 340, height: 110 });
+        pipWin = await documentPictureInPicture.requestWindow({ width: 320, height: 96 });
         const docEl = pipWin.document;
         docEl.title = '⏱ Focus — ArrowStudy';
         docEl.head.innerHTML = '';
-        docEl.body.style.cssText = "margin:0;background:#05050c;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif;padding:10px;box-sizing:border-box";
+        docEl.body.style.cssText = "margin:0;background:transparent;display:flex;align-items:flex-end;justify-content:flex-start;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif;padding:8px;box-sizing:border-box";
         docEl.body.innerHTML = '';
         pipRoot = pipBuild(docEl);
         docEl.body.appendChild(pipRoot);
@@ -1784,6 +1784,28 @@
       }
     }
     function exitPip() { try { if (pipWin && !pipWin.closed) pipWin.close(); } catch (e) {} pipWin = null; pipRoot = null; ftSyncDom(); }
+    /* Automatic PiP (owner request): no button needed — start the timer and
+       switch away, the pill pops out by itself; back in ArrowStudy it closes.
+       Requires Chrome/Edge (Document PiP is gesture-gated, so an unsupported
+       or un-gestured open quietly falls back to the tab-title countdown). */
+    let pipAutoTriedAt = 0;
+    function pipMaybeAutoOpen() {
+      if (!pipSupported() || (pipWin && !pipWin.closed)) return;
+      if (!FT.running) return;
+      const now = Date.now();
+      if (now - pipAutoTriedAt < 8000) return;
+      pipAutoTriedAt = now;
+      pipOpen().catch(() => {});
+    }
+    function pipMaybeAutoClose() {
+      if (pipWin && !pipWin.closed) exitPip();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pipMaybeAutoOpen();
+      else pipMaybeAutoClose();
+    });
+    window.addEventListener('blur', pipMaybeAutoOpen);
+    window.addEventListener('focus', pipMaybeAutoClose);
 
     function ftSyncDom() {
       const circ = 2 * Math.PI * 52;
@@ -3731,7 +3753,7 @@
     else if (act === 'mini-focus-toggle') { ftToggle(); if (FT.running) ftSetMiniVisible(true); return; }
     else if (act === 'mini-focus-open') { showView('focus', ''); setTimeout(() => { const c = document.querySelector('.ft-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); return; }
     else if (act === 'mini-focus-hide') { ftSetMiniVisible(false); return; }
-    else if (act === 'mini-focus-pip') { if (FT.remainingSec >= FT.totalSec && !FT.running) ftToggle(); ftSetMiniVisible(true); pipOpen(); return; }
+    else if (act === 'mini-focus-pip') { /* manual pop-out removed — PiP is automatic */ return; }
     else if (act === 'ft-reset') { ftReset(); return; }
     else if (act === 'ft-skip') { ftSkip(); return; }
     else if (act === 'ft-preset') { ftSetDuration(+el.dataset.min); return; }
