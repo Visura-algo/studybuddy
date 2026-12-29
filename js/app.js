@@ -1708,42 +1708,52 @@
         })()}
       </section>`;
     }
-    /* ---- Picture-in-Picture mini timer: floats over other tabs/apps ---- */
-    let pipWin = null, pipEl = null, pipCanvas = null, pipCtx = null;
+    /* ---- Picture-in-Picture mini timer: floats/drags over other tabs/apps.
+       DOM clone of the mini pill (real text + ring, no canvas) so it can
+       never render blank; degraded gracefully if any step throws. ---- */
+    let pipWin = null, pipRoot = null;
     function pipSupported() {
       try { return !!(window.documentPictureInPicture && documentPictureInPicture.requestWindow); } catch (e) { return false; }
     }
-    function pipDraw() {
-      if (!pipCtx) return;
-      const W = 320, H = 150;
-      pipCtx.clearRect(0, 0, W, H);
-      pipCtx.fillStyle = '#05050c'; pipCtx.fillRect(0, 0, W, H);
-      const theme = (state && state.settings && state.settings.theme) || 'cosmic';
-      const accent = FT.mode === 'focus' ? (theme === 'cosmic' ? '#35c6e8' : '#00B8D9') : '#10B981';
-      const cx = 62, cy = 75, r = 48;
-      const pct = FT.totalSec > 0 ? Math.max(0, Math.min(1, FT.remainingSec / FT.totalSec)) : 0;
-      pipCtx.lineWidth = 9; pipCtx.lineCap = 'round';
-      pipCtx.strokeStyle = 'rgba(255,255,255,.14)';
-      pipCtx.beginPath(); pipCtx.arc(cx, cy, r, 0, Math.PI * 2); pipCtx.stroke();
-      pipCtx.strokeStyle = accent;
-      pipCtx.beginPath(); pipCtx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); pipCtx.stroke();
-      pipCtx.fillStyle = '#EAF4FF'; pipCtx.textAlign = 'center'; pipCtx.textBaseline = 'middle';
-      pipCtx.font = '800 19px Inter, system-ui, sans-serif';
-      pipCtx.fillText(C.formatCountdown(FT.remainingSec), cx, cy - 1);
-      pipCtx.font = '700 13px Inter, system-ui, sans-serif'; pipCtx.fillStyle = accent;
-      pipCtx.fillText((FT.mode === 'focus' ? 'FOCUS' : 'BREAK') + (FT.running ? '' : ' · PAUSED'), cx, cy + 20);
-      pipCtx.textAlign = 'left';
-      pipCtx.font = '800 26px Inter, system-ui, sans-serif'; pipCtx.fillStyle = '#fff';
-      pipCtx.fillText(FT.running ? '⏸ Focusing…' : '▶ Paused', 132, 52);
-      pipCtx.font = '600 16px Inter, system-ui, sans-serif'; pipCtx.fillStyle = '#A8BCD4';
-      pipCtx.fillText(FT.mode === 'focus' ? `Break in ${FT.breakMin} min · click window to return` : `Focus in ${FT.focusMin} min · click window to return`, 132, 84);
-      pipCtx.fillText(FT.topicTitle ? String(FT.topicTitle).slice(0, 26) : 'ArrowStudy Focus Timer', 132, 110);
+    function pipBuild(docEl) {
+      const NS = 'http://www.w3.org/2000/svg';
+      const el = (tag, css, parent, text) => { const n = docEl.createElement(tag); if (css) n.style.cssText = css; if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
+      const root = el('div', 'display:flex;align-items:center;gap:10px;background:#0A0A12;color:#EAF4FF;border:1.5px solid #2B2B33;border-radius:999px;padding:8px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif;user-select:none');
+      root.setAttribute('aria-label', 'Floating focus timer — drag by the time to move');
+      const svg = docEl.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 44 44');
+      svg.style.cssText = 'width:44px;height:44px;flex:none;transform:rotate(-90deg)';
+      const mk = (cls, dash) => { const c = docEl.createElementNS(NS, 'circle'); c.setAttribute('cx', '22'); c.setAttribute('cy', '22'); c.setAttribute('r', '19'); c.setAttribute('fill', 'none'); c.setAttribute('stroke-width', '4'); if (cls === 'bg') { c.setAttribute('stroke', 'rgba(255,255,255,.14)'); } else { c.setAttribute('class', 'pip-ring-fg'); c.setAttribute('stroke', '#35c6e8'); c.setAttribute('stroke-linecap', 'round'); c.setAttribute('stroke-dasharray', dash); c.setAttribute('stroke-dashoffset', '0'); } svg.appendChild(c); return c; };
+      const CIRC = Math.round(2 * Math.PI * 19);
+      mk('bg'); mk('fg', CIRC);
+      root.appendChild(svg);
+      const main = el('button', 'display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;background:none;border:0;color:inherit;cursor:pointer;padding:2px;min-width:64px', root);
+      el('span', 'font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums', main, '25:00').className = 'pip-time';
+      el('span', 'font-size:.68rem;font-weight:800;letter-spacing:.07em;color:#35c6e8', main, 'FOCUS').className = 'pip-mode';
+      const btn = (label, bg, fg, w) => el('button', 'width:' + w + 'px;height:' + w + 'px;flex:none;border-radius:50%;border:1.5px solid #2B2B33;background:' + bg + ';color:' + fg + ';font-weight:800;cursor:pointer;font-size:.95rem;line-height:1', root, label);
+      const tgl = btn('▶', '#00B8D9', '#fff', 38); tgl.setAttribute('aria-label', 'Pause or resume');
+      const ret = btn('⤺', '#14141c', '#35c6e8', 34); ret.setAttribute('aria-label', 'Return to ArrowStudy'); ret.title = 'Return to ArrowStudy';
+      const cls = btn('✕', '#14141c', '#A8BCD4', 30); cls.setAttribute('aria-label', 'Close floating timer'); cls.title = 'Close floating timer';
+      tgl.addEventListener('click', ev => { ev.stopPropagation(); ftToggle(); if (FT.running) ftSetMiniVisible(true); pipSync(); });
+      ret.addEventListener('click', ev => { ev.stopPropagation(); exitPip(); window.focus(); });
+      cls.addEventListener('click', ev => { ev.stopPropagation(); exitPip(); });
+      main.addEventListener('click', () => { exitPip(); window.focus(); });
+      return root;
     }
-    function pipSyncThumb() {
-      if (!pipCanvas || !pipWin) return;
-      try { pipWin.document.title = `⏱ ${C.formatCountdown(FT.remainingSec)} ${FT.mode === 'focus' ? 'Focus' : 'Break'} — ArrowStudy`; } catch (e) {}
-      pipDraw();
-      try { pipEl.src = pipCanvas.toDataURL('image/png'); } catch (e) {}
+    function pipSync() {
+      if (!pipWin || pipWin.closed || !pipRoot) return;
+      try {
+        const pct = FT.totalSec > 0 ? Math.max(0, Math.min(1, FT.remainingSec / FT.totalSec)) : 0;
+        const CIRC = Math.round(2 * Math.PI * 19);
+        const fg = pipRoot.querySelector('.pip-ring-fg');
+        if (fg) { fg.setAttribute('stroke-dashoffset', Math.round(CIRC * (1 - pct))); fg.setAttribute('stroke', FT.mode === 'focus' ? '#35c6e8' : '#10B981'); }
+        const tm = pipRoot.querySelector('.pip-time'); if (tm) tm.textContent = C.formatCountdown(FT.remainingSec);
+        const md = pipRoot.querySelector('.pip-mode');
+        if (md) { md.textContent = (FT.mode === 'focus' ? 'FOCUS' : 'BREAK') + (FT.running ? '' : ' · PAUSED'); md.style.color = FT.mode === 'focus' ? '#35c6e8' : '#10B981'; }
+        const tgl = pipRoot.querySelectorAll('button')[1];
+        if (tgl) tgl.textContent = FT.running ? '⏸' : '▶';
+        pipWin.document.title = `⏱ ${C.formatCountdown(FT.remainingSec)} ${FT.mode === 'focus' ? 'Focus' : 'Break'} — ArrowStudy`;
+      } catch (e) { /* PiP doc gone mid-sync is fine */ }
     }
     async function pipOpen() {
       if (!pipSupported()) {
@@ -1752,27 +1762,28 @@
       }
       try {
         if (pipWin && !pipWin.closed) { pipWin.focus(); return true; }
-        pipWin = await documentPictureInPicture.requestWindow({ width: 320, height: 150 });
+        pipWin = await documentPictureInPicture.requestWindow({ width: 340, height: 110 });
         const docEl = pipWin.document;
-        docEl.body.style.cssText = "margin:0;background:#05050c;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif";
-        pipCanvas = docEl.createElement('canvas'); pipCanvas.width = 320; pipCanvas.height = 150;
-        pipEl = docEl.createElement('img'); pipEl.alt = 'Focus timer'; pipEl.style.cssText = 'width:320px;height:150px;display:block';
-        docEl.body.appendChild(pipEl);
         docEl.title = '⏱ Focus — ArrowStudy';
-        pipWin.addEventListener('pagehide', () => { pipWin = null; pipCanvas = null; pipEl = null; ftSyncDom(); }, { once: true });
-        docEl.addEventListener('click', () => { exitPip(); window.focus(); });
-        pipSyncThumb();
+        docEl.head.innerHTML = '';
+        docEl.body.style.cssText = "margin:0;background:#05050c;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif;padding:10px;box-sizing:border-box";
+        docEl.body.innerHTML = '';
+        pipRoot = pipBuild(docEl);
+        docEl.body.appendChild(pipRoot);
+        pipWin.addEventListener('pagehide', () => { pipWin = null; pipRoot = null; ftSyncDom(); }, { once: true });
+        pipSync();
         ftSyncDom();
-        toast('⛶ Timer popped out — it now floats over YouTube, other tabs and apps. Click it to bring ArrowStudy back.');
+        toast('⛶ Timer popped out — drag it anywhere; it floats over YouTube, other tabs and apps. ⤺ returns here.');
         return true;
       } catch (e) {
         const why = (e && (e.name || e.message)) || 'unknown error';
         console.warn('ArrowStudy PiP open failed:', why);
+        pipWin = null; pipRoot = null;
         toast('⛶ Could not open the floating window here (' + why + ') — the tab-title timer still counts everywhere.');
         return false;
       }
     }
-    function exitPip() { try { if (pipWin && !pipWin.closed) pipWin.close(); } catch (e) {} pipWin = null; pipCanvas = null; pipEl = null; ftSyncDom(); }
+    function exitPip() { try { if (pipWin && !pipWin.closed) pipWin.close(); } catch (e) {} pipWin = null; pipRoot = null; ftSyncDom(); }
 
     function ftSyncDom() {
       const circ = 2 * Math.PI * 52;
@@ -1827,7 +1838,7 @@
           fav.setAttribute('href', fc.toDataURL('image/png'));
         }
       } catch (e) { /* title/favicon are best-effort */ }
-      if (pipWin && !pipWin.closed) pipSyncThumb();
+      if (pipWin && !pipWin.closed) pipSync();
     }
     function ftSetMiniVisible(show) {
       const mini = document.querySelector('#miniFocus');
