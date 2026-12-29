@@ -1766,7 +1766,9 @@
         toast('⛶ Timer popped out — it now floats over YouTube, other tabs and apps. Click it to bring ArrowStudy back.');
         return true;
       } catch (e) {
-        toast('⛶ Could not open the floating window in this browser.');
+        const why = (e && (e.name || e.message)) || 'unknown error';
+        console.warn('ArrowStudy PiP open failed:', why);
+        toast('⛶ Could not open the floating window here (' + why + ') — the tab-title timer still counts everywhere.');
         return false;
       }
     }
