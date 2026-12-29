@@ -1953,6 +1953,31 @@
     }
 
     /* Exam countdown + daily goal + streak freeze (Home cards). */
+    /* Log your work: manual study entry (class / self study / homework /
+       revision) with subject, minutes or start–end times, and day. Feeds the
+       same progress (streak, 7-day tracker, daily goal, analytics, XP) as a
+       finished focus session. */
+    function logWorkHtml() {
+      return `<section class="panel logwork-card" aria-label="Log your work">
+        <h3>📝 Log your work</h3>
+        <p class="micro" style="margin-top:0">Finished a class or studied on your own? Add it here — it counts toward your progress, streak, daily goal and XP.</p>
+        <form id="logWorkForm" class="inline-form" style="margin-bottom:0">
+          <label>Type<select name="kind">
+            <option value="self">📚 Self study</option>
+            <option value="class">🏫 Class / lesson</option>
+            <option value="homework">✏️ Homework</option>
+            <option value="revision">🔁 Revision</option>
+          </select></label>
+          <label>Subject<select name="subjectId">${subjectOptions('')}</select></label>
+          <label style="flex:2;min-width:180px">Topic / what you did<input type="text" name="topic" placeholder="e.g. Quadratic equations" /></label>
+          <label>Minutes<input type="number" name="minutes" min="1" max="600" value="45" required /></label>
+          <label>From<input type="time" name="startTime" /></label>
+          <label>To<input type="time" name="endTime" /></label>
+          <label>Day<input type="date" name="date" value="${todayISO()}" required /></label>
+          <button class="btn btn-primary" type="submit">+ Log to my progress</button>
+        </form>
+      </section>`;
+    }
     function examGoalHtml() {
       const cd = C.examCountdown(state);
       const goal = C.dailyGoalStatus(state);
@@ -2326,6 +2351,7 @@
       </div>
       ${focusTimerHtml()}
       ${examGoalHtml()}
+      ${logWorkHtml()}
       <section class="panel mh-card">
         <h3>📈 ${esc(t('overallProgress'))} · ${learnPct}%</h3>
         <div class="progress" style="margin:10px 0 8px"><span style="width:${learnPct}%"></span></div>
@@ -2372,6 +2398,7 @@
     </section>
     ${focusTimerHtml()}
     ${examGoalHtml()}
+    ${logWorkHtml()}
     <section class="panel today-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h2 style="margin:0">🗓️ ${esc(t('todayHeading'))}</h2>
@@ -3306,6 +3333,7 @@
     if (selectedDay) list = list.filter(x => x.due === selectedDay);
     list.sort((a, b) => (a.done - b.done) || String(a.due || '9999').localeCompare(String(b.due || '9999')));
     return `
+    ${logWorkHtml()}
     <div class="panel" id="taskFormPanel"><h2>📅 ${esc(t('tasks'))}</h2><p class="sub">${editing ? '✏️ ' + esc(t('edit')) : esc(t('addTask'))} · ${esc(t('subject'))}:</p>
       <form id="taskForm" class="inline-form">
         <input type="hidden" name="editId" value="${editing ? editing.id : ''}" />
@@ -4593,7 +4621,24 @@
       }
       renderView(); return;
     }
-    if (f.id === 'sessionForm') {
+    if (f.id === 'logWorkForm') {
+      e.preventDefault();
+      let mins = Math.max(1, Math.min(600, Math.floor(+val(f, 'minutes') || 0)));
+      const st = val(f, 'startTime'), en = val(f, 'endTime');
+      let fromTimes = false;
+      if (/^\d{2}:\d{2}$/.test(st) && /^\d{2}:\d{2}$/.test(en)) {
+        const toMin = s => { const p = s.split(':').map(Number); return p[0] * 60 + p[1]; };
+        const diff = toMin(en) - toMin(st);
+        if (diff > 0 && diff <= 600) { mins = diff; fromTimes = true; }
+      }
+      const rec = C.logStudySession(state, {
+        subjectId: val(f, 'subjectId'), minutes: mins, topic: val(f, 'topic'),
+        kind: val(f, 'kind') || 'self', date: val(f, 'date') || todayISO(),
+        startTime: st || '', endTime: en || ''
+      });
+      trackActivity('session_completed', 'dashboard');
+      toast(`📝 Logged ${mins} min${fromTimes ? ' (from ' + st + '–' + en + ')' : ''} — added to your progress! 🔥` + (rec.xpAwarded ? ' +10 XP' : ''));
+    } else if (f.id === 'sessionForm') {
       e.preventDefault();
       const mins = Math.max(1, +val(f, 'minutes') || 0);
       /* Grade stamp (Phase E): recorded from the central grade at write time —

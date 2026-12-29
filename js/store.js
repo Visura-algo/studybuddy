@@ -1256,6 +1256,29 @@ function xpForLevel(level) {
     const xp = awardXp(state, 10, 'focus-session', 'focus:' + session.id, o.topicTitle || o.subjectKey || '');
     return { session, topicMarked, xpAwarded: xp.awarded, xpTotal: state.xp.total };
   }
+  /* Manual "log your work" entry (class / self study / homework / revision):
+     records a study session with type + date and awards the same +10 XP as a
+     finished focus session (idempotent per session id). Minutes are capped
+     at 600/day-equivalent per entry (one day's work). */
+  function logStudySession(state, opts) {
+    ensureLearningState(state);
+    const o = opts || {};
+    const mins = Math.max(1, Math.min(600, Math.floor(+o.minutes || 0)));
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : localDateKey(new Date());
+    const eg = effectiveGrade(state);
+    const kinds = ['class', 'self', 'homework', 'revision', 'focus'];
+    const session = {
+      id: uid(), subjectId: o.subjectId || '', minutes: mins, date,
+      topic: String(o.topic || '').slice(0, 120),
+      kind: kinds.includes(o.kind) ? o.kind : 'self',
+      manual: true, grade: (eg && eg.grade) || ''
+    };
+    if (o.startTime) session.startTime = String(o.startTime).slice(0, 5);
+    if (o.endTime) session.endTime = String(o.endTime).slice(0, 5);
+    state.sessions.push(session);
+    const xp = awardXp(state, 10, 'manual-log', 'log:' + session.id, session.topic || session.kind);
+    return { session, xpAwarded: xp.awarded, xpTotal: state.xp.total, level: levelForXp(state.xp.total) };
+  }
   /* Streak + last-7-days study stats for the Home focus-tracker.
      Counts every recorded study session (focus-timer and manual logs). */
   function focusStats(state, todayKey) {
@@ -1938,7 +1961,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements, unlockAllAbilities,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,

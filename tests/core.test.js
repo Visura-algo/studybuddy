@@ -921,6 +921,30 @@ check('focus timer helpers: countdown format + session recording marks topic and
   assert.strictEqual(s.xp.total, 20);
 });
 
+check('logStudySession: manual class/self log feeds sessions, XP, streak, goal', () => {
+  const s = C.blankState({ name: 'L', email: 'l@x.y' });
+  const xp0 = s.xp.total;
+  const r = C.logStudySession(s, { subjectId: 'x1', minutes: 90, topic: 'Quadratic equations', kind: 'class', date: C.localDateKey(new Date()) });
+  assert.strictEqual(r.session.minutes, 90);
+  assert.strictEqual(r.session.kind, 'class');
+  assert.strictEqual(r.session.manual, true);
+  assert.ok(r.xpAwarded, 'XP awarded for manual log');
+  assert.strictEqual(s.xp.total, xp0 + 10);
+  const fstats = C.focusStats(s);
+  assert.strictEqual(fstats.todayMinutes, 90);
+  assert.strictEqual(fstats.streak, 1);
+  // capped + kind sanitised
+  const r2 = C.logStudySession(s, { subjectId: 'x1', minutes: 9999, kind: 'bogus', date: 'not-a-date' });
+  assert.strictEqual(r2.session.minutes, 600);
+  assert.strictEqual(r2.session.kind, 'self');
+  assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(r2.session.date));
+  // App wiring: form on Home (both layouts) + Planner, handler present.
+  const appJsLog = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJsLog.includes('function logWorkHtml()'), 'log work card exists');
+  assert.ok(appJsLog.includes("f.id === 'logWorkForm'"), 'log work handler exists');
+  assert.ok((appJsLog.match(/\$\{logWorkHtml\(\)\}/g) || []).length >= 3, 'log work card on mobile home, desktop home and planner');
+});
+
 check('focusStats: 7-day tracker, streak and longest run from session dates', () => {
   const s = C.blankState({ name: 'S', email: 's@x.y' });
   const today = C.isoDay(new Date());
