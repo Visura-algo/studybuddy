@@ -851,6 +851,10 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   assert.ok(styles.includes('.mini-focus{position:fixed'), 'mini widget fixed positioning');
   const appJsMini = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
   assert.ok(appJsMini.includes('mini-focus-open') && appJsMini.includes('ftSetMiniVisible'), 'mini expand + visibility wired');
+  // PiP everywhere timer: Document PiP API + tab-title/favicon fallback.
+  assert.ok(appJsMini.includes('documentPictureInPicture.requestWindow'), 'Document PiP pop-out wired');
+  assert.ok(appJsMini.includes("act === 'mini-focus-pip'"), 'PiP button handler wired');
+  assert.ok(appJsMini.includes('document.title ='), 'tab-title countdown fallback wired');
   // Regression: after mass swallows the asteroid array can drop below the
   // draw loop's minimum — loop must clamp to the live length and guard ast,
   // and a draw throw must never kill the rAF loop.
