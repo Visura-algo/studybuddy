@@ -844,6 +844,13 @@ check('cosmic pointer helpers: hit-test, repel falloff, tap classification, UI f
   assert.ok(styles.includes('.hub-card h2{font-size:clamp('), 'hub card titles fluid + clamped');
   assert.ok(styles.includes('.hub-card>.btn{margin-top:auto}'), 'hub card buttons bottom-aligned');
   assert.ok(styles.includes('.topbar h1{font-size:clamp('), 'topbar title fluid');
+  // Mini floating focus timer: markup outside viewRoot, own toggle action, styles.
+  const appHtmlMini = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+  assert.ok(appHtmlMini.includes('id="miniFocus"') && appHtmlMini.includes('data-action="mini-focus-toggle"'), 'mini focus markup + toggle present');
+  assert.ok(appHtmlMini.indexOf('id="miniFocus"') > appHtmlMini.indexOf('id="viewRoot"'), 'mini widget lives outside viewRoot (always on top)');
+  assert.ok(styles.includes('.mini-focus{position:fixed'), 'mini widget fixed positioning');
+  const appJsMini = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJsMini.includes('mini-focus-open') && appJsMini.includes('ftSetMiniVisible'), 'mini expand + visibility wired');
   // Regression: after mass swallows the asteroid array can drop below the
   // draw loop's minimum — loop must clamp to the live length and guard ast,
   // and a draw throw must never kill the rAF loop.
