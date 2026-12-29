@@ -525,6 +525,9 @@
       if (parts[0] && known.includes(parts[0])) showView(parts[0], parts[1] || '');
     } catch (e) { /* no hash deep link */ }
     sbConsumeNativeIntents(); // Android widget taps / deep links (no-op on web)
+    /* Mini floating focus timer: shown when a session is started; if the user
+       previously showed it (pref '1'), restore it. Hidden by default. */
+    try { if (localStorage.getItem('sb_mini_focus') === '1') { ftSetMiniVisible(true); ftSyncDom(); } } catch (e) {}
     checkReminders();
     if (!window.__sbRemindTimer) window.__sbRemindTimer = setInterval(checkReminders, 60000);
     if (!window.__sbQuoteTimer) window.__sbQuoteTimer = setInterval(checkQuoteDay, 60000);
@@ -1713,6 +1716,25 @@
       document.querySelectorAll('.ft-toggle').forEach(el => { el.textContent = FT.running ? '⏸ Pause' : '▶ Start'; });
       document.querySelectorAll('.ft-preset').forEach(el => { el.classList.toggle('ft-on', +el.dataset.min === FT.focusMin); });
       document.querySelectorAll('.ft-card').forEach(el => { el.classList.toggle('running', FT.running); });
+      /* Mini floating timer (always on top of every tab/view): same sync. */
+      const mini = document.querySelector('#miniFocus');
+      if (mini) {
+        const mCirc = 2 * Math.PI * 19;
+        const mf = mini.querySelector('.mini-ring-fg');
+        if (mf) mf.setAttribute('stroke-dashoffset', Math.round(mCirc * (1 - pct)));
+        const mt = mini.querySelector('.mini-time'); if (mt) mt.textContent = C.formatCountdown(FT.remainingSec);
+        const mm = mini.querySelector('.mini-mode'); if (mm) mm.textContent = FT.mode === 'focus' ? 'Focus' : 'Break';
+        const mb = mini.querySelector('[data-action="mini-focus-toggle"]'); if (mb) mb.textContent = FT.running ? '⏸' : '▶';
+        mini.classList.toggle('running', FT.running);
+        mini.classList.toggle('break', FT.mode !== 'focus');
+      }
+    }
+    function ftSetMiniVisible(show) {
+      const mini = document.querySelector('#miniFocus');
+      if (!mini) return;
+      try { localStorage.setItem('sb_mini_focus', show ? '1' : '0'); } catch (e) {}
+      mini.classList.toggle('hidden', !show);
+      if (show) ftSyncDom();
     }
     function ftBeep() {
       try {
@@ -3594,7 +3616,10 @@
     }
     else if (act === 'paper-level-mine') { paperFilter.level = C.normalizeLevel((state.profile || {}).level) === 'A/L' ? 'AL' : 'OL'; paperLevelTouched = true; renderView(); return; }
     else if (act === 'paper-level-reset') { paperLevelTouched = true; paperFilter.level = ''; renderView(); return; }
-    else if (act === 'ft-toggle') { ftToggle(); return; }
+    else if (act === 'ft-toggle') { ftToggle(); if (FT.running) ftSetMiniVisible(true); return; }
+    else if (act === 'mini-focus-toggle') { ftToggle(); if (FT.running) ftSetMiniVisible(true); return; }
+    else if (act === 'mini-focus-open') { showView('focus', ''); setTimeout(() => { const c = document.querySelector('.ft-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); return; }
+    else if (act === 'mini-focus-hide') { ftSetMiniVisible(false); return; }
     else if (act === 'ft-reset') { ftReset(); return; }
     else if (act === 'ft-skip') { ftSkip(); return; }
     else if (act === 'ft-preset') { ftSetDuration(+el.dataset.min); return; }
