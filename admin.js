@@ -10,7 +10,7 @@
   const cloud = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase)
     ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
 
-  let sessionUser = null, myRole = null, profilesCache = [], rolesMap = {}, aiLogsCache = [], auditCache = [], statsCache = null;
+  let sessionUser = null, myRole = null, profilesCache = [], rolesMap = {}, aiLogsCache = [], auditCache = [], statsCache = null, paymentsCache = [], paymentsAvailable = true;
   let health = { supabaseMs: null, groq: null }, bound = false, currDocsCache = [];
 
   function toast(msg) {
@@ -78,7 +78,8 @@
       auditCache = auditRes.data || [];
       currDocsCache = docsRes.data || [];
       proStatesCache = await loadProStates();
-      renderOverview(); renderUsers(); renderAi(); renderAudit(); renderHealth(); renderCurriculum(currDocsCache, currLogRes.data || []);
+      paymentsCache = await loadPayments();
+      renderOverview(); renderUsers(); renderAi(); renderAudit(); renderHealth(); renderCurriculum(currDocsCache, currLogRes.data || []); renderPayments();
     } catch (e) {
       setError('Could not load admin data: ' + (e.message || e) + ' — if you just lost access, your role may have been revoked.');
       if (/forbidden/i.test(e.message || '')) { show('adminDenied'); }
@@ -127,6 +128,76 @@
       (data || []).forEach(r => { map[r.user_id] = r.state || {}; });
       return map;
     } catch (e) { console.warn('ArrowStudy admin: study_state load failed', e && e.message); return {}; }
+  }
+  /* ---- Payments inbox (pro_payments slips) ---- */
+  async function loadPayments() {
+    try {
+      const { data, error } = await cloud.from('pro_payments').select('*').order('created_at', { ascending: false }).limit(200);
+      if (error) throw error;
+      paymentsAvailable = true;
+      return data || [];
+    } catch (e) {
+      paymentsAvailable = false;
+      console.warn('ArrowStudy admin: pro_payments unavailable', e && e.message);
+      return [];
+    }
+  }
+  function renderPayments() {
+    const pend = paymentsCache.filter(p => p.status === 'pending');
+    const appr = paymentsCache.filter(p => p.status === 'approved');
+    const rej = paymentsCache.filter(p => p.status === 'rejected');
+    const badge = $('#payBadge');
+    if (badge) { badge.textContent = String(pend.length); badge.classList.toggle('hidden', pend.length === 0); }
+    const grid = $('#payStatGrid');
+    if (grid) {
+      grid.innerHTML = [
+        statCard('⏳', 'Pending slips', pend.length, 'Rs ' + (pend.length * 499) + ' awaiting review'),
+        statCard('👑', 'Pro approved', appr.length, 'Rs ' + (appr.length * 499) + ' collected'),
+        statCard('🚫', 'Rejected', rej.length, 'check reference, then ask to resubmit'),
+        statCard('💳', 'Total slips', paymentsCache.length, 'Rs 499 each')
+      ].join('');
+    }
+    const note = $('#paymentsNote');
+    if (note) note.textContent = paymentsAvailable
+      ? ''
+      : '⚠️ pro_payments table not found yet — run backend/pro-mode.sql + backend/pro-payments.sql in Supabase SQL Editor. Until then, pending requests still appear under Users → Pro.';
+    const f = ($('#payStatusFilter') && $('#payStatusFilter').value) || 'pending';
+    const rows = paymentsCache.filter(p => !f || p.status === f);
+    const empty = $('#paymentsEmpty'); if (empty) empty.classList.toggle('hidden', rows.length > 0);
+    const tbody = $('#paymentsTable tbody'); if (!tbody) return;
+    const isAnalyst = myRole === 'analyst';
+    tbody.innerHTML = rows.map(p => {
+      const receipt = p.proof_url
+        ? `<a href="${esc(p.proof_url)}" target="_blank" rel="noopener">🧾 View slip</a>`
+        : (p.proof_name ? `<span class="micro">${esc(p.proof_name)}</span>` : '<span class="micro">no file</span>');
+      const details = [p.reference ? 'Ref: ' + p.reference : '', p.note || ''].filter(Boolean).join('<br />') || '—';
+      const statusChip = p.status === 'approved' ? '<span class="chip low">👑 Approved</span>'
+        : p.status === 'rejected' ? '<span class="chip high">Rejected</span>'
+        : '<span class="chip warn">⏳ Pending</span>';
+      const actions = p.status !== 'pending'
+        ? '<span style="color:var(--muted)">decided</span>'
+        : (isAnalyst
+          ? '<span style="color:var(--muted)">read-only</span>'
+          : `<div class="row-actions"><button type="button" class="icon-btn" data-action="pay-approve" data-id="${p.id}" data-user="${p.user_id}">👑 Accept</button><button type="button" class="icon-btn" data-action="pay-reject" data-id="${p.id}" data-user="${p.user_id}">Reject</button></div>`);
+      return `<tr>
+        <td><span class="u-name">${esc(p.user_name || '—')}</span><span class="u-sub">${esc(p.user_email || p.user_id || '')}</span></td>
+        <td>Rs ${esc(String(p.amount_lkr || 499))}</td>
+        <td>${esc(p.reference || '—')}</td>
+        <td>${receipt}</td>
+        <td><small>${details}</small></td>
+        <td>${statusChip}</td>
+        <td>${fmtDate(p.created_at)}</td>
+        <td>${actions}</td></tr>`;
+    }).join('');
+  }
+  async function decideProPayment(slipId, userId, approve) {
+    try {
+      const nowIso = new Date().toISOString();
+      const { error: e1 } = await cloud.from('pro_payments').update({ status: approve ? 'approved' : 'rejected', decided_at: nowIso, decided_by: sessionUser.id }).eq('id', slipId);
+      if (e1) throw e1;
+      await decidePro(userId, approve);
+      toast(approve ? '👑 Payment accepted — student is Pro now' : 'Payment slip rejected');
+    } catch (err) { toast('⚠️ ' + (err.message || err)); }
   }
   async function decidePro(userId, approve) {
     try {
@@ -339,7 +410,7 @@
       $$('#adminNav .nav-link').forEach(x => x.classList.toggle('active', x === b));
       const tab = b.dataset.adminTab;
       $$('.admin-tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
-      $('#adminTitle').textContent = { overview: 'Overview', users: 'Users', ai: 'AI Monitor', health: 'Health & Reports', curriculum: 'Curriculum' }[tab];
+      $('#adminTitle').textContent = { overview: 'Overview', users: 'Users', payments: 'Payments', ai: 'AI Monitor', health: 'Health & Reports', curriculum: 'Curriculum' }[tab];
     }));
     const doLogout = async () => { try { await cloud.auth.signOut(); } catch (e) {} location.href = 'app.html'; };
     $('#adminLogout').addEventListener('click', doLogout);
@@ -365,6 +436,16 @@
         ...(data || []).map(a => [a.created_at, a.actor_id || '', a.action, a.target_user_id || '', JSON.stringify(a.details || {})])]);
     });
     $('#testGroqBtn').addEventListener('click', testGroq);
+    const payFilter = $('#payStatusFilter');
+    if (payFilter) payFilter.addEventListener('change', renderPayments);
+    const exportPayBtn = $('#exportPaymentsBtn');
+    if (exportPayBtn) exportPayBtn.addEventListener('click', () => downloadCsv('arrowstudy-payments.csv', [['created_at', 'user_name', 'user_email', 'amount_lkr', 'reference', 'status', 'proof_name'], ...(paymentsCache || []).map(p => [p.created_at, p.user_name || '', p.user_email || '', p.amount_lkr ?? 499, p.reference || '', p.status || '', p.proof_name || ''])]));
+    const payTbody = $('#paymentsTable tbody');
+    if (payTbody) payTbody.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]'); if (!btn) return;
+      if (btn.dataset.action === 'pay-approve') decideProPayment(btn.dataset.id, btn.dataset.user, true);
+      else if (btn.dataset.action === 'pay-reject') decideProPayment(btn.dataset.id, btn.dataset.user, false);
+    });
 
     $('#usersTable tbody').addEventListener('click', async e => {
       const btn = e.target.closest('[data-action]'); if (!btn) return;

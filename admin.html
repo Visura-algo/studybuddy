@@ -42,6 +42,7 @@
       <nav class="admin-nav" id="adminNav">
         <button type="button" class="nav-link active" data-admin-tab="overview"><span class="nav-ico"><i data-lucide="layout-dashboard">🏠</i></span><span class="nav-label">Overview</span></button>
         <button type="button" class="nav-link" data-admin-tab="users"><span class="nav-ico"><i data-lucide="users">👥</i></span><span class="nav-label">Users</span></button>
+        <button type="button" class="nav-link" data-admin-tab="payments"><span class="nav-ico"><i data-lucide="credit-card">💳</i></span><span class="nav-label">Payments</span><span class="chip warn hidden" id="payBadge">0</span></button>
         <button type="button" class="nav-link" data-admin-tab="ai"><span class="nav-ico"><i data-lucide="bot">🤖</i></span><span class="nav-label">AI Monitor</span></button>
         <button type="button" class="nav-link" data-admin-tab="health"><span class="nav-ico"><i data-lucide="activity">💓</i></span><span class="nav-label">Health &amp; Reports</span></button>
         <button type="button" class="nav-link" data-admin-tab="curriculum"><span class="nav-ico"><i data-lucide="map">🧭</i></span><span class="nav-label">Curriculum</span></button>
@@ -84,6 +85,22 @@
             <tbody></tbody>
           </table></div>
           <p class="empty hidden" id="usersEmpty">No users match your filters.</p>
+        </div>
+      </section>
+
+      <section id="tab-payments" class="admin-tab-panel hidden">
+        <div class="cards-row" id="payStatGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+        <div class="panel"><h3>💳 Pro payments — Rs 499 slips</h3><p class="sub">Every “I’ve paid” submission lands here with the student’s details and receipt. Open the receipt to verify, then <b>Accept</b> (Pro unlocks instantly) or <b>Reject</b>.</p>
+          <div class="inline-form">
+            <label style="max-width:220px">Status<select id="payStatusFilter"><option value="">All</option><option value="pending" selected>Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></label>
+            <button type="button" class="btn btn-ghost" id="exportPaymentsBtn">⬇ Export CSV</button>
+          </div>
+          <div class="table-wrap"><table class="admin-table" id="paymentsTable">
+            <thead><tr><th>Student</th><th>Amount</th><th>Reference</th><th>Receipt</th><th>Slip details</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <p class="empty hidden" id="paymentsEmpty">No payment slips yet.</p>
+          <p class="micro" id="paymentsNote"></p>
         </div>
       </section>
 

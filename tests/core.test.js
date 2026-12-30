@@ -704,6 +704,14 @@ check('pro mode: Rs 499 manual flow — pending, activate, reject, perks', () =>
   assert.ok(adminJs.includes('pro-approve') && adminJs.includes('decidePro'), 'admin approve/reject wired');
   const sql = fs.readFileSync(path.join(__dirname, '..', 'backend', 'pro-mode.sql'), 'utf8');
   assert.ok(sql.includes('pro-receipts') && sql.includes('is_admin_user()'), 'pro-mode SQL present');
+  // Admin Payments inbox: slips table SQL + admin render/decide wiring.
+  const paySql = fs.readFileSync(path.join(__dirname, '..', 'backend', 'pro-payments.sql'), 'utf8');
+  assert.ok(paySql.includes('create table if not exists public.pro_payments') && paySql.includes('is_admin_user()'), 'pro_payments SQL present');
+  const adminHtml = fs.readFileSync(path.join(__dirname, '..', 'admin.html'), 'utf8');
+  assert.ok(adminHtml.includes('data-admin-tab="payments"') && adminHtml.includes('id="paymentsTable"'), 'admin Payments tab present');
+  assert.ok(adminJs.includes('loadPayments') && adminJs.includes('renderPayments') && adminJs.includes('decideProPayment'), 'admin payments load/render/decide wired');
+  const appJsSlip = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJsSlip.includes("from('pro_payments').insert"), 'student submit inserts a slip row');
 });
 
 check('unlock all abilities: Level 16, every outfit/skill/accessory + all badges, idempotent', () => {
