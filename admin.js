@@ -110,7 +110,7 @@
     $('#aiChart').innerHTML = barsHtml(s.ai_daily || [], 'total', d => String(d.day).slice(5));
   }
 
-  /* ---- Pro payments (Rs 499 manual) ---- */
+  /* ---- Pro subscriptions (299 / 799 / 3299, manual) ---- */
   function proPendingOf(p) {
     const st = (p && p.state) || {};
     const reqs = Array.isArray(st.proRequests) ? st.proRequests : [];
@@ -118,7 +118,11 @@
   }
   function proIsActive(p) {
     const pr = (p && p.state && p.state.pro) || {};
-    return (pr.plan === 'pro' || pr.plan === 'lifetime') && pr.status === 'active';
+    if (pr.status !== 'active') return false;
+    if (pr.plan === 'lifetime') return true;
+    if (!pr.expiresAt) return pr.plan === 'pro';
+    const tx = new Date(pr.expiresAt).getTime();
+    return !isNaN(tx) && tx > Date.now();
   }
   async function loadProStates() {
     try {
@@ -149,9 +153,10 @@
     const badge = $('#payBadge');
     if (badge) { badge.textContent = String(pend.length); badge.classList.toggle('hidden', pend.length === 0); }
     const rs = n => 'Rs ' + Number(n || 0).toLocaleString('en-LK');
-    const collected = appr.reduce((s, p) => s + (+p.amount_lkr || 499), 0);
-    const pendingAmt = pend.reduce((s, p) => s + (+p.amount_lkr || 499), 0);
-    const gross = paymentsCache.reduce((s, p) => s + (+p.amount_lkr || 499), 0);
+    const amtOf = p => (+p.amount_lkr || { monthly: 299, quarter: 799, yearly: 3299 }[p.plan] || 299);
+    const collected = appr.reduce((s, p) => s + amtOf(p), 0);
+    const pendingAmt = pend.reduce((s, p) => s + amtOf(p), 0);
+    const gross = paymentsCache.reduce((s, p) => s + amtOf(p), 0);
     const grid = $('#payStatGrid');
     if (grid) {
       grid.innerHTML = [
@@ -188,7 +193,7 @@
           : `<div class="row-actions"><button type="button" class="icon-btn" data-action="pay-approve" data-id="${p.id}" data-user="${p.user_id}">👑 Accept</button><button type="button" class="icon-btn" data-action="pay-reject" data-id="${p.id}" data-user="${p.user_id}">Reject</button></div>`);
       return `<tr>
         <td><span class="u-name">${esc(p.user_name || '—')}</span><span class="u-sub">${esc(p.user_email || p.user_id || '')}</span></td>
-        <td>Rs ${esc(String(p.amount_lkr || 499))}</td>
+        <td>Rs ${esc(String(p.amount_lkr || ''))}<small class="u-sub">${esc(({ monthly: 'Monthly', quarter: '3 Months', yearly: 'Yearly' }[p.plan]) || '')}</small></td>
         <td>${esc(p.reference || '—')}</td>
         <td>${receipt}</td>
         <td><small>${details}</small></td>
@@ -197,26 +202,34 @@
         <td>${actions}</td></tr>`;
     }).join('');
   }
+  const PRO_PLANS_ADMIN = { monthly: { months: 1, priceLkr: 299 }, quarter: { months: 3, priceLkr: 799 }, yearly: { months: 12, priceLkr: 3299 } };
+  function addMonthsAdmin(iso, months) { const d = new Date(iso); d.setMonth(d.getMonth() + (+months || 1)); return d.toISOString(); }
   async function decideProPayment(slipId, userId, approve) {
     try {
+      const slip = paymentsCache.find(p => p.id === slipId) || {};
       const nowIso = new Date().toISOString();
       const { error: e1 } = await cloud.from('pro_payments').update({ status: approve ? 'approved' : 'rejected', decided_at: nowIso, decided_by: sessionUser.id }).eq('id', slipId);
       if (e1) throw e1;
-      await decidePro(userId, approve);
+      await decidePro(userId, approve, slip);
       toast(approve ? '👑 Payment accepted — student is Pro now' : 'Payment slip rejected');
     } catch (err) { toast('⚠️ ' + (err.message || err)); }
   }
-  async function decidePro(userId, approve) {
+  async function decidePro(userId, approve, slip) {
     try {
       const { data: row, error: e1 } = await cloud.from('study_state').select('state').eq('user_id', userId).maybeSingle();
       if (e1) throw e1;
       const st = (row && row.state) || {};
       const nowIso = new Date().toISOString();
       if (approve) {
-        st.pro = { plan: 'pro', status: 'active', activatedAt: nowIso, method: 'manual', priceLkr: 499 };
+        const planId = (slip && slip.plan) || (st.pro && st.pro.pendingPlan) || ((st.proRequests || []).find(r => r.status === 'pending') || {}).plan || 'monthly';
+        const plan = PRO_PLANS_ADMIN[planId] || PRO_PLANS_ADMIN.monthly;
+        const prevExpiry = (st.pro && st.pro.expiresAt) || '';
+        const base = (prevExpiry && new Date(prevExpiry).getTime() > Date.now()) ? prevExpiry : nowIso;
+        st.pro = { plan: planId, status: 'active', activatedAt: nowIso, expiresAt: addMonthsAdmin(base, plan.months), method: 'manual', priceLkr: plan.priceLkr };
         if (Array.isArray(st.proRequests)) st.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'approved'; });
       } else {
-        st.pro = Object.assign({}, st.pro || {}, { plan: 'free', status: 'rejected' });
+        st.pro = Object.assign({}, st.pro || {}, { status: 'rejected' });
+        delete st.pro.pendingPlan; delete st.pro.pendingAmount;
         if (Array.isArray(st.proRequests)) st.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'rejected'; });
       }
       const { error: e2 } = await cloud.from('study_state').upsert({ user_id: userId, state: st, updated_at: nowIso }, { onConflict: 'user_id' });
@@ -241,9 +254,9 @@
       const proPending = proPendingOf({ state: pst });
       const proActive = proIsActive({ state: pst });
       const proCell = proActive
-        ? '<span class="chip low">👑 PRO</span>'
+        ? `<span class="chip low">👑 PRO</span><small class="u-sub">${esc(String((pst.pro && pst.pro.expiresAt) || '').slice(0, 10) || 'lifetime')}</small>`
         : (proPending
-          ? `<span class="chip warn">⏳ Rs 499 pending</span><small class="u-sub">${esc(proPending.reference || '')} ${proPending.proofUrl ? '· <a href="' + esc(proPending.proofUrl) + '" target="_blank" rel="noopener">receipt</a>' : (proPending.proofName ? '· ' + esc(proPending.proofName) : '')}</small>
+          ? `<span class="chip warn">⏳ Rs ${esc(String(proPending.amount || 299))} pending</span><small class="u-sub">${esc(proPending.reference || '')} ${proPending.proofUrl ? '· <a href="' + esc(proPending.proofUrl) + '" target="_blank" rel="noopener">receipt</a>' : (proPending.proofName ? '· ' + esc(proPending.proofName) : '')}</small>
             ${isAnalyst ? '' : `<div class="row-actions"><button type="button" class="icon-btn" data-action="pro-approve" data-id="${p.id}">👑 Approve</button><button type="button" class="icon-btn" data-action="pro-reject" data-id="${p.id}">Reject</button></div>`}`
           : '<span style="color:var(--muted)">—</span>');
       const actions = isAnalyst ? '<span style="color:var(--muted)">read-only</span>' : `
@@ -446,7 +459,7 @@
     const payFilter = $('#payStatusFilter');
     if (payFilter) payFilter.addEventListener('change', renderPayments);
     const exportPayBtn = $('#exportPaymentsBtn');
-    if (exportPayBtn) exportPayBtn.addEventListener('click', () => downloadCsv('arrowstudy-payments.csv', [['created_at', 'user_name', 'user_email', 'amount_lkr', 'reference', 'status', 'proof_name'], ...(paymentsCache || []).map(p => [p.created_at, p.user_name || '', p.user_email || '', p.amount_lkr ?? 499, p.reference || '', p.status || '', p.proof_name || ''])]));
+    if (exportPayBtn) exportPayBtn.addEventListener('click', () => downloadCsv('arrowstudy-payments.csv', [['created_at', 'user_name', 'user_email', 'amount_lkr', 'plan', 'reference', 'status', 'proof_name'], ...(paymentsCache || []).map(p => [p.created_at, p.user_name || '', p.user_email || '', p.amount_lkr ?? '', p.plan || '', p.reference || '', p.status || '', p.proof_name || ''])]));
     const payTbody = $('#paymentsTable tbody');
     if (payTbody) payTbody.addEventListener('click', e => {
       const btn = e.target.closest('[data-action]'); if (!btn) return;

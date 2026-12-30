@@ -786,9 +786,15 @@
     ['#goProBtn', '#goProBtnMobile'].forEach(sel => {
       const b = $(sel); if (!b) return;
       const st = C.proStatus(state);
-      if (st === 'active') { b.textContent = '👑 PRO'; b.classList.add('is-pro'); b.title = 'You are Pro — lifetime unlocked'; }
+      if (st === 'active') {
+        const dl = C.proDaysLeft(state);
+        b.textContent = dl === Infinity ? '👑 PRO' : `👑 PRO · ${dl}d left`;
+        b.classList.add('is-pro');
+        b.title = dl === Infinity ? 'You are Pro (lifetime)' : 'ArrowStudy Pro — renews ' + String(C.proExpiresAt(state) || '').slice(0, 10);
+      }
       else if (st === 'pending') { b.textContent = '⏳ Pro pending'; b.title = 'Payment being verified'; }
-      else { b.textContent = '👑 Go Pro · Rs 499'; b.classList.remove('is-pro'); b.title = 'ArrowStudy Pro — Rs 499 lifetime'; }
+      else if (st === 'expired') { b.textContent = '👑 Renew Pro'; b.classList.remove('is-pro'); b.title = 'Your Pro plan expired — renew to keep perks'; }
+      else { b.textContent = '👑 Go Pro · from Rs 299'; b.classList.remove('is-pro'); b.title = 'ArrowStudy Pro — Monthly Rs 299 · 3 Months Rs 799 · Yearly Rs 3,299'; }
     });
     ['#topAvatar', '#mobAvatar', '#userAvatar'].forEach(sel => { const a = $(sel); if (a) a.classList.toggle('pro-frame', C.isPro(state)); });
     const topSub = $('#topSub');
@@ -3706,31 +3712,55 @@
   function proCardHtml() {
     const st = C.proStatus(state);
     const perks = (C.PRO_PERKS || []).map(p => `<li>✓ ${esc(p)}</li>`).join('');
-    if (st === 'active') {
+    const plans = Object.values(C.PRO_PLANS || {});
+    const expiredNote = st === 'expired' ? `<p class="sub" style="margin-top:6px;color:var(--warn)">⏰ Your Pro plan expired on ${esc(String(C.proExpiresAt(state) || '').slice(0, 10))} — renew below to keep your perks. Your data is safe either way.</p>` : '';
+    const planRadios = plans.map((pl, i) => `
+        <label class="lw-chip pro-plan-chip"><input type="radio" name="plan" value="${pl.id}" ${i === 0 ? 'checked' : ''} /><span>${pl.label} · <b>Rs ${pl.priceLkr.toLocaleString('en-LK')}</b></span></label>`).join('');
+    if (st === 'active' && C.proExpiresAt(state)) {
+      const dl = C.proDaysLeft(state);
       return `<div class="panel pro-card pro-active"><h2>👑 ArrowStudy Pro <span class="chip low">ACTIVE</span></h2>
-        <p class="sub">Lifetime Pro — activated ${esc(String((state.pro && state.pro.activatedAt) || '').slice(0, 10))}. Every perk is unlocked.</p>
+        <p class="sub">${esc(C.proPlanDef(state.pro.plan).label)} plan · ends ${esc(String(C.proExpiresAt(state)).slice(0, 10))} (${dl === Infinity ? 'lifetime' : dl + ' days left'}). Renew anytime below — it extends from your current end date, no time wasted.</p>
+        <ul class="pro-perks">${perks}</ul>${expiredNote}${proRenewFormHtml(plans, planRadios)}</div>`;
+    }
+    if (st === 'active') {
+      return `<div class="panel pro-card pro-active"><h2>👑 ArrowStudy Pro <span class="chip low">LIFETIME</span></h2>
+        <p class="sub">Lifetime Pro (legacy plan) — activated ${esc(String((state.pro && state.pro.activatedAt) || '').slice(0, 10))}. Every perk is unlocked, forever.</p>
         <ul class="pro-perks">${perks}</ul></div>`;
     }
     if (st === 'pending') {
       return `<div class="panel pro-card"><h2>👑 ArrowStudy Pro <span class="chip warn">PENDING APPROVAL</span></h2>
-        <p class="sub">Your Rs ${C.PRO_PRICE_LKR} payment is being verified — Pro unlocks here as soon as it’s approved (usually within a day). You’ll see 👑 ACTIVE on this card.</p>
+        <p class="sub">Your payment is being verified — Pro unlocks here as soon as it’s approved (usually within a day). You’ll see 👑 ACTIVE on this card.</p>
         <ul class="pro-perks">${perks}</ul></div>`;
     }
-    return `<div class="panel pro-card"><h2>👑 ArrowStudy Pro — <b>Rs ${C.PRO_PRICE_LKR}</b> <span class="micro">(one-time, lifetime)</span></h2>
+    return `<div class="panel pro-card"><h2>👑 ArrowStudy Pro</h2>
       <p class="sub">Unlock the convenience pack — core learning stays free forever for everyone.</p>
-      <ul class="pro-perks">${perks}</ul>
+      <ul class="pro-perks">${perks}</ul>${expiredNote}
       <form id="proPayForm" class="pro-payform">
-        <p class="sub" style="margin:4px 0 0">1) Bank-transfer <b>Rs ${C.PRO_PRICE_LKR}</b> to the account below (put your ArrowStudy email as the reference).<br />
+        <p class="sub" style="margin:4px 0 6px"><b>1) Pick a plan:</b></p>
+        <div class="lw-kinds" role="radiogroup" aria-label="Pro plan">${planRadios}</div>
+        <p class="sub" style="margin:12px 0 0">2) Bank-transfer the plan amount to the account below (put your ArrowStudy email as the reference).<br />
         <b>Bank:</b> Commercial Bank · <b>Account name:</b> ArrowStudy · <b>Account no.:</b> <span class="pro-acc">0000 0000 0000</span> <button type="button" class="btn btn-ghost btn-sm" data-action="pro-copy-acc">Copy</button><br />
-        2) Then tell us here — upload your receipt screenshot (optional but faster).</p>
+        3) Then tell us here — upload your receipt screenshot (optional but faster).</p>
         <div class="inline-form" style="margin-bottom:0">
           <label>Payment reference<input type="text" name="reference" placeholder="e.g. FT20261230-1234 or your name" /></label>
           <label>Receipt screenshot<input type="file" name="proof" accept="image/*,.pdf" /></label>
           <label>Note (optional)<input type="text" name="note" placeholder="Paid from Dialog eZ Cash…" /></label>
         </div>
-        <button class="btn btn-primary" type="submit" style="margin-top:10px">💳 I’ve paid Rs ${C.PRO_PRICE_LKR} — request Pro</button>
+        <button class="btn btn-primary" type="submit" style="margin-top:10px">💳 I’ve paid — request Pro</button>
         <p class="micro" style="margin-top:8px">Pro activates after the owner verifies your payment. ${st === 'rejected' ? '<b style="color:var(--bad)">Your last request was rejected — check the reference/receipt and try again.</b>' : ''}</p>
       </form></div>`;
+  }
+  function proRenewFormHtml(plans, planRadios) {
+    return `<form id="proPayForm" class="pro-payform" style="margin-top:10px">
+        <p class="sub" style="margin:4px 0 6px"><b>Renew / extend:</b> pick a plan, transfer, then submit.</p>
+        <div class="lw-kinds" role="radiogroup" aria-label="Renewal plan">${planRadios}</div>
+        <div class="inline-form" style="margin:10px 0 0">
+          <label>Payment reference<input type="text" name="reference" placeholder="e.g. FT20261230-1234" /></label>
+          <label>Receipt screenshot<input type="file" name="proof" accept="image/*,.pdf" /></label>
+          <label>Note (optional)<input type="text" name="note" placeholder="Renewal…" /></label>
+        </div>
+        <button class="btn btn-primary" type="submit" style="margin-top:10px">💳 I’ve paid — renew Pro</button>
+      </form>`;
   }
   function vSettings() {
     const s = state.settings;
@@ -4695,8 +4725,10 @@
       e.preventDefault();
       const fileEl = f.querySelector('[name="proof"]');
       const file = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+      const chosenPlan = (f.querySelector('input[name="plan"]:checked') || {}).value || 'monthly';
+      const planDef = C.proPlanDef(chosenPlan);
       const finish = proofUrl => {
-        const entry = C.submitProRequest(state, { reference: val(f, 'reference'), note: val(f, 'note'), proofName: file ? file.name : '' });
+        const entry = C.submitProRequest(state, { plan: chosenPlan, reference: val(f, 'reference'), note: val(f, 'note'), proofName: file ? file.name : '' });
         if (proofUrl) entry.proofUrl = proofUrl;
         /* Also drop a slip row the owner sees in Admin -> Payments. Best-effort:
            if the table/RPC is not deployed yet, the synced-state request above
@@ -4707,7 +4739,9 @@
               user_id: cloudUser.id,
               user_email: state.user.email || cloudUser.email || '',
               user_name: state.user.name || '',
-              amount_lkr: 499,
+              amount_lkr: entry.amount,
+              plan: entry.plan,
+              months: entry.months,
               method: 'manual-bank-transfer',
               reference: entry.reference || '',
               note: entry.note || '',
