@@ -4698,6 +4698,24 @@
       const finish = proofUrl => {
         const entry = C.submitProRequest(state, { reference: val(f, 'reference'), note: val(f, 'note'), proofName: file ? file.name : '' });
         if (proofUrl) entry.proofUrl = proofUrl;
+        /* Also drop a slip row the owner sees in Admin -> Payments. Best-effort:
+           if the table/RPC is not deployed yet, the synced-state request above
+           still shows in Admin -> Users, so nothing is ever lost. */
+        try {
+          if (cloud && cloudUser) {
+            cloud.from('pro_payments').insert({
+              user_id: cloudUser.id,
+              user_email: state.user.email || cloudUser.email || '',
+              user_name: state.user.name || '',
+              amount_lkr: 499,
+              method: 'manual-bank-transfer',
+              reference: entry.reference || '',
+              note: entry.note || '',
+              proof_url: proofUrl || '',
+              proof_name: entry.proofName || ''
+            }).then(() => {}).catch(() => {});
+          }
+        } catch (e) { /* best-effort slip */ }
         save(); renderView();
         toast('💳 Payment noted! Pro activates once verified (usually within a day).');
       };
