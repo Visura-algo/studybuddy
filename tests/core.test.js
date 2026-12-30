@@ -677,21 +677,43 @@ check('hub <-> syllabus sync: catalogue name matching in en/si/ta + shared progr
   assert.ok(appJs.includes("!s.slug && names.includes(C.normalizeSubjectName(s.name))"), 'name linking is slugless-only (O/L vs A/L ICT disambiguation)');
 });
 
-check('pro mode: Rs 499 manual flow — pending, activate, reject, perks', () => {
+check('pro subscriptions: 299/799/3299 plans, expiry, renewal extends', () => {
+  assert.deepStrictEqual([C.PRO_PLANS.monthly.priceLkr, C.PRO_PLANS.quarter.priceLkr, C.PRO_PLANS.yearly.priceLkr], [299, 799, 3299]);
+  assert.deepStrictEqual([C.PRO_PLANS.monthly.months, C.PRO_PLANS.quarter.months, C.PRO_PLANS.yearly.months], [1, 3, 12]);
+  assert.strictEqual(C.PRO_PRICE_LKR, 299);
   const s = C.blankState({ name: 'P', email: 'p@x.y' });
-  assert.strictEqual(C.PRO_PRICE_LKR, 499);
   assert.ok(Array.isArray(C.PRO_PERKS) && C.PRO_PERKS.length >= 5);
   assert.strictEqual(C.isPro(s), false);
   assert.strictEqual(C.proStatus(s), 'free');
-  const entry = C.submitProRequest(s, { reference: 'FT-1234', note: 'paid via bank', proofName: 'receipt.png' });
-  assert.strictEqual(entry.amount, 499);
+  const entry = C.submitProRequest(s, { plan: 'quarter', reference: 'FT-1234', note: 'paid via bank', proofName: 'receipt.png' });
+  assert.strictEqual(entry.amount, 799);
+  assert.strictEqual(entry.plan, 'quarter');
+  assert.strictEqual(entry.months, 3);
   assert.strictEqual(entry.status, 'pending');
   assert.strictEqual(C.proStatus(s), 'pending');
   assert.strictEqual(C.isPro(s), false);
-  C.activatePro(s, 'manual');
+  C.activatePro(s, 'manual', 'quarter');
   assert.strictEqual(C.isPro(s), true);
   assert.strictEqual(C.proStatus(s), 'active');
   assert.strictEqual(s.proRequests[0].status, 'approved');
+  const exp1 = new Date(s.pro.expiresAt).getTime();
+  assert.ok(exp1 > Date.now() + 80 * 864e5 && exp1 < Date.now() + 100 * 864e5, 'quarter expiry ~90d out');
+  assert.ok(C.proDaysLeft(s) > 80 && C.proDaysLeft(s) <= 92);
+  // Renewal while active extends from current expiry (no time lost).
+  C.submitProRequest(s, { plan: 'monthly', reference: 'FT-5678' });
+  C.activatePro(s, 'manual', 'monthly');
+  const exp2 = new Date(s.pro.expiresAt).getTime();
+  assert.ok(exp2 > exp1 + 20 * 864e5, 'renewal extends expiry');
+  // Expired subscription downgrades gracefully, data preserved.
+  const s3 = C.blankState({ name: 'P3', email: 'p3@x.y' });
+  s3.pro = { plan: 'monthly', status: 'active', expiresAt: new Date(Date.now() - 864e5).toISOString(), method: 'manual', priceLkr: 299 };
+  assert.strictEqual(C.isPro(s3), false);
+  assert.strictEqual(C.proStatus(s3), 'expired');
+  // Legacy lifetime honoured.
+  const s4 = C.blankState({ name: 'P4', email: 'p4@x.y' });
+  s4.pro = { plan: 'lifetime', status: 'active', activatedAt: '2026-01-01T00:00:00.000Z', method: 'manual', priceLkr: 499 };
+  assert.strictEqual(C.isPro(s4), true);
+  assert.strictEqual(C.proDaysLeft(s4), Infinity);
   const s2 = C.blankState({ name: 'P2', email: 'p2@x.y' });
   C.submitProRequest(s2, { reference: 'X' });
   C.rejectPro(s2);

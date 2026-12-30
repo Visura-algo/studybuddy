@@ -1284,11 +1284,35 @@ function xpForLevel(level) {
     const xp = awardXp(state, 10, 'manual-log', 'log:' + session.id, session.topic || session.kind);
     return { session, xpAwarded: xp.awarded, xpTotal: state.xp.total, level: levelForXp(state.xp.total) };
   }
-  /* ---- Pro (Rs 499 lifetime, manual bank-transfer activation) ----
-     Free keeps core learning unlimited; Pro adds convenience perks only.
-     Status lives in the synced state; activation is recorded by the owner
-     (admin approval writes the same shape into the student's state). */
-  const PRO_PRICE_LKR = 499;
+  /* ---- Pro subscriptions (owner pricing, 2026-12-30) ----
+     Monthly Rs 299 · 3 Months Rs 799 · Yearly Rs 3,299 (prepaid, manual
+     bank-transfer activation). Free keeps core learning unlimited.
+     Legacy Rs 499 'lifetime' activations (pre-plan era) stay honoured.
+     Entitlement lives in synced state; admin approval writes the same shape. */
+  const PRO_PLANS = {
+    monthly: { id: 'monthly', label: 'Monthly', months: 1, priceLkr: 299 },
+    quarter: { id: 'quarter', label: '3 Months', months: 3, priceLkr: 799 },
+    yearly: { id: 'yearly', label: 'Yearly', months: 12, priceLkr: 3299 }
+  };
+  const PRO_PRICE_LKR = PRO_PLANS.monthly.priceLkr; // default shown price (legacy field name)
+  function proPlanDef(planId) { return PRO_PLANS[planId] || PRO_PLANS.monthly; }
+  function addMonthsISO(iso, months) {
+    const d = new Date(iso || Date.now());
+    if (isNaN(d.getTime())) return '';
+    d.setMonth(d.getMonth() + (Math.max(1, Math.floor(+months || 1))));
+    return d.toISOString();
+  }
+  function proExpiresAt(state) {
+    const p = (state && state.pro) || {};
+    return p.expiresAt || '';
+  }
+  function proDaysLeft(state, now) {
+    const ex = proExpiresAt(state);
+    if (!ex) return Infinity;
+    const t = new Date(ex).getTime();
+    if (isNaN(t)) return Infinity;
+    return Math.ceil((t - (now ? new Date(now).getTime() : Date.now())) / 864e5);
+  }
   const PRO_PERKS = [
     'Unlimited study logs, tasks, notes & flashcards (free fair-use caps lifted)',
     'Auto exam study-plan rebuilt daily (Home)',
@@ -1300,11 +1324,17 @@ function xpForLevel(level) {
   ];
   function isPro(state) {
     const p = state && state.pro;
-    return !!(p && (p.plan === 'pro' || p.plan === 'lifetime') && p.status === 'active');
+    if (!p || p.status !== 'active') return false;
+    if (p.plan === 'lifetime') return true; // legacy Rs 499 era, honoured forever
+    const ex = p.expiresAt || '';
+    if (!ex) return p.plan === 'pro'; // legacy activations without expiry date
+    const t = new Date(ex).getTime();
+    return !isNaN(t) && t > Date.now();
   }
   function proStatus(state) {
     const p = (state && state.pro) || {};
     if (isPro(state)) return 'active';
+    if (p.status === 'active') return 'expired';
     if (p.status === 'pending') return 'pending';
     if (p.status === 'rejected') return 'rejected';
     return 'free';
@@ -1312,9 +1342,12 @@ function xpForLevel(level) {
   function submitProRequest(state, req) {
     ensureLearningState(state);
     const r = req || {};
+    const plan = proPlanDef(r.plan);
     const entry = {
       id: uid(),
-      amount: PRO_PRICE_LKR,
+      plan: plan.id,
+      months: plan.months,
+      amount: plan.priceLkr,
       method: 'manual-bank-transfer',
       reference: String(r.reference || '').slice(0, 80),
       note: String(r.note || '').slice(0, 200),
@@ -1323,18 +1356,36 @@ function xpForLevel(level) {
       createdAt: new Date().toISOString()
     };
     state.proRequests.unshift(entry);
-    state.pro = Object.assign({}, state.pro, { plan: 'free', status: 'pending', requestedAt: entry.createdAt, method: 'manual' });
+    const keep = {};
+    if (state.pro && state.pro.expiresAt) keep.expiresAt = state.pro.expiresAt;
+    if (state.pro && state.pro.plan) keep.plan = state.pro.plan;
+    if (state.pro && state.pro.activatedAt) keep.activatedAt = state.pro.activatedAt;
+    state.pro = Object.assign({}, keep, { status: 'pending', requestedAt: entry.createdAt, method: 'manual', pendingPlan: plan.id, pendingAmount: plan.priceLkr });
     return entry;
   }
-  function activatePro(state, method) {
+  function activatePro(state, method, planId) {
     ensureLearningState(state);
-    state.pro = { plan: 'pro', status: 'active', activatedAt: new Date().toISOString(), method: method || 'manual', priceLkr: PRO_PRICE_LKR };
+    const plan = proPlanDef(planId || (reqPlanOf(state)) || (state.pro && state.pro.pendingPlan) || 'monthly');
+    const now = new Date().toISOString();
+    // Renewal extends from current expiry when still active/graceful, else from now.
+    const prevExpiry = (state.pro && state.pro.expiresAt) || '';
+    const base = (prevExpiry && new Date(prevExpiry).getTime() > Date.now()) ? prevExpiry : now;
+    state.pro = {
+      plan: plan.id, status: 'active', activatedAt: now,
+      expiresAt: addMonthsISO(base, plan.months),
+      method: method || 'manual', priceLkr: plan.priceLkr
+    };
     if (Array.isArray(state.proRequests)) state.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'approved'; });
     return state.pro;
+    function reqPlanOf(st) { const r = (st.proRequests || []).find(x => x.status === 'pending'); return r ? r.plan : ''; }
   }
   function rejectPro(state) {
     ensureLearningState(state);
-    state.pro = Object.assign({}, state.pro, { plan: 'free', status: 'rejected' });
+    const keep = {};
+    if (state.pro && state.pro.expiresAt) keep.expiresAt = state.pro.expiresAt;
+    if (state.pro && state.pro.plan && state.pro.plan !== 'free') keep.plan = state.pro.plan;
+    if (state.pro && state.pro.activatedAt) keep.activatedAt = state.pro.activatedAt;
+    state.pro = Object.assign({}, keep, { status: 'rejected' });
     if (Array.isArray(state.proRequests)) state.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'rejected'; });
     return state.pro;
   }
@@ -2020,7 +2071,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements, unlockAllAbilities,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, PRO_PRICE_LKR, PRO_PERKS, isPro, proStatus, submitProRequest, activatePro, rejectPro, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, PRO_PRICE_LKR, PRO_PLANS, proPlanDef, addMonthsISO, proExpiresAt, proDaysLeft, PRO_PERKS, isPro, proStatus, submitProRequest, activatePro, rejectPro, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
