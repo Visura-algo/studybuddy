@@ -916,6 +916,8 @@ p,li,.sub,.micro,.hub-card h2,.topbar h1,.hub-link .grow,.panel h2{overflow-wrap
 /* ===== Mini floating focus timer (v97): compact ring always on top ===== */
 .mini-focus{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:105;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:var(--card);color:var(--text);border:1.5px solid var(--border);box-shadow:var(--shadow);max-width:calc(100vw - 24px)}
 .mini-focus.hidden{display:none}
+.mini-ringwrap{position:relative;width:44px;height:44px;flex:none;display:inline-block}
+.mini-logo{position:absolute;left:50%;top:50%;width:24px;height:auto;transform:translate(-50%,-50%);pointer-events:none}
 .mini-ring{width:44px;height:44px;flex:none;transform:rotate(-90deg)}
 .mini-ring circle{fill:none;stroke-width:4}
 .mini-ring-bg{stroke:var(--card2)}

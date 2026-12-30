@@ -1726,7 +1726,12 @@
       const mk = (cls, dash) => { const c = docEl.createElementNS(NS, 'circle'); c.setAttribute('cx', '22'); c.setAttribute('cy', '22'); c.setAttribute('r', '19'); c.setAttribute('fill', 'none'); c.setAttribute('stroke-width', '4'); if (cls === 'bg') { c.setAttribute('stroke', 'rgba(255,255,255,.14)'); } else { c.setAttribute('class', 'pip-ring-fg'); c.setAttribute('stroke', '#35c6e8'); c.setAttribute('stroke-linecap', 'round'); c.setAttribute('stroke-dasharray', dash); c.setAttribute('stroke-dashoffset', '0'); } svg.appendChild(c); return c; };
       const CIRC = Math.round(2 * Math.PI * 19);
       mk('bg'); mk('fg', CIRC);
-      root.appendChild(svg);
+      const logoImg = docEl.createElement('img');
+      logoImg.src = new URL('assets/branding/logo/png/arrowstudy-symbol.png', document.baseURI).href;
+      logoImg.alt = '';
+      logoImg.style.cssText = 'position:absolute;inset:0;margin:auto;width:26px;height:auto;pointer-events:none';
+      const ringWrap = el('span', 'position:relative;width:44px;height:44px;flex:none;display:inline-block', root);
+      ringWrap.appendChild(svg); ringWrap.appendChild(logoImg);
       const main = el('button', 'display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;background:none;border:0;color:inherit;cursor:pointer;padding:2px;min-width:64px', root);
       el('span', 'font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums', main, '25:00').className = 'pip-time';
       el('span', 'font-size:.68rem;font-weight:800;letter-spacing:.07em;color:#35c6e8', main, 'FOCUS').className = 'pip-mode';
@@ -1766,6 +1771,16 @@
         const docEl = pipWin.document;
         docEl.title = '⏱ Focus — ArrowStudy';
         docEl.head.innerHTML = '';
+        try {
+          const favLink = docEl.createElement('link');
+          favLink.rel = 'icon'; favLink.type = 'image/png';
+          favLink.href = new URL('assets/branding/logo/favicon/favicon-32x32.png', document.baseURI).href;
+          docEl.head.appendChild(favLink);
+          const favLink2 = docEl.createElement('link');
+          favLink2.rel = 'icon'; favLink2.type = 'image/png';
+          favLink2.href = new URL('assets/branding/logo/png/arrowstudy-symbol.png', document.baseURI).href;
+          docEl.head.appendChild(favLink2);
+        } catch (e) { /* PiP favicon is best-effort */ }
         docEl.documentElement.style.cssText = 'background:transparent';
         docEl.body.style.cssText = "margin:0;background:transparent;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:Inter,system-ui,sans-serif;padding:2px;box-sizing:border-box";
         docEl.body.innerHTML = '';
@@ -1860,8 +1875,19 @@
           fx.beginPath(); fx.arc(32, 32, 23, 0, Math.PI * 2); fx.stroke();
           fx.strokeStyle = FT.mode === 'focus' ? '#35c6e8' : '#10B981'; fx.lineCap = 'round';
           fx.beginPath(); fx.arc(32, 32, 23, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); fx.stroke();
-          fx.fillStyle = '#fff'; fx.font = '800 15px Inter, system-ui, sans-serif'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
-          fx.fillText(FT.running ? '⏸' : '▶', 32, 33);
+          /* Real ArrowStudy symbol inside the ring (once loaded); the
+             play/pause glyph stays until the logo image arrives. */
+          if (!fav._ftLogo) {
+            const im = new Image();
+            im.onload = () => { fav._ftLogo = im; };
+            im.src = 'assets/branding/logo/png/arrowstudy-symbol.png';
+          }
+          if (fav._ftLogo) {
+            try { fx.drawImage(fav._ftLogo, 14, 26, 36, 12); } catch (e) {}
+          } else {
+            fx.fillStyle = '#fff'; fx.font = '800 15px Inter, system-ui, sans-serif'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+            fx.fillText(FT.running ? '⏸' : '▶', 32, 33);
+          }
           fav.setAttribute('href', fc.toDataURL('image/png'));
         }
       } catch (e) { /* title/favicon are best-effort */ }
