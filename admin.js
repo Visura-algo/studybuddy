@@ -77,6 +77,7 @@
       aiLogsCache = aiRes.data || [];
       auditCache = auditRes.data || [];
       currDocsCache = docsRes.data || [];
+      proStatesCache = await loadProStates();
       renderOverview(); renderUsers(); renderAi(); renderAudit(); renderHealth(); renderCurriculum(currDocsCache, currLogRes.data || []);
     } catch (e) {
       setError('Could not load admin data: ' + (e.message || e) + ' — if you just lost access, your role may have been revoked.');
@@ -108,6 +109,45 @@
     $('#aiChart').innerHTML = barsHtml(s.ai_daily || [], 'total', d => String(d.day).slice(5));
   }
 
+  /* ---- Pro payments (Rs 499 manual) ---- */
+  function proPendingOf(p) {
+    const st = (p && p.state) || {};
+    const reqs = Array.isArray(st.proRequests) ? st.proRequests : [];
+    return reqs.find(r => r && r.status === 'pending') || null;
+  }
+  function proIsActive(p) {
+    const pr = (p && p.state && p.state.pro) || {};
+    return (pr.plan === 'pro' || pr.plan === 'lifetime') && pr.status === 'active';
+  }
+  async function loadProStates() {
+    try {
+      const { data, error } = await cloud.from('study_state').select('user_id,state').limit(300);
+      if (error) throw error;
+      const map = {};
+      (data || []).forEach(r => { map[r.user_id] = r.state || {}; });
+      return map;
+    } catch (e) { console.warn('ArrowStudy admin: study_state load failed', e && e.message); return {}; }
+  }
+  async function decidePro(userId, approve) {
+    try {
+      const { data: row, error: e1 } = await cloud.from('study_state').select('state').eq('user_id', userId).maybeSingle();
+      if (e1) throw e1;
+      const st = (row && row.state) || {};
+      const nowIso = new Date().toISOString();
+      if (approve) {
+        st.pro = { plan: 'pro', status: 'active', activatedAt: nowIso, method: 'manual', priceLkr: 499 };
+        if (Array.isArray(st.proRequests)) st.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'approved'; });
+      } else {
+        st.pro = Object.assign({}, st.pro || {}, { plan: 'free', status: 'rejected' });
+        if (Array.isArray(st.proRequests)) st.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'rejected'; });
+      }
+      const { error: e2 } = await cloud.from('study_state').upsert({ user_id: userId, state: st, updated_at: nowIso }, { onConflict: 'user_id' });
+      if (e2) throw e2;
+      toast(approve ? '👑 Pro approved — the student is Pro now' : 'Pro request rejected');
+      loadAll();
+    } catch (err) { toast('⚠️ ' + (err.message || err)); }
+  }
+  let proStatesCache = {};
   function renderUsers() {
     const q = ($('#userSearch').value || '').toLowerCase();
     const stF = $('#userStatusFilter').value, lvF = $('#userLevelFilter').value;
@@ -119,6 +159,15 @@
     const isAnalyst = myRole === 'analyst', isOwner = myRole === 'owner';
     $('#usersTable tbody').innerHTML = rows.map(p => {
       const role = rolesMap[p.id] || '';
+      const pst = proStatesCache[p.id] || {};
+      const proPending = proPendingOf({ state: pst });
+      const proActive = proIsActive({ state: pst });
+      const proCell = proActive
+        ? '<span class="chip low">👑 PRO</span>'
+        : (proPending
+          ? `<span class="chip warn">⏳ Rs 499 pending</span><small class="u-sub">${esc(proPending.reference || '')} ${proPending.proofUrl ? '· <a href="' + esc(proPending.proofUrl) + '" target="_blank" rel="noopener">receipt</a>' : (proPending.proofName ? '· ' + esc(proPending.proofName) : '')}</small>
+            ${isAnalyst ? '' : `<div class="row-actions"><button type="button" class="icon-btn" data-action="pro-approve" data-id="${p.id}">👑 Approve</button><button type="button" class="icon-btn" data-action="pro-reject" data-id="${p.id}">Reject</button></div>`}`
+          : '<span style="color:var(--muted)">—</span>');
       const actions = isAnalyst ? '<span style="color:var(--muted)">read-only</span>' : `
         <button type="button" class="icon-btn" data-action="user-status" data-id="${p.id}" data-suspend="${p.status === 'suspended' ? '0' : '1'}">${p.status === 'suspended' ? 'Restore' : 'Suspend'}</button>
         ${isOwner ? `<select data-role-for="${p.id}" aria-label="Role"><option value="">No role</option>${['owner', 'admin', 'analyst'].map(r => `<option value="${r}" ${role === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
@@ -127,7 +176,7 @@
       return `<tr>
         <td><span class="u-name">${esc(p.display_name || '—')}</span><span class="u-sub">${esc(p.email || p.id)}</span></td>
         <td>${fmtDate(p.created_at)}</td><td>${p.email_verified ? '✓' : '—'}</td><td>${fmtDate(p.last_login_at)}</td>
-        <td>${esc(p.level || '—')}</td><td>${esc(p.language || '—')}</td>
+        <td>${esc(p.level || '—')}</td><td>${esc(p.language || '—')}</td><td>${proCell}</td>
         <td><span class="chip ${p.status === 'suspended' ? 'high' : 'low'}">${esc(p.status || 'active')}</span></td>
         <td>${role ? '<span class="chip warn">' + esc(role) + '</span>' : '—'}</td>
         <td><div class="row-actions">${actions}</div></td></tr>`;
@@ -329,6 +378,9 @@
           const role = sel && sel.value ? sel.value : null;
           await cloud.rpc('admin_set_role', { target, new_role: role });
           toast(role ? '👑 Role granted: ' + role : 'Role revoked');
+        } else if (act === 'pro-approve' || act === 'pro-reject') {
+          await decidePro(target, act === 'pro-approve');
+          return;
         } else if (act === 'user-delete') {
           if (!confirm('Permanently DELETE this user account and all their ArrowStudy data? This cannot be undone.')) return;
           await cloud.rpc('admin_delete_user', { target });

@@ -330,6 +330,17 @@
     } catch (e) { /* offline/not native: nothing to consume */ }
   }
   window.__sbShowView = v => { if (state && v) showView(v); };
+  /* ---- Pro payment proof upload (Supabase storage, best-effort) ---- */
+  async function uploadProProof(file) {
+    try {
+      if (!cloud || !cloudUser || !file) return '';
+      const path = cloudUser.id + '/pro-' + Date.now() + '-' + String(file.name || 'receipt').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 60);
+      const { error } = await cloud.storage.from('pro-receipts').upload(path, file, { upsert: false });
+      if (error) { console.warn('ArrowStudy: receipt upload failed', error.message); return ''; }
+      const pub = cloud.storage.from('pro-receipts').getPublicUrl(path);
+      return (pub && pub.data && pub.data.publicUrl) || '';
+    } catch (e) { return ''; }
+  }
   function loadState(email) {
     try { const raw = localStorage.getItem(stateKey(email)); if (raw) return JSON.parse(raw); } catch (e) { /* fall through */ }
     return null;
@@ -771,7 +782,8 @@
     }
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* emoji fallbacks inside <i> remain */ } }
     const aiBtn = $('#aiCardBtn'); if (aiBtn) aiBtn.textContent = '🤖 ' + t('askAi'); // guarded: sidebar promo card removed in simplification, AI Tutor is a top-level area
-    const topName = $('#topName'); if (topName) topName.textContent = state.user.name;
+    const topName = $('#topName'); if (topName) topName.textContent = state.user.name + (C.isPro(state) ? ' 👑' : '');
+    ['#topAvatar', '#mobAvatar', '#userAvatar'].forEach(sel => { const a = $(sel); if (a) a.classList.toggle('pro-frame', C.isPro(state)); });
     const topSub = $('#topSub');
     if (topSub) { const p = state.profile || {}; topSub.textContent = [p.level, p.stream ? (p.stream[0].toUpperCase() + p.stream.slice(1)) : ''].filter(Boolean).join(' · ') || 'Student'; }
     const ini = (state.user.name[0] || 'S').toUpperCase();
@@ -3684,11 +3696,41 @@
     </div>`;
   }
 
+  function proCardHtml() {
+    const st = C.proStatus(state);
+    const perks = (C.PRO_PERKS || []).map(p => `<li>✓ ${esc(p)}</li>`).join('');
+    if (st === 'active') {
+      return `<div class="panel pro-card pro-active"><h2>👑 ArrowStudy Pro <span class="chip low">ACTIVE</span></h2>
+        <p class="sub">Lifetime Pro — activated ${esc(String((state.pro && state.pro.activatedAt) || '').slice(0, 10))}. Every perk is unlocked.</p>
+        <ul class="pro-perks">${perks}</ul></div>`;
+    }
+    if (st === 'pending') {
+      return `<div class="panel pro-card"><h2>👑 ArrowStudy Pro <span class="chip warn">PENDING APPROVAL</span></h2>
+        <p class="sub">Your Rs ${C.PRO_PRICE_LKR} payment is being verified — Pro unlocks here as soon as it’s approved (usually within a day). You’ll see 👑 ACTIVE on this card.</p>
+        <ul class="pro-perks">${perks}</ul></div>`;
+    }
+    return `<div class="panel pro-card"><h2>👑 ArrowStudy Pro — <b>Rs ${C.PRO_PRICE_LKR}</b> <span class="micro">(one-time, lifetime)</span></h2>
+      <p class="sub">Unlock the convenience pack — core learning stays free forever for everyone.</p>
+      <ul class="pro-perks">${perks}</ul>
+      <form id="proPayForm" class="pro-payform">
+        <p class="sub" style="margin:4px 0 0">1) Bank-transfer <b>Rs ${C.PRO_PRICE_LKR}</b> to the account below (put your ArrowStudy email as the reference).<br />
+        <b>Bank:</b> Commercial Bank · <b>Account name:</b> ArrowStudy · <b>Account no.:</b> <span class="pro-acc">0000 0000 0000</span> <button type="button" class="btn btn-ghost btn-sm" data-action="pro-copy-acc">Copy</button><br />
+        2) Then tell us here — upload your receipt screenshot (optional but faster).</p>
+        <div class="inline-form" style="margin-bottom:0">
+          <label>Payment reference<input type="text" name="reference" placeholder="e.g. FT20261230-1234 or your name" /></label>
+          <label>Receipt screenshot<input type="file" name="proof" accept="image/*,.pdf" /></label>
+          <label>Note (optional)<input type="text" name="note" placeholder="Paid from Dialog eZ Cash…" /></label>
+        </div>
+        <button class="btn btn-primary" type="submit" style="margin-top:10px">💳 I’ve paid Rs ${C.PRO_PRICE_LKR} — request Pro</button>
+        <p class="micro" style="margin-top:8px">Pro activates after the owner verifies your payment. ${st === 'rejected' ? '<b style="color:var(--bad)">Your last request was rejected — check the reference/receipt and try again.</b>' : ''}</p>
+      </form></div>`;
+  }
   function vSettings() {
     const s = state.settings;
     const prof = state.profile || { level: '', subjects: [], complete: false };
     const rem = s.reminders || { enabled: false, lead: '1day', time: '08:00' };
     return `
+    ${proCardHtml()}
     <div class="panel"><h2>👤 ${esc(t('profile'))}</h2>
       <form id="settingsForm">
         <div class="inline-form" style="margin-bottom:10px">
@@ -4246,6 +4288,12 @@
       const r = C.unlockAllAbilities(state);
       toast('🔓 All abilities unlocked! Level ' + r.level + (r.xpGranted ? ' (+' + r.xpGranted + ' XP)' : '') + (r.newlyAchievements.length ? ' · 🏆 ' + r.newlyAchievements.length + ' badges earned' : ''));
     }
+    else if (act === 'pro-copy-acc') {
+      const acc = '0000 0000 0000';
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(acc); } catch (e) {}
+      toast('📋 Account number copied: ' + acc);
+      return;
+    }
     else if (act === 'reset-all') {
       if (!confirm('Delete ALL your ArrowStudy data on this device? This cannot be undone.')) return;
       const keep = state.settings, user = state.user;
@@ -4631,7 +4679,20 @@
       }
       renderView(); return;
     }
-    if (f.id === 'logWorkForm') {
+    if (f.id === 'proPayForm') {
+      e.preventDefault();
+      const fileEl = f.querySelector('[name="proof"]');
+      const file = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+      const finish = proofUrl => {
+        const entry = C.submitProRequest(state, { reference: val(f, 'reference'), note: val(f, 'note'), proofName: file ? file.name : '' });
+        if (proofUrl) entry.proofUrl = proofUrl;
+        save(); renderView();
+        toast('💳 Payment noted! Pro activates once verified (usually within a day).');
+      };
+      if (file) { uploadProProof(file).then(finish).catch(() => finish('')); }
+      else finish('');
+      return;
+    } else if (f.id === 'logWorkForm') {
       e.preventDefault();
       const mins = Math.max(1, Math.min(600, Math.floor(+val(f, 'minutes') || 0)));
       const daySel = val(f, 'date');

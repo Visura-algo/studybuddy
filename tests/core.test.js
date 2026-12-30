@@ -677,6 +677,35 @@ check('hub <-> syllabus sync: catalogue name matching in en/si/ta + shared progr
   assert.ok(appJs.includes("!s.slug && names.includes(C.normalizeSubjectName(s.name))"), 'name linking is slugless-only (O/L vs A/L ICT disambiguation)');
 });
 
+check('pro mode: Rs 499 manual flow — pending, activate, reject, perks', () => {
+  const s = C.blankState({ name: 'P', email: 'p@x.y' });
+  assert.strictEqual(C.PRO_PRICE_LKR, 499);
+  assert.ok(Array.isArray(C.PRO_PERKS) && C.PRO_PERKS.length >= 5);
+  assert.strictEqual(C.isPro(s), false);
+  assert.strictEqual(C.proStatus(s), 'free');
+  const entry = C.submitProRequest(s, { reference: 'FT-1234', note: 'paid via bank', proofName: 'receipt.png' });
+  assert.strictEqual(entry.amount, 499);
+  assert.strictEqual(entry.status, 'pending');
+  assert.strictEqual(C.proStatus(s), 'pending');
+  assert.strictEqual(C.isPro(s), false);
+  C.activatePro(s, 'manual');
+  assert.strictEqual(C.isPro(s), true);
+  assert.strictEqual(C.proStatus(s), 'active');
+  assert.strictEqual(s.proRequests[0].status, 'approved');
+  const s2 = C.blankState({ name: 'P2', email: 'p2@x.y' });
+  C.submitProRequest(s2, { reference: 'X' });
+  C.rejectPro(s2);
+  assert.strictEqual(C.proStatus(s2), 'rejected');
+  assert.strictEqual(C.isPro(s2), false);
+  // App + admin wiring.
+  const appJsPro = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJsPro.includes('function proCardHtml()') && appJsPro.includes("f.id === 'proPayForm'"), 'pro card + pay handler wired');
+  const adminJs = fs.readFileSync(path.join(__dirname, '..', 'js', '..', 'admin.js'), 'utf8');
+  assert.ok(adminJs.includes('pro-approve') && adminJs.includes('decidePro'), 'admin approve/reject wired');
+  const sql = fs.readFileSync(path.join(__dirname, '..', 'backend', 'pro-mode.sql'), 'utf8');
+  assert.ok(sql.includes('pro-receipts') && sql.includes('is_admin_user()'), 'pro-mode SQL present');
+});
+
 check('unlock all abilities: Level 16, every outfit/skill/accessory + all badges, idempotent', () => {
   const s = C.blankState({ name: 'U', email: 'u@x.y' });
   C.createPet(s, 'dragon', 'Buddy');

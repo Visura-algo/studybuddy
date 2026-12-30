@@ -203,6 +203,12 @@ textarea{resize:vertical}
 .user-chip{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
 .user-chip .uname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .avatar{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;flex:none}
+.avatar.pro-frame{box-shadow:0 0 0 2px #F59E0B,0 0 14px rgba(245,158,11,.55)}
+.pro-card{border-color:rgba(245,158,11,.45)}
+html[data-theme="cosmic"] .pro-card{border-color:rgba(245,158,11,.5);box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 24px rgba(245,158,11,.12),inset 0 1px 0 var(--glass-hi)}
+.pro-perks{margin:8px 0 14px;padding-left:18px}
+.pro-perks li{margin:3px 0}
+.pro-acc{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
 .main{padding:26px 34px 90px;min-width:0;max-width:1380px;width:100%;margin:0 auto}
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px;flex-wrap:wrap}
 .topbar h1{font-size:1.75rem;letter-spacing:-.02em;line-height:1.15}

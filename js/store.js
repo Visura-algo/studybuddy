@@ -597,6 +597,8 @@
     if (!Array.isArray(state.questionAssignments)) state.questionAssignments = [];
     if (!Array.isArray(state.streakFreezes)) state.streakFreezes = [];
     if (!Array.isArray(state.studyRooms)) state.studyRooms = [];
+    if (!state.pro || typeof state.pro !== 'object') state.pro = { plan: 'free', status: 'none', activatedAt: '', method: 'manual' };
+    if (!Array.isArray(state.proRequests)) state.proRequests = [];
     if (!state.settings || typeof state.settings !== 'object') state.settings = {};
     if (!('dailyGoalMin' in state.settings)) state.settings.dailyGoalMin = 60;
     if (!('examDate' in state.settings)) state.settings.examDate = '';
@@ -1282,6 +1284,60 @@ function xpForLevel(level) {
     const xp = awardXp(state, 10, 'manual-log', 'log:' + session.id, session.topic || session.kind);
     return { session, xpAwarded: xp.awarded, xpTotal: state.xp.total, level: levelForXp(state.xp.total) };
   }
+  /* ---- Pro (Rs 499 lifetime, manual bank-transfer activation) ----
+     Free keeps core learning unlimited; Pro adds convenience perks only.
+     Status lives in the synced state; activation is recorded by the owner
+     (admin approval writes the same shape into the student's state). */
+  const PRO_PRICE_LKR = 499;
+  const PRO_PERKS = [
+    'Unlimited study logs, tasks, notes & flashcards (free fair-use caps lifted)',
+    'Auto exam study-plan rebuilt daily (Home)',
+    'Extra streak freeze every month',
+    'HD share-week card + custom accent colours',
+    'Floating PiP focus timer over other apps (auto pop-out)',
+    'Pro badge + golden avatar frame',
+    'Early access to new features'
+  ];
+  function isPro(state) {
+    const p = state && state.pro;
+    return !!(p && (p.plan === 'pro' || p.plan === 'lifetime') && p.status === 'active');
+  }
+  function proStatus(state) {
+    const p = (state && state.pro) || {};
+    if (isPro(state)) return 'active';
+    if (p.status === 'pending') return 'pending';
+    if (p.status === 'rejected') return 'rejected';
+    return 'free';
+  }
+  function submitProRequest(state, req) {
+    ensureLearningState(state);
+    const r = req || {};
+    const entry = {
+      id: uid(),
+      amount: PRO_PRICE_LKR,
+      method: 'manual-bank-transfer',
+      reference: String(r.reference || '').slice(0, 80),
+      note: String(r.note || '').slice(0, 200),
+      proofName: String(r.proofName || '').slice(0, 120),
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    };
+    state.proRequests.unshift(entry);
+    state.pro = Object.assign({}, state.pro, { plan: 'free', status: 'pending', requestedAt: entry.createdAt, method: 'manual' });
+    return entry;
+  }
+  function activatePro(state, method) {
+    ensureLearningState(state);
+    state.pro = { plan: 'pro', status: 'active', activatedAt: new Date().toISOString(), method: method || 'manual', priceLkr: PRO_PRICE_LKR };
+    if (Array.isArray(state.proRequests)) state.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'approved'; });
+    return state.pro;
+  }
+  function rejectPro(state) {
+    ensureLearningState(state);
+    state.pro = Object.assign({}, state.pro, { plan: 'free', status: 'rejected' });
+    if (Array.isArray(state.proRequests)) state.proRequests.forEach(r => { if (r.status === 'pending') r.status = 'rejected'; });
+    return state.pro;
+  }
   /* Streak + last-7-days study stats for the Home focus-tracker.
      Counts every recorded study session (focus-timer and manual logs). */
   function focusStats(state, todayKey) {
@@ -1964,7 +2020,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements, unlockAllAbilities,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, PRO_PRICE_LKR, PRO_PERKS, isPro, proStatus, submitProRequest, activatePro, rejectPro, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
