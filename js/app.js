@@ -1981,27 +1981,34 @@
 
     /* Exam countdown + daily goal + streak freeze (Home cards). */
     /* Log your work: manual study entry (class / self study / homework /
-       revision) with subject, minutes or start–end times, and day. Feeds the
-       same progress (streak, 7-day tracker, daily goal, analytics, XP) as a
-       finished focus session. */
+       revision). Minimal cool card — type pills, quick minutes, day chips.
+       Feeds the same progress (streak, tracker, goal, analytics, XP). */
     function logWorkHtml() {
+      const kinds = [['self', '📚 Self study'], ['class', '🏫 Class'], ['homework', '✏️ Homework'], ['revision', '🔁 Revision']];
       return `<section class="panel logwork-card" aria-label="Log your work">
-        <h3>📝 Log your work</h3>
-        <p class="micro" style="margin-top:0">Finished a class or studied on your own? Add it here — it counts toward your progress, streak, daily goal and XP.</p>
-        <form id="logWorkForm" class="inline-form" style="margin-bottom:0">
-          <label>Type<select name="kind">
-            <option value="self">📚 Self study</option>
-            <option value="class">🏫 Class / lesson</option>
-            <option value="homework">✏️ Homework</option>
-            <option value="revision">🔁 Revision</option>
-          </select></label>
-          <label>Subject<select name="subjectId">${subjectOptions('')}</select></label>
-          <label style="flex:2;min-width:180px">Topic / what you did<input type="text" name="topic" placeholder="e.g. Quadratic equations" /></label>
-          <label>Minutes<input type="number" name="minutes" min="1" max="600" value="45" required /></label>
-          <label>From<input type="time" name="startTime" /></label>
-          <label>To<input type="time" name="endTime" /></label>
-          <label>Day<input type="date" name="date" value="${todayISO()}" required /></label>
-          <button class="btn btn-primary" type="submit">+ Log to my progress</button>
+        <div class="lw-head">
+          <h3>📝 Log your work</h3>
+          <span class="chip low lw-xp">+10 XP 🔥</span>
+        </div>
+        <p class="micro" style="margin-top:0">Finished a class or studied on your own? Add it — it counts toward your progress, streak &amp; daily goal.</p>
+        <form id="logWorkForm" class="lw-form">
+          <div class="lw-kinds" role="radiogroup" aria-label="Type of study">
+            ${kinds.map(([v, l], i) => `<label class="lw-chip"><input type="radio" name="kind" value="${v}" ${i === 0 ? 'checked' : ''} /><span>${l}</span></label>`).join('')}
+          </div>
+          <div class="lw-grid">
+            <label>Subject<select name="subjectId">${subjectOptions('')}</select></label>
+            <label style="flex:2;min-width:180px">Topic / what you did<input type="text" name="topic" placeholder="e.g. Quadratic equations" /></label>
+          </div>
+          <div class="lw-grid">
+            <label>Minutes<input type="number" name="minutes" min="1" max="600" value="45" required /></label>
+            <label>Day<select name="date">
+              <option value="${todayISO()}" selected>Today</option>
+              <option value="${C.addLocalDays ? C.addLocalDays(todayISO(), -1) : todayISO()}">Yesterday</option>
+              <option value="__custom">Pick a day…</option>
+            </select></label>
+            <label class="lw-customday hidden">Custom day<input type="date" name="customDate" /></label>
+          </div>
+          <button class="btn btn-primary lw-submit" type="submit">+ Log to my progress</button>
         </form>
       </section>`;
     }
@@ -4338,6 +4345,12 @@
       }).catch(() => toast('❌ Could not read that file'));
     }
   });
+  document.addEventListener('change', e => {
+    if (e.target.name === 'date' && e.target.closest && e.target.closest('#logWorkForm')) {
+      const lbl = e.target.closest('#logWorkForm').querySelector('.lw-customday');
+      if (lbl) lbl.classList.toggle('hidden', e.target.value !== '__custom');
+    }
+  });
   document.addEventListener('input', e => {
     if (e.target.id === 'hubSearch') {
       hubSearchQ = e.target.value;
@@ -4620,21 +4633,15 @@
     }
     if (f.id === 'logWorkForm') {
       e.preventDefault();
-      let mins = Math.max(1, Math.min(600, Math.floor(+val(f, 'minutes') || 0)));
-      const st = val(f, 'startTime'), en = val(f, 'endTime');
-      let fromTimes = false;
-      if (/^\d{2}:\d{2}$/.test(st) && /^\d{2}:\d{2}$/.test(en)) {
-        const toMin = s => { const p = s.split(':').map(Number); return p[0] * 60 + p[1]; };
-        const diff = toMin(en) - toMin(st);
-        if (diff > 0 && diff <= 600) { mins = diff; fromTimes = true; }
-      }
+      const mins = Math.max(1, Math.min(600, Math.floor(+val(f, 'minutes') || 0)));
+      const daySel = val(f, 'date');
+      const logDate = daySel === '__custom' ? (val(f, 'customDate') || todayISO()) : (daySel || todayISO());
       const rec = C.logStudySession(state, {
         subjectId: val(f, 'subjectId'), minutes: mins, topic: val(f, 'topic'),
-        kind: val(f, 'kind') || 'self', date: val(f, 'date') || todayISO(),
-        startTime: st || '', endTime: en || ''
+        kind: val(f, 'kind') || 'self', date: logDate
       });
       trackActivity('session_completed', 'dashboard');
-      toast(`📝 Logged ${mins} min${fromTimes ? ' (from ' + st + '–' + en + ')' : ''} — added to your progress! 🔥` + (rec.xpAwarded ? ' +10 XP' : ''));
+      toast(`📝 Logged ${mins} min — added to your progress! 🔥` + (rec.xpAwarded ? ' +10 XP' : ''));
     } else if (f.id === 'sessionForm') {
       e.preventDefault();
       const mins = Math.max(1, +val(f, 'minutes') || 0);
