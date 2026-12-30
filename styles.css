@@ -935,6 +935,20 @@ p,li,.sub,.micro,.hub-card h2,.topbar h1,.hub-link .grow,.panel h2{overflow-wrap
 .focus-hero-wrap .ft-ring{width:100%;height:100%}
 .focus-hero-wrap .ft-time{font-size:clamp(2.6rem,9vw,3.4rem)}
 .focus-hero-wrap .ft-card{padding:28px 22px}
+/* Log your work (v108): cool minimal card, type pills, tidy grid */
+.logwork-card .lw-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logwork-card .lw-head h3{margin:0}
+.lw-xp{flex:none}
+.lw-form{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.lw-kinds{display:flex;gap:8px;flex-wrap:wrap}
+.lw-chip input{position:absolute;opacity:0;pointer-events:none}
+.lw-chip span{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);font-weight:700;font-size:.88rem;cursor:pointer;transition:.18s}
+.lw-chip span:hover{transform:translateY(-1px);color:var(--text)}
+.lw-chip input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--brand) 45%,transparent)}
+.lw-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.lw-grid label{flex:1 1 150px}
+.lw-submit{align-self:flex-start;min-width:min(260px,100%)}
+.lw-customday.hidden{display:none}
 @media(max-width:820px){
   .mini-focus{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:6px 8px}
   .mini-ring{width:40px;height:40px}

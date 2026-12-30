@@ -951,6 +951,10 @@ check('logStudySession: manual class/self log feeds sessions, XP, streak, goal',
   assert.ok(appJsLog.includes('function logWorkHtml()'), 'log work card exists');
   assert.ok(appJsLog.includes("f.id === 'logWorkForm'"), 'log work handler exists');
   assert.ok((appJsLog.match(/\$\{logWorkHtml\(\)\}/g) || []).length >= 3, 'log work card on mobile home, desktop home and planner');
+  // Redesign: From/To time fields removed; type pills + day chips instead.
+  const logHtml = appJsLog.slice(appJsLog.indexOf('function logWorkHtml()'), appJsLog.indexOf('function logWorkHtml()') + 2200);
+  assert.ok(!logHtml.includes('startTime') && !logHtml.includes('endTime'), 'From/To fields removed from log work');
+  assert.ok(logHtml.includes('lw-chip') && logHtml.includes('Pick a day'), 'cool pills + day chips present');
 });
 
 check('focusStats: 7-day tracker, streak and longest run from session dates', () => {
