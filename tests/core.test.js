@@ -929,6 +929,14 @@ check('one focus timer: Focus Centre and Home share the FT engine (no legacy loo
   assert.ok(appJsOne.includes("act === 'focus-toggle'") && appJsOne.includes('ftToggle()'), 'legacy action names route to the FT engine');
 });
 
+check('isoDay: local calendar day, never yesterday in +UTC mornings', () => {
+  // 2026-12-30 02:00 local must be 2026-12-30 everywhere (old UTC version gave 12-29 in +5:30).
+  const d = new Date(2026, 11, 30, 2, 0, 0);
+  assert.strictEqual(C.isoDay(d), '2026-12-30');
+  assert.strictEqual(C.isoDay(new Date(2026, 0, 1, 0, 30)), '2026-01-01');
+  assert.strictEqual(C.localDateKey(d), '2026-12-30');
+});
+
 check('logStudySession: manual class/self log feeds sessions, XP, streak, goal', () => {
   const s = C.blankState({ name: 'L', email: 'l@x.y' });
   const xp0 = s.xp.total;
