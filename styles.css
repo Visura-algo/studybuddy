@@ -949,6 +949,28 @@ p,li,.sub,.micro,.hub-card h2,.topbar h1,.hub-link .grow,.panel h2{overflow-wrap
 .lw-grid label{flex:1 1 150px}
 .lw-submit{align-self:flex-start;min-width:min(260px,100%)}
 .lw-customday.hidden{display:none}
+
+/* ===== Cool redesign (v109): glass everywhere in Cosmic, glowing accents.
+   Dark stays pure-black flat; Light keeps soft elevation; popovers stay solid. ===== */
+html[data-theme="cosmic"] .panel,html[data-theme="cosmic"] .glass-strong,html[data-theme="cosmic"] .stat-card,html[data-theme="cosmic"] .ov-card,html[data-theme="cosmic"] .hub-link,html[data-theme="cosmic"] .hub-card,html[data-theme="cosmic"] .pet-outfit,html[data-theme="cosmic"] .pet-pick,html[data-theme="cosmic"] .note-card,html[data-theme="cosmic"] .logwork-card,html[data-theme="cosmic"] .ft-card{
+  background:rgba(10,10,22,.55);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  border-color:rgba(155,124,255,.32);
+  box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(234,244,255,.10);
+}
+html[data-theme="cosmic"] h1,html[data-theme="cosmic"] h2,html[data-theme="cosmic"] h3{text-shadow:0 2px 18px rgba(101,69,184,.45)}
+html[data-theme="cosmic"] .btn-primary{background:linear-gradient(135deg,#6545B8,#9B7CFF);box-shadow:0 8px 22px rgba(101,69,184,.45)}
+html[data-theme="cosmic"] .btn-primary:hover{box-shadow:0 10px 26px rgba(155,124,255,.55)}
+html[data-theme="cosmic"] .chip.warn{box-shadow:0 0 12px rgba(245,158,11,.35)}
+html[data-theme="cosmic"] .progress>span{background:linear-gradient(90deg,#35C6E8,#9B7CFF)}
+html[data-theme="cosmic"] .hub-ico{background:rgba(53,198,232,.12);border:1px solid rgba(53,198,232,.30)}
+html[data-theme="cosmic"] .nav-link.active{background:linear-gradient(90deg,rgba(101,69,184,.85),rgba(155,124,255,.55))}
+.pet-pick .btn,.pet-outfit .btn{transition:transform .18s ease,box-shadow .18s ease}
+.pet-pick:hover,.pet-outfit:hover{transform:translateY(-2px)}
+html[data-theme="cosmic"] .pet-pick:hover,html[data-theme="cosmic"] .pet-outfit:hover{border-color:var(--brand3);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 1px rgba(155,124,255,.25)}
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+@keyframes pqFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+html[data-theme="cosmic"] .hub-ico{animation:pqFloat 3.2s ease-in-out infinite}
 @media(max-width:820px){
   .mini-focus{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:6px 8px}
   .mini-ring{width:40px;height:40px}
