@@ -661,15 +661,14 @@
     });
     ctx.globalAlpha = 1;
 
-    // black hole on the FOREGROUND layer (above content, below overlays):
-    // always visible during its event, on every viewport — previously it
-    // spawned behind opaque panels and users never saw it. Falls back to the
-    // background ctx if the foreground canvas is absent (other pages).
+    // black hole on the FOREGROUND layer (above content, below overlays) at
+    // reduced alpha so text stays readable; Cosmic panels are translucent so
+    // the glow now reads through them without painting over text.
     if (hole && hole.alpha > 0.01) {
       var hc = holeCtx || ctx;
       var hsize = hole.r * 3.1 * (1 + holeBoost * 0.12);
       hc.save();
-      hc.globalAlpha = hole.alpha;
+      hc.globalAlpha = hole.alpha * 0.72;
       hc.translate(hole.x, hole.y);
       hc.rotate(hole.rot);
       hc.drawImage(sprites.hole, -hsize / 2, -hsize / 2, hsize, hsize);
