@@ -19,7 +19,8 @@
   let quiz = null, labResult = '';
   let navFocus = '';
   let ovPeriod = 'this';
-  let focusState = { total: 25 * 60, left: 25 * 60, running: false, timer: null, subjectId: '' };
+  /* One focus timer only: the FT engine (initialized with the focus-timer
+     block below) drives Home, Focus Centre, mini pill and PiP alike. */
   let chat = [];
   let openDocId = null;
   let dailyReaction = '';
@@ -3654,45 +3655,18 @@
     </div>`;
   }
 
-  function fmtFocusTime(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
-  function focusStop() { focusState.running = false; if (focusState.timer) { clearInterval(focusState.timer); focusState.timer = null; } }
-  function focusTick() {
-    focusState.left--;
-    if (focusState.left <= 0) {
-      focusStop();
-      const mins = Math.max(1, Math.round(focusState.total / 60));
-      state.sessions.push({ id: C.uid(), subjectId: focusState.subjectId || '', minutes: mins, date: todayISO(), topic: 'Focus session' });
-      focusState.left = focusState.total;
-      save(); trackActivity('session_completed', 'focus'); toast('🎉 ' + t('focusDone') + ' ' + mins + ' ' + t('minutes')); renderView(); return;
-    }
-    const el = $('#focusTime'); if (el) el.textContent = fmtFocusTime(focusState.left);
-    const ring = $('#focusRingVal');
-    if (ring) { const CIRC = 2 * Math.PI * 84; ring.style.strokeDashoffset = String(Math.round(CIRC * (1 - focusState.left / focusState.total))); }
-  }
+  /* Focus Centre is now the SAME feature as the Home Focus Timer (one FT
+     engine): big centred timer (subject/topic pickers, presets, custom time,
+     break cycle, sounds, 7-day tracker) + exam countdown/goal + log-your-work
+     + recent sessions, all driving the one timer state. */
   function vFocus() {
-    if (!focusState.subjectId) focusState.subjectId = (state.subjects[0] || {}).id || '';
     const a = C.computeAnalytics(state);
     const todayMins = state.sessions.filter(x => x.date === todayISO()).reduce((sum, x) => sum + (+x.minutes || 0), 0);
-    const CIRC = Math.round(2 * Math.PI * 84);
-    const off = Math.round(CIRC * (1 - focusState.left / focusState.total));
     const recent = [...state.sessions].sort((x, y) => String(y.date).localeCompare(String(x.date))).slice(0, 5);
     return `
-    <div class="panel focus-hero glass-strong photo-band photo-forest">
-      <div class="focus-presets">${[15, 25, 45, 60].map(m => `<button type="button" class="preset ${focusState.total === m * 60 ? 'active' : ''}" data-action="focus-preset" data-mins="${m}">${m} ${esc(t('minutes'))}</button>`).join('')}</div>
-      <div class="focus-ring-wrap">
-        <svg class="focus-ring" width="230" height="230" viewBox="0 0 230 230" aria-hidden="true">
-          <defs><linearGradient id="focusGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
-          <circle class="ring-bg" cx="115" cy="115" r="84" fill="none" stroke-width="13"/>
-          <circle id="focusRingVal" class="ring-val" cx="115" cy="115" r="84" fill="none" stroke-width="13" stroke-dasharray="${CIRC}" stroke-dashoffset="${off}"/>
-        </svg>
-        <div class="focus-center"><div class="focus-time" id="focusTime">${fmtFocusTime(focusState.left)}</div><small style="color:var(--muted)">${focusState.running ? '▶ running' : ''}</small></div>
-      </div>
-      <label style="max-width:290px;margin:18px auto 0;text-align:left">${esc(t('subject'))}<select id="focusSubject">${subjectOptions(focusState.subjectId)}</select></label>
-      <div class="focus-controls">
-        <button type="button" class="btn btn-primary" data-action="focus-toggle">${focusState.running ? '⏸ ' + esc(t('pause')) : '▶ ' + esc(t('start'))}</button>
-        <button type="button" class="btn btn-ghost" data-action="focus-reset">${esc(t('reset'))}</button>
-      </div>
-    </div>
+    <div class="focus-hero-wrap">${focusTimerHtml()}</div>
+    ${examGoalHtml()}
+    ${logWorkHtml()}
     <div class="cards-row" style="grid-template-columns:repeat(3,1fr)">
       <div class="stat-card"><small>⏱️ ${esc(t('todayTasks'))}</small><span class="big">${todayMins}m</span><span class="sub-note">${esc(t('totalStudy'))} ${esc(t('todayTasks')).toLowerCase()}</span></div>
       <div class="stat-card"><small>🔥 ${esc(t('studyStreak'))}</small><span class="big">${a.streak}</span><span class="sub-note">days</span></div>
@@ -4228,13 +4202,9 @@
     else if (act === 'tutor-retry') { if (lastFailedQ) askTutor(lastFailedQ); return; }
     else if (act === 'task-edit') { editingTaskId = id; showView('tasks', 'tasks'); setTimeout(() => { const el = $('#taskFormPanel'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
     else if (act === 'task-edit-cancel') { editingTaskId = null; renderView(); return; }
-    else if (act === 'focus-preset') { focusStop(); focusState.total = (+el.dataset.mins || 25) * 60; focusState.left = focusState.total; renderView(); return; }
-    else if (act === 'focus-toggle') {
-      if (focusState.running) focusStop();
-      else { focusState.running = true; focusState.timer = setInterval(focusTick, 1000); }
-      renderView(); return;
-    }
-    else if (act === 'focus-reset') { focusStop(); focusState.left = focusState.total; renderView(); return; }
+    else if (act === 'focus-preset') { ftSetDuration(+el.dataset.mins || 25); return; }
+    else if (act === 'focus-toggle') { ftToggle(); if (FT.running) ftSetMiniVisible(true); return; }
+    else if (act === 'focus-reset') { ftReset(); return; }
     else if (act === 'note-edit') { editingNoteId = id; renderView(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     else if (act === 'note-cancel') { editingNoteId = null; renderView(); return; }
     else if (act === 'tutor-chip') { askTutor(el.dataset.q); return; }
@@ -4353,7 +4323,8 @@
       if (tp) { tp.note = hubNoteEl.value; save(); }
       return;
     }
-    if (e.target.id === 'focusSubject') { focusState.subjectId = e.target.value; return; }
+    /* (legacy #focusSubject from the old Focus Centre timer is gone — the
+       unified timer uses .ft-subject, handled with the FT pickers.) */
     if (e.target.id === 'taskSubjectFilter') { taskSubjectFilter = e.target.value; renderView(); return; }
     if (e.target.id === 'importFile' && e.target.files[0]) {
       const file = e.target.files[0];

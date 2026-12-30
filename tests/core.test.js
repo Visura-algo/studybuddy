@@ -921,6 +921,14 @@ check('focus timer helpers: countdown format + session recording marks topic and
   assert.strictEqual(s.xp.total, 20);
 });
 
+check('one focus timer: Focus Centre and Home share the FT engine (no legacy loop)', () => {
+  const appJsOne = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(!appJsOne.includes('focusState'), 'legacy Focus Centre state removed');
+  assert.ok(!appJsOne.includes('function focusTick'), 'legacy focusTick loop removed');
+  assert.ok(appJsOne.includes('function vFocus()') && appJsOne.includes('${focusTimerHtml()}'), 'Focus Centre renders the unified FT timer');
+  assert.ok(appJsOne.includes("act === 'focus-toggle'") && appJsOne.includes('ftToggle()'), 'legacy action names route to the FT engine');
+});
+
 check('logStudySession: manual class/self log feeds sessions, XP, streak, goal', () => {
   const s = C.blankState({ name: 'L', email: 'l@x.y' });
   const xp0 = s.xp.total;
