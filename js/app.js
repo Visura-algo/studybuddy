@@ -783,6 +783,13 @@
     if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* emoji fallbacks inside <i> remain */ } }
     const aiBtn = $('#aiCardBtn'); if (aiBtn) aiBtn.textContent = '🤖 ' + t('askAi'); // guarded: sidebar promo card removed in simplification, AI Tutor is a top-level area
     const topName = $('#topName'); if (topName) topName.textContent = state.user.name + (C.isPro(state) ? ' 👑' : '');
+    ['#goProBtn', '#goProBtnMobile'].forEach(sel => {
+      const b = $(sel); if (!b) return;
+      const st = C.proStatus(state);
+      if (st === 'active') { b.textContent = '👑 PRO'; b.classList.add('is-pro'); b.title = 'You are Pro — lifetime unlocked'; }
+      else if (st === 'pending') { b.textContent = '⏳ Pro pending'; b.title = 'Payment being verified'; }
+      else { b.textContent = '👑 Go Pro · Rs 499'; b.classList.remove('is-pro'); b.title = 'ArrowStudy Pro — Rs 499 lifetime'; }
+    });
     ['#topAvatar', '#mobAvatar', '#userAvatar'].forEach(sel => { const a = $(sel); if (a) a.classList.toggle('pro-frame', C.isPro(state)); });
     const topSub = $('#topSub');
     if (topSub) { const p = state.profile || {}; topSub.textContent = [p.level, p.stream ? (p.stream[0].toUpperCase() + p.stream.slice(1)) : ''].filter(Boolean).join(' · ') || 'Student'; }
@@ -4287,6 +4294,11 @@
     else if (act === 'unlock-all') {
       const r = C.unlockAllAbilities(state);
       toast('🔓 All abilities unlocked! Level ' + r.level + (r.xpGranted ? ' (+' + r.xpGranted + ' XP)' : '') + (r.newlyAchievements.length ? ' · 🏆 ' + r.newlyAchievements.length + ' badges earned' : ''));
+    }
+    else if (act === 'go-pro') {
+      showView('settings', '');
+      setTimeout(() => { const c = document.querySelector('.pro-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+      return;
     }
     else if (act === 'pro-copy-acc') {
       const acc = '0000 0000 0000';
