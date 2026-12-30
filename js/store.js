@@ -9,7 +9,10 @@
   'use strict';
 
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
-  const isoDay = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.toISOString().slice(0, 10); };
+  /* Local calendar day (user timezone). Previously: zero the clock then
+     toISOString() (UTC) — in +UTC timezones (e.g. Sri Lanka +5:30) that
+     rolled "today" back to yesterday before 05:30 local. */
+  const isoDay = d => { const x = d instanceof Date ? d : new Date(d); if (isNaN(x.getTime())) return ''; const p = n => String(n).padStart(2, '0'); return x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate()); };
   const addDaysISO = (d, days) => { const x = new Date(d); x.setDate(x.getDate() + days); return x.toISOString(); };
 
   function hashPassword(s) { // djb2 — demo only, see header note
