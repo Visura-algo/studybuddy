@@ -148,15 +148,22 @@
     const rej = paymentsCache.filter(p => p.status === 'rejected');
     const badge = $('#payBadge');
     if (badge) { badge.textContent = String(pend.length); badge.classList.toggle('hidden', pend.length === 0); }
+    const rs = n => 'Rs ' + Number(n || 0).toLocaleString('en-LK');
+    const collected = appr.reduce((s, p) => s + (+p.amount_lkr || 499), 0);
+    const pendingAmt = pend.reduce((s, p) => s + (+p.amount_lkr || 499), 0);
+    const gross = paymentsCache.reduce((s, p) => s + (+p.amount_lkr || 499), 0);
     const grid = $('#payStatGrid');
     if (grid) {
       grid.innerHTML = [
-        statCard('⏳', 'Pending slips', pend.length, 'Rs ' + (pend.length * 499) + ' awaiting review'),
-        statCard('👑', 'Pro approved', appr.length, 'Rs ' + (appr.length * 499) + ' collected'),
+        statCard('💰', 'Total revenue', rs(collected), appr.length + ' approved Pro sales'),
+        statCard('⏳', 'Pending slips', pend.length, rs(pendingAmt) + ' awaiting review'),
+        statCard('👑', 'Pro approved', appr.length, rs(collected) + ' collected'),
         statCard('🚫', 'Rejected', rej.length, 'check reference, then ask to resubmit'),
-        statCard('💳', 'Total slips', paymentsCache.length, 'Rs 499 each')
+        statCard('🧾', 'Total slips', paymentsCache.length, rs(gross) + ' gross submitted')
       ].join('');
     }
+    const revEl = $('#payRevenue');
+    if (revEl) revEl.textContent = `💰 Total revenue (approved): ${rs(collected)} · pending: ${rs(pendingAmt)} · gross submitted: ${rs(gross)}`;
     const note = $('#paymentsNote');
     if (note) note.textContent = paymentsAvailable
       ? ''
