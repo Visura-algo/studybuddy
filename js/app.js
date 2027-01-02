@@ -31,6 +31,14 @@
   /* ---------- cloud (Supabase) — optional; local-only mode if not configured ---------- */
   const SB_CFG = window.SB_CONFIG || {};
   const SB_RECOVERY = location.hash.includes('type=recovery'); // capture before supabase-js parses/clears the URL
+  /* Old-host recovery links (e.g. sent before arrowstudy.online was Site URL)
+     land on visura-algo.github.io — bounce them to the current domain,
+     preserving the recovery hash so set-new-password still works. */
+  try {
+    if (location.hostname === 'visura-algo.github.io' && SB_RECOVERY) {
+      location.replace('https://arrowstudy.online/app.html' + location.hash);
+    }
+  } catch (e) { /* never block startup */ }
   let cloud = null, cloudUser = null, cloudTimer = null, suppressCloud = false;
   /* Phase C0: cloud writes stay blocked until the initial read conclusively
      resolves ('data' or confirmed 'empty'); 'error' = degraded, never empty. */

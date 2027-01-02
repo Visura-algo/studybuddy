@@ -805,6 +805,13 @@ check('demo account removed: no demo button/flow, old demo sessions signed out',
   assert.ok(appJsNoDemo.includes("session === 'demo@studybuddy.local'"), 'old demo sessions signed out on restore');
 });
 
+check('reset links: old github.io recovery lands bounce to arrowstudy.online', () => {
+  const appJsReset = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJsReset.includes("location.hostname === 'visura-algo.github.io'"), 'old-host recovery bounce present');
+  assert.ok(appJsReset.includes('https://arrowstudy.online/app.html'), 'bounces to current domain');
+  assert.ok(appJsReset.includes("resetPasswordForEmail(email, { redirectTo })") || appJsReset.includes('const redirectTo = location.origin'), 'reset emails use current origin redirectTo');
+});
+
 check('adsense slots: inert without publisher ID, landing + Home only', () => {
   const ads = fs.readFileSync(path.join(__dirname, '..', 'js', 'adsense.js'), 'utf8');
   assert.ok(ads.includes('ADSENSE_CLIENT') && ads.includes('adsbygoogle'), 'adsense loader present');
