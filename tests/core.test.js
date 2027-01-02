@@ -389,9 +389,11 @@ check('XP levels, pet stages/outfits, achievements', () => {
   assert.strictEqual(C.petStageForLevel(6), 'growing');
   assert.strictEqual(C.petStageForLevel(16), 'adult');
   const s = C.blankState({ name: 'P', email: 'p@x.y' });
-  const pet = C.createPet(s, 'fox', 'Mochi');
-  assert.strictEqual(pet.type, 'fox'); assert.strictEqual(pet.name, 'Mochi');
-  assert.strictEqual(C.createPet(s, 'dragon', 'Other').type, 'fox'); // never overwritten
+  assert.deepStrictEqual(C.PET_TYPES, ['dragon']); // Dragon only
+  const pet = C.createPet(s, 'fox', 'Mochi'); // legacy type request converts to Dragon
+  assert.strictEqual(pet.type, 'dragon'); assert.strictEqual(pet.name, 'Mochi');
+  assert.strictEqual(C.createPet(s, 'dragon', 'Other').type, 'dragon'); // never overwritten
+  assert.strictEqual(C.createPet(s, 'owl', 'X').name, 'Mochi');
   assert.strictEqual(C.outfitUnlocked(s, 'school'), true);
   assert.strictEqual(C.outfitUnlocked(s, 'wizard'), false);
   const a1 = C.awardXp(s, 2000, 'test-grant', 'test:2000', '');
