@@ -103,7 +103,14 @@
       const tint = (matName, hex) => {
         model.traverse(o => {
           if (o.isMesh && o.material && o.material.name === matName && o.material.color) {
-            try { o.material.color.set(hex); o.material.needsUpdate = true; } catch (e) {}
+            try {
+              // Viewer works in linear workflow: convert sRGB hex -> linear so
+              // presets render their true colour (Crimson stays red, not olive).
+              if (THREE.ColorManagement && THREE.ColorManagement.setRGBColorSpace) {
+                o.material.color.setStyle(hex, THREE.SRGBColorSpace);
+              } else { o.material.color.set(hex); }
+              o.material.needsUpdate = true;
+            } catch (e) {}
           }
         });
       };
