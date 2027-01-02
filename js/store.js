@@ -599,6 +599,9 @@
     if (!Array.isArray(state.studyRooms)) state.studyRooms = [];
     if (!state.pro || typeof state.pro !== 'object') state.pro = { plan: 'free', status: 'none', activatedAt: '', method: 'manual' };
     if (!Array.isArray(state.proRequests)) state.proRequests = [];
+    if (!state.dashboardLayout || typeof state.dashboardLayout !== 'object') state.dashboardLayout = {};
+    if (!Array.isArray(state.dashboardLayout.order)) state.dashboardLayout.order = [];
+    if (!state.dashboardLayout.hidden || typeof state.dashboardLayout.hidden !== 'object') state.dashboardLayout.hidden = {};
     if (!state.settings || typeof state.settings !== 'object') state.settings = {};
     if (!('dailyGoalMin' in state.settings)) state.settings.dailyGoalMin = 60;
     if (!('examDate' in state.settings)) state.settings.examDate = '';
@@ -1379,6 +1382,58 @@ function xpForLevel(level) {
     return state.pro;
     function reqPlanOf(st) { const r = (st.proRequests || []).find(x => x.status === 'pending'); return r ? r.plan : ''; }
   }
+  /* ---- Phase 1: Command Centre widgets + recurring tasks + server entitlement ---- */
+  const DASH_WIDGETS = ['focus', 'examGoal', 'logWork', 'today', 'overview', 'progress'];
+  function dashboardWidgets(state) {
+    ensureLearningState(state);
+    const order = (state.dashboardLayout.order || []).filter(id => DASH_WIDGETS.includes(id));
+    const seen = new Set(order);
+    DASH_WIDGETS.forEach(id => { if (!seen.has(id)) order.push(id); });
+    return order.filter(id => !state.dashboardLayout.hidden[id]);
+  }
+  function setDashboardLayout(state, order, hidden) {
+    ensureLearningState(state);
+    if (Array.isArray(order)) state.dashboardLayout.order = order.filter(id => DASH_WIDGETS.includes(id));
+    if (hidden && typeof hidden === 'object') state.dashboardLayout.hidden = Object.assign({}, hidden);
+    return state.dashboardLayout;
+  }
+  function moveDashboardWidget(state, id, dir) {
+    ensureLearningState(state);
+    const order = dashboardWidgets(state);
+    const i = order.indexOf(id);
+    const j = i + (dir < 0 ? -1 : 1);
+    if (i < 0 || j < 0 || j >= order.length) return order;
+    const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    state.dashboardLayout.order = order;
+    return order;
+  }
+  function setDashboardWidgetHidden(state, id, hidden) {
+    ensureLearningState(state);
+    if (!DASH_WIDGETS.includes(id)) return state.dashboardLayout.hidden;
+    if (hidden) state.dashboardLayout.hidden[id] = true; else delete state.dashboardLayout.hidden[id];
+    return state.dashboardLayout.hidden;
+  }
+  const RECUR_RULES = ['never', 'daily', 'weekly', 'monthly'];
+  function nextDueDate(dateStr, rule) {
+    const dl = normalizeDeadline(dateStr, '');
+    if (!dl.date || !RECUR_RULES.includes(rule) || rule === 'never') return '';
+    const p = dl.date.split('-').map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    if (rule === 'daily') d.setDate(d.getDate() + 1);
+    else if (rule === 'weekly') d.setDate(d.getDate() + 7);
+    else d.setMonth(d.getMonth() + 1);
+    return localDateKey(d);
+  }
+  function isRecurringTask(t) { return !!(t && RECUR_RULES.includes(t.recur) && t.recur !== 'never'); }
+  /* Server-verified entitlement: prefer the server slip (pro_payments approved
+     with a future expiry), fall back to synced state for demo/offline. */
+  function isProVerified(state, serverSlips) {
+    if (Array.isArray(serverSlips) && serverSlips.length) {
+      const now = Date.now();
+      return serverSlips.some(s => s && s.status === 'approved' && (!s.expires_at || new Date(s.expires_at).getTime() > now));
+    }
+    return isPro(state);
+  }
   function rejectPro(state) {
     ensureLearningState(state);
     const keep = {};
@@ -2071,7 +2126,7 @@ function xpForLevel(level) {
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
            PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements, unlockAllAbilities,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
-           setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, PRO_PRICE_LKR, PRO_PLANS, proPlanDef, addMonthsISO, proExpiresAt, proDaysLeft, PRO_PERKS, isPro, proStatus, submitProRequest, activatePro, rejectPro, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
+           setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, PRO_PRICE_LKR, PRO_PLANS, proPlanDef, addMonthsISO, proExpiresAt, proDaysLeft, PRO_PERKS, DASH_WIDGETS, dashboardWidgets, setDashboardLayout, moveDashboardWidget, setDashboardWidgetHidden, RECUR_RULES, nextDueDate, isRecurringTask, isProVerified, isPro, proStatus, submitProRequest, activatePro, rejectPro, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,
            resolveInitialCloudState, canPushCloud, isStaleCloudResponse, singleFlight,
            normalizeLevel, gradesForLevel, isValidGradeForLevel, effectiveGrade, gradeIncludes, gradeLabel, validateMainSubjectSelection, archiveSubject, restoreSubject, archiveSubjectFull, restoreSubjectFull, archiveSubjectsNotInCatalogue,
