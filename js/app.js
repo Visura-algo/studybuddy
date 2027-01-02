@@ -3225,6 +3225,12 @@
         <button type="button" class="btn btn-ghost btn-sm" data-action="pet-accessory" data-acc="scarf" ${lvl >= 4 ? '' : 'disabled'}>🧣 Scarf ${pet.accessories && pet.accessories.scarf ? '(on)' : '(off)'}${lvl >= 4 ? '' : ' · Lv 4'}</button>
       </div>
     </div>
+    <div class="panel"><h2>🎨 Dragon skin colour</h2>
+      <p class="sub">Recolour your dragon live — presets, or pick your own colour.</p>
+      <div class="skin-row">${C.PET_SKINS.map(sk => `<button type="button" class="skin-swatch ${(pet.skin || 'midnight') === sk.id && !pet.skinCustom ? 'on' : ''}" data-action="pet-skin" data-id="${sk.id}" title="${esc(sk.name)}" aria-label="${esc(sk.name)} skin"><span class="skin-dot" style="background:linear-gradient(135deg,${esc(sk.scales)},${esc(sk.dark)})"></span><small>${esc(sk.name)}</small></button>`).join('')}
+        <label class="skin-swatch skin-custom ${pet.skinCustom ? 'on' : ''}" title="Custom colour"><input type="color" id="petSkinCustom" value="${esc(pet.skinCustom || '#7c6cff')}" /><span class="skin-dot skin-plus" style="background:${esc(pet.skinCustom || '#7c6cff')}">+</span><small>Custom</small></label>
+      </div>
+    </div>
     <div class="panel"><h2>👒 Outfits</h2>
       <div class="pet-grid">${C.OUTFIT_DEFS.map(o => {
         const un = C.outfitUnlocked(state, o.id);
@@ -4251,6 +4257,10 @@
       if (state.pet && nameEl && nameEl.value.trim()) { state.pet.name = nameEl.value.trim().slice(0, 24); state.pet.updatedAt = new Date().toISOString(); save(); renderView(); toast('🐾 Renamed to ' + state.pet.name); }
       return;
     }
+    else if (act === 'pet-skin') {
+      if (state.pet) { state.pet.skin = el.dataset.id; state.pet.skinCustom = ''; state.pet.updatedAt = new Date().toISOString(); save(); renderView(); }
+      return;
+    }
     else if (act === 'pet-outfit') {
       if (state.pet && C.outfitUnlocked(state, el.dataset.id)) { state.pet.outfit = el.dataset.id; state.pet.updatedAt = new Date().toISOString(); save(); renderView(); }
       return;
@@ -4369,6 +4379,11 @@
 
   document.addEventListener('change', e => {
     if (!state) return;
+    if (e.target.id === 'petSkinCustom' && state.pet) {
+      const v = String(e.target.value || '').toLowerCase();
+      if (/^#[0-9a-f]{6}$/.test(v)) { state.pet.skinCustom = v; state.pet.updatedAt = new Date().toISOString(); save(); renderView(); }
+      return;
+    }
     const taskId = e.target.dataset.changeTask;
     if (taskId) {
       const x = state.tasks.find(v => v.id === taskId);

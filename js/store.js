@@ -1124,6 +1124,18 @@ function xpForLevel(level) {
     return { correct, xp, bonus, explanation: question.explanation, correctIndex: question.answer, challenge, newlyAchievements: newly, level: levelForXp(state.xp.total), totalXp: state.xp.total };
   }
   const PET_TYPES = ['dragon']; // Dragon is the only pet (owner decision 2026-12-30); legacy types migrate in createPet/normalize
+  /* Dragon skin presets: material-name -> THREE.Color hex applied on top of
+     the Blender materials (scales tint, belly tint, spine/wing tint). */
+  const PET_SKINS = [
+    { id: 'midnight', name: 'Midnight', scales: '#9db4d6', dark: '#5a6d8f', belly: '#d7e3f5', accent: '#16283f' },
+    { id: 'emerald', name: 'Emerald', scales: '#3fae7a', dark: '#227a52', belly: '#c9f2dd', accent: '#0d3b27' },
+    { id: 'crimson', name: 'Crimson', scales: '#d9534f', dark: '#9c2b28', belly: '#ffd9d4', accent: '#3d0f0e' },
+    { id: 'royal', name: 'Royal Purple', scales: '#8b6fd8', dark: '#5a3fa3', belly: '#e3d9ff', accent: '#241145' },
+    { id: 'golden', name: 'Golden', scales: '#e8b94a', dark: '#b98a24', belly: '#ffedb8', accent: '#4d3705' },
+    { id: 'frost', name: 'Frost', scales: '#bfe9ff', dark: '#7db8dd', belly: '#ffffff', accent: '#1c4a66' },
+    { id: 'rose', name: 'Rose', scales: '#f28bb4', dark: '#c95f8f', belly: '#ffd9ea', accent: '#57122f' }
+  ];
+  function petSkinDef(id) { return PET_SKINS.find(s => s.id === id) || PET_SKINS[0]; }
   const OUTFIT_DEFS = [
     { id: 'none', name: 'No outfit', unlockLevel: 1 },
     { id: 'school', name: 'School', unlockLevel: 1 },
@@ -2124,7 +2136,7 @@ function xpForLevel(level) {
            QUOTES, localDateKey, quoteForDateKey, resolveQuoteState, nextQuote, manualQuoteState,
            REQUIRED_DAILY_SUBJECTS, SRS_INTERVALS, ensureLearningState, xpForLevel, levelForXp, petStageForLevel,
            awardXp, addLocalDays, completedTopicsFor, getOrCreateDailyChallenge, peekDailyChallenge, answerDailyQuestion,
-           PET_TYPES, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements, unlockAllAbilities,
+           PET_TYPES, PET_SKINS, petSkinDef, OUTFIT_DEFS, SKILL_DEFS, ACHIEVEMENT_DEFS, createPet, outfitUnlocked, checkAchievements, unlockAllAbilities,
            mondayOfWeekKey, claimWeeklyBonus, claimMilestoneBonus, countCompletedTopics, MILESTONES,
            setOfficialProgress, formatCountdown, recordFocusSession, logStudySession, PRO_PRICE_LKR, PRO_PLANS, proPlanDef, addMonthsISO, proExpiresAt, proDaysLeft, PRO_PERKS, DASH_WIDGETS, dashboardWidgets, setDashboardLayout, moveDashboardWidget, setDashboardWidgetHidden, RECUR_RULES, nextDueDate, isRecurringTask, isProVerified, isPro, proStatus, submitProRequest, activatePro, rejectPro, focusStats, streakFreezeStatus, useStreakFreeze, dailyGoalStatus, defaultExamDate, effectiveExamDate, examCountdown, buildExamPlan, applyExamPlan, officialItemStatus, officialLeafItems, officialProgressSummary, personalProgressFor, subjectProgressSummary, normalizeSubjectName, matchCatalogueSubject, buildWidgetSnapshot, mergeCloudStates,
            setTextbookProgress, textbookItemStatus, textbookLeafItems, textbookBookSummary, textbookProgressSummary,

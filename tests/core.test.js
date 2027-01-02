@@ -776,6 +776,26 @@ check('phase1: dashboard widgets order/hide + recurring tasks + server entitleme
   assert.ok(paySql.includes('pro_status_for'), 'server entitlement RPC in SQL');
 });
 
+check('dragon skins: presets + custom colour validated, dragon-only pets', () => {
+  assert.ok(Array.isArray(C.PET_SKINS) && C.PET_SKINS.length >= 6);
+  C.PET_SKINS.forEach(sk => assert.ok(/^#[0-9a-f]{6}$/i.test(sk.scales) && /^#[0-9a-f]{6}$/i.test(sk.dark), sk.id + ' hex colours'));
+  assert.strictEqual(C.petSkinDef('emerald').id, 'emerald');
+  assert.strictEqual(C.petSkinDef('bogus').id, 'midnight');
+  const s = C.blankState({ name: 'SK', email: 'sk@x.y' });
+  const pet = C.createPet(s, 'owl', 'Mochi'); // legacy type converts
+  assert.strictEqual(pet.type, 'dragon');
+  pet.skin = 'crimson'; pet.skinCustom = '#ff8800';
+  assert.strictEqual(C.createPet(s, 'cat', 'Other').type, 'dragon');
+  assert.strictEqual(s.pet.name, 'Mochi');
+  const appJsSkin = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJsSkin.includes('pet-skin') && appJsSkin.includes('petSkinCustom'), 'skin picker + custom colour wired');
+  const dragonJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'dragon-pet.js'), 'utf8');
+  assert.ok(dragonJs.includes('applySkin') && dragonJs.includes('DragonScalesDark'), 'viewer skin tinting wired');
+  const glb = fs.readFileSync(path.join(__dirname, '..', 'assets', 'pet', 'arrowstudy-dragon.glb'));
+  const anims = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12))).animations.map(a => a.name);
+  ['Idle', 'Dance', 'Jump', 'Study', 'Fly', 'Sparkles', 'Victory', 'Aura', 'Legendary'].forEach(n => assert.ok(anims.includes(n), 'GLB keeps clip ' + n));
+});
+
 check('unlock all abilities: Level 16, every outfit/skill/accessory + all badges, idempotent', () => {
   const s = C.blankState({ name: 'U', email: 'u@x.y' });
   C.createPet(s, 'dragon', 'Buddy');

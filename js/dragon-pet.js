@@ -80,14 +80,40 @@
     model.traverse(o => {
       if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; }
       if (o.material && o.material.isMeshStandardMaterial) {
-        o.material.envMapIntensity = 0.32;
-        o.material.metalness = (o.material.metalness || 0) * 0.35;
-        o.material.roughness = Math.min(1, (o.material.roughness || 1) * 1.5);
+        o.material.envMapIntensity = 0.55; // richer env reflections (quality pass)
+        o.material.metalness = Math.min(0.6, (o.material.metalness || 0) * 0.7 + 0.08);
+        o.material.roughness = Math.min(1, (o.material.roughness || 1) * 1.15);
         if ((o.material.name || '').includes('Scale')) {
-          o.material.roughnessMap = null; o.material.roughness = 0.82; o.material.needsUpdate = true;
+          o.material.roughnessMap = null; o.material.roughness = 0.62; o.material.needsUpdate = true;
         }
       }
     });
+    /* Skin colour (pet.skin / pet.skinCustom): tint by material name.
+       Scales materials carry textures, so `color` multiplies the map;
+       Belly/Spine/Wing are flat tints and take the colour directly. */
+    function applySkin(pet) {
+      if (!pet) return;
+      const skinId = pet.skin || 'midnight';
+      const SK = (window.StudyCore && StudyCore.petSkinDef) ? StudyCore.petSkinDef(skinId) : null;
+      const custom = pet.skinCustom && /^#[0-9a-fA-F]{6}$/.test(pet.skinCustom) ? pet.skinCustom : '';
+      const base = custom || (SK && SK.scales) || '#9db4d6';
+      const dark = custom || (SK && SK.dark) || '#5a6d8f';
+      const belly = custom || (SK && SK.belly) || '#d7e3f5';
+      const accent = (SK && SK.accent) || '#16283f';
+      const tint = (matName, hex) => {
+        model.traverse(o => {
+          if (o.isMesh && o.material && o.material.name === matName && o.material.color) {
+            try { o.material.color.set(hex); o.material.needsUpdate = true; } catch (e) {}
+          }
+        });
+      };
+      tint('DragonScales', base);
+      tint('DragonScalesDark', dark);
+      tint('DragonBelly', belly);
+      tint('DragonSpine', accent);
+      tint('DragonWing', accent);
+    }
+    applySkin((opts.getState && opts.getState() || {}).pet);
     disc.scale.setScalar(Math.max(size.x, size.z) * fit * 0.40 / 2.6);
     ground.scale.copy(disc.scale);
 
@@ -320,8 +346,8 @@
       }
 
       const pet = st.pet || null;
-      const petKey = pet ? (pet.outfit || '') + '|' + JSON.stringify(pet.accessories || {}) : '';
-      if (pet && petKey !== lastPetKey) { buildCosmetics(pet); lastPetKey = petKey; flourishUntil = Date.now() + 550; }
+      const petKey = pet ? (pet.outfit || '') + '|' + JSON.stringify(pet.accessories || {}) + '|' + (pet.skin || '') + '|' + (pet.skinCustom || '') : '';
+      if (pet && petKey !== lastPetKey) { buildCosmetics(pet); applySkin(pet); lastPetKey = petKey; flourishUntil = Date.now() + 550; }
 
       if (!reduced && Date.now() - lastInteract > 6000 && pointers.size === 0) {
         goal.theta = HOME.theta; goal.phi = HOME.phi; goal.radius = HOME.radius;
