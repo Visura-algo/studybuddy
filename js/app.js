@@ -3792,21 +3792,19 @@
       <form id="proPayForm" class="pro-payform">
         <p class="sub" style="margin:4px 0 6px"><b>1) Pick a plan:</b></p>
         <div class="lw-kinds" role="radiogroup" aria-label="Pro plan">${planRadios}</div>
-        <p class="sub" style="margin:12px 0 0">2) Bank-transfer the plan amount to the account below (put your ArrowStudy email as the reference).<br />
-        <b>Bank:</b> Commercial Bank · <b>Account name:</b> ArrowStudy · <b>Account no.:</b> <span class="pro-acc">0000 0000 0000</span> <button type="button" class="btn btn-ghost btn-sm" data-action="pro-copy-acc">Copy</button><br />
-        3) Then tell us here — upload your receipt screenshot (optional but faster).</p>
+        <p class="sub" style="margin:12px 0 0">2) Tell us here after paying — add your payment reference and upload the receipt screenshot (optional but faster).</p>
         <div class="inline-form" style="margin-bottom:0">
           <label>Payment reference<input type="text" name="reference" placeholder="e.g. FT20261230-1234 or your name" /></label>
           <label>Receipt screenshot<input type="file" name="proof" accept="image/*,.pdf" /></label>
           <label>Note (optional)<input type="text" name="note" placeholder="Paid from Dialog eZ Cash…" /></label>
         </div>
         <button class="btn btn-primary" type="submit" style="margin-top:10px">💳 I’ve paid — request Pro</button>
-        <p class="micro" style="margin-top:8px">Pro activates after the owner verifies your payment. ${st === 'rejected' ? '<b style="color:var(--bad)">Your last request was rejected — check the reference/receipt and try again.</b>' : ''}</p>
+        <p class="micro" style="margin-top:8px">Bank details coming soon — for now, submit your reference/receipt here and the owner will confirm payment details with you. Pro activates after verification. ${st === 'rejected' ? '<b style="color:var(--bad)">Your last request was rejected — check the reference/receipt and try again.</b>' : ''}</p>
       </form></div>`;
   }
   function proRenewFormHtml(plans, planRadios) {
     return `<form id="proPayForm" class="pro-payform" style="margin-top:10px">
-        <p class="sub" style="margin:4px 0 6px"><b>Renew / extend:</b> pick a plan, transfer, then submit.</p>
+        <p class="sub" style="margin:4px 0 6px"><b>Renew / extend:</b> pick a plan, pay, then submit your reference/receipt.</p>
         <div class="lw-kinds" role="radiogroup" aria-label="Renewal plan">${planRadios}</div>
         <div class="inline-form" style="margin:10px 0 0">
           <label>Payment reference<input type="text" name="reference" placeholder="e.g. FT20261230-1234" /></label>
