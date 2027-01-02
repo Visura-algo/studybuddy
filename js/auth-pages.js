@@ -45,7 +45,7 @@
           location.href = 'app.html'; return;
         }
         const acc = parseAccounts()[email];
-        if (!acc || acc.passHash !== C.hashPassword(pass)) { errEl.textContent = 'Email or password is incorrect. New here? Create an account or try the demo.'; return; }
+        if (!acc || acc.passHash !== C.hashPassword(pass)) { errEl.textContent = 'Email or password is incorrect. New here? Create an account.'; return; }
         localStorage.setItem('sb_session_v1', email);
         location.href = 'app.html';
       } finally { btn.disabled = false; btn.textContent = 'Log in'; }
