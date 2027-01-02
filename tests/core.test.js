@@ -736,6 +736,44 @@ check('pro subscriptions: 299/799/3299 plans, expiry, renewal extends', () => {
   assert.ok(appJsSlip.includes("from('pro_payments').insert"), 'student submit inserts a slip row');
 });
 
+check('phase1: dashboard widgets order/hide + recurring tasks + server entitlement', () => {
+  const s = C.blankState({ name: 'CC', email: 'cc@x.y' });
+  const w0 = C.dashboardWidgets(s);
+  assert.deepStrictEqual(w0, C.DASH_WIDGETS);
+  C.moveDashboardWidget(s, 'logWork', -1);
+  const w1 = C.dashboardWidgets(s);
+  assert.ok(w1.indexOf('logWork') < w1.indexOf('examGoal'), 'widget moved up');
+  C.setDashboardWidgetHidden(s, 'today', true);
+  assert.ok(!C.dashboardWidgets(s).includes('today'), 'widget hidden');
+  C.setDashboardWidgetHidden(s, 'today', false);
+  assert.ok(C.dashboardWidgets(s).includes('today'), 'widget shown again');
+  // Recurring tasks: next due dates.
+  assert.strictEqual(C.nextDueDate('2026-12-30', 'daily'), '2026-12-31');
+  assert.strictEqual(C.nextDueDate('2026-12-30', 'weekly'), '2027-01-06');
+  assert.strictEqual(C.nextDueDate('2026-12-30', 'monthly'), '2027-01-30');
+  assert.strictEqual(C.nextDueDate('2026-12-30', 'never'), '');
+  assert.strictEqual(C.nextDueDate('', 'daily'), '');
+  assert.strictEqual(C.isRecurringTask({ recur: 'weekly' }), true);
+  assert.strictEqual(C.isRecurringTask({ recur: 'never' }), false);
+  assert.strictEqual(C.isRecurringTask({}), false);
+  // Server entitlement: approved slip wins over stale local flag.
+  const s2 = C.blankState({ name: 'SE', email: 'se@x.y' });
+  assert.strictEqual(C.isProVerified(s2, [{ status: 'approved', expires_at: new Date(Date.now() + 864e5).toISOString() }]), true);
+  assert.strictEqual(C.isProVerified(s2, [{ status: 'approved', expires_at: new Date(Date.now() - 864e5).toISOString() }]), false);
+  assert.strictEqual(C.isProVerified(s2, [{ status: 'pending' }]), false);
+  assert.strictEqual(C.isProVerified(s2, null), false); // falls back to local flag (free here)
+  s2.pro = { plan: 'monthly', status: 'active', expiresAt: new Date(Date.now() + 864e5).toISOString() };
+  assert.strictEqual(C.isProVerified(s2, null), true);
+  // App wiring.
+  const appJsP1 = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(appJsP1.includes('function commandCentreHtml()'), 'Command Centre present');
+  assert.ok(appJsP1.includes('cc-move') && appJsP1.includes('cc-hide'), 'widget move/hide wired');
+  assert.ok(appJsP1.includes('syncServerPro'), 'server entitlement sync wired');
+  assert.ok(appJsP1.includes('name="recur"'), 'task form recurrence wired');
+  const paySql = fs.readFileSync(path.join(__dirname, '..', 'backend', 'pro-payments.sql'), 'utf8');
+  assert.ok(paySql.includes('pro_status_for'), 'server entitlement RPC in SQL');
+});
+
 check('unlock all abilities: Level 16, every outfit/skill/accessory + all badges, idempotent', () => {
   const s = C.blankState({ name: 'U', email: 'u@x.y' });
   C.createPet(s, 'dragon', 'Buddy');

@@ -228,6 +228,7 @@
     if (cloudSyncState.degraded) { setSyncStatusDegraded(); scheduleInitialCloudRetry(token); }
     else cloudImportAssignments(); // reconcile historical local assignments into the DB table (idempotent)
     syncServerXp().then(() => { if (state) { save(); if (['dashboard', 'daily', 'pet'].includes(view)) renderView(); } });
+    syncServerPro().then(() => { if (state) { save(); renderNav(); if (view === 'dashboard' || view === 'settings') renderView(); } });
     loadServerDaily().then(() => syncPendingDaily());
     syncProfile(user);
     trackActivity('sign_in');
@@ -421,6 +422,23 @@
         state.xp.transactions = data.transactions.map(t => ({ id: t.id, amount: t.amount, type: t.type, ref: t.ref, createdAt: t.createdAt }));
       }
     } catch (e) { /* offline: local mirror stays until next sign-in sync */ }
+  }
+  /* Server-verified Pro entitlement (Phase 1 hardening): ask Supabase for
+     pro_status_for(me); when it answers, mirror the verdict into local state.
+     Falls back silently to the synced-state flag (demo/offline/pre-SQL). */
+  async function syncServerPro() {
+    if (!cloud || !cloudUser || !state) return;
+    try {
+      const { data, error } = await cloud.rpc('pro_status_for', { uid: cloudUser.id });
+      if (error || !data) return;
+      const serverActive = data === 'active';
+      const localActive = C.isPro(state);
+      if (serverActive && !localActive) {
+        state.pro = Object.assign({}, state.pro, { plan: (state.pro && state.pro.plan) || 'monthly', status: 'active', method: 'manual' });
+      } else if (!serverActive && localActive && state.pro && state.pro.status === 'active' && state.pro.expiresAt) {
+        state.pro = Object.assign({}, state.pro, { status: 'expired' });
+      }
+    } catch (e) { /* offline: synced-state flag stands until next sign-in */ }
   }
   async function loadServerDaily() {
     if (!cloud || !cloudUser) return null;
@@ -922,7 +940,7 @@
     <div class="item ${tk.done ? 'done' : ''}">
       <input type="checkbox" class="check" data-change-task="${tk.id}" ${tk.done ? 'checked' : ''} aria-label="Mark done" />
       <div class="grow"><span class="title">${esc(tk.title)}</span>
-      <small><span class="pill-dot" style="background:${subjColor(tk.subjectId)}"></span>${esc(subj(tk.subjectId))}${dl.date ? ` · 📅 ${esc(dl.date)}${dl.time ? ' ' + esc(dl.time) : ''}` : ''}</small></div>
+      <small><span class="pill-dot" style="background:${subjColor(tk.subjectId)}"></span>${esc(subj(tk.subjectId))}${dl.date ? ` · 📅 ${esc(dl.date)}${dl.time ? ' ' + esc(dl.time) : ''}` : ''}${tk.recur && tk.recur !== 'never' ? ' · 🔁 ' + esc(tk.recur) : ''}${tk.estMinutes ? ' · ⏱ ' + esc(tk.estMinutes) + 'm' : ''}</small></div>
       <span class="chip ${esc(tk.priority)}">${esc(t(tk.priority) !== tk.priority ? t(tk.priority) : tk.priority)}</span>
       ${statusChip}
       <button type="button" class="icon-btn" data-action="task-edit" data-id="${tk.id}" title="Edit">✏️</button>
@@ -1678,7 +1696,7 @@
       const pool = window.SB_Curriculum ? SB_Curriculum.ALL.filter(s => !lvl || !lvl.grade || (s.grades || []).includes(lvl.grade)) : [];
       return (pool[0] && pool[0].id) || (window.SB_Curriculum && SB_Curriculum.ALL[0] && SB_Curriculum.ALL[0].id) || '';
     }
-    function focusTimerHtml() {
+    function focusTimerHtml(hero) {
       const slug = ftDefaultSubject();
       FT.subjectSlug = slug;
       const subjects = window.SB_Curriculum ? SB_Curriculum.ALL : [];
@@ -1687,7 +1705,7 @@
       const topicOpts = `<option value="">— No specific topic —</option>` + leaves.map(l => `<option value="${esc(l.key)}" data-title="${esc(l.topicTitle)}" data-unit="${esc(l.unitTitle)}" ${l.key === FT.topicKey ? 'selected' : ''}>${esc(l.label)}</option>`).join('');
       const circ = Math.round(2 * Math.PI * 52);
       const pct = FT.totalSec > 0 ? FT.remainingSec / FT.totalSec : 0;
-      return `<section class="panel ft-card" aria-label="Focus timer">
+      return `<section class="panel ft-card" data-widget="focus" aria-label="Focus timer">
         <h3>⏱️ Focus Timer</h3>
         <div class="ft-ring-wrap">
           <svg class="ft-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ft-ring-bg" cx="60" cy="60" r="52"/><circle class="ft-ring-fg" cx="60" cy="60" r="52" stroke-dasharray="${circ}" stroke-dashoffset="${Math.round(circ * (1 - pct))}"/></svg>
@@ -2004,13 +2022,43 @@
       toast(`⏱️ Focus time set to ${m} min`);
     }
 
+    /* ---------- Pro Command Centre (Phase 1): customisable Home widgets.
+       Pro users reorder/hide widgets; Free sees the default order. Layout is
+       stored in state.dashboardLayout and applied to the widget sections
+       below via data-widget + a column flex order on desktop/mobile. */
+    const DASH_WIDGET_LABELS = { focus: '⏱️ Focus Timer', examGoal: '🎯 Exam & Goal', logWork: '📝 Log your work', today: '🗓️ Today', overview: '📊 Overview + Subjects' };
+    function commandCentreHtml() {
+      const pro = C.isPro(state);
+      const order = C.dashboardWidgets(state);
+      const hidden = (state.dashboardLayout && state.dashboardLayout.hidden) || {};
+      const rows = (C.DASH_WIDGETS || []).map(id => {
+        const isHidden = !!hidden[id];
+        return `<div class="cc-row ${isHidden ? 'is-hidden' : ''}">
+          <span class="cc-label">${esc(DASH_WIDGET_LABELS[id] || id)}</span>
+          <span class="cc-btns">
+            <button type="button" class="icon-btn" data-action="cc-move" data-id="${id}" data-dir="-1" title="Move up" ${pro ? '' : 'disabled'}>↑</button>
+            <button type="button" class="icon-btn" data-action="cc-move" data-id="${id}" data-dir="1" title="Move down" ${pro ? '' : 'disabled'}>↓</button>
+            <button type="button" class="icon-btn" data-action="cc-hide" data-id="${id}" title="${isHidden ? 'Show' : 'Hide'}" ${pro ? '' : 'disabled'}>${isHidden ? '👁' : '🙈'}</button>
+          </span></div>`;
+      }).join('');
+      return `<section class="panel cc-card" aria-label="Pro Command Centre">
+        <div class="lw-head"><h3>🧭 Command Centre ${pro ? '<span class="chip low">PRO</span>' : ''}</h3>
+        <span class="micro">${pro ? 'Drag your day your way — ↑↓ reorder, 🙈 hide.' : 'Pro customises this layout.'}</span></div>
+        ${pro ? `<div class="cc-rows">${rows}</div>` : `<button type="button" class="btn btn-primary btn-sm" data-action="go-pro">👑 Unlock Command Centre — from Rs 299</button>`}
+      </section>`;
+    }
+    function dashWidgetOrderCss() {
+      const order = C.dashboardWidgets(state);
+      return order.map((id, i) => `[data-widget="${id}"]{order:${i}}`).join('\n');
+    }
+
     /* Exam countdown + daily goal + streak freeze (Home cards). */
     /* Log your work: manual study entry (class / self study / homework /
        revision). Minimal cool card — type pills, quick minutes, day chips.
        Feeds the same progress (streak, tracker, goal, analytics, XP). */
     function logWorkHtml() {
       const kinds = [['self', '📚 Self study'], ['class', '🏫 Class'], ['homework', '✏️ Homework'], ['revision', '🔁 Revision']];
-      return `<section class="panel logwork-card" aria-label="Log your work">
+      return `<section class="panel logwork-card" data-widget="logWork" aria-label="Log your work">
         <div class="lw-head">
           <h3>📝 Log your work</h3>
           <span class="chip low lw-xp">+10 XP 🔥</span>
@@ -2042,7 +2090,7 @@
       const goal = C.dailyGoalStatus(state);
       const fr = C.streakFreezeStatus(state);
       const plan = cd.set ? C.buildExamPlan(state, officialSubjectsMap()) : null;
-      return `<section class="panel ft-goal">
+      return `<section class="panel ft-goal" data-widget="examGoal">
         <h3>🎯 Exam &amp; today’s goal</h3>
         ${cd.set
           ? `<p class="sub">🎓 Exam in <b>${cd.daysLeft} days</b> (${esc(cd.examDate)})${plan && plan.ok ? ` · <b>${plan.totalPending}</b> topics left to revise` : ''}</p>
@@ -2455,10 +2503,13 @@
       <div class="hero-actions">${nextUp.btn}<button type="button" class="btn btn-ghost" data-nav="planner">${esc(t('areaPlanner'))} →</button></div>
       <p class="next-stats"><span><b>${learnPct}%</b> ${esc(t('overallProgress'))}</span><span><b>${a.streak}</b> ${esc(t('streakLabel'))}</span><span><b>${Math.round(a.totalHours * 10) / 10}h</b> ${esc(t('hoursStudied'))}</span><span><b>${state.xp.total} XP</b> · Lv ${xpLvl}</span></p>
     </section>
+    ${commandCentreHtml()}
+    <style>${dashWidgetOrderCss()}</style>
+    <div class="cc-stack">
     ${focusTimerHtml()}
     ${examGoalHtml()}
     ${logWorkHtml()}
-    <section class="panel today-panel">
+    <section class="panel today-panel" data-widget="today">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h2 style="margin:0">🗓️ ${esc(t('todayHeading'))}</h2>
         <button type="button" class="icon-btn" data-nav="tasks" data-focus="tasks">${esc(t('myTasks'))} →</button>
@@ -2466,6 +2517,7 @@
       ${todays.length ? todays.slice(0, 4).map(taskItem).join('') : `<p class="empty">${esc(t('nothingDue'))}</p><div style="text-align:center"><button type="button" class="btn btn-ghost btn-sm" data-nav="tasks" data-focus="tasks">${esc(t('addTask'))} →</button></div>`}
       ${exams.length ? '<p class="sub" style="margin-top:10px">🎓 ' + exams.map(e => esc(e.title) + ' · ' + esc(e.date)).join(' · ') + '</p>' : ''}
     </section>
+    </div>
     <nav class="area-row" aria-label="Areas">
       <button type="button" data-nav="study"><i data-lucide="book-open">📚</i>${esc(t('areaStudy'))}</button>
       <button type="button" data-nav="planner"><i data-lucide="calendar">🗓️</i>${esc(t('areaPlanner'))}</button>
@@ -3402,6 +3454,8 @@
         <label>${esc(t('dueTime'))}<input type="time" name="dueTime" value="${editing ? esc(editing.dueTime || '') : ''}" /></label>
         <label>${esc(t('priority'))}<select name="priority"><option value="high" ${editing && editing.priority === 'high' ? 'selected' : ''}>${esc(t('high'))}</option><option value="medium" ${!editing || editing.priority === 'medium' ? 'selected' : ''}>${esc(t('medium'))}</option><option value="low" ${editing && editing.priority === 'low' ? 'selected' : ''}>${esc(t('low'))}</option></select></label>
         <label style="flex-direction:row;align-items:center;gap:8px;flex:0 1 auto"><input type="checkbox" class="check" name="noDeadline" ${!editing || !editing.due ? 'checked' : ''} /> ${esc(t('deadlineNone'))}</label>
+        <label>🔁 Repeat<select name="recur">${[['never', 'Once only'], ['daily', 'Every day'], ['weekly', 'Every week'], ['monthly', 'Every month']].map(([v, l]) => `<option value="${v}" ${((editing && editing.recur) || 'never') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Est. minutes<input type="number" name="estMinutes" min="1" max="600" placeholder="45" value="${editing && editing.estMinutes ? esc(editing.estMinutes) : ''}" /></label>
         <button class="btn btn-primary" type="submit">${editing ? esc(t('save')) : '+ ' + esc(t('addTask'))}</button>
         ${editing ? '<button type="button" class="btn btn-ghost" data-action="task-edit-cancel">✕</button>' : ''}
       </form>
@@ -4325,6 +4379,17 @@
       const r = C.unlockAllAbilities(state);
       toast('🔓 All abilities unlocked! Level ' + r.level + (r.xpGranted ? ' (+' + r.xpGranted + ' XP)' : '') + (r.newlyAchievements.length ? ' · 🏆 ' + r.newlyAchievements.length + ' badges earned' : ''));
     }
+    else if (act === 'cc-move') {
+      if (!C.isPro(state)) { toast('👑 Command Centre layout is a Pro perk — Go Pro to rearrange your Home.'); return; }
+      C.moveDashboardWidget(state, el.dataset.id, +el.dataset.dir || 1);
+      save(); renderView(); return;
+    }
+    else if (act === 'cc-hide') {
+      if (!C.isPro(state)) { toast('👑 Command Centre layout is a Pro perk — Go Pro to rearrange your Home.'); return; }
+      const cur = !!((state.dashboardLayout || {}).hidden || {})[el.dataset.id];
+      C.setDashboardWidgetHidden(state, el.dataset.id, !cur);
+      save(); renderView(); return;
+    }
     else if (act === 'go-pro') {
       showView('settings', '');
       setTimeout(() => { const c = document.querySelector('.pro-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
@@ -4349,7 +4414,25 @@
   document.addEventListener('change', e => {
     if (!state) return;
     const taskId = e.target.dataset.changeTask;
-    if (taskId) { const x = state.tasks.find(v => v.id === taskId); if (x) x.done = e.target.checked; if (x && e.target.checked) trackActivity('task_completed', 'tasks'); save(); renderNav(); renderView(); return; }
+    if (taskId) {
+      const x = state.tasks.find(v => v.id === taskId);
+      let spawned = null;
+      if (x) {
+        x.done = e.target.checked;
+        if (x.done && C.isRecurringTask(x)) {
+          const nd = C.nextDueDate(x.due, x.recur);
+          if (nd) {
+            spawned = Object.assign({}, x, { id: C.uid(), done: false, due: nd, createdAt: new Date().toISOString(), dueTime: x.dueTime || '' });
+            delete spawned.completedAt;
+            state.tasks.push(spawned);
+          }
+        }
+        if (x.done) trackActivity('task_completed', 'tasks');
+      }
+      save(); renderNav(); renderView();
+      if (spawned) toast('🔁 Next repeat added for ' + spawned.due);
+      return;
+    }
     const topicId = e.target.dataset.changeTopic;
     if (topicId) { const u = state.syllabus.find(v => v.id === e.target.dataset.unit); const tp = u && u.topics.find(v => v.id === topicId); if (tp) tp.done = e.target.checked; save(); renderView(); return; }
     if (e.target.classList && e.target.classList.contains('sc-subject')) { SC.slug = e.target.value; renderView(); return; }
@@ -4780,7 +4863,7 @@
       e.preventDefault();
       const noDlEl = f.elements.namedItem('noDeadline');
       const dl = C.normalizeDeadline(noDlEl && noDlEl.checked ? '' : val(f, 'due'), noDlEl && noDlEl.checked ? '' : val(f, 'dueTime'));
-      const data = { title: val(f, 'title'), subjectId: val(f, 'subjectId'), due: dl.date, dueTime: dl.time, priority: val(f, 'priority') || 'medium' };
+      const data = { title: val(f, 'title'), subjectId: val(f, 'subjectId'), due: dl.date, dueTime: dl.time, priority: val(f, 'priority') || 'medium', recur: (val(f, 'recur') || 'never'), estMinutes: Math.max(1, Math.min(600, Math.floor(+val(f, 'estMinutes') || 0))) || '' };
       const editId = val(f, 'editId');
       if (editId) {
         const tk = state.tasks.find(x => x.id === editId);
