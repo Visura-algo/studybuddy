@@ -1123,7 +1123,7 @@ function xpForLevel(level) {
     const newly = checkAchievements(state);
     return { correct, xp, bonus, explanation: question.explanation, correctIndex: question.answer, challenge, newlyAchievements: newly, level: levelForXp(state.xp.total), totalXp: state.xp.total };
   }
-  const PET_TYPES = ['dragon', 'fox', 'owl', 'cat', 'panda', 'rabbit'];
+  const PET_TYPES = ['dragon']; // Dragon is the only pet (owner decision 2026-12-30); legacy types migrate in createPet/normalize
   const OUTFIT_DEFS = [
     { id: 'none', name: 'No outfit', unlockLevel: 1 },
     { id: 'school', name: 'School', unlockLevel: 1 },
@@ -1153,8 +1153,8 @@ function xpForLevel(level) {
   ];
   function createPet(state, type, name) {
     ensureLearningState(state);
-    if (state.pet) return state.pet;
-    const t = PET_TYPES.includes(type) ? type : 'dragon';
+    if (state.pet) { state.pet.type = 'dragon'; return state.pet; } // legacy non-dragon pets convert, keeping name/outfit/progress
+    const t = 'dragon';
     state.pet = {
       type: t,
       name: String(name || 'Buddy').trim().slice(0, 24) || 'Buddy',

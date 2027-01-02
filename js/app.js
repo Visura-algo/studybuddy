@@ -24,8 +24,8 @@
   let chat = [];
   let openDocId = null;
   let dailyReaction = '';
-  const PET_FB = { dragon: '🐲', fox: '🦊', owl: '🦉', cat: '🐱', panda: '🐼', rabbit: '🐰' };
-  const PET_NAMES = { dragon: 'Dragon', fox: 'Fox', owl: 'Owl', cat: 'Cat', panda: 'Panda', rabbit: 'Rabbit' };
+  const PET_FB = { dragon: '🐲' };
+  const PET_NAMES = { dragon: 'Dragon' };
   let tutorBusy = false, lastFailedQ = '';
 
   /* ---------- cloud (Supabase) — optional; local-only mode if not configured ---------- */
@@ -2981,8 +2981,8 @@
     ${mockHtml()}`;
   }
 
-  /* ---------- Pet Companion (lazy 3D with emoji fallback) ---------- */
-  const PET_PERSONALITY = { dragon: 'Brave and curious', fox: 'Clever and playful', owl: 'Wise and calm', cat: 'Independent and cosy', panda: 'Gentle and patient', rabbit: 'Quick and cheerful' };
+  /* ---------- Pet Companion: Dragon only (lazy 3D with emoji fallback) ---------- */
+  const PET_PERSONALITY = { dragon: 'Brave and curious' };
   let petThree = { mode: 'idle', until: 0, raf: 0 };
   function loadThree() {
     if (window.THREE) return Promise.resolve();
@@ -3002,16 +3002,9 @@
     const cyl = (r1, r2, h, c) => new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 18), M(c));
     const g = new THREE.Group();
     const parts = {};
-    const PAL = {
-      dragon: { main: 0x38bdf8, light: 0xe0f2fe, dark: 0x1769d2 },
-      fox: { main: 0xf59e0b, light: 0xfff7ed, dark: 0xb45309 },
-      owl: { main: 0x92600f, light: 0xfde68a, dark: 0x78350f },
-      cat: { main: 0xfbbf24, light: 0xfffbeb, dark: 0xd97706 },
-      panda: { main: 0xf8fafc, light: 0xffffff, dark: 0x1e293b },
-      rabbit: { main: 0xe2e8f0, light: 0xffffff, dark: 0x94a3b8 }
-    }[type] || { main: 0x38bdf8, light: 0xe0f2fe, dark: 0x1769d2 };
+    const PAL = { main: 0x38bdf8, light: 0xe0f2fe, dark: 0x1769d2 }; // Dragon only
     const headScale = stage === 'baby' ? 1.28 : stage === 'adult' ? 1.02 : 1.14;
-    const body = sph(0.62, PAL.main, type === 'owl' ? 1.12 : 1, 1.05, 1); body.position.y = 0; g.add(body);
+    const body = sph(0.62, PAL.main, 1, 1.05, 1); body.position.y = 0; g.add(body);
     const belly = sph(0.46, PAL.light, 1, 1.05, 0.72); belly.position.set(0, -0.08, 0.22); g.add(belly);
     const head = new THREE.Group(); head.position.y = 0.82; head.scale.setScalar(headScale); g.add(head); parts.head = head;
     const skull = sph(0.5, PAL.main); head.add(skull);
@@ -3022,7 +3015,8 @@
     [-0.3, 0.3].forEach(x => { const ch2 = sph(0.075, 0xf9a8d4, 1, 0.6, 0.4); ch2.position.set(x, -0.08, 0.4); head.add(ch2); });
     const nose = sph(0.055, 0x0f172a, 1.2, 0.8, 0.7); nose.position.set(0, -0.02, 0.58); head.add(nose);
     [-0.26, 0.26].forEach(x => { const f = sph(0.13, PAL.dark, 1.2, 0.7, 1.3); f.position.set(x, -0.58, 0.28); g.add(f); });
-    if (type === 'dragon') {
+    /* Dragon procedural fallback (used only if the Blender GLB fails to load) */
+    {
       [-0.22, 0.22].forEach(x => { const h = cone(0.09, 0.3, 0xfde68a); h.position.set(x, 0.52, -0.05); h.rotation.z = x > 0 ? -0.35 : 0.35; head.add(h); });
       [-0.45, 0.45].forEach(x => { const fin = cone(0.12, 0.34, PAL.dark); fin.position.set(x, 0.12, -0.05); fin.rotation.z = x > 0 ? -1.1 : 1.1; head.add(fin); });
       const tail = cone(0.16, 0.85, PAL.main); tail.position.set(0, -0.28, -0.72); tail.rotation.x = 2.25; g.add(tail);
@@ -3033,43 +3027,6 @@
         parts[side < 0 ? 'wingL' : 'wingR'] = pivot;
       });
       [0.42, 0.18, -0.05].forEach(y => { const sp = cone(0.07, 0.18, 0xfde68a); sp.position.set(0, y + 0.35, -0.42); sp.rotation.x = -0.5; g.add(sp); });
-    } else if (type === 'fox') {
-      [-0.26, 0.26].forEach(x => {
-        const ear = cone(0.17, 0.42, PAL.main); ear.position.set(x, 0.5, 0); ear.rotation.z = x > 0 ? -0.22 : 0.22; head.add(ear);
-        const inner = cone(0.09, 0.24, PAL.light); inner.position.set(x * 0.92, 0.46, 0.09); inner.rotation.z = ear.rotation.z; head.add(inner);
-      });
-      const snout = cone(0.16, 0.42, PAL.light); snout.position.set(0, -0.14, 0.5); snout.rotation.x = Math.PI / 2; head.add(snout);
-      const tail = sph(0.34, PAL.main, 0.9, 1.5, 0.9); tail.position.set(0.15, -0.3, -0.62); tail.rotation.x = 0.5; g.add(tail);
-      const tip = sph(0.2, PAL.light); tip.position.set(0.2, -0.62, -0.82); g.add(tip);
-    } else if (type === 'owl') {
-      const face = sph(0.42, PAL.light, 1, 0.9, 0.5); face.position.set(0, 0.04, 0.22); head.add(face);
-      [-0.28, 0.28].forEach(x => { const tuft = cone(0.1, 0.3, PAL.dark); tuft.position.set(x, 0.48, 0); tuft.rotation.z = x > 0 ? -0.4 : 0.4; head.add(tuft); });
-      const beak = cone(0.08, 0.2, 0xf59e0b); beak.position.set(0, -0.08, 0.5); beak.rotation.x = Math.PI / 2; head.add(beak);
-      [-1, 1].forEach(side => { const w = sph(0.3, PAL.dark, 0.35, 1.2, 0.8); w.position.set(0.58 * side, 0.05, 0); w.rotation.z = side * 0.25; g.add(w); });
-      [-0.22, 0.22].forEach(x => { const f = cyl(0.07, 0.09, 0.16, 0xf59e0b); f.position.set(x, -0.62, 0.2); g.add(f); });
-    } else if (type === 'cat') {
-      [-0.26, 0.26].forEach(x => {
-        const ear = cone(0.16, 0.36, PAL.main); ear.position.set(x, 0.48, 0); ear.rotation.z = x > 0 ? -0.2 : 0.2; head.add(ear);
-        const inner = cone(0.08, 0.2, 0xf9a8d4); inner.position.set(x * 0.92, 0.44, 0.08); inner.rotation.z = ear.rotation.z; head.add(inner);
-      });
-      [-1, 1].forEach(side => [0, 1].forEach(k => {
-        const wh = cyl(0.012, 0.012, 0.42, 0xffffff); wh.position.set(side * 0.42, -0.08 - k * 0.07, 0.42);
-        wh.rotation.z = Math.PI / 2 + side * (0.15 + k * 0.18); wh.rotation.y = side * 0.3; head.add(wh);
-      }));
-      const tail = cyl(0.07, 0.09, 0.8, PAL.main); tail.position.set(0.45, -0.15, -0.5); tail.rotation.z = 0.7; tail.rotation.x = 0.5; g.add(tail);
-      const tip = sph(0.1, PAL.light); tip.position.set(0.62, 0.18, -0.68); g.add(tip);
-    } else if (type === 'panda') {
-      [-0.34, 0.34].forEach(x => { const ear = sph(0.17, PAL.dark); ear.position.set(x, 0.4, 0); head.add(ear); });
-      [-0.18, 0.18].forEach(x => { const patch = sph(0.13, PAL.dark, 1, 1.3, 0.5); patch.position.set(x, 0.12, 0.42); patch.rotation.z = x > 0 ? -0.3 : 0.3; head.add(patch); });
-      [-1, 1].forEach(side => { const arm = sph(0.17, PAL.dark, 0.8, 1.3, 0.8); arm.position.set(0.55 * side, 0.05, 0.15); arm.rotation.z = side * 0.4; g.add(arm); });
-    } else if (type === 'rabbit') {
-      [-0.17, 0.17].forEach(x => {
-        const ear = cyl(0.09, 0.11, 0.62, PAL.main); ear.position.set(x, 0.72, 0); ear.rotation.z = x > 0 ? -0.14 : 0.14; head.add(ear);
-        const tip = sph(0.1, PAL.main); tip.position.set(x * 1.15, 1.02, 0); head.add(tip);
-        const inner = cyl(0.045, 0.06, 0.44, 0xf9a8d4); inner.position.set(x, 0.7, 0.07); inner.rotation.z = ear.rotation.z; head.add(inner);
-      });
-      const tooth = box(0.11, 0.13, 0.03, 0xffffff); tooth.position.set(0, -0.24, 0.55); head.add(tooth);
-      const tail = sph(0.18, 0xffffff); tail.position.set(0, -0.25, -0.58); g.add(tail);
     }
     // Outfits + accessories
     const addGlasses = () => {
@@ -3228,13 +3185,14 @@
   function vPet() {
     C.ensureLearningState(state);
     const lvl = C.levelForXp(state.xp.total);
+    if (state.pet && state.pet.type !== 'dragon') state.pet.type = 'dragon'; // legacy pets convert, keeping name/outfit/stage
     if (!state.pet) {
-      return `<div class="panel"><h2>🐾 Choose your pet</h2>
-        <p class="sub">Pick a study buddy. It grows as you earn XP from daily revision — it never gets sick, hungry or upset with you, and missing a day never hurts it.</p>
-        <label style="max-width:320px">Name your pet<input type="text" id="petNameInput" maxlength="24" placeholder="e.g. Mochi" /></label>
-        <div class="pet-grid" style="margin-top:14px">${C.PET_TYPES.map(tp => `<div class="panel pet-pick" style="margin:0;text-align:center">
-          <div class="pet-pick-emoji">${PET_FB[tp]}</div><b>${PET_NAMES[tp]}</b><p class="sub" style="margin:4px 0 10px">${PET_PERSONALITY[tp]}</p>
-          <button type="button" class="btn btn-primary btn-sm" data-action="pet-select" data-type="${tp}">Choose ${PET_NAMES[tp]}</button></div>`).join('')}</div></div>`;
+      return `<div class="panel"><h2>🐲 Meet your Dragon</h2>
+        <p class="sub">Your study buddy is the ArrowStudy Dragon. It grows as you earn XP from daily revision — it never gets sick, hungry or upset with you, and missing a day never hurts it.</p>
+        <label style="max-width:320px">Name your dragon<input type="text" id="petNameInput" maxlength="24" placeholder="e.g. Mochi" /></label>
+        <div class="pet-grid" style="margin-top:14px;max-width:340px"><div class="panel pet-pick" style="margin:0;text-align:center">
+          <div class="pet-pick-emoji">🐲</div><b>Dragon</b><p class="sub" style="margin:4px 0 10px">Brave and curious</p>
+          <button type="button" class="btn btn-primary btn-sm" data-action="pet-select" data-type="dragon">Choose Dragon</button></div></div></div>`;
     }
     const pet = state.pet;
     const stageNow = C.petStageForLevel(lvl);
