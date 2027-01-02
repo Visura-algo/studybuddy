@@ -736,20 +736,13 @@
       enterApp(email, C.blankState({ name, email }));
       toast(`Welcome to ArrowStudy, ${name}! 🎓 Add a subject in Syllabus Tracker to begin.`);
     });
-    $('#demoBtn').addEventListener('click', () => {
-      cloudUser = null; // demo mode is local-only, never pushed to cloud
-      const email = 'demo@studybuddy.local';
-      const accs = accounts(); accs[email] = { name: 'Demo Student', passHash: C.hashPassword('demo1234') }; saveAccounts(accs);
-      const seeded = C.seedDemo(); seeded.user = { name: 'Demo Student', email };
-      localStorage.setItem(stateKey(email), JSON.stringify(seeded));
-      enterApp(email, seeded);
-      toast('Demo loaded — explore Tasks, Revision, the AI Tutor and more! 🚀');
-    });
     if (location.hash.includes('signup')) { const b = document.querySelector('[data-auth-tab="signup"]'); if (b) b.click(); }
-    if (location.hash.includes('demo')) { setTimeout(() => { const b = $('#demoBtn'); if (b) b.click(); }, 500); }
+    /* Demo account removed (owner decision 2026-12-30): students sign up for
+       their own account. Old demo sessions are signed out below. */
     const restoreLocal = () => {
       if (SB_RECOVERY) return; // password-reset landing: show set-new-password form instead of entering
       const session = localStorage.getItem(SES_KEY);
+      if (session === 'demo@studybuddy.local') { localStorage.removeItem(SES_KEY); return; } // retired demo account
       if (session && accounts()[session]) enterApp(session);
     };
     if (cloud) {
@@ -3845,7 +3838,6 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn btn-ghost" data-action="export">⬇ ${esc(t('exportData'))}</button>
         <label class="btn btn-ghost" style="cursor:pointer">⬆ ${esc(t('importData'))}<input type="file" id="importFile" accept=".json,application/json" class="hidden" /></label>
-        <button type="button" class="btn btn-ghost" data-action="load-demo">🚀 Load demo data</button>
         <a class="btn btn-ghost" href="admin.html">🛡️ Admin dashboard</a>
       </div>
     </div>
@@ -4337,10 +4329,6 @@
     }
     else if (act === 'card-del') { C.recordTombstone(state, 'cards', id); state.cards = state.cards.filter(c => c.id !== id); }
     else if (act === 'export') { downloadBackup(); return; }
-    else if (act === 'load-demo') {
-      if (!confirm('Replace ALL current data with demo data? Export a backup first if needed.')) return;
-      const seed = C.seedDemo(); seed.user = state.user; seed.settings = state.settings; state = seed; labResult = '';
-    }
     else if (act === 'unlock-all') {
       const r = C.unlockAllAbilities(state);
       toast('🔓 All abilities unlocked! Level ' + r.level + (r.xpGranted ? ' (+' + r.xpGranted + ' XP)' : '') + (r.newlyAchievements.length ? ' · 🏆 ' + r.newlyAchievements.length + ' badges earned' : ''));

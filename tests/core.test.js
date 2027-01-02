@@ -796,6 +796,15 @@ check('dragon skins: presets + custom colour validated, dragon-only pets', () =>
   ['Idle', 'Dance', 'Jump', 'Study', 'Fly', 'Sparkles', 'Victory', 'Aura', 'Legendary'].forEach(n => assert.ok(anims.includes(n), 'GLB keeps clip ' + n));
 });
 
+check('demo account removed: no demo button/flow, old demo sessions signed out', () => {
+  const appHtmlNoDemo = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+  assert.ok(!appHtmlNoDemo.includes('id="demoBtn"'), 'demo button removed from app.html');
+  const appJsNoDemo = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.ok(!appJsNoDemo.includes('demoBtn'), 'no demo click handler');
+  assert.ok(!appJsNoDemo.includes("act === 'load-demo'"), 'no load-demo action');
+  assert.ok(appJsNoDemo.includes("session === 'demo@studybuddy.local'"), 'old demo sessions signed out on restore');
+});
+
 check('adsense slots: inert without publisher ID, landing + Home only', () => {
   const ads = fs.readFileSync(path.join(__dirname, '..', 'js', 'adsense.js'), 'utf8');
   assert.ok(ads.includes('ADSENSE_CLIENT') && ads.includes('adsbygoogle'), 'adsense loader present');
