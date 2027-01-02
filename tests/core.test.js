@@ -796,6 +796,17 @@ check('dragon skins: presets + custom colour validated, dragon-only pets', () =>
   ['Idle', 'Dance', 'Jump', 'Study', 'Fly', 'Sparkles', 'Victory', 'Aura', 'Legendary'].forEach(n => assert.ok(anims.includes(n), 'GLB keeps clip ' + n));
 });
 
+check('adsense slots: inert without publisher ID, landing + Home only', () => {
+  const ads = fs.readFileSync(path.join(__dirname, '..', 'js', 'adsense.js'), 'utf8');
+  assert.ok(ads.includes('ADSENSE_CLIENT') && ads.includes('adsbygoogle'), 'adsense loader present');
+  assert.ok(/var ADSENSE_CLIENT = '';/.test(ads), 'no publisher ID configured yet (inert by default)');
+  const land = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(land.includes('js/adsense.js') && land.includes('ad-slot'), 'landing ad slot present');
+  const appHtmlAds = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+  assert.ok(appHtmlAds.includes('ad-slot-home'), 'home ad slot present');
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'ads.txt')), 'ads.txt template present');
+});
+
 check('unlock all abilities: Level 16, every outfit/skill/accessory + all badges, idempotent', () => {
   const s = C.blankState({ name: 'U', email: 'u@x.y' });
   C.createPet(s, 'dragon', 'Buddy');

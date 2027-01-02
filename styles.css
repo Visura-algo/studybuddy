@@ -964,6 +964,10 @@ p,li,.sub,.micro,.hub-card h2,.topbar h1,.hub-link .grow,.panel h2{overflow-wrap
 .lw-grid label{flex:1 1 150px}
 .lw-submit{align-self:flex-start;min-width:min(260px,100%)}
 .lw-customday.hidden{display:none}
+/* AdSense slots (landing + Home only; empty/inert until publisher ID set) */
+.ad-slot{display:none;min-height:0;margin:18px auto;max-width:970px;text-align:center}
+.ad-slot[data-ad-filled="1"]{display:block}
+.ad-slot-home{margin:6px 0 18px}
 /* Dragon skins (v120) */
 .skin-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
 .skin-swatch{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-weight:700;font-size:.8rem;transition:.18s;background-clip:padding-box}

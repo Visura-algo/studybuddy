@@ -44,6 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script defer src="js/adsense.js"></script>
   <style>
     .home-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:26px;padding:16px 30px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi),0 12px 34px rgba(2,6,23,.28)}
     a{text-decoration:none}
@@ -303,7 +304,7 @@
       <div class="feat-grid" style="grid-template-columns:repeat(2,1fr)">
         <div class="feat"><div class="fi"><i data-lucide="lock">🔒</i></div><h3>Your account &amp; study data</h3><p>Your email, tasks, notes, flashcards and study sessions are stored in your own Supabase account row, protected by row-level security so other students cannot see them. A copy also lives on your device for offline use. You can export everything anytime (Settings → Export) and deletion is available via the admin/contact below.</p></div>
         <div class="feat"><div class="fi"><i data-lucide="bot">🤖</i></div><h3>AI questions</h3><p>The built-in tutor runs entirely on your device. When you use cloud AI, your question is sent through our Supabase server to Groq to generate the answer. We log only metadata (time, model, duration, token counts, success/failure) — never your question text or notes content.</p></div>
-        <div class="feat"><div class="fi"><i data-lucide="shield-check">🛡️</i></div><h3>No ads, no selling data</h3><p>ArrowStudy has no advertising and never sells student data. We don't use tracking cookies — only your sign-in session is stored so you stay logged in.</p></div>
+        <div class="feat"><div class="fi"><i data-lucide="shield-check">🛡️</i></div><h3>No selling data</h3><p>ArrowStudy never sells student data. The public homepage may show Google ads to keep the service free; ads never appear inside your study sessions, focus timer or pet. Only your sign-in session is stored so you stay logged in.</p></div>
         <div class="feat"><div class="fi"><i data-lucide="mail">📧</i></div><h3>Questions or deletion requests</h3><p>Contact us through GitHub issues below — for account deletion or a data export, tell us the email you signed up with and we'll help.</p></div>
       </div>
     </section>
@@ -313,6 +314,9 @@
       <div style="text-align:center"><img class="hero-logo" style="width:min(300px,70vw);margin-bottom:18px" src="assets/branding/logo/svg/arrowstudy-logo.svg" alt="ArrowStudy — Learn Better. Go Further." /><br><a class="btn btn-primary" href="https://github.com/Visura-algo/studybuddy/issues" target="_blank" rel="noopener">Open a GitHub issue</a> <a class="btn btn-ghost" href="https://www.instagram.com/arrowstudy.online" target="_blank" rel="noopener" aria-label="ArrowStudy on Instagram: @arrowstudy.online">📷 @arrowstudy.online</a></div>
     </section>
   </main>
+
+  <!-- AdSense slot (hidden until publisher ID is configured in js/adsense.js) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="" aria-hidden="true"></div></div>
 
   <footer class="home-foot">
     <div class="wrap">

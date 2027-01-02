@@ -1,0 +1,4 @@
+# ArrowStudy ads.txt — publisher verification for ad networks.
+# AdSense: replace pub-XXXXXXXXXXXXXXXX with your ca-pub ID, then this file
+# is served at https://arrowstudy.online/ads.txt (required by Google for approval).
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
