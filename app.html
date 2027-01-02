@@ -153,6 +153,8 @@
         </div>
       </header>
       <div id="viewRoot"></div>
+      <!-- AdSense slot (Home only, hidden until publisher ID configured) -->
+      <div class="ad-slot ad-slot-home" data-ad-slot="" aria-hidden="true"></div>
       <footer class="main-foot">ArrowStudy · works offline · <span id="syncStatus">saved on this device</span> · <a href="https://www.instagram.com/arrowstudy.online" target="_blank" rel="noopener" aria-label="ArrowStudy on Instagram: @arrowstudy.online">📷 @arrowstudy.online</a></footer>
     </main>
 
@@ -203,6 +205,7 @@
   <script defer src="js/paper-search.js"></script>
   <script defer src="js/dragon-pet.js"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="js/adsense.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
