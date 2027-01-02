@@ -964,6 +964,14 @@ p,li,.sub,.micro,.hub-card h2,.topbar h1,.hub-link .grow,.panel h2{overflow-wrap
 .lw-grid label{flex:1 1 150px}
 .lw-submit{align-self:flex-start;min-width:min(260px,100%)}
 .lw-customday.hidden{display:none}
+/* Dragon skins (v120) */
+.skin-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.skin-swatch{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-weight:700;font-size:.8rem;transition:.18s;background-clip:padding-box}
+.skin-swatch:hover{transform:translateY(-2px);color:var(--text)}
+.skin-swatch.on{border-color:var(--brand2);color:var(--text);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand2) 35%,transparent)}
+.skin-dot{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.1rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.skin-custom{position:relative}
+.skin-custom input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .go-pro-btn{background:linear-gradient(135deg,#F59E0B,#F97316)!important;color:#fff!important;border-color:transparent;box-shadow:0 6px 18px rgba(245,158,11,.40);white-space:nowrap}
 .go-pro-btn:hover{box-shadow:0 8px 22px rgba(245,158,11,.55);transform:translateY(-1px)}
 .go-pro-btn.is-pro{background:linear-gradient(135deg,#6545B8,#9B7CFF)!important;box-shadow:0 6px 18px rgba(101,69,184,.40)}
